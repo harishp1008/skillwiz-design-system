@@ -38,7 +38,7 @@
 .root[data-disabled] .description { color: var(--cmp-checkbox-disabled-text); }
 
 .error { display: flex; align-items: flex-start; gap: var(--cmp-checkbox-description-gap); margin: 0; padding-left: calc(var(--box) + var(--gap)); color: var(--cmp-checkbox-error-text); font-size: var(--cmp-checkbox-description-font-size); line-height: var(--cmp-checkbox-description-line-height); }
-.errorIcon.errorIcon { width: var(--cmp-checkbox-error-icon-size); height: var(--cmp-checkbox-error-icon-size); margin-top: 1px; }
+.errorIcon.errorIcon { width: var(--cmp-checkbox-error-icon-size); height: var(--cmp-checkbox-error-icon-size); margin-top: var(--cmp-checkbox-error-icon-offset); }
 
 /* Group */
 .group { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--cmp-checkbox-group-legend-gap); font-family: var(--cmp-font-family-base); }

@@ -25,7 +25,7 @@
 .overflow { display: inline-flex; align-items: center; justify-content: center; min-width: calc(var(--lh) + var(--cmp-breadcrumb-hit-padding) * 2); height: calc(var(--lh) + var(--cmp-breadcrumb-hit-padding) * 2); padding: 0; border: 0; border-radius: var(--cmp-breadcrumb-radius); background: transparent; color: var(--cmp-breadcrumb-link); cursor: pointer; }
 .overflow[aria-expanded='true'] { background: var(--cmp-breadcrumb-overflow-bg-open); }
 .overflow:focus-visible { outline: var(--cmp-breadcrumb-focus-width) solid var(--cmp-breadcrumb-focus-color); outline-offset: var(--cmp-breadcrumb-focus-offset); }
-.menu { position: absolute; top: calc(100% + var(--cmp-breadcrumb-gap-sm)); left: 0; z-index: 2; box-sizing: border-box; min-width: var(--cmp-breadcrumb-menu-min-width); margin: 0; padding: var(--cmp-breadcrumb-menu-padding); list-style: none; background: var(--cmp-breadcrumb-menu-bg); border: 1px solid var(--cmp-breadcrumb-menu-border); border-radius: var(--cmp-breadcrumb-menu-radius); box-shadow: var(--cmp-breadcrumb-menu-shadow); }
+.menu { position: absolute; top: calc(100% + var(--cmp-breadcrumb-gap-sm)); left: 0; z-index: 2; box-sizing: border-box; min-width: var(--cmp-breadcrumb-menu-min-width); margin: 0; padding: var(--cmp-breadcrumb-menu-padding); list-style: none; background: var(--cmp-breadcrumb-menu-bg); border: var(--cmp-breadcrumb-menu-border-width) solid var(--cmp-breadcrumb-menu-border); border-radius: var(--cmp-breadcrumb-menu-radius); box-shadow: var(--cmp-breadcrumb-menu-shadow); }
 .menu[data-static] { position: static; margin-left: var(--gap); }
 .menuItem { display: block; padding: var(--cmp-breadcrumb-menu-item-padding-y) var(--cmp-breadcrumb-menu-item-padding-x); border-radius: var(--cmp-breadcrumb-radius); color: var(--cmp-breadcrumb-link); text-decoration: none; }
 .menuItem:hover, .menuItem:focus-visible { background: var(--cmp-breadcrumb-menu-item-hover); outline: none; }
@@ -36,4 +36,4 @@
 .back svg, .narrow svg { width: var(--cmp-breadcrumb-back-icon-size); height: var(--cmp-breadcrumb-back-icon-size); flex: none; }
 .narrow { display: none; gap: var(--cmp-breadcrumb-back-gap); }
 .narrow .text { max-width: var(--cmp-breadcrumb-current-max-width); }
-@media (max-width: 640px) { .list { display: none; } .narrow { display: inline-flex; } }
+@media (max-width: 640px) { .list { display: none; } .narrow { display: inline-flex; } } /* raw-ok: media queries cannot use custom properties */

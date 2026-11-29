@@ -5,6 +5,7 @@ import { ToggleGuidelines } from './docs/ToggleGuidelines';
 
 const meta = {
   title: 'Campus/Components/Toggle',
+  parameters: { spec: { source: 'specs/campus/toggle.pdf', version: '2026-11-25' } },
   component: Toggle,
   args: { label: 'Reduce motion', description: '', size: 'md', layout: 'inline', showState: false, saving: false, disabled: false },
   argTypes: {

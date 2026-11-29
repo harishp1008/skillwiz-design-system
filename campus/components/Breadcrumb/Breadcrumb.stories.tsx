@@ -10,6 +10,7 @@ const items = [
 
 const meta = {
   title: 'Campus/Components/Breadcrumb',
+  parameters: { spec: { source: 'specs/campus/breadcrumb.pdf', version: null } },
   component: Breadcrumb,
   args: { items, maxItems: 4, size: 'md' },
   argTypes: { size: { control: 'inline-radio', options: ['md', 'sm'] }, forceState: { control: false }, menuOpen: { control: false } },

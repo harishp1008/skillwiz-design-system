@@ -4,6 +4,7 @@ import { TextInputGuidelines } from './docs/TextInputGuidelines';
 
 const meta = {
   title: 'Campus/Components/Text input',
+  parameters: { spec: { source: 'specs/campus/text-input.pdf', version: '2026-11-27' } },
   component: TextInput,
   args: { label: 'Student ID', placeholder: 'e.g. VK3456789', helper: '', error: '', suffix: '', size: 'md', optional: false, clearable: false, disabled: false, readOnly: false, trim: false },
   argTypes: {

@@ -24,6 +24,7 @@ const entries: MenuEntry[] = [
 
 const meta = {
   title: 'Campus/Components/Select, dropdown & menu',
+  parameters: { spec: { source: 'specs/campus/select-dropdown-menu.pdf', version: '2026-11-22' } },
   component: Select,
   args: { label: 'Classroom', options, value: 'lpu-class', size: 'md' },
   argTypes: {

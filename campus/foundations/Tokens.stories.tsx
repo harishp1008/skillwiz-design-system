@@ -45,6 +45,6 @@ function TokenTable() {
   );
 }
 
-const meta = { title: 'Campus/Foundations/Tokens', component: TokenTable } satisfies Meta<typeof TokenTable>;
+const meta = { title: 'Campus/Foundations/Tokens', parameters: { spec: { source: null, version: null } }, component: TokenTable } satisfies Meta<typeof TokenTable>;
 export default meta;
 export const AllTokens: StoryObj<typeof meta> = {};

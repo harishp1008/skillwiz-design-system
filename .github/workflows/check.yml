@@ -1,0 +1,20 @@
+name: Check
+
+# Runs the full check on feature branches. Storybook deploys only from main (deploy-storybook.yml).
+on:
+  push:
+    branches: ['feat/**']
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build-storybook

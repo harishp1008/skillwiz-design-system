@@ -4,6 +4,7 @@ import { TextareaGuidelines } from './docs/TextareaGuidelines';
 
 const meta = {
   title: 'Campus/Components/Textarea',
+  parameters: { spec: { source: 'specs/campus/textarea.pdf', version: '2026-11-27' } },
   component: Textarea,
   args: { label: 'Describe the issue', placeholder: 'e.g. Question 6 won’t load', helper: 'Our team reads every report.', error: '', optional: false, disabled: false, readOnly: false, variant: 'default', limit: 500 },
   argTypes: {

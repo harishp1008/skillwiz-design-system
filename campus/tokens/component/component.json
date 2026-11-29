@@ -1080,6 +1080,11 @@
       "$value": "12px",
       "$source": "documented",
       "$description": "Leading icon, small (PDF spec)."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Tag outline."
     }
   },
   "filter-chip": {
@@ -1256,6 +1261,11 @@
     "remove-icon": {
       "$value": "{color.text.muted}",
       "$description": "Remove icon colour."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Chip outline."
     }
   },
   "count-badge": {
@@ -2722,6 +2732,12 @@
     "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Fill and border easing."
+    },
+    "error-icon-offset": {
+      "$value": "1px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Nudges the error icon down to line up with the first line of the message."
     }
   },
   "text-input": {
@@ -2911,6 +2927,12 @@
     "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Border colour change easing."
+    },
+    "error-icon-offset": {
+      "$value": "1px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Nudges the error icon down to line up with the first line of the message."
     }
   },
   "toggle": {
@@ -3075,6 +3097,18 @@
     "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Thumb slide and track fade easing."
+    },
+    "disabled-off-ring-width": {
+      "$value": "1px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Ring around a disabled off track."
+    },
+    "spinner-duration": {
+      "$value": "700ms",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "One turn of the saving spinner."
     }
   },
   "textarea": {
@@ -3284,6 +3318,12 @@
     "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Border colour change easing."
+    },
+    "error-icon-offset": {
+      "$value": "1px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Nudges the error icon down to line up with the first line of the message."
     }
   },
   "breadcrumb": {
@@ -3468,6 +3508,12 @@
     "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Colour change easing."
+    },
+    "menu-border-width": {
+      "$value": "1px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Overflow menu border."
     }
   }
 }

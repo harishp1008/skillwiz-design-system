@@ -20,10 +20,10 @@
 .help { flex: 1 1 auto; display: flex; align-items: flex-start; gap: var(--cmp-textarea-icon-gap); margin: 0; color: var(--cmp-textarea-helper-text); font-size: var(--cmp-textarea-helper-font-size); line-height: var(--cmp-textarea-helper-line-height); }
 .help:empty { display: block; }
 .help[data-error] { color: var(--cmp-textarea-error-text); }
-.errorIcon.errorIcon { flex: none; width: var(--cmp-textarea-error-icon-size); height: var(--cmp-textarea-error-icon-size); margin-top: 1px; color: var(--cmp-textarea-error-color); }
+.errorIcon.errorIcon { flex: none; width: var(--cmp-textarea-error-icon-size); height: var(--cmp-textarea-error-icon-size); margin-top: var(--cmp-textarea-error-icon-offset); color: var(--cmp-textarea-error-color); }
 .count { flex: none; margin-left: auto; color: var(--cmp-textarea-count-text); font-size: var(--cmp-textarea-helper-font-size); line-height: var(--cmp-textarea-helper-line-height); font-variant-numeric: tabular-nums; text-align: right; }
 .count[data-over] { color: var(--cmp-textarea-count-over-text); font-weight: var(--cmp-textarea-count-over-weight); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; /* raw-ok: visually hidden pattern */ overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Composer: one line, send button inside at the bottom right. */
 .field[data-variant='composer'] .input { min-height: var(--cmp-textarea-composer-min-height); max-height: var(--cmp-textarea-composer-max-height); padding-right: calc(var(--cmp-textarea-composer-send-size) + var(--cmp-textarea-composer-send-inset) * 2); resize: none; }

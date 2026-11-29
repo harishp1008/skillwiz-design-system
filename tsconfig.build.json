@@ -5,14 +5,16 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "outDir": "dist",
-    "rootDir": "campus"
+    "rootDir": "."
   },
   "include": [
+    "ai-learn",
     "campus"
   ],
   "exclude": [
-    "campus/**/*.stories.tsx",
-    "campus/**/*.test.tsx",
-    "campus/foundations"
+    "**/*.stories.tsx",
+    "**/*.test.tsx",
+    "*/foundations",
+    "*/storybook.ts"
   ]
 }

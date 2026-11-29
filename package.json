@@ -9,28 +9,30 @@
   "files": [
     "dist"
   ],
-  "main": "./dist/index.js",
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+    "./campus": {
+      "types": "./dist/campus/index.d.ts",
+      "import": "./dist/campus.js"
     },
-    "./style.css": "./dist/style.css"
+    "./campus/style.css": "./dist/campus.css",
+    "./ai-learn": {
+      "types": "./dist/ai-learn/index.d.ts",
+      "import": "./dist/ai-learn.js"
+    }
   },
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
-    "tokens": "node --disable-warning=ExperimentalWarning scripts/build-tokens.ts",
-    "tokens:check": "node --disable-warning=ExperimentalWarning scripts/build-tokens.ts --check",
-    "dev": "npm run tokens && storybook dev -p 6006",
-    "build-storybook": "npm run tokens && storybook build",
-    "typecheck": "tsc --noEmit",
     "build": "npm run tokens && vite build && tsc -p tsconfig.build.json",
-    "check": "npm run tokens:check && npm run test:tokens && npm run typecheck && npm run build",
-    "test:tokens": "node --disable-warning=ExperimentalWarning --test scripts/build-tokens.test.ts"
+    "build-storybook": "npm run tokens && storybook build",
+    "check": "npm run tokens:check && npm run test:tokens && npm run lint && npm run typecheck && npm run build",
+    "dev": "npm run tokens && storybook dev -p 6006",
+    "lint": "node --disable-warning=ExperimentalWarning tooling/lint/lint.ts",
+    "test:tokens": "node --disable-warning=ExperimentalWarning --test tooling/tokens/build-tokens.test.ts",
+    "tokens": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system ai-learn",
+    "tokens:check": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus --check && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system ai-learn --check",
+    "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",

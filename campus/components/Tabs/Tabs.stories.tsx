@@ -14,6 +14,7 @@ const items: TabItem[] = [
 
 const meta = {
   title: 'Campus/Components/Tabs',
+  parameters: { spec: { source: null, version: null } },
   component: Tabs,
   args: { label: 'Student activity', items, variant: 'underline', size: 'lg', activation: 'auto' },
   argTypes: {

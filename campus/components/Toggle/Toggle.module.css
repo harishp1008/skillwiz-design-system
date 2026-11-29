@@ -20,7 +20,7 @@
 .root[data-force='hover'] .input:checked + .track { background: var(--cmp-toggle-track-on-hover); }
 .input:focus-visible + .track, .root[data-force='focus'] .track { outline: var(--cmp-toggle-focus-width) solid var(--cmp-toggle-focus-color); outline-offset: var(--cmp-toggle-focus-offset); }
 
-.root[data-disabled] .track { background: var(--cmp-toggle-disabled-off-bg); box-shadow: inset 0 0 0 1px var(--cmp-toggle-disabled-off-ring); }
+.root[data-disabled] .track { background: var(--cmp-toggle-disabled-off-bg); box-shadow: inset 0 0 0 var(--cmp-toggle-disabled-off-ring-width) var(--cmp-toggle-disabled-off-ring); }
 .root[data-disabled] .input:checked + .track { background: var(--cmp-toggle-disabled-on-bg); box-shadow: none; }
 
 .text { display: flex; flex-direction: column; gap: var(--cmp-toggle-row-gap); min-width: 0; }
@@ -31,8 +31,8 @@
 .state { flex: none; margin-left: auto; color: var(--cmp-toggle-state-text); font-size: var(--cmp-toggle-state-font-size); line-height: var(--cmp-toggle-state-line-height); }
 .root[data-layout='row'] .state { margin-left: 0; margin-right: calc(var(--cmp-toggle-gap-row) * -0.5); }
 
-.spinner { box-sizing: border-box; width: 70%; height: 70%; border-radius: var(--cmp-toggle-radius); border: var(--cmp-toggle-spinner-width) solid transparent; border-top-color: var(--cmp-toggle-spinner-color); animation: spin 700ms linear infinite; }
+.spinner { box-sizing: border-box; width: 70%; height: 70%; border-radius: var(--cmp-toggle-radius); border: var(--cmp-toggle-spinner-width) solid transparent; border-top-color: var(--cmp-toggle-spinner-color); animation: spin var(--cmp-toggle-spinner-duration) linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 /* With reduced motion the thumb jumps and the track does not fade; position and colour still show the state. */
-@media (prefers-reduced-motion: reduce) { .track, .thumb { transition: none; } .spinner { animation-duration: 2s; } }
+@media (prefers-reduced-motion: reduce) { .track, .thumb { transition: none; } .spinner { animation-duration: 2s; } } /* raw-ok: reduced motion slows the spinner */

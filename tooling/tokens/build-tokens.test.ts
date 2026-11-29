@@ -1,4 +1,4 @@
-// Tests for scripts/build-tokens.ts. Run: npm run test:tokens
+// Tests for tooling/tokens/build-tokens.ts. Run: npm run test:tokens
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -7,8 +7,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const script = join(root, 'scripts', 'build-tokens.ts');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const script = join(root, 'tooling', 'tokens', 'build-tokens.ts');
 
 type Json = Record<string, any>;
 type Fixture = { primitive: Json; semantic: Json; component: Json };
@@ -235,8 +235,10 @@ test('colour scale: $ramp and $scale are validated and emitted', () => {
 });
 
 test('real tokens: pass validation and generated files are current', () => {
-  const r = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', script, '--check'], { encoding: 'utf8', cwd: root });
-  assert.equal(r.status, 0, `${r.stdout}${r.stderr}`);
+  for (const system of ['campus', 'ai-learn']) {
+    const r = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', script, '--check', '--system', system], { encoding: 'utf8', cwd: root });
+    assert.equal(r.status, 0, `${system}: ${r.stdout}${r.stderr}`);
+  }
 });
 
 test('real tokens: no component token references a primitive directly', () => {

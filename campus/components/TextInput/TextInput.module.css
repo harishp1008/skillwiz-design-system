@@ -31,6 +31,6 @@
 .help { display: flex; align-items: flex-start; gap: var(--cmp-text-input-icon-gap); margin: 0; color: var(--cmp-text-input-helper-text); font-size: var(--cmp-text-input-helper-font-size); line-height: var(--cmp-text-input-helper-line-height); }
 .help:empty { display: none; }
 .help[data-error] { color: var(--cmp-text-input-error-text); }
-.errorIcon.errorIcon { width: var(--cmp-text-input-error-icon-size); height: var(--cmp-text-input-error-icon-size); margin-top: 1px; color: var(--cmp-text-input-error-color); }
+.errorIcon.errorIcon { width: var(--cmp-text-input-error-icon-size); height: var(--cmp-text-input-error-icon-size); margin-top: var(--cmp-text-input-error-icon-offset); color: var(--cmp-text-input-error-color); }
 
-@media (max-width: 480px) { .field { width: 100%; } }
+@media (max-width: 480px) { .field { width: 100%; } } /* raw-ok: media queries cannot use custom properties */

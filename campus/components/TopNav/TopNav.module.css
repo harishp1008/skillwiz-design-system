@@ -141,8 +141,8 @@
   position: absolute;
   top: var(--cmp-top-nav-menu-padding);
   left: var(--_px);
-  width: 1px;
-  height: 1px;
+  width: 1px; /* raw-ok: visually hidden pattern */
+  height: 1px; /* raw-ok: visually hidden pattern */
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
@@ -306,5 +306,5 @@
 .menuCount { color: var(--cmp-top-nav-item-current-text); }
 
 @media (prefers-reduced-motion: reduce) {
-  .root, .item, .selector, .iconBtn { transition-duration: 0s; }
+  .root, .item, .selector, .iconBtn { transition-duration: 0s; } /* raw-ok: reduced motion turns transitions off */
 }

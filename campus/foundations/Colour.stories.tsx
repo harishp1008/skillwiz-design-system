@@ -104,7 +104,7 @@ function PrimitiveColours() {
   );
 }
 
-const meta = { title: 'Campus/Foundations/Colour', component: ColourFoundations, parameters: { layout: 'fullscreen' }, argTypes: { layer: { table: { disable: true } } } } satisfies Meta<typeof ColourFoundations>;
+const meta = { title: 'Campus/Foundations/Colour', component: ColourFoundations, parameters: { spec: { source: null, version: null }, layout: 'fullscreen' }, argTypes: { layer: { table: { disable: true } } } } satisfies Meta<typeof ColourFoundations>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

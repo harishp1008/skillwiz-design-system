@@ -140,7 +140,7 @@
   animation: swDropdownSpin var(--cmp-dropdown-spinner-duration) linear infinite;
 }
 @keyframes swDropdownSpin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } } /* raw-ok: reduced motion slows the spinner */
 
 .option:focus-visible {
   outline: var(--cmp-dropdown-focus-width) solid var(--cmp-dropdown-focus-color);

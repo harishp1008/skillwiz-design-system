@@ -1,7 +1,7 @@
 # Migration plan: one repo, two independent design systems
 
 Branch: `feat/two-systems` (created from `main` at `1493b85`). `main` is not touched or merged.
-Status: **Step 1 done. Waiting for approval before any file moves.**
+Status: **Steps 1–3 done. Step 4 is waiting for the AI Learn audit values.** Approved 29 Nov 2026 with the proposed defaults.
 
 ## 0. Which system is which
 
@@ -200,3 +200,17 @@ One row per component: system, spec file, code path, story IDs, status (stable /
 | D11 | Your screenshot shows a custom sidebar: an AI Learn / Campus switch, a "Find in AI Learn" field, category groups (Foundations, Action, Form, Progress) and a spec badge on each page. Storybook's native sidebar gives two root sections, not a switch. Build a custom manager switcher that filters the sidebar, or use native sections? | Native sections in step 3, plus a spec badge in each Guidelines page header read from `parameters.spec`. The switcher is a follow-up if you want it. |
 | D12 | Group Campus components by category (Action / Form / Navigation / Display) as in the screenshot, or keep the flat `Components/` list? | Keep flat until the split is verified. Categories change story IDs a second time. |
 | D13 | CI deploys Storybook only from `main`. Should the branch get a check-only workflow (no deploy)? | Yes: `npm run check` on push to `feat/two-systems` |
+
+## Progress
+
+| Step | Commits | Result |
+|---|---|---|
+| 1 | — | Inventory, checks, baseline (53 stories) |
+| 2 | `Move the existing design system into campus/` (pure `git mv`, history kept), `Rename Campus CSS variables to --cmp-*…` | 53 of 53 stories pixel-identical once renamed labels are mapped back |
+| 3 | `Split tooling and Storybook into AI Learn and Campus` | 52 of 53 pixel-identical. The All tokens page differs only by its new rows: 8 tokens added under D4. |
+
+**Deviations from the plan**
+
+- **CSS scoping:** tokens stay on `:root`, not on `.cmp-root` / `.ail-root`. Each story's decorator puts only its own system's stylesheet in the page and removes the other, and the `--cmp-` / `--ail-` prefixes keep the systems apart in an app. A wrapper class would have added nothing and risked layout changes.
+- **Spec badge:** not added to the Guidelines headers yet. It would change every Guidelines page, and step 3 had to stay pixel-identical. It is a follow-up.
+- **Visual harness:** fresh page per story. Shooting stories in one long-lived page caused 1–2/255 anti-aliasing noise that depended on which stories rendered before. The baseline was re-shot the same way from the saved baseline build (`.baseline/storybook-static-baseline.tgz`).

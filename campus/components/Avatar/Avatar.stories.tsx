@@ -6,6 +6,7 @@ import { tones } from './tones';
 
 const meta = {
   title: 'Campus/Components/Avatar',
+  parameters: { spec: { source: 'specs/campus/avatar.pdf', version: '2026-11-19' } },
   component: Avatar,
   args: { name: 'Aarav Nair', userId: 'AARAV2026', size: 'md' },
   argTypes: {

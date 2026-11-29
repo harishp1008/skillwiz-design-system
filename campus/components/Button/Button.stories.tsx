@@ -5,6 +5,7 @@ import { icons } from './docs/icons';
 
 const meta = {
   title: 'Campus/Components/Button',
+  parameters: { spec: { source: 'specs/campus/button.pdf', version: null } },
   component: Button,
   args: { label: 'Review', variant: 'secondary', size: 'md' },
   argTypes: {

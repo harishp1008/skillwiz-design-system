@@ -164,6 +164,6 @@ function TypographyFoundations() {
   );
 }
 
-const meta = { title: 'Campus/Foundations/Typography', component: TypographyFoundations, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof TypographyFoundations>;
+const meta = { title: 'Campus/Foundations/Typography', component: TypographyFoundations, parameters: { spec: { source: null, version: null }, layout: 'fullscreen' } } satisfies Meta<typeof TypographyFoundations>;
 export default meta;
 export const TypeScaleStory: StoryObj<typeof meta> = { name: 'Type scale' };

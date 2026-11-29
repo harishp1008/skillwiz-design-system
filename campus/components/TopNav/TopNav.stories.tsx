@@ -20,6 +20,7 @@ const contexts = [
 
 const meta = {
   title: 'Campus/Components/Top navigation bar',
+  parameters: { spec: { source: 'specs/campus/top-navigation-bar.pdf', version: '2026-11-19' } },
   component: TopNav,
   args: {
     items,

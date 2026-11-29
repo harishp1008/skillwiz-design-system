@@ -8,7 +8,7 @@ import { ChipTagBadgeGuidelines } from './docs/ChipTagBadgeGuidelines';
 
 const meta = {
   title: 'Campus/Components/Chip, tag & badge',
-  parameters: { layout: 'centered' },
+  parameters: { spec: { source: 'specs/campus/chip-tag-badge.pdf', version: '2026-11-19' }, layout: 'centered' },
 } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;

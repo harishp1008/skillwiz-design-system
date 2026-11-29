@@ -20,7 +20,7 @@
   gap: var(--_gap);
   height: var(--_h);
   padding-inline: var(--_px);
-  border: 1px solid var(--_bd);
+  border: var(--cmp-filter-chip-border-width) solid var(--_bd);
   border-radius: var(--cmp-filter-chip-radius);
   background: var(--_bg);
   color: var(--_fg);
@@ -115,7 +115,7 @@
   gap: var(--cmp-filter-chip-gap);
   height: var(--cmp-filter-chip-height-sm);
   padding-inline: var(--cmp-filter-chip-input-padding-x);
-  border: 1px solid var(--cmp-filter-chip-border);
+  border: var(--cmp-filter-chip-border-width) solid var(--cmp-filter-chip-border);
   border-radius: var(--cmp-filter-chip-radius);
   background: var(--cmp-filter-chip-bg);
   color: var(--cmp-filter-chip-text);
@@ -159,6 +159,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .root { transition-duration: 0s; }
+  .root { transition-duration: 0s; } /* raw-ok: reduced motion turns transitions off */
   .root:not(:disabled):active { scale: 1; }
 }

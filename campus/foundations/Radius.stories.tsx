@@ -41,6 +41,6 @@ function RadiusFoundations() {
   );
 }
 
-const meta = { title: 'Campus/Foundations/Border radius', component: RadiusFoundations, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof RadiusFoundations>;
+const meta = { title: 'Campus/Foundations/Border radius', component: RadiusFoundations, parameters: { spec: { source: null, version: null }, layout: 'fullscreen' } } satisfies Meta<typeof RadiusFoundations>;
 export default meta;
 export const Radius: StoryObj<typeof meta> = {};

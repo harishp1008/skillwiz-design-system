@@ -28,6 +28,6 @@ function SpacingFoundations() {
   );
 }
 
-const meta = { title: 'Campus/Foundations/Spacing', component: SpacingFoundations, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof SpacingFoundations>;
+const meta = { title: 'Campus/Foundations/Spacing', component: SpacingFoundations, parameters: { spec: { source: null, version: null }, layout: 'fullscreen' } } satisfies Meta<typeof SpacingFoundations>;
 export default meta;
 export const Scale: StoryObj<typeof meta> = {};

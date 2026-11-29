@@ -6,6 +6,7 @@ import { IconGuidelines } from './docs/IconGuidelines';
 
 const meta = {
   title: 'Campus/Icons/Icon set',
+  parameters: { spec: { source: null, version: null } },
   component: Icon,
   args: { name: 'book-open', size: 'md' },
   argTypes: {

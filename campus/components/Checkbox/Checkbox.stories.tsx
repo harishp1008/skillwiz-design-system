@@ -5,6 +5,7 @@ import { CheckboxGuidelines } from './docs/CheckboxGuidelines';
 
 const meta = {
   title: 'Campus/Components/Checkbox',
+  parameters: { spec: { source: 'specs/campus/checkbox.pdf', version: '2026-11-23' } },
   component: Checkbox,
   args: { label: 'Send results by email', description: '', error: '', size: 'md', variant: 'default', disabled: false, indeterminate: false },
   argTypes: {
