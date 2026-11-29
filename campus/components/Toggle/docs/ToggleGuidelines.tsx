@@ -272,7 +272,7 @@ export function ToggleGuidelines() {
       </Section>
 
       <Section n="11" title="Spec for code">
-        <SourceLinks items={[{ label: 'Toggle source', path: 'src/components/Toggle' }, { label: 'Component tokens', path: 'tokens/component.json' }]} />
+        <SourceLinks items={[{ label: 'Toggle source', path: 'campus/components/Toggle' }, { label: 'Component tokens', path: 'campus/tokens/component/component.json' }]} />
         <pre className={s.pre}>{`import { Toggle } from '@/components';
 
 <Toggle label="On watchlist" description="Alerts for this student ring first" checked={on} onChange={setOn} />

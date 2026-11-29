@@ -2,12 +2,12 @@ import { pathsOf, type IconName } from '../icons';
 
 /** The 24 grid with live area, padding and keyline shapes. Drawn at 15 pixels a unit so the lines read clearly. Colours come from semantic tokens. */
 export function KeylineGrid({ icon, shapes = true, label }: { icon?: IconName; shapes?: boolean; label: string }) {
-  const line = 'var(--sw-color-border-default)';
-  const key = 'var(--sw-color-action-default)';
-  const pad = 'var(--sw-color-feedback-warning-solid)';
+  const line = 'var(--cmp-color-border-default)';
+  const key = 'var(--cmp-color-action-default)';
+  const pad = 'var(--cmp-color-feedback-warning-solid)';
   const units = Array.from({ length: 25 }, (_, i) => i);
   return (
-    <svg viewBox="0 0 24 24" role="img" aria-label={label} style={{ width: 'calc(var(--sw-space-64) * 5)', maxWidth: '100%', height: 'auto', background: 'var(--sw-color-surface-default)', border: '1px solid var(--sw-color-border-default)' }}>
+    <svg viewBox="0 0 24 24" role="img" aria-label={label} style={{ width: 'calc(var(--cmp-space-64) * 5)', maxWidth: '100%', height: 'auto', background: 'var(--cmp-color-surface-default)', border: '1px solid var(--cmp-color-border-default)' }}>
       {units.map((i) => (
         <g key={i} stroke={line} strokeWidth="0.05">
           <path d={`M${i} 0V24`} />
@@ -26,7 +26,7 @@ export function KeylineGrid({ icon, shapes = true, label }: { icon?: IconName; s
         </g>
       ) : null}
       {icon ? (
-        <g fill="none" stroke="var(--sw-color-text-heading)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.85">
+        <g fill="none" stroke="var(--cmp-color-text-heading)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.85">
           {pathsOf(icon).map((d) => <path key={d} d={d} />)}
         </g>
       ) : null}

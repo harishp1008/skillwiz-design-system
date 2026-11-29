@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { cssVars } from '../src/tokens/tokens.generated';
+import { cssVars } from '../tokens/tokens.generated';
 import { Section, StatusLegend, TokenLabel, byNumericValue, pageStyle, pathsWhere } from './foundations';
 
 function SpacingFoundations() {
@@ -28,6 +28,6 @@ function SpacingFoundations() {
   );
 }
 
-const meta = { title: 'Foundations/Spacing', component: SpacingFoundations, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof SpacingFoundations>;
+const meta = { title: 'Campus/Foundations/Spacing', component: SpacingFoundations, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof SpacingFoundations>;
 export default meta;
 export const Scale: StoryObj<typeof meta> = {};

@@ -5,7 +5,7 @@ import { iconNames } from './icons';
 import { IconGuidelines } from './docs/IconGuidelines';
 
 const meta = {
-  title: 'Icons/Icon set',
+  title: 'Campus/Icons/Icon set',
   component: Icon,
   args: { name: 'book-open', size: 'md' },
   argTypes: {
@@ -33,13 +33,13 @@ function GalleryDemo({ size }: { size?: IconProps['size'] }) {
   const [q, setQ] = useState('');
   const shown = iconNames.filter((n) => n.includes(q.trim().toLowerCase()));
   return (
-    <div style={{ fontFamily: 'var(--sw-font-family-base)', width: 640 }}>
-      <input aria-label="Search icons" placeholder="Search icons" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', height: 'var(--sw-size-control-md)', marginBottom: 'var(--sw-space-16)', padding: '0 var(--sw-space-12)', border: '1px solid var(--sw-color-border-control)', borderRadius: 'var(--sw-radius-control)', font: 'inherit' }} />
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 'var(--sw-space-12)' }}>
+    <div style={{ fontFamily: 'var(--cmp-font-family-base)', width: 640 }}>
+      <input aria-label="Search icons" placeholder="Search icons" value={q} onChange={(e) => setQ(e.target.value)} style={{ width: '100%', boxSizing: 'border-box', height: 'var(--cmp-size-control-md)', marginBottom: 'var(--cmp-space-16)', padding: '0 var(--cmp-space-12)', border: '1px solid var(--cmp-color-border-control)', borderRadius: 'var(--cmp-radius-control)', font: 'inherit' }} />
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))', gap: 'var(--cmp-space-12)' }}>
         {shown.map((n) => (
-          <div key={n} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--sw-space-8)', padding: 'var(--sw-space-16)', border: '1px solid var(--sw-color-border-default)', borderRadius: 'var(--sw-radius-card)', color: 'var(--sw-color-text-heading)' }}>
+          <div key={n} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--cmp-space-8)', padding: 'var(--cmp-space-16)', border: '1px solid var(--cmp-color-border-default)', borderRadius: 'var(--cmp-radius-card)', color: 'var(--cmp-color-text-heading)' }}>
             <Icon name={n} size={size} />
-            <code style={{ fontSize: 'var(--sw-type-caption-size)', color: 'var(--sw-color-text-muted)' }}>{n}</code>
+            <code style={{ fontSize: 'var(--cmp-type-caption-size)', color: 'var(--cmp-color-text-muted)' }}>{n}</code>
           </div>
         ))}
         {shown.length === 0 ? <p>No icons match.</p> : null}

@@ -277,8 +277,8 @@ export function TopNavGuidelines() {
       <Section n="07" title="Tokens & code spec" intro="The bar uses only these tokens. No raw colours. Each row shows the component token and what it maps to.">
         <SourceLinks
           items={[
-            { label: 'Top navigation bar source', path: 'src/components/TopNav' },
-            { label: 'Component tokens', path: 'tokens/component.json' },
+            { label: 'Top navigation bar source', path: 'campus/components/TopNav' },
+            { label: 'Component tokens', path: 'campus/tokens/component/component.json' },
           ]}
         />
         <Table

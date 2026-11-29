@@ -3,11 +3,11 @@
 Custom React + TypeScript component library. No third-party component libraries. Styling is CSS Modules driven by design tokens.
 
 ## Rules
-- Token source of truth: `tokens/primitive.json`, `tokens/semantic.json`, `tokens/component.json`.
-- `src/styles/tokens.css` and `src/tokens/tokens.generated.ts` are generated. Never edit them; run `npm run tokens`.
-- Components use `var(--sw-*)` tokens only, with no hardcoded colours, sizes or radii.
+- Token source of truth: `campus/tokens/foundation/primitive.json`, `campus/tokens/semantic/semantic.json`, `campus/tokens/component/component.json`.
+- `campus/styles/tokens.css` and `campus/tokens/tokens.generated.ts` are generated. Never edit them; run `npm run tokens`.
+- Components use `var(--cmp-*)` tokens only, with no hardcoded colours, sizes or radii.
 - Layering: primitive has no references; semantic references primitive; component references semantic or primitive.
-- Storybook stories import the real component from `src/components/<Name>/`.
+- Storybook stories import the real component from `campus/components/<Name>/`.
 
 ## Commands
 - `npm install`, then `npm run dev` (Storybook on :6006)
@@ -42,7 +42,7 @@ Tests: `npm run test:tokens` (included in `npm run check`).
 
 ### Button
 
-`src/components/Button` — React + CSS Modules, styled only through `--sw-button-*` component tokens (which reference semantic tokens).
+`campus/components/Button` — React + CSS Modules, styled only through `--cmp-button-*` component tokens (which reference semantic tokens).
 
 - Variants: `primary`, `secondary` (default), `accent`, `ghost`, `link`, `danger`, `danger-secondary`
 - Sizes: `sm` (28), `md` (36), `lg` (44)
@@ -51,7 +51,7 @@ Tests: `npm run test:tokens` (included in `npm run check`).
 
 ### Top navigation bar
 
-`src/components/TopNav` — React + CSS Modules, styled only through `--sw-top-nav-*` component tokens (which reference semantic tokens, or carry a documented/observed raw value).
+`campus/components/TopNav` — React + CSS Modules, styled only through `--cmp-top-nav-*` component tokens (which reference semantic tokens, or carry a documented/observed raw value).
 
 - Props: `items` + `currentId`, `contexts` / `contextId` / `contextKind` (fewer than two contexts hides the selector), `mail` / `messages` / `notifications` (`{ count }` or `false`), `initials`, `maxVisible`, callbacks. `mode`, `scrolled`, `forceState`, `defaultOpen` are for documentation.
 - Layouts by measured width: ≥1440 (up to `maxVisible` items, rest in More), 1024–1439 (Mail moves into the avatar menu), <1024 (menu button + drawer). Breakpoints are the `TOP_NAV_BREAKPOINTS` constant because media queries cannot read CSS variables.
@@ -65,11 +65,11 @@ Three small labels with one rule: square corners are labels you read, round corn
 - `Tag` is read-only, neutral and outlined.
 - `Chip`, `ChipGroup` (single or multi select) and `InputChip` are the interactive ones.
 
-Docs: **Components / Chip, tag & badge** in Storybook (Guidelines page plus one playground per part). New tokens: `badge.*`, `tag.*`, `filter-chip.*`, `count-badge.*`, and a semantic `color.feedback.*` family. The older `chip.*` tokens stay until the Live wall screens move to badges.
+Docs: **Campus / Components / Chip, tag & badge** in Storybook (Guidelines page plus one playground per part). New tokens: `badge.*`, `tag.*`, `filter-chip.*`, `count-badge.*`, and a semantic `color.feedback.*` family. The older `chip.*` tokens stay until the Live wall screens move to badges.
 
 ### Select, dropdown & menu
 
-`Select` (single, multi, searchable) and `Menu` (action menu) share one floating panel. Source: `src/components/Dropdown`; page: **Components / Select, dropdown & menu** in Storybook.
+`Select` (single, multi, searchable) and `Menu` (action menu) share one floating panel. Source: `campus/components/Dropdown`; page: **Campus / Components / Select, dropdown & menu** in Storybook.
 
 ```tsx
 import { Select, Menu } from '@skillwiz/design-system';
@@ -82,7 +82,7 @@ Tokens: component groups `dropdown`, `select` and `menu`, built on the new seman
 
 ### Tabs
 
-`Tabs` has four variants: underline (large and small), card, vertical list and pill. WAI-ARIA tabs pattern with roving focus and automatic or manual activation. Source: `src/components/Tabs`; page: **Components / Tabs** in Storybook. New tokens: `tabs.*`, `motion.duration.fast`, `motion.easing.standard`.
+`Tabs` has four variants: underline (large and small), card, vertical list and pill. WAI-ARIA tabs pattern with roving focus and automatic or manual activation. Source: `campus/components/Tabs`; page: **Campus / Components / Tabs** in Storybook. New tokens: `tabs.*`, `motion.duration.fast`, `motion.easing.standard`.
 
 ```tsx
 import { Tabs } from '@skillwiz/design-system';
@@ -92,7 +92,7 @@ import { Tabs } from '@skillwiz/design-system';
 
 ### Icons
 
-`Icon` is the shared line icon (Lucide shapes, 24 grid, 2 unit line, `currentColor`). Add an icon by pasting its path into `src/components/Icon/icons.ts`. Page: **Icons / Icon set** in Storybook. New tokens: `icon.*`, `size.icon.*`, primitives `size.16`, `size.20`, `size.24`.
+`Icon` is the shared line icon (Lucide shapes, 24 grid, 2 unit line, `currentColor`). Add an icon by pasting its path into `campus/components/Icon/icons.ts`. Page: **Campus / Icons / Icon set** in Storybook. New tokens: `icon.*`, `size.icon.*`, primitives `size.16`, `size.20`, `size.24`.
 
 ```tsx
 import { Icon } from '@skillwiz/design-system';
@@ -103,7 +103,7 @@ import { Icon } from '@skillwiz/design-system';
 
 ### Avatar
 
-`Avatar` shows a person's photo, or their initials on one of eight paper-cut tones picked from the user ID (same person, same colour). Art from 40px up, flat tone fill at 32px and below. Optional presence dot (proctor screens), muted state, and `AvatarGroup` (four, then +N). Source: `src/components/Avatar`; page: **Components / Avatar** in Storybook. New tokens: `color.avatar.*` (eight tone pairs), `color.border.photo`, `size.avatar.*`, `type.avatar.*`, `avatar.*`.
+`Avatar` shows a person's photo, or their initials on one of eight paper-cut tones picked from the user ID (same person, same colour). Art from 40px up, flat tone fill at 32px and below. Optional presence dot (proctor screens), muted state, and `AvatarGroup` (four, then +N). Source: `campus/components/Avatar`; page: **Campus / Components / Avatar** in Storybook. New tokens: `color.avatar.*` (eight tone pairs), `color.border.photo`, `size.avatar.*`, `type.avatar.*`, `avatar.*`.
 
 ```tsx
 import { Avatar, AvatarGroup } from '@skillwiz/design-system';
@@ -112,11 +112,11 @@ import { Avatar, AvatarGroup } from '@skillwiz/design-system';
 <Avatar name="Rohit Das" userId="ROHIT2026" size="sm" status="idle" statusLabel="Idle 2 min" decorative />
 ```
 
-The tone art in `src/components/Avatar/art/` was taken from the design PDF at 160px. Replace the eight files with the 256px originals when you have them.
+The tone art in `campus/components/Avatar/art/` was taken from the design PDF at 160px. Replace the eight files with the 256px originals when you have them.
 
 ### Checkbox
 
-`Checkbox` (native input inside a label) with M 20 and S 16 sizes, description, indeterminate, error and disabled states, an option-card variant for multi-answer questions, and `CheckboxGroup` (fieldset + legend). Source: `src/components/Checkbox`; page: **Components / Checkbox** in Storybook. New tokens: `color.border.input` (3 to 1 on white), `size.checkbox.*`, `checkbox.*`.
+`Checkbox` (native input inside a label) with M 20 and S 16 sizes, description, indeterminate, error and disabled states, an option-card variant for multi-answer questions, and `CheckboxGroup` (fieldset + legend). Source: `campus/components/Checkbox`; page: **Campus / Components / Checkbox** in Storybook. New tokens: `color.border.input` (3 to 1 on white), `size.checkbox.*`, `checkbox.*`.
 
 ```tsx
 import { Checkbox, CheckboxGroup } from '@skillwiz/design-system';
@@ -128,7 +128,7 @@ The multi-select menu in Select/Dropdown still has its own checkbox look; moving
 
 ### Text input
 
-`TextInput`: one-line field with label, optional mark, helper/error text, leading icon, suffix, clear button (`clearable`), password Show/Hide, `trim` on blur, and S 28 / M 36 / L 44 sizes. Source: `src/components/TextInput`; page: **Components / Text input** in Storybook. New tokens: `space.input-padding-*`, `space.field-gap`, `space.input-icon-gap`, `size.input-action`, `text-input.*`.
+`TextInput`: one-line field with label, optional mark, helper/error text, leading icon, suffix, clear button (`clearable`), password Show/Hide, `trim` on blur, and S 28 / M 36 / L 44 sizes. Source: `campus/components/TextInput`; page: **Campus / Components / Text input** in Storybook. New tokens: `space.input-padding-*`, `space.field-gap`, `space.input-icon-gap`, `size.input-action`, `text-input.*`.
 
 ```tsx
 <TextInput label="Student ID" placeholder="e.g. VK3456789" error={error} onChange={setId} />
@@ -136,7 +136,7 @@ The multi-select menu in Select/Dropdown still has its own checkbox look; moving
 
 ### Toggle
 
-`Toggle`: a switch for a setting that applies at once. M 36 × 20 and S 28 × 16, inline or settings-row layout with On/Off text, description, saving state (spinner + `aria-busy`), disabled. Native checkbox with `role="switch"`. Source: `src/components/Toggle`; page: **Components / Toggle**. New tokens: `color.surface.toggle-off`, `shadow.thumb`, `size.toggle.*`, `space.toggle-gap-*`, `toggle.*`.
+`Toggle`: a switch for a setting that applies at once. M 36 × 20 and S 28 × 16, inline or settings-row layout with On/Off text, description, saving state (spinner + `aria-busy`), disabled. Native checkbox with `role="switch"`. Source: `campus/components/Toggle`; page: **Campus / Components / Toggle**. New tokens: `color.surface.toggle-off`, `shadow.thumb`, `size.toggle.*`, `space.toggle-gap-*`, `toggle.*`.
 
 ```tsx
 <Toggle label="On watchlist" description="Alerts for this student ring first" checked={on} onChange={setOn} />
@@ -144,7 +144,7 @@ The multi-select menu in Select/Dropdown still has its own checkbox look; moving
 
 ### Textarea
 
-`Textarea`: multi-line field that starts at 3 rows and grows to 8, then scrolls. Label, optional mark, helper/error, character `limit` with a count (text is kept past the limit, never cut), disabled, read-only, and a `composer` variant (1 → 6 rows, send button inside, Enter sends). Source: `src/components/Textarea`; page: **Components / Textarea**. New tokens: `space.input-padding-y`, `textarea.*`.
+`Textarea`: multi-line field that starts at 3 rows and grows to 8, then scrolls. Label, optional mark, helper/error, character `limit` with a count (text is kept past the limit, never cut), disabled, read-only, and a `composer` variant (1 → 6 rows, send button inside, Enter sends). Source: `campus/components/Textarea`; page: **Campus / Components / Textarea**. New tokens: `space.input-padding-y`, `textarea.*`.
 
 ```tsx
 <Textarea label="Describe the issue" limit={500} helper="Our team reads every report." onChange={setText} />
@@ -152,7 +152,7 @@ The multi-select menu in Select/Dropdown still has its own checkbox look; moving
 
 ### Breadcrumb
 
-`Breadcrumb` (nav + ordered list, chevron separators, current page with `aria-current`, collapse past `maxItems` into an accessible “…” menu, truncation with full-name tooltip, parent-only back link below 640px) and `BackLink`. Source: `src/components/Breadcrumb`; page: **Components / Breadcrumb**. New tokens: `space.breadcrumb-*`, `breadcrumb.*`; icons `chevron-right`, `arrow-left`, `ellipsis`.
+`Breadcrumb` (nav + ordered list, chevron separators, current page with `aria-current`, collapse past `maxItems` into an accessible “…” menu, truncation with full-name tooltip, parent-only back link below 640px) and `BackLink`. Source: `campus/components/Breadcrumb`; page: **Campus / Components / Breadcrumb**. New tokens: `space.breadcrumb-*`, `breadcrumb.*`; icons `chevron-right`, `arrow-left`, `ellipsis`.
 
 ```tsx
 <Breadcrumb items={[{ label: 'Assessment', href: '/assessment' }, { label: 'System check' }]} />

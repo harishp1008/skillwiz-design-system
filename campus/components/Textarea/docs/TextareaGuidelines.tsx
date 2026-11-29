@@ -249,7 +249,7 @@ export function TextareaGuidelines() {
       </Section>
 
       <Section n="10" title="Spec for code">
-        <SourceLinks items={[{ label: 'Textarea source', path: 'src/components/Textarea' }, { label: 'Component tokens', path: 'tokens/component.json' }]} />
+        <SourceLinks items={[{ label: 'Textarea source', path: 'campus/components/Textarea' }, { label: 'Component tokens', path: 'campus/tokens/component/component.json' }]} />
         <pre className={s.pre}>{`import { Textarea } from '@/components';
 
 <Textarea label="Describe the issue" placeholder="e.g. Question 6 won’t load" limit={500} showCount helper="Our team reads every report." error={error} onChange={setText} />

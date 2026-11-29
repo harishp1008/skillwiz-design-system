@@ -36,7 +36,11 @@ function run(fx: Fixture, extra: string[] = [], keep?: { dir?: string }) {
   const tokens = join(dir, 'tokens');
   const out = join(dir, 'out');
   mkdirSync(tokens, { recursive: true });
-  for (const [k, v] of Object.entries(fx)) writeFileSync(join(tokens, `${k}.json`), JSON.stringify(v, null, 2));
+  const dirs: Record<string, string> = { primitive: 'foundation', semantic: 'semantic', component: 'component' };
+  for (const [k, v] of Object.entries(fx)) {
+    mkdirSync(join(tokens, dirs[k] ?? k), { recursive: true });
+    writeFileSync(join(tokens, dirs[k] ?? k, `${k}.json`), JSON.stringify(v, null, 2));
+  }
   const r = spawnSync(
     process.execPath,
     ['--disable-warning=ExperimentalWarning', script, '--tokens-dir', tokens, '--out-dir', out, ...extra],
@@ -160,7 +164,7 @@ test('statuses: direct flags are preserved and inheritance is computed, not stor
   const r = run(fx);
   try {
     assert.equal(r.status, 0, r.text);
-    const ts = readFileSync(join(r.out, 'src/tokens/tokens.generated.ts'), 'utf8');
+    const ts = readFileSync(join(r.out, 'tokens/tokens.generated.ts'), 'utf8');
     assert.match(ts, /"color\.blue\.0071eb": \{[^}]*status: "provisional"/);
     assert.match(ts, /"color\.action\.default": \{[^}]*inheritedFrom: \[\{"status":"provisional","path":"color\.blue\.0071eb"\}\]/);
     assert.doesNotMatch(ts, /"color\.action\.default": \{[^}]*\bstatus: "provisional"/);
@@ -185,8 +189,8 @@ test('generated output is reproducible and --check passes, then catches tamperin
   const r = run(base());
   try {
     assert.equal(r.status, 0, r.text);
-    const css = join(r.out, 'src/styles/tokens.css');
-    const ts = join(r.out, 'src/tokens/tokens.generated.ts');
+    const css = join(r.out, 'styles/tokens.css');
+    const ts = join(r.out, 'tokens/tokens.generated.ts');
     const css1 = readFileSync(css, 'utf8');
     const ts1 = readFileSync(ts, 'utf8');
     const again = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', script, '--tokens-dir', r.tokens, '--out-dir', r.out], { encoding: 'utf8' });
@@ -214,7 +218,7 @@ test('colour scale: $ramp and $scale are validated and emitted', () => {
   const r = run(fx);
   try {
     assert.equal(r.status, 0, r.text);
-    const ts = readFileSync(join(r.out, 'src/tokens/tokens.generated.ts'), 'utf8');
+    const ts = readFileSync(join(r.out, 'tokens/tokens.generated.ts'), 'utf8');
     assert.match(ts, /"color\.blue\.0071eb": \{[^}]*ramp: "blue", scale: "600"/);
   } finally {
     rmSync(r.dir, { recursive: true, force: true });
@@ -236,14 +240,14 @@ test('real tokens: pass validation and generated files are current', () => {
 });
 
 test('real tokens: no component token references a primitive directly', () => {
-  const prim = JSON.parse(readFileSync(join(root, 'tokens/primitive.json'), 'utf8'));
+  const prim = JSON.parse(readFileSync(join(root, 'campus/tokens/foundation/primitive.json'), 'utf8'));
   const paths = new Set<string>();
   const walk = (n: Json, p: string[]) => {
     if ('$value' in n) return void paths.add(p.join('.'));
     for (const [k, v] of Object.entries(n)) if (!k.startsWith('$')) walk(v, [...p, k]);
   };
   walk(prim, []);
-  const comp = readFileSync(join(root, 'tokens/component.json'), 'utf8');
+  const comp = readFileSync(join(root, 'campus/tokens/component/component.json'), 'utf8');
   for (const m of comp.matchAll(/\{([a-z0-9.-]+)\}/g)) assert.ok(!paths.has(m[1] ?? ''), `component references primitive {${m[1]}}`);
-  assert.ok(existsSync(join(root, 'tokens/component.json')));
+  assert.ok(existsSync(join(root, 'campus/tokens/component/component.json')));
 });

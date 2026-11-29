@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { cssVars, tokenMeta, tokenValues, type TokenPath } from '../src/tokens/tokens.generated';
+import { cssVars, tokenMeta, tokenValues, type TokenPath } from '../tokens/tokens.generated';
 import { StatusLegend, TokenFlags, pageStyle } from './foundations';
 
 function TokenTable() {
@@ -45,6 +45,6 @@ function TokenTable() {
   );
 }
 
-const meta = { title: 'Foundations/Tokens', component: TokenTable } satisfies Meta<typeof TokenTable>;
+const meta = { title: 'Campus/Foundations/Tokens', component: TokenTable } satisfies Meta<typeof TokenTable>;
 export default meta;
 export const AllTokens: StoryObj<typeof meta> = {};

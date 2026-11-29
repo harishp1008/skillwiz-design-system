@@ -693,8 +693,8 @@ export function ButtonGuidelines() {
       <Section n="11" title="Spec for code" intro="Machine-readable version of this page. AI tools (MCP, code assistants) and engineers should read this section first: it lists every allowed value, the rules that decide which button to use, and copy-paste code. Anything not listed here is not part of the system.">
         <SourceLinks
           items={[
-            { label: 'Button source', path: 'src/components/Button' },
-            { label: 'Component tokens', path: 'tokens/component.json' },
+            { label: 'Button source', path: 'campus/components/Button' },
+            { label: 'Component tokens', path: 'campus/tokens/component/component.json' },
           ]}
         />
         <Spec />

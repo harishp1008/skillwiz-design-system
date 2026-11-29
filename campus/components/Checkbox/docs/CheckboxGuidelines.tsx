@@ -345,8 +345,8 @@ export function CheckboxGuidelines() {
       <Section n="11" title="Spec for code">
         <SourceLinks
           items={[
-            { label: 'Checkbox source', path: 'src/components/Checkbox' },
-            { label: 'Component tokens', path: 'tokens/component.json' },
+            { label: 'Checkbox source', path: 'campus/components/Checkbox' },
+            { label: 'Component tokens', path: 'campus/tokens/component/component.json' },
           ]}
         />
         <pre className={s.pre}>{`import { Checkbox, CheckboxGroup } from '@/components';

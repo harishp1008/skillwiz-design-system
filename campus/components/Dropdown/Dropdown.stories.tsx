@@ -23,7 +23,7 @@ const entries: MenuEntry[] = [
 ];
 
 const meta = {
-  title: 'Components/Select, dropdown & menu',
+  title: 'Campus/Components/Select, dropdown & menu',
   component: Select,
   args: { label: 'Classroom', options, value: 'lpu-class', size: 'md' },
   argTypes: {

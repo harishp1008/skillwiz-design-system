@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Tabs, type TabItem, type TabsProps } from './Tabs';
 import { TabsGuidelines } from './docs/TabsGuidelines';
 
-const body = (t: string) => <p style={{ margin: 0, fontFamily: 'var(--sw-font-family-base)' }}>{t} content.</p>;
+const body = (t: string) => <p style={{ margin: 0, fontFamily: 'var(--cmp-font-family-base)' }}>{t} content.</p>;
 const items: TabItem[] = [
   { id: 'overview', label: 'Overview', panel: body('Overview') },
   { id: 'answers', label: 'Answers', count: 24, panel: body('Answers') },
@@ -13,7 +13,7 @@ const items: TabItem[] = [
 ];
 
 const meta = {
-  title: 'Components/Tabs',
+  title: 'Campus/Components/Tabs',
   component: Tabs,
   args: { label: 'Student activity', items, variant: 'underline', size: 'lg', activation: 'auto' },
   argTypes: {
@@ -78,7 +78,7 @@ export const VerticalPlayground: Story = {
 function ControlledDemo() {
   const [v, setV] = useState('answers');
   return (
-    <div style={{ maxWidth: 560, fontFamily: 'var(--sw-font-family-base)' }}>
+    <div style={{ maxWidth: 560, fontFamily: 'var(--cmp-font-family-base)' }}>
       <Tabs label="Controlled" items={items} value={v} onValueChange={setV} />
       <p>Selected: {v}</p>
     </div>

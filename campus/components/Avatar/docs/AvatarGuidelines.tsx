@@ -141,7 +141,7 @@ export function AvatarGuidelines() {
       <Section n="01" title="Anatomy" intro="Initials on art (left) and a photo (right), at 120px.">
         <div className={base.card}>
           <div className={s.ana}>
-            <div className={s.stage} style={{ background: 'transparent', gap: 'var(--sw-space-48)' }}>
+            <div className={s.stage} style={{ background: 'transparent', gap: 'var(--cmp-space-48)' }}>
               <Avatar name="Aarav Nair" tone="blue" size="2xl" status="active" statusLabel="Active" />
               <Avatar name="Sample photo" src={samplePhoto} size="2xl" status="active" />
             </div>
@@ -193,8 +193,8 @@ export function AvatarGuidelines() {
               <div className={s.toneBody}>
                 <b>{toneNames[t]}</b>
                 <span><span className={s.swatch} style={{ background: val(`color.avatar.${t}.bg`) }} />bg {val(`color.avatar.${t}.bg`)} · text {val(`color.avatar.${t}.text`)}</span>
-                <code>--sw-color-avatar-{t}-bg</code>
-                <code>--sw-color-avatar-{t}-text</code>
+                <code>--cmp-color-avatar-{t}-bg</code>
+                <code>--cmp-color-avatar-{t}-text</code>
               </div>
             </div>
           ))}
@@ -327,7 +327,7 @@ export function AvatarGuidelines() {
             <Avatar name="Riya Kapoor" tone="violet" size="xs" />
           </DoDont>
           <DoDont ok={false} text="Put the art behind small avatars. The corner shapes blur into the letters.">
-            <span style={{ display: 'inline-flex', width: 'var(--sw-size-avatar-sm)', height: 'var(--sw-size-avatar-sm)', borderRadius: '50%', overflow: 'hidden', transform: 'scale(1)' }}>
+            <span style={{ display: 'inline-flex', width: 'var(--cmp-size-avatar-sm)', height: 'var(--cmp-size-avatar-sm)', borderRadius: '50%', overflow: 'hidden', transform: 'scale(1)' }}>
               <Avatar name="Aarav Nair" tone="blue" size="md" style={{ transform: 'scale(0.8)', transformOrigin: 'top left' }} />
             </span>
           </DoDont>
@@ -389,8 +389,8 @@ export function AvatarGuidelines() {
       <Section n="11" title="Spec for code">
         <SourceLinks
           items={[
-            { label: 'Avatar source', path: 'src/components/Avatar' },
-            { label: 'Component tokens', path: 'tokens/component.json' },
+            { label: 'Avatar source', path: 'campus/components/Avatar' },
+            { label: 'Component tokens', path: 'campus/tokens/component/component.json' },
           ]}
         />
         <pre className={s.pre}>{`import { Avatar, AvatarGroup } from '@/components';

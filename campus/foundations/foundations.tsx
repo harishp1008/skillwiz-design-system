@@ -6,7 +6,7 @@ import {
   tokenValues,
   type TokenLayer,
   type TokenPath,
-} from '../src/tokens/tokens.generated';
+} from '../tokens/tokens.generated';
 
 export const allPaths = Object.keys(cssVars) as TokenPath[];
 

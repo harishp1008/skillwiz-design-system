@@ -7,7 +7,7 @@ import { labelIcons } from '../shared/labelIcons';
 import { ChipTagBadgeGuidelines } from './docs/ChipTagBadgeGuidelines';
 
 const meta = {
-  title: 'Components/Chip, tag & badge',
+  title: 'Campus/Components/Chip, tag & badge',
   parameters: { layout: 'centered' },
 } satisfies Meta;
 export default meta;
@@ -112,7 +112,7 @@ export const InputChipPlayground: StoryObj = {
   render: function Render() {
     const [people, setPeople] = useState(['Aarav Nair', 'Riya Kapoor', 'Meera Das']);
     return (
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--sw-space-8)', width: 420, padding: 'var(--sw-space-8)', border: '1px solid var(--sw-color-border-control)', borderRadius: 'var(--sw-radius-control)' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--cmp-space-8)', width: 420, padding: 'var(--cmp-space-8)', border: '1px solid var(--cmp-color-border-control)', borderRadius: 'var(--cmp-radius-control)' }}>
         {people.map((p) => (
           <InputChip key={p} label={p} initials={p.split(' ').map((w) => w[0]).join('')} onRemove={() => setPeople(people.filter((x) => x !== p))} />
         ))}

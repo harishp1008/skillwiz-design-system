@@ -260,7 +260,7 @@ export function TextInputGuidelines() {
       </Section>
 
       <Section n="10" title="Spec for code">
-        <SourceLinks items={[{ label: 'Text input source', path: 'src/components/TextInput' }, { label: 'Component tokens', path: 'tokens/component.json' }]} />
+        <SourceLinks items={[{ label: 'Text input source', path: 'campus/components/TextInput' }, { label: 'Component tokens', path: 'campus/tokens/component/component.json' }]} />
         <pre className={s.pre}>{`import { TextInput } from '@/components';
 
 <TextInput label="Student ID" placeholder="e.g. VK3456789" trim error={error} onChange={setId} />

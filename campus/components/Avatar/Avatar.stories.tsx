@@ -5,7 +5,7 @@ import { AvatarGuidelines } from './docs/AvatarGuidelines';
 import { tones } from './tones';
 
 const meta = {
-  title: 'Components/Avatar',
+  title: 'Campus/Components/Avatar',
   component: Avatar,
   args: { name: 'Aarav Nair', userId: 'AARAV2026', size: 'md' },
   argTypes: {

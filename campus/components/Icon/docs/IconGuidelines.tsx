@@ -218,9 +218,9 @@ export function IconGuidelines() {
         <Table
           head={['Size', 'Pixels', 'Token', 'Use']}
           rows={[
-            [<Icon key="a" name="link" size="sm" />, '16', <code key="a1">--sw-icon-size-sm</code>, 'Beside small text, in dense controls and chips.'],
-            [<Icon key="b" name="link" size="md" />, '20', <code key="b1">--sw-icon-size-md</code>, 'Buttons, menus and the top bar. The default.'],
-            [<Icon key="c" name="link" size="lg" />, '24', <code key="c1">--sw-icon-size-lg</code>, 'On its own, in empty states and tiles.'],
+            [<Icon key="a" name="link" size="sm" />, '16', <code key="a1">--cmp-icon-size-sm</code>, 'Beside small text, in dense controls and chips.'],
+            [<Icon key="b" name="link" size="md" />, '20', <code key="b1">--cmp-icon-size-md</code>, 'Buttons, menus and the top bar. The default.'],
+            [<Icon key="c" name="link" size="lg" />, '24', <code key="c1">--cmp-icon-size-lg</code>, 'On its own, in empty states and tiles.'],
           ]}
         />
       </Section>
@@ -228,13 +228,13 @@ export function IconGuidelines() {
       <Section n="06" title="Colour" intro="An icon never has a colour of its own. It inherits the text colour, so it always matches its label and its state.">
         <div className={`${base.cards} ${base.cols2}`}>
           <Card title="Inherits text colour" white text="Set the colour on the parent. Here: heading, body, muted and the action blue.">
-            <span className={s.row} style={{ color: 'var(--sw-color-text-heading)' }}><Icon name="layout-dashboard" /> Dashboard</span>
-            <span className={s.row} style={{ color: 'var(--sw-color-text-body)' }}><Icon name="book-open" /> Courses</span>
-            <span className={s.row} style={{ color: 'var(--sw-color-text-muted)' }}><Icon name="link" /> Links</span>
-            <span className={s.row} style={{ color: 'var(--sw-color-action-text)' }}><Icon name="link" /> Selected</span>
+            <span className={s.row} style={{ color: 'var(--cmp-color-text-heading)' }}><Icon name="layout-dashboard" /> Dashboard</span>
+            <span className={s.row} style={{ color: 'var(--cmp-color-text-body)' }}><Icon name="book-open" /> Courses</span>
+            <span className={s.row} style={{ color: 'var(--cmp-color-text-muted)' }}><Icon name="link" /> Links</span>
+            <span className={s.row} style={{ color: 'var(--cmp-color-action-text)' }}><Icon name="link" /> Selected</span>
           </Card>
           <Card title="Disabled" white text="Disabled controls fade their text, and the icon fades with it.">
-            <span className={s.row} style={{ color: 'var(--sw-color-text-disabled)' }}><Icon name="book-open" /> Courses</span>
+            <span className={s.row} style={{ color: 'var(--cmp-color-text-disabled)' }}><Icon name="book-open" /> Courses</span>
           </Card>
         </div>
       </Section>
@@ -251,7 +251,7 @@ export function IconGuidelines() {
             <Icon name="link" label="Copy link" />
           </DoDont>
           <DoDont ok={false} text="Fill an icon or give it its own colour. It must follow the text.">
-            <span style={{ color: 'var(--sw-color-feedback-danger-solid)' }}><Icon name="book-open" size="lg" /></span>
+            <span style={{ color: 'var(--cmp-color-feedback-danger-solid)' }}><Icon name="book-open" size="lg" /></span>
           </DoDont>
         </div>
       </Section>
@@ -282,8 +282,8 @@ export function IconGuidelines() {
       <Section n="10" title="Spec for code">
         <SourceLinks
           items={[
-            { label: 'Icon source', path: 'src/components/Icon' },
-            { label: 'Component tokens', path: 'tokens/component.json' },
+            { label: 'Icon source', path: 'campus/components/Icon' },
+            { label: 'Component tokens', path: 'campus/tokens/component/component.json' },
           ]}
         />
         <pre className={s.pre}>{`import { Icon } from '@/components';

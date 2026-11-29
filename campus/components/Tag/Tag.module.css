@@ -1,34 +1,34 @@
-/* Every visual value comes from a --sw-tag-* token. */
+/* Every visual value comes from a --cmp-tag-* token. */
 .root {
-  --_h: var(--sw-tag-height);
-  --_px: var(--sw-tag-padding-x);
-  --_fs: var(--sw-tag-font-size);
-  --_icon: var(--sw-tag-icon-size);
+  --_h: var(--cmp-tag-height);
+  --_px: var(--cmp-tag-padding-x);
+  --_fs: var(--cmp-tag-font-size);
+  --_icon: var(--cmp-tag-icon-size);
 
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: var(--sw-tag-gap);
+  gap: var(--cmp-tag-gap);
   height: var(--_h);
   padding-inline: var(--_px);
-  border: 1px solid var(--sw-tag-border);
-  border-radius: var(--sw-tag-radius);
-  background: var(--sw-tag-bg);
-  color: var(--sw-tag-text);
-  font-family: var(--sw-font-family-base);
+  border: 1px solid var(--cmp-tag-border);
+  border-radius: var(--cmp-tag-radius);
+  background: var(--cmp-tag-bg);
+  color: var(--cmp-tag-text);
+  font-family: var(--cmp-font-family-base);
   font-size: var(--_fs);
-  font-weight: var(--sw-tag-font-weight);
-  line-height: var(--sw-tag-line-height);
+  font-weight: var(--cmp-tag-font-weight);
+  line-height: var(--cmp-tag-line-height);
   white-space: nowrap;
   vertical-align: middle;
 }
 .root[data-size='sm'] {
-  --_h: var(--sw-tag-height-sm);
-  --_px: var(--sw-tag-padding-x-sm);
-  --_fs: var(--sw-tag-font-size-sm);
-  --_icon: var(--sw-tag-icon-size-sm);
+  --_h: var(--cmp-tag-height-sm);
+  --_px: var(--cmp-tag-padding-x-sm);
+  --_fs: var(--cmp-tag-font-size-sm);
+  --_icon: var(--cmp-tag-icon-size-sm);
 }
-.icon { display: inline-flex; flex-shrink: 0; width: var(--_icon); height: var(--_icon); color: var(--sw-tag-icon); }
+.icon { display: inline-flex; flex-shrink: 0; width: var(--_icon); height: var(--_icon); color: var(--cmp-tag-icon); }
 .icon > svg { width: 100%; height: 100%; }
 .sr {
   position: absolute;

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { cssVars, type TokenPath } from '../src/tokens/tokens.generated';
+import { cssVars, type TokenPath } from '../tokens/tokens.generated';
 import { Section, StatusLegend, TokenLabel, byNumericValue, grid, hairlineWidth, pageStyle, pathsWhere } from './foundations';
 
 function Box({ path }: { path: TokenPath }) {
@@ -41,6 +41,6 @@ function RadiusFoundations() {
   );
 }
 
-const meta = { title: 'Foundations/Border radius', component: RadiusFoundations, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof RadiusFoundations>;
+const meta = { title: 'Campus/Foundations/Border radius', component: RadiusFoundations, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof RadiusFoundations>;
 export default meta;
 export const Radius: StoryObj<typeof meta> = {};

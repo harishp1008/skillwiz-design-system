@@ -3,7 +3,7 @@ import { TextInput } from './TextInput';
 import { TextInputGuidelines } from './docs/TextInputGuidelines';
 
 const meta = {
-  title: 'Components/Text input',
+  title: 'Campus/Components/Text input',
   component: TextInput,
   args: { label: 'Student ID', placeholder: 'e.g. VK3456789', helper: '', error: '', suffix: '', size: 'md', optional: false, clearable: false, disabled: false, readOnly: false, trim: false },
   argTypes: {

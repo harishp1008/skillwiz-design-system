@@ -9,7 +9,7 @@ const items = [
 ];
 
 const meta = {
-  title: 'Components/Breadcrumb',
+  title: 'Campus/Components/Breadcrumb',
   component: Breadcrumb,
   args: { items, maxItems: 4, size: 'md' },
   argTypes: { size: { control: 'inline-radio', options: ['md', 'sm'] }, forceState: { control: false }, menuOpen: { control: false } },

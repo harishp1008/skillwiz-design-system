@@ -17,5 +17,5 @@
     "noEmit": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "docs", ".storybook", "scripts", "vite.config.ts"]
+  "include": ["campus", ".storybook", "scripts", "vite.config.ts"]
 }

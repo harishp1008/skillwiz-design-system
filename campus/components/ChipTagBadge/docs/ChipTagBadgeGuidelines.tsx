@@ -457,10 +457,10 @@ export function ChipTagBadgeGuidelines() {
       <Section n="10" title="Spec for code" intro="Machine-readable version of this page. AI tools (MCP, code assistants) and engineers should read this section first: it lists every allowed value, the rule that decides which component to use, and copy-paste code. Anything not listed here is not part of the system.">
         <SourceLinks
           items={[
-            { label: 'Badge source', path: 'src/components/Badge' },
-            { label: 'Tag source', path: 'src/components/Tag' },
-            { label: 'Chip source', path: 'src/components/Chip' },
-            { label: 'Component tokens', path: 'tokens/component.json' },
+            { label: 'Badge source', path: 'campus/components/Badge' },
+            { label: 'Tag source', path: 'campus/components/Tag' },
+            { label: 'Chip source', path: 'campus/components/Chip' },
+            { label: 'Component tokens', path: 'campus/tokens/component/component.json' },
           ]}
         />
 

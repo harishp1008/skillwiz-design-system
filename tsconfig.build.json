@@ -5,13 +5,14 @@
     "declaration": true,
     "emitDeclarationOnly": true,
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "campus"
   },
   "include": [
-    "src"
+    "campus"
   ],
   "exclude": [
-    "src/**/*.stories.tsx",
-    "src/**/*.test.tsx"
+    "campus/**/*.stories.tsx",
+    "campus/**/*.test.tsx",
+    "campus/foundations"
   ]
 }

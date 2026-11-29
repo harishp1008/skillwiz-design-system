@@ -4,7 +4,7 @@ import { ButtonGuidelines } from './docs/ButtonGuidelines';
 import { icons } from './docs/icons';
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Campus/Components/Button',
   component: Button,
   args: { label: 'Review', variant: 'secondary', size: 'md' },
   argTypes: {

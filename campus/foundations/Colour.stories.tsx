@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { cssVars, tokenMeta, type TokenPath } from '../src/tokens/tokens.generated';
+import { cssVars, tokenMeta, type TokenPath } from '../tokens/tokens.generated';
 import { Section, StatusLegend, TokenLabel, allPaths, grid, groupBy, hairline, pageStyle, pathsWhere } from './foundations';
 
 function Swatch({ path }: { path: TokenPath }) {
@@ -104,7 +104,7 @@ function PrimitiveColours() {
   );
 }
 
-const meta = { title: 'Foundations/Colour', component: ColourFoundations, parameters: { layout: 'fullscreen' }, argTypes: { layer: { table: { disable: true } } } } satisfies Meta<typeof ColourFoundations>;
+const meta = { title: 'Campus/Foundations/Colour', component: ColourFoundations, parameters: { layout: 'fullscreen' }, argTypes: { layer: { table: { disable: true } } } } satisfies Meta<typeof ColourFoundations>;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

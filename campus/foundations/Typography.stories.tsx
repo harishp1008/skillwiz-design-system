@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { cssVars, tokenValues, type TokenPath } from '../src/tokens/tokens.generated';
+import { cssVars, tokenValues, type TokenPath } from '../tokens/tokens.generated';
 import { Section, StatusLegend, TokenLabel, byNumericValue, hairline, pageStyle, pathsWhere } from './foundations';
 
 const SAMPLE = 'Student risk at a glance';
@@ -164,6 +164,6 @@ function TypographyFoundations() {
   );
 }
 
-const meta = { title: 'Foundations/Typography', component: TypographyFoundations, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof TypographyFoundations>;
+const meta = { title: 'Campus/Foundations/Typography', component: TypographyFoundations, parameters: { layout: 'fullscreen' } } satisfies Meta<typeof TypographyFoundations>;
 export default meta;
 export const TypeScaleStory: StoryObj<typeof meta> = { name: 'Type scale' };

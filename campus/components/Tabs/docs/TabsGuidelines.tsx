@@ -137,7 +137,7 @@ export function TabsGuidelines() {
                 <Tabs label="Anatomy" items={activity} defaultValue="flags" hidePanels />
               </div>
             </div>
-            <ol className={s.legend} style={{ padding: 'var(--sw-space-24)' }}>
+            <ol className={s.legend} style={{ padding: 'var(--cmp-space-24)' }}>
               {[
                 ['Tab', 'The label, one or two words, sentence case.'],
                 ['Count', 'Optional. Grey normally, blue on the selected tab, red only while alerts are new.'],
@@ -292,8 +292,8 @@ export function TabsGuidelines() {
       <Section n="08" title="Spec for code" intro="Read this before building tabs. It is the whole contract.">
         <SourceLinks
           items={[
-            { label: 'Tabs source', path: 'src/components/Tabs' },
-            { label: 'Component tokens', path: 'tokens/component.json' },
+            { label: 'Tabs source', path: 'campus/components/Tabs' },
+            { label: 'Component tokens', path: 'campus/tokens/component/component.json' },
           ]}
         />
         <pre className={s.pre}>{`import { Tabs } from '@/components';
@@ -327,7 +327,7 @@ export function TabsGuidelines() {
                 <li>Use short nouns, sentence case, one or two words.</li>
                 <li>Keep unavailable tabs, disabled, with a reason.</li>
                 <li>Name the tab list with <code>label</code>.</li>
-                <li>Take every value from a <code>--sw-tabs-*</code> token.</li>
+                <li>Take every value from a <code>--cmp-tabs-*</code> token.</li>
               </ul>
             </div>
           </div>

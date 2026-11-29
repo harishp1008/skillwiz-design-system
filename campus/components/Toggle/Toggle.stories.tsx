@@ -4,7 +4,7 @@ import { Toggle, type ToggleProps } from './Toggle';
 import { ToggleGuidelines } from './docs/ToggleGuidelines';
 
 const meta = {
-  title: 'Components/Toggle',
+  title: 'Campus/Components/Toggle',
   component: Toggle,
   args: { label: 'Reduce motion', description: '', size: 'md', layout: 'inline', showState: false, saving: false, disabled: false },
   argTypes: {

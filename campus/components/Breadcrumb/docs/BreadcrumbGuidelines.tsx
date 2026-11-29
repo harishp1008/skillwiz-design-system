@@ -232,7 +232,7 @@ export function BreadcrumbGuidelines() {
             ['Targets & contrast', '24px minimum target; link blue on white 7 to 1, current page grey on white 5.7 to 1.'],
           ]}
         />
-        <SourceLinks items={[{ label: 'Breadcrumb source', path: 'src/components/Breadcrumb' }, { label: 'Component tokens', path: 'tokens/component.json' }]} />
+        <SourceLinks items={[{ label: 'Breadcrumb source', path: 'campus/components/Breadcrumb' }, { label: 'Component tokens', path: 'campus/tokens/component/component.json' }]} />
         <pre className={s.pre}>{`import { Breadcrumb, BackLink } from '@/components';
 
 <Breadcrumb

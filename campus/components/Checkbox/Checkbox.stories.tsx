@@ -4,7 +4,7 @@ import { Checkbox, CheckboxGroup, type CheckboxProps } from './Checkbox';
 import { CheckboxGuidelines } from './docs/CheckboxGuidelines';
 
 const meta = {
-  title: 'Components/Checkbox',
+  title: 'Campus/Components/Checkbox',
   component: Checkbox,
   args: { label: 'Send results by email', description: '', error: '', size: 'md', variant: 'default', disabled: false, indeterminate: false },
   argTypes: {

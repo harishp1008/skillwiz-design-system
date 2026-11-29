@@ -164,19 +164,19 @@ export function DropdownGuidelines() {
         <div className={s.anaCard}>
           <div className={s.anaGrid}>
             <div className={s.anaSide} aria-hidden="true">
-              <Note n={1} label="Label" side="left" top="calc(var(--sw-space-4) * 1)" />
-              <Note n={2} label="Trigger" side="left" top="calc(var(--sw-space-32) * 1 + var(--sw-space-4))" />
-              <Note n={4} label="Panel · 4px gap" side="left" top="calc(var(--sw-space-32) * 2 + var(--sw-space-12))" />
-              <Note n={7} label="Description" side="left" top="calc(var(--sw-space-64) * 3 + var(--sw-space-4))" />
-              <Note n={9} label="Divider" side="left" top="calc(var(--sw-space-64) * 5 + var(--sw-space-20))" />
+              <Note n={1} label="Label" side="left" top="calc(var(--cmp-space-4) * 1)" />
+              <Note n={2} label="Trigger" side="left" top="calc(var(--cmp-space-32) * 1 + var(--cmp-space-4))" />
+              <Note n={4} label="Panel · 4px gap" side="left" top="calc(var(--cmp-space-32) * 2 + var(--cmp-space-12))" />
+              <Note n={7} label="Description" side="left" top="calc(var(--cmp-space-64) * 3 + var(--cmp-space-4))" />
+              <Note n={9} label="Divider" side="left" top="calc(var(--cmp-space-64) * 5 + var(--cmp-space-20))" />
             </div>
             <Select label="Classroom" options={classrooms} value="lpu-class" open staticPanel action={manage} />
             <div className={s.anaSide} aria-hidden="true">
-              <Note n={3} label="Chevron · flips when open" side="right" top="calc(var(--sw-space-32) * 1 + var(--sw-space-4))" />
-              <Note n={5} label="Group header" side="right" top="calc(var(--sw-space-32) * 2 + var(--sw-space-12))" />
-              <Note n={6} label="Selected · check" side="right" top="calc(var(--sw-space-64) * 2 + var(--sw-space-20))" />
-              <Note n={8} label="Disabled option" side="right" top="calc(var(--sw-space-64) * 4 + var(--sw-space-48))" />
-              <Note n={10} label="Action at the end" side="right" top="calc(var(--sw-space-64) * 5 + var(--sw-space-48))" />
+              <Note n={3} label="Chevron · flips when open" side="right" top="calc(var(--cmp-space-32) * 1 + var(--cmp-space-4))" />
+              <Note n={5} label="Group header" side="right" top="calc(var(--cmp-space-32) * 2 + var(--cmp-space-12))" />
+              <Note n={6} label="Selected · check" side="right" top="calc(var(--cmp-space-64) * 2 + var(--cmp-space-20))" />
+              <Note n={8} label="Disabled option" side="right" top="calc(var(--cmp-space-64) * 4 + var(--cmp-space-48))" />
+              <Note n={10} label="Action at the end" side="right" top="calc(var(--cmp-space-64) * 5 + var(--cmp-space-48))" />
             </div>
           </div>
           <div className={s.anaMenu}>
@@ -426,8 +426,8 @@ export function DropdownGuidelines() {
       <Section n="10" title="Spec for code" intro="Machine-readable version of this page. AI tools (MCP, code assistants) and engineers should read this section first: it lists every allowed value, the rule that decides which control to use, and copy-paste code. Anything not listed here is not part of the system.">
         <SourceLinks
           items={[
-            { label: 'Select and Menu source', path: 'src/components/Dropdown' },
-            { label: 'Component tokens', path: 'tokens/component.json' },
+            { label: 'Select and Menu source', path: 'campus/components/Dropdown' },
+            { label: 'Component tokens', path: 'campus/tokens/component/component.json' },
           ]}
         />
 

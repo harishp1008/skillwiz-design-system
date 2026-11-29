@@ -19,7 +19,7 @@ const contexts = [
 ];
 
 const meta = {
-  title: 'Components/Top navigation bar',
+  title: 'Campus/Components/Top navigation bar',
   component: TopNav,
   args: {
     items,
