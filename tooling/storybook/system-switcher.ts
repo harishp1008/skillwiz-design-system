@@ -81,8 +81,21 @@ export function registerSystemSwitcher(systems: SwitcherSystem[]) {
       return el;
     };
 
+    /* The switch replaces the section headings ("AI LEARN", "CAMPUS"): hide them, and keep each section open,
+       since a hidden heading can no longer be clicked to expand it. */
+    const hideRootHeadings = () => {
+      if (!document.getElementById(`${ROOT_ID}-css`)) {
+        const style = document.createElement('style');
+        style.id = `${ROOT_ID}-css`;
+        style.textContent = '#storybook-explorer-tree [data-nodetype="root"] { display: none !important; }';
+        document.head.append(style);
+      }
+      for (const btn of document.querySelectorAll<HTMLButtonElement>('#storybook-explorer-tree [data-nodetype="root"] [data-action="collapse-root"][aria-expanded="false"]')) btn.click();
+    };
+
     /* The sidebar re-renders often; keep the switch mounted above the search field. */
     const mount = () => {
+      hideRootHeadings();
       if (document.getElementById(ROOT_ID)) return;
       const search = document.getElementById('storybook-explorer-searchfield');
       const anchor = search?.closest('form') ?? search?.parentElement?.parentElement;
