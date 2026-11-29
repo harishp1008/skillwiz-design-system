@@ -150,6 +150,14 @@ The multi-select menu in Select/Dropdown still has its own checkbox look; moving
 <Textarea label="Describe the issue" limit={500} helper="Our team reads every report." onChange={setText} />
 ```
 
+### Breadcrumb
+
+`Breadcrumb` (nav + ordered list, chevron separators, current page with `aria-current`, collapse past `maxItems` into an accessible “…” menu, truncation with full-name tooltip, parent-only back link below 640px) and `BackLink`. Source: `src/components/Breadcrumb`; page: **Components / Breadcrumb**. New tokens: `space.breadcrumb-*`, `breadcrumb.*`; icons `chevron-right`, `arrow-left`, `ellipsis`.
+
+```tsx
+<Breadcrumb items={[{ label: 'Assessment', href: '/assessment' }, { label: 'System check' }]} />
+```
+
 ### Component story convention
 
 Every component has exactly two stories under `Components/<Name>`:

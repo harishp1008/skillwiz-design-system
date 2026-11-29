@@ -105,6 +105,9 @@ const meaning: Record<IconName, string> = {
   mail: 'An email address or message',
   lock: 'A password or locked item',
   send: 'Send a message',
+  'chevron-right': 'Separator in a path, or go forward',
+  'arrow-left': 'Go back',
+  ellipsis: 'More, or hidden levels',
 };
 
 export function IconGuidelines() {

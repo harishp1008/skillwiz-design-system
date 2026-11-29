@@ -795,6 +795,18 @@
     "input-padding-y": {
       "$value": "{space.8}",
       "$description": "Top and bottom padding of a multi-line text field."
+    },
+    "breadcrumb-gap-md": {
+      "$value": "{space.6}",
+      "$description": "Each side of the breadcrumb separator, default."
+    },
+    "breadcrumb-gap-sm": {
+      "$value": "{space.4}",
+      "$description": "Each side of the breadcrumb separator, small."
+    },
+    "breadcrumb-title-gap": {
+      "$value": "{space.8}",
+      "$description": "Between a breadcrumb and the page title below it."
     }
   },
   "radius": {

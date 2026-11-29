@@ -3285,5 +3285,189 @@
       "$value": "{motion.easing.standard}",
       "$description": "Border colour change easing."
     }
+  },
+  "breadcrumb": {
+    "$description": "Breadcrumb: where a page sits in the hierarchy, with an overflow menu and a back link.",
+    "font-size-md": {
+      "$value": "{type.body.md.size}",
+      "$description": "Text, default."
+    },
+    "line-height-md": {
+      "$value": "{type.label.lg.line-height}",
+      "$description": "Text line height, default."
+    },
+    "font-size-sm": {
+      "$value": "{type.helper.size}",
+      "$description": "Text, small."
+    },
+    "line-height-sm": {
+      "$value": "{type.helper.line-height}",
+      "$description": "Text line height, small."
+    },
+    "weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Links and current page."
+    },
+    "link": {
+      "$value": "{color.action.text}",
+      "$description": "Link."
+    },
+    "link-pressed": {
+      "$value": "{color.action.hover}",
+      "$description": "Link while pressed."
+    },
+    "current": {
+      "$value": "{color.text.muted}",
+      "$description": "Current page."
+    },
+    "separator": {
+      "$value": "{color.text.disabled}",
+      "$description": "Separator chevron."
+    },
+    "separator-size-md": {
+      "$value": "14px",
+      "$source": "documented",
+      "$description": "Separator chevron, default."
+    },
+    "separator-size-sm": {
+      "$value": "12px",
+      "$source": "documented",
+      "$description": "Separator chevron, small."
+    },
+    "gap-md": {
+      "$value": "{space.breadcrumb-gap-md}",
+      "$description": "Each side of the separator, default."
+    },
+    "gap-sm": {
+      "$value": "{space.breadcrumb-gap-sm}",
+      "$description": "Each side of the separator, small."
+    },
+    "hit-padding": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Vertical padding that gives a link its minimum target height."
+    },
+    "link-max-width": {
+      "$value": "200px",
+      "$source": "documented",
+      "$description": "An ancestor longer than this ends in an ellipsis."
+    },
+    "current-max-width": {
+      "$value": "320px",
+      "$source": "documented",
+      "$description": "The current page longer than this ends in an ellipsis."
+    },
+    "underline-offset": {
+      "$value": "3px",
+      "$source": "documented",
+      "$description": "Underline on hover."
+    },
+    "title-gap": {
+      "$value": "{space.breadcrumb-title-gap}",
+      "$description": "Below the breadcrumb, before the page title."
+    },
+    "focus-color": {
+      "$value": "{color.focus.outline}",
+      "$description": "Focus ring."
+    },
+    "focus-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Focus ring."
+    },
+    "focus-offset": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Focus ring offset."
+    },
+    "radius": {
+      "$value": "{radius.chip}",
+      "$description": "Focus ring and overflow button corners."
+    },
+    "overflow-bg-open": {
+      "$value": "{color.action.tint}",
+      "$description": "Overflow button while its menu is open."
+    },
+    "back-icon-size": {
+      "$value": "{size.icon.sm}",
+      "$description": "Arrow of the back link."
+    },
+    "back-gap": {
+      "$value": "{space.input-icon-gap}",
+      "$description": "Arrow to text in the back link."
+    },
+    "menu-bg": {
+      "$value": "{color.surface.default}",
+      "$description": "Overflow menu panel."
+    },
+    "menu-border": {
+      "$value": "{color.border.default}",
+      "$description": "Overflow menu border."
+    },
+    "menu-radius": {
+      "$value": "{radius.tile}",
+      "$description": "Overflow menu corners."
+    },
+    "menu-shadow": {
+      "$value": "{shadow.overlay}",
+      "$description": "Overflow menu elevation."
+    },
+    "menu-item-hover": {
+      "$value": "{color.surface.muted}",
+      "$description": "Menu item on hover or focus."
+    },
+    "menu-padding": {
+      "$value": "{space.breadcrumb-gap-sm}",
+      "$description": "Inside the overflow menu."
+    },
+    "menu-item-padding-x": {
+      "$value": "{space.input-padding-md}",
+      "$description": "Menu item side padding."
+    },
+    "menu-item-padding-y": {
+      "$value": "{space.input-padding-y}",
+      "$description": "Menu item top and bottom padding."
+    },
+    "menu-min-width": {
+      "$value": "200px",
+      "$source": "documented",
+      "$description": "Overflow menu width."
+    },
+    "tip-bg": {
+      "$value": "{color.text.heading}",
+      "$description": "Tooltip with the full name."
+    },
+    "tip-text": {
+      "$value": "{color.text.on-action}",
+      "$description": "Tooltip text."
+    },
+    "tip-font-size": {
+      "$value": "{type.helper.size}",
+      "$description": "Tooltip text."
+    },
+    "tip-line-height": {
+      "$value": "{type.helper.line-height}",
+      "$description": "Tooltip text."
+    },
+    "tip-radius": {
+      "$value": "{radius.chip}",
+      "$description": "Tooltip corners."
+    },
+    "tip-padding-x": {
+      "$value": "{space.input-icon-gap}",
+      "$description": "Tooltip side padding."
+    },
+    "tip-padding-y": {
+      "$value": "{space.breadcrumb-gap-sm}",
+      "$description": "Tooltip top and bottom padding."
+    },
+    "duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Colour change."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Colour change easing."
+    }
   }
 }

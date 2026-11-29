@@ -17,6 +17,9 @@ export const iconPaths = {
   mail: ['M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z', 'm22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7'],
   lock: ['M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z', 'M7 11V7a5 5 0 0 1 10 0v4'],
   send: ['M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z', 'm21.854 2.147-10.94 10.939'],
+  'chevron-right': 'm9 18 6-6-6-6',
+  'arrow-left': ['m12 19-7-7 7-7', 'M19 12H5'],
+  ellipsis: ['M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z', 'M20 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z', 'M6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z'],
 } as const satisfies Record<string, string | readonly string[]>;
 
 /** The paths of one icon, always as a list. */
