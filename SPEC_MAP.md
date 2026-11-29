@@ -16,7 +16,7 @@ Every story sets `parameters.spec = { source, version }` to match its row. `npm 
 
 | Item | Spec | Version | Code | Story IDs | Status | Gaps |
 |---|---|---|---|---|---|---|
-| Overview | missing | — | `ai-learn/foundations/Overview.stories.tsx` | `ai-learn-overview--overview` | placeholder | No tokens, font or components. Foundations are waiting for the AI Learn audit values. |
+| Overview | missing | — | `ai-learn/foundations/Overview.stories.tsx` | `ai-learn-overview--overview` | placeholder | Only two tokens so far: `color.indigo.5b47ff` and `color.action.default`, from the AI Learn brief. No font or components. The rest of the foundations are waiting for the AI Learn audit. |
 
 ## Campus (`campus/`, CSS prefix `--cmp-`)
 

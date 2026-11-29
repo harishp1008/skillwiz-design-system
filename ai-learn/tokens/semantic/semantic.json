@@ -1,3 +1,11 @@
 {
-  "$description": "AI Learn semantic tokens. Reference AI Learn primitives only. Empty until the audit."
+  "$description": "AI Learn semantic tokens. Reference AI Learn primitives only. Empty until the audit.",
+  "color": {
+    "action": {
+      "default": {
+        "$value": "{color.indigo.5b47ff}",
+        "$description": "Primary action fill."
+      }
+    }
+  }
 }

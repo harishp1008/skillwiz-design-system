@@ -2,10 +2,14 @@
 
 /** CSS custom property reference for each token, keyed by dotted token path. */
 export const cssVars = {
+  "color.indigo.5b47ff": "var(--ail-color-indigo-5b47ff)",
+  "color.action.default": "var(--ail-color-action-default)",
 } as const;
 
 /** Fully resolved literal value for each token, keyed by dotted token path. */
 export const tokenValues = {
+  "color.indigo.5b47ff": "#5B47FF",
+  "color.action.default": "#5B47FF",
 } as const;
 
 export type TokenPath = keyof typeof cssVars;
@@ -31,4 +35,6 @@ export interface TokenMeta {
 
 /** Layer, CSS variable name, notes and review status for each token. */
 export const tokenMeta: Record<TokenPath, TokenMeta> = {
+  "color.indigo.5b47ff": { layer: "primitive", cssVar: "--ail-color-indigo-5b47ff", description: "AI Learn brand indigo, from the AI Learn brief." },
+  "color.action.default": { layer: "semantic", cssVar: "--ail-color-action-default", description: "Primary action fill.", references: ["color.indigo.5b47ff"] },
 };

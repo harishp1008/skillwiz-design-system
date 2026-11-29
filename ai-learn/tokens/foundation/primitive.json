@@ -1,3 +1,11 @@
 {
-  "$description": "AI Learn foundation (primitive) tokens. Empty until the AI Learn audit values are supplied. Prefix --ail-."
+  "$description": "AI Learn foundation (primitive) tokens. Empty until the AI Learn audit values are supplied. Prefix --ail-.",
+  "color": {
+    "indigo": {
+      "5b47ff": {
+        "$value": "#5B47FF",
+        "$description": "AI Learn brand indigo, from the AI Learn brief."
+      }
+    }
+  }
 }
