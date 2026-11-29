@@ -3,6 +3,7 @@ import { tokenMeta, tokenValues, type TokenPath } from '../../../tokens/tokens.g
 import { Breadcrumb, BackLink } from '../Breadcrumb';
 import { labelIcons } from '../../shared/labelIcons';
 import { SourceLinks } from '../../shared/docs/SourceLinks';
+import { stopDemoLinks } from '../../shared/docs/demoLinks';
 import base from '../../Button/docs/ButtonGuidelines.module.css';
 import s from './BreadcrumbGuidelines.module.css';
 
@@ -104,7 +105,7 @@ const Steps = () => (
 
 export function BreadcrumbGuidelines() {
   return (
-    <div className={base.page}>
+    <div className={base.page} onClickCapture={stopDemoLinks}>
       <header>
         <p className={base.eyebrow}>Components</p>
         <h1 className={base.title}>Breadcrumb</h1>

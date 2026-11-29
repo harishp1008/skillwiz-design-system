@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Breadcrumb, BackLink } from './Breadcrumb';
 import { BreadcrumbGuidelines } from './docs/BreadcrumbGuidelines';
+import { stopDemoLinks } from '../shared/docs/demoLinks';
 
 const items = [
   { label: 'Assessment', href: '#' },
@@ -12,6 +13,8 @@ const meta = {
   title: 'Campus/Components/Breadcrumb',
   parameters: { spec: { source: 'specs/campus/breadcrumb.pdf', version: null } },
   component: Breadcrumb,
+  // Demo links point at "#": clicking shows the states without jumping the page.
+  decorators: [(Story) => <div style={{ display: 'contents' }} onClickCapture={stopDemoLinks}>{Story()}</div>],
   args: { items, maxItems: 4, size: 'md' },
   argTypes: { size: { control: 'inline-radio', options: ['md', 'sm'] }, forceState: { control: false }, menuOpen: { control: false } },
 } satisfies Meta<typeof Breadcrumb>;
