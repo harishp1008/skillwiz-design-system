@@ -20,7 +20,7 @@ Two independent React + TypeScript design systems in one repo. They share no tok
 - `ai-learn/` and `campus/` never import from each other; `tooling/` imports from neither. `npm run lint` checks this.
 - Component CSS uses its own system's tokens only (`var(--cmp-*)` in Campus, `var(--ail-*)` in AI Learn). No raw colours, lengths or durations; `npm run lint` checks this. `/* raw-ok: <reason> */` is for the few places CSS can't take a custom property (media queries, the visually hidden pattern, reduced-motion overrides).
 - Stories: every component has a Guidelines story (tagged `guidelines`, addon panel hidden) and a Playground story. Every story meta sets `parameters.spec = { source, version }`.
-- In Storybook each story loads only its own system's tokens and font, chosen by the first segment of its title.
+- In Storybook each story loads only its own system's tokens and font, chosen by the first segment of its title. A tab switch at the top of the sidebar (`tooling/storybook/system-switcher.ts`) shows one system's tree at a time; it follows the open story and remembers your choice.
 
 ## Commands
 - `npm install`, then `npm run dev` (Storybook on :6006)
