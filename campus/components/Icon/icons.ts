@@ -19,6 +19,10 @@ export const iconPaths = {
   send: ['M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z', 'm21.854 2.147-10.94 10.939'],
   'chevron-right': 'm9 18 6-6-6-6',
   'arrow-left': ['m12 19-7-7 7-7', 'M19 12H5'],
+  calendar: ['M8 2v4', 'M16 2v4', 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z', 'M3 10h18'],
+  clock: ['M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z', 'M12 6v6l4 2'],
+  'chevron-left': 'm15 18-6-6 6-6',
+  check: 'M20 6 9 17l-5-5',
   ellipsis: ['M13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z', 'M20 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z', 'M6 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z'],
 } as const satisfies Record<string, string | readonly string[]>;
 

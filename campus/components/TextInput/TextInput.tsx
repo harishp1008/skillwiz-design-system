@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { Icon, type IconName } from '../Icon';
 import s from './TextInput.module.css';
 
@@ -25,10 +25,14 @@ export interface TextInputProps extends Omit<InputHTMLAttributes<HTMLInputElemen
   onChange?: (value: string, event?: ChangeEvent<HTMLInputElement>) => void;
   /** Documentation only: hold a state for the figures. */
   forceState?: 'hover' | 'focus';
+  /** A button after the value, inside the box. Used by the date and time input for its calendar and clock. */
+  trailing?: ReactNode;
+  /** Reach the real input, to move focus back after a panel closes. */
+  inputRef?: Ref<HTMLInputElement>;
 }
 
 export function TextInput({
-  label, optional, helper, error, size = 'md', leadingIcon, suffix, clearable, trim, onChange, forceState,
+  label, optional, helper, error, size = 'md', leadingIcon, suffix, clearable, trim, onChange, forceState, trailing, inputRef,
   type = 'text', value, defaultValue, disabled, readOnly, id, className, onBlur, 'aria-describedby': describedBy, ...input
 }: TextInputProps) {
   const uid = useId();
@@ -57,7 +61,11 @@ export function TextInput({
       <div className={s.box} data-error={error ? '' : undefined} data-disabled={disabled || undefined} data-readonly={readOnly || undefined} data-force={forceState}>
         {leadingIcon ? <Icon name={leadingIcon} size="sm" className={s.icon} /> : null}
         <input
-          ref={ref}
+          ref={(node) => {
+            ref.current = node;
+            if (typeof inputRef === 'function') inputRef(node);
+            else if (inputRef) inputRef.current = node;
+          }}
           id={inputId}
           className={s.input}
           type={isPassword && shown ? 'text' : type}
@@ -85,6 +93,7 @@ export function TextInput({
             <Icon name={shown ? 'eye-off' : 'eye'} size="sm" />
           </button>
         ) : null}
+        {trailing}
       </div>
       {/* The live region is always present so the error is announced once when it appears. */}
       <p id={helpId} className={s.help} data-error={error ? '' : undefined} aria-live="polite">

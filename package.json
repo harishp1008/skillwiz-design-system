@@ -26,10 +26,11 @@
   "scripts": {
     "build": "npm run tokens && vite build && tsc -p tsconfig.build.json",
     "build-storybook": "npm run tokens && storybook build",
-    "check": "npm run tokens:check && npm run test:tokens && npm run lint && npm run typecheck && npm run build",
+    "check": "npm run tokens:check && npm run test:tokens && npm run test:components && npm run lint && npm run typecheck && npm run build",
     "dev": "npm run tokens && storybook dev -p 6006",
     "lint": "node --disable-warning=ExperimentalWarning tooling/lint/lint.ts",
     "test:tokens": "node --disable-warning=ExperimentalWarning --test tooling/tokens/build-tokens.test.ts",
+    "test:components": "node --disable-warning=ExperimentalWarning --test campus/components/DateTimeInput/dateTime.test.ts",
     "tokens": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system ai-learn",
     "tokens:check": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus --check && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system ai-learn --check",
     "typecheck": "tsc --noEmit"

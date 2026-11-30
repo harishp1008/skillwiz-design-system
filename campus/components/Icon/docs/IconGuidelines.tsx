@@ -108,6 +108,10 @@ const meaning: Record<IconName, string> = {
   'chevron-right': 'Separator in a path, or go forward',
   'arrow-left': 'Go back',
   ellipsis: 'More, or hidden levels',
+  calendar: 'Open a calendar to pick a date',
+  clock: 'Open a list of times to pick one',
+  'chevron-left': 'Previous month, or go back one step',
+  check: 'The chosen option in a list',
 };
 
 export function IconGuidelines() {
