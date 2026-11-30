@@ -69,7 +69,7 @@ function Table({ head, rows }: { head: ReactNode[]; rows: ReactNode[][] }) {
 
 function Card({ title, children, text, white, tall }: { title?: ReactNode; children: ReactNode; text: ReactNode; white?: boolean; tall?: boolean }) {
   return (
-    <div className={base.card}>
+    <div className={`${base.card} ${s.live}`}>
       <div className={`${s.stage} ${white ? s.stageWhite : ''} ${tall ? s.calStage : ''}`}>{children}</div>
       <div className={base.cardBody}>
         {title ? <h3 className={base.cardTitle}>{title}</h3> : null}
@@ -81,7 +81,7 @@ function Card({ title, children, text, white, tall }: { title?: ReactNode; child
 
 function DoDont({ ok, text, children }: { ok: boolean; text: ReactNode; children: ReactNode }) {
   return (
-    <div className={base.dd}>
+    <div className={`${base.dd} ${s.live}`}>
       <div className={`${base.ddStage} ${s.ddStage}`}>{children}</div>
       <div className={`${base.ddFoot} ${ok ? '' : base.ddFootBad}`}>
         <span className={`${base.ddIcon} ${ok ? '' : base.ddIconBad}`} aria-hidden="true">
