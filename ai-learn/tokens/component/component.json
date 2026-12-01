@@ -1,3 +1,17 @@
 {
-  "$description": "AI Learn component tokens. Reference AI Learn semantic tokens only. Empty until components are specified."
+  "$description": "AI Learn component tokens. Reference AI Learn semantic tokens only, or a documented raw value.",
+  "field": {
+    "radius": {
+      "$value": "12px",
+      "$source": "documented",
+      "$description": "Layout PDF: fields use this radius. It is not on the radius scale; see Decisions needed."
+    }
+  },
+  "card": {
+    "radius": {
+      "$value": "16px",
+      "$source": "documented",
+      "$description": "Layout PDF: cards use this radius. It is not on the radius scale; see Decisions needed."
+    }
+  }
 }

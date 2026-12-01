@@ -1,2 +1,4 @@
-/* AI Learn stylesheet. Only AI Learn tokens (--ail-*). The font and base styles are added with the AI Learn audit. */
+/* AI Learn stylesheet. Only AI Learn tokens (--ail-*), Inter and base styles. */
 @import './tokens.css';
+@import './fonts.css';
+@import './base.css';

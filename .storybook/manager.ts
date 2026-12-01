@@ -5,10 +5,10 @@ import { tokenValues as aiLearnTokens } from '../ai-learn/tokens/tokens.generate
 
 registerPanelByStory();
 
-/** Each tab takes its colour from its own system's action token; AI Learn has none until its audit lands. */
-const accent = (values: Record<string, string>) => values['color.action.default'];
+/** Each tab takes its colour from its own system's action token; AI Learn names its primary 'action.primary'. */
+const accent = (values: Record<string, string>) => values['color.action.default'] ?? values['color.action.primary'];
 
 registerSystemSwitcher([
-  { label: 'AI Learn', idPrefix: 'ai-learn-', home: 'ai-learn-overview--overview', accent: accent(aiLearnTokens) },
+  { label: 'AI Learn', idPrefix: 'ai-learn-', home: 'ai-learn-read-me--read-me', accent: accent(aiLearnTokens) },
   { label: 'Campus', idPrefix: 'campus-', home: 'campus-foundations-colour--primitive', accent: accent(campusTokens) },
 ]);
