@@ -53,11 +53,11 @@ export const DateAndTime: Story = {
   ),
 };
 
-/** Two dates in one calendar: the first click sets From, the second sets To. */
+/** Two dates in one field and one calendar: the first click sets the start, the second sets the end. Type “19 oct – 25 oct” too. */
 export const DateRange: Story = {
   parameters: { layout: 'centered' },
   render: () => {
     const [range, setRange] = useState<{ from: string | null; to: string | null }>({ from: '2026-10-19', to: '2026-10-25' });
-    return <div style={{ width: 440, minHeight: 420 }}><DateRangeInput today="2026-10-19" max="2026-12-31" value={range} onChange={setRange} clearable /></div>;
+    return <div style={{ width: 320, minHeight: 420 }}><DateRangeInput label="Report period" today="2026-10-19" max="2026-12-31" value={range} onChange={setRange} clearable /></div>;
   },
 };

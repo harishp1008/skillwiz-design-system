@@ -2,8 +2,6 @@
 .root { --_day: var(--cmp-date-time-input-day-size); position: relative; min-width: 0; font-family: var(--cmp-font-family-base); }
 .row { display: flex; align-items: flex-start; gap: var(--cmp-date-time-input-panel-padding); }
 .row > * { flex: 1 1 0; min-width: 0; }
-.dash { flex: none; display: inline-flex; align-items: center; height: var(--cmp-text-input-height-md); margin-top: calc(var(--cmp-text-input-label-line-height) + var(--cmp-text-input-field-gap)); color: var(--cmp-date-time-input-weekday-text); }
-.rangeWrap { position: relative; }
 
 /* The calendar and clock button sits inside the Text input box. */
 .trigger { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--cmp-date-time-input-trigger-size); height: var(--cmp-date-time-input-trigger-size); margin: 0 calc(var(--cmp-text-input-icon-gap) * -0.5) 0 0; padding: 0; border: 0; border-radius: var(--cmp-date-time-input-trigger-radius); background: transparent; color: var(--cmp-date-time-input-trigger-icon-color); cursor: pointer; transition: background-color var(--cmp-date-time-input-duration) var(--cmp-date-time-input-easing); }

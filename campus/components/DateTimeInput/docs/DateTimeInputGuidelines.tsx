@@ -177,10 +177,8 @@ export function DateTimeInputGuidelines() {
               <DateTimeInput {...LIMITS} now="09:40" zone="IST (UTC+5:30)" durationMinutes={180} defaultValue={{ date: '2026-10-21', time: '10:00' }} />
             </div>
           </Card>
-          <Card white title="Date range" text="Two dates picked in one calendar: first click sets From, second sets To. Reports and log filters.">
-            <div style={{ width: '100%', maxWidth: 480 }}>
-              <DateRangeInput today={TODAY} defaultValue={{ from: '2026-10-19', to: '2026-10-25' }} />
-            </div>
+          <Card white title="Date range" text="Two dates in one field, picked in one calendar: first click sets the start, second sets the end. Reports and log filters.">
+            <W><DateRangeInput today={TODAY} label="Report period" defaultValue={{ from: '2026-10-19', to: '2026-10-25' }} /></W>
           </Card>
         </div>
       </Section>
@@ -239,7 +237,7 @@ export function DateTimeInputGuidelines() {
             <div className={s.open}><div className={s.fieldSlot}><DateInput {...LIMITS} label="New date" defaultValue="2026-10-21" forceOpen showFocusRing forceFocusDay="2026-10-23" /></div></div>
           </Card>
           <Card tall title="Range" text="Ends filled, days between tinted.">
-            <div className={s.open}><div className={s.wideSlot}><DateRangeInput today={TODAY} max="2026-10-31" defaultValue={{ from: '2026-10-19', to: '2026-10-25' }} forceOpen /></div></div>
+            <div className={s.open}><div className={s.fieldSlot}><DateRangeInput today={TODAY} max="2026-10-31" label="Report period" defaultValue={{ from: '2026-10-19', to: '2026-10-25' }} forceOpen /></div></div>
           </Card>
           <Card tall title="Other month" text="No selection or today in view; “Today” jumps back.">
             <div className={s.open}><div className={s.fieldSlot}><DateInput today={TODAY} label="New date" defaultValue="2026-10-21" forceOpen forceFocusDay="2026-11-15" clearable /></div></div>
@@ -353,7 +351,7 @@ export function DateTimeInputGuidelines() {
 <DateInput label="Exam date" min={today} max={testEnd} value={date} onChange={setDate} />
 <TimeInput label="Start time" zone="IST (UTC+5:30)" value={time} onChange={setTime} />
 <DateTimeInput min={today} max={testEnd} zone="IST (UTC+5:30)" durationMinutes={180} value={slot} onChange={setSlot} />
-<DateRangeInput max={today} value={range} onChange={setRange} clearable />`}</pre>
+<DateRangeInput label="Report period" max={today} value={range} onChange={setRange} clearable /> // one field, “19 Oct 2026 – 25 Oct 2026”`}</pre>
         <Table
           head={['Prop', 'Type', 'Notes']}
           rows={[
