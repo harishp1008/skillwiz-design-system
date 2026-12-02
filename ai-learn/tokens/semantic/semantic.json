@@ -41,6 +41,22 @@
       "disabled": {
         "$value": "{color.slate.200}",
         "$description": "Disabled control fill."
+      },
+      "clear": {
+        "$value": "{color.transparent}",
+        "$description": "No container. Quiet buttons at rest."
+      },
+      "action-subtle-hover": {
+        "$value": "{color.violet.25}",
+        "$description": "Quiet button fill under the pointer."
+      },
+      "action-subtle-pressed": {
+        "$value": "{color.violet.50}",
+        "$description": "Quiet button fill while pressed."
+      },
+      "action-secondary-pressed": {
+        "$value": "{color.violet.100}",
+        "$description": "Secondary button fill while pressed."
       }
     },
     "text": {
@@ -127,12 +143,84 @@
       "destructive-hover": {
         "$value": "{color.red.700}",
         "$description": "Destructive hover."
+      },
+      "primary-start": {
+        "$value": "{color.violet.500}",
+        "$description": "Primary button fill, gradient start."
+      },
+      "primary-end": {
+        "$value": "{color.violet.650}",
+        "$description": "Primary button fill, gradient end."
+      },
+      "primary-hover-start": {
+        "$value": "{color.violet.400}",
+        "$description": "Primary button fill under the pointer, gradient start."
+      },
+      "primary-hover-end": {
+        "$value": "{color.violet.550}",
+        "$description": "Primary button fill under the pointer, gradient end."
+      },
+      "primary-pressed-start": {
+        "$value": "{color.violet.600}",
+        "$description": "Primary button fill while pressed, gradient start."
+      },
+      "primary-pressed-end": {
+        "$value": "{color.violet.650}",
+        "$description": "Primary button fill while pressed, gradient end."
+      },
+      "destructive-start": {
+        "$value": "{color.red.600}",
+        "$description": "Destructive button fill, gradient start."
+      },
+      "destructive-end": {
+        "$value": "{color.red.700}",
+        "$description": "Destructive button fill, gradient end."
+      },
+      "destructive-hover-start": {
+        "$value": "{color.red.550}",
+        "$description": "Destructive button fill under the pointer, gradient start."
+      },
+      "destructive-hover-end": {
+        "$value": "{color.red.650}",
+        "$description": "Destructive button fill under the pointer, gradient end."
+      },
+      "destructive-pressed-start": {
+        "$value": "{color.red.700}",
+        "$description": "Destructive button fill while pressed, gradient start."
+      },
+      "destructive-pressed-end": {
+        "$value": "{color.red.800}",
+        "$description": "Destructive button fill while pressed, gradient end."
+      },
+      "brand-fg": {
+        "$value": "{color.violet.500}",
+        "$description": "Brand-coloured label or border on a light fill: secondary, tertiary and link buttons."
+      },
+      "brand-fg-hover": {
+        "$value": "{color.violet.700}",
+        "$description": "Brand label under the pointer, link buttons."
+      },
+      "brand-fg-pressed": {
+        "$value": "{color.violet.800}",
+        "$description": "Brand label while pressed."
       }
     },
     "focus": {
       "ring": {
         "$value": "{color.indigo.500}",
         "$description": "Keyboard focus ring colour."
+      },
+      "gap": {
+        "$value": "{color.slate.0}",
+        "$description": "Gap between a control and its strong focus ring."
+      },
+      "ring-strong": {
+        "$value": "{color.violet.500}",
+        "$description": "Strong focus ring colour, on fills that would swallow the soft ring."
+      },
+      "ring-soft": {
+        "$value": "{color.violet.200}",
+        "$description": "Soft focus ring colour, on light and brand fills."
       }
     },
     "status": {
@@ -523,6 +611,24 @@
           "$value": "{letter-spacing.0}",
           "$description": "Type style label/sm, tracking."
         }
+      },
+      "lg-semibold": {
+        "size": {
+          "$value": "{font-size.16}",
+          "$description": "Type style label/lg semibold, size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Type style label/lg semibold, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.semibold}",
+          "$description": "Type style label/lg semibold, weight."
+        },
+        "letter-spacing": {
+          "$value": "{letter-spacing.0}",
+          "$description": "Type style label/lg semibold, tracking."
+        }
       }
     },
     "caption": {
@@ -622,6 +728,26 @@
     "hero": {
       "$value": "{space.20}",
       "$description": "Hero spacing."
+    },
+    "control-px-sm": {
+      "$value": "{space.4}",
+      "$description": "Side padding of a small control."
+    },
+    "control-px-md": {
+      "$value": "{space.5}",
+      "$description": "Side padding of a medium control."
+    },
+    "control-px-lg": {
+      "$value": "{space.6}",
+      "$description": "Side padding of a large control."
+    },
+    "control-gap-sm": {
+      "$value": "{space.1-5}",
+      "$description": "Gap between icon and label in a small control."
+    },
+    "control-gap-md": {
+      "$value": "{space.2}",
+      "$description": "Gap between icon and label in medium and large controls."
     }
   },
   "radius": {
@@ -676,6 +802,10 @@
     "rounded": {
       "$value": "{radius.pill}",
       "$description": "Buttons, chips, search, progress."
+    },
+    "control": {
+      "$value": "{radius.pill}",
+      "$description": "Radius of buttons: a full pill."
     }
   },
   "size": {
@@ -691,6 +821,10 @@
       "lg": {
         "$value": "{size.44}",
         "$description": "Control height, large."
+      },
+      "xl": {
+        "$value": "{size.48}",
+        "$description": "Control height, extra large. Large buttons."
       }
     },
     "row": {
@@ -717,6 +851,16 @@
       "offset": {
         "$value": "{size.2}",
         "$description": "Focus ring offset."
+      }
+    },
+    "icon": {
+      "md": {
+        "$value": "{size.16}",
+        "$description": "Icon and spinner size inside small and medium controls."
+      },
+      "lg": {
+        "$value": "{size.18}",
+        "$description": "Icon and spinner size inside large controls."
       }
     }
   },
@@ -848,6 +992,40 @@
         "$value": "{easing.exit}",
         "$description": "Things leaving."
       }
+    }
+  },
+  "shadow": {
+    "action-hover": {
+      "$value": "{shadow.lift-violet}",
+      "$description": "Elevation of a primary button under the pointer."
+    },
+    "action-pressed": {
+      "$value": "{shadow.sink-black}",
+      "$description": "Inset shadow of a button while pressed."
+    },
+    "1": {
+      "$value": "{shadow.soft-slate}",
+      "$description": "Resting elevation of a secondary button."
+    },
+    "danger-rest": {
+      "$value": "{shadow.rest-red}",
+      "$description": "Resting elevation of a destructive button."
+    },
+    "danger-hover": {
+      "$value": "{shadow.lift-red}",
+      "$description": "Elevation of a destructive button under the pointer."
+    },
+    "danger-pressed": {
+      "$value": "{shadow.sink-red}",
+      "$description": "Inset shadow of a destructive button while pressed."
+    },
+    "focus-soft": {
+      "$value": "{shadow.ring-lilac}",
+      "$description": "Soft focus ring: primary and secondary buttons."
+    },
+    "focus-strong": {
+      "$value": "{shadow.ring-violet-gap}",
+      "$description": "Strong focus ring: tertiary, destructive and link buttons."
     }
   }
 }

@@ -1,2 +1,2 @@
-// AI Learn design system. No components yet.
-export {};
+// AI Learn design system.
+export * from './components';

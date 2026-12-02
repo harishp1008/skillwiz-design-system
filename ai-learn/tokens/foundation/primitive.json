@@ -445,6 +445,18 @@
         "$ramp": "red",
         "$scale": "900",
         "$description": "AI Learn colour system. Error and destructive ramp."
+      },
+      "550": {
+        "$value": "#E33A3A",
+        "$ramp": "red",
+        "$scale": "550",
+        "$description": "Button colour system. Destructive hover gradient start."
+      },
+      "650": {
+        "$value": "#C62222",
+        "$ramp": "red",
+        "$scale": "650",
+        "$description": "Button colour system. Destructive hover gradient end."
       }
     },
     "blue": {
@@ -646,6 +658,88 @@
         "$value": "#41B8D1",
         "$description": "Logo artwork colour. Not a UI colour; do not use for interface fills or text."
       }
+    },
+    "violet": {
+      "25": {
+        "$value": "#F5F6FF",
+        "$ramp": "violet",
+        "$scale": "25",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "50": {
+        "$value": "#E8ECFF",
+        "$ramp": "violet",
+        "$scale": "50",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "100": {
+        "$value": "#DEDAFF",
+        "$ramp": "violet",
+        "$scale": "100",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "200": {
+        "$value": "#C4AEFF",
+        "$ramp": "violet",
+        "$scale": "200",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "400": {
+        "$value": "#635CFD",
+        "$ramp": "violet",
+        "$scale": "400",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "500": {
+        "$value": "#5B47FF",
+        "$ramp": "violet",
+        "$scale": "500",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "550": {
+        "$value": "#553DF6",
+        "$ramp": "violet",
+        "$scale": "550",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "600": {
+        "$value": "#543BF4",
+        "$ramp": "violet",
+        "$scale": "600",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "650": {
+        "$value": "#4D30E8",
+        "$ramp": "violet",
+        "$scale": "650",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "700": {
+        "$value": "#4C00F5",
+        "$ramp": "violet",
+        "$scale": "700",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "800": {
+        "$value": "#3A23B3",
+        "$ramp": "violet",
+        "$scale": "800",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      },
+      "900": {
+        "$value": "#2A1A89",
+        "$ramp": "violet",
+        "$scale": "900",
+        "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
+      }
+    },
+    "black": {
+      "$value": "#000000",
+      "$description": "Pure black. Only for the inset pressed shadow colour."
+    },
+    "transparent": {
+      "$value": "transparent",
+      "$description": "No colour. Quiet buttons have no container until hover."
     }
   },
   "font-family": {
@@ -914,6 +1008,14 @@
     "1280": {
       "$value": "1280px",
       "$description": "Maximum content width."
+    },
+    "16": {
+      "$value": "16px",
+      "$description": "Icon and spinner size, small and medium buttons."
+    },
+    "18": {
+      "$value": "18px",
+      "$description": "Icon and spinner size, large buttons."
     }
   },
   "breakpoint": {
@@ -978,6 +1080,40 @@
     "exit": {
       "$value": "cubic-bezier(0.4, 0, 1, 1)",
       "$description": "Motion easing curve."
+    }
+  },
+  "shadow": {
+    "lift-violet": {
+      "$value": "0 6px 14px rgb(42 26 137 / 0.46)",
+      "$description": "Primary button drop shadow on hover. Geometry measured from the PDF render; colour and strength from its token table."
+    },
+    "sink-black": {
+      "$value": "inset 0 2px 4px rgb(0 0 0 / 0.24)",
+      "$description": "Primary button inset shadow while pressed. Geometry measured from the PDF render."
+    },
+    "soft-slate": {
+      "$value": "0 1px 2px rgb(15 23 42 / 0.06)",
+      "$description": "Secondary button resting shadow."
+    },
+    "rest-red": {
+      "$value": "0 4px 10px rgb(127 29 29 / 0.38)",
+      "$description": "Destructive button resting shadow. Geometry measured from the PDF render."
+    },
+    "lift-red": {
+      "$value": "0 6px 14px rgb(127 29 29 / 0.42)",
+      "$description": "Destructive button hover shadow. Geometry measured from the PDF render."
+    },
+    "sink-red": {
+      "$value": "inset 0 2px 4px rgb(127 29 29 / 0.28)",
+      "$description": "Destructive button pressed inset shadow. Geometry measured from the PDF render."
+    },
+    "ring-lilac": {
+      "$value": "0 0 0 4px rgb(196 174 255)",
+      "$description": "Soft focus ring, drawn outside the container so nothing shifts."
+    },
+    "ring-violet-gap": {
+      "$value": "0 0 0 2px rgb(255 255 255), 0 0 0 4px rgb(91 71 255)",
+      "$description": "Strong focus ring: a white gap, then the ring. For buttons whose fill would swallow the soft ring."
     }
   }
 }
