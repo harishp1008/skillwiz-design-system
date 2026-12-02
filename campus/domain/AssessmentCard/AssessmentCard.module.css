@@ -21,7 +21,11 @@
   }
   .root:hover .action:not([data-ghost]) { background: var(--cmp-assessment-card-action-hover-bg); }
 }
-.root:focus-visible {
+.root[data-force='hover'] {
+  box-shadow: 0 0 0 var(--cmp-assessment-card-ring-width) var(--cmp-assessment-card-ring-hover), var(--cmp-assessment-card-shadow-hover);
+}
+.root:focus-visible,
+.root[data-force='focus'] {
   outline: var(--cmp-assessment-card-focus-width) solid var(--cmp-assessment-card-focus-ring);
   outline-offset: var(--cmp-assessment-card-focus-offset);
 }
@@ -94,7 +98,8 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: var(--cmp-assessment-card-title-lines);
   line-clamp: var(--cmp-assessment-card-title-lines);
-  overflow: hidden;
+  overflow: hidden;  /* Always two lines tall, so every card in the grid has the same height. */
+  min-height: calc(var(--cmp-assessment-card-title-line-height) * var(--cmp-assessment-card-title-lines));
 }
 .subject {
   margin: 0;
@@ -111,13 +116,13 @@
   padding: 0;
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  column-gap: var(--cmp-assessment-card-meta-gap);
   font-size: var(--cmp-assessment-card-meta-size);
   line-height: var(--cmp-assessment-card-subject-line-height);
   color: var(--cmp-assessment-card-meta-color);
 }
-.meta li { display: inline-flex; align-items: center; gap: var(--cmp-assessment-card-meta-icon-gap); }
+.meta { flex-direction: column; justify-content: flex-end; row-gap: var(--cmp-assessment-card-body-gap); min-height: calc(var(--cmp-assessment-card-subject-line-height) * 2 + var(--cmp-assessment-card-body-gap)); }
+.row { display: flex; flex-wrap: wrap; column-gap: var(--cmp-assessment-card-meta-gap); }
+.row span { display: inline-flex; align-items: center; gap: var(--cmp-assessment-card-meta-icon-gap); }
 .meta svg[data-size] { width: var(--cmp-assessment-card-meta-icon-size); height: var(--cmp-assessment-card-meta-icon-size); color: var(--cmp-assessment-card-meta-icon-color); }
 
 .footer { padding: var(--cmp-assessment-card-footer-padding-top) var(--cmp-assessment-card-body-padding-x) var(--cmp-assessment-card-footer-padding-bottom); }
@@ -144,7 +149,8 @@
 
 .sk { background: var(--cmp-assessment-card-skeleton-bg); border-radius: var(--cmp-assessment-card-tag-radius); }
 .cover.sk { border-radius: 0; }
-.skTitle { height: var(--cmp-assessment-card-title-line-height); width: 70%; }
+.skTitle { height: calc(var(--cmp-assessment-card-title-line-height) * var(--cmp-assessment-card-title-lines)); width: 70%; }
+.skMeta { margin-top: auto; height: calc(var(--cmp-assessment-card-subject-line-height) * 2 + var(--cmp-assessment-card-body-gap)); width: 60%; }
 .skLine { height: var(--cmp-assessment-card-subject-line-height); width: 45%; }
 .action.sk { border: 0; }
 

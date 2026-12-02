@@ -32,6 +32,8 @@ export interface AssessmentCardProps {
   coverImageUrl?: string | null;
   /** The whole card is one link to the assessment details. */
   href: string;
+  /** Docs only: show the hover or focus look without a pointer. */
+  forceState?: 'hover' | 'focus';
   className?: string;
 }
 
@@ -59,6 +61,7 @@ export function AssessmentCard({
   attempts,
   coverImageUrl,
   href,
+  forceState,
   className,
 }: AssessmentCardProps) {
   const titleId = useId();
@@ -70,7 +73,7 @@ export function AssessmentCard({
   let tagKind: 'practice' | 'exam' | 'attempted' | 'muted' = exam ? 'exam' : 'practice';
   if (status === 'closed') { tag = 'Closed'; tagKind = 'muted'; }
   else if (status === 'attempted') { tag = 'Attempted'; tagKind = 'attempted'; }
-  else if (allUsed) tagKind = 'muted';
+  else if (allUsed) { tag = 'All attempts used'; tagKind = 'muted'; }
   else if (opensAt && !exam) { tag = 'Scheduled'; tagKind = 'muted'; }
 
   const result = status === 'closed' || status === 'attempted' || allUsed;
@@ -79,14 +82,18 @@ export function AssessmentCard({
   const more = subjects.length - 1;
 
   return (
-    <a className={[s.root, className].filter(Boolean).join(' ')} href={href} aria-labelledby={titleId} data-status={status}>
+    <a className={[s.root, className].filter(Boolean).join(' ')} href={href} aria-labelledby={titleId} data-status={status} data-force={forceState}>
       <div className={s.cover} data-muted={status === 'closed' || undefined} aria-hidden="true">
         <img className={s.art} src={coverImageUrl || toneArt[tone]} alt="" loading="lazy" />
-        <span className={s.chip} data-tone={tone}>
-          <Icon name={iconKey} size="lg" />
-        </span>
+        {coverImageUrl ? null : (
+          <span className={s.chip} data-tone={tone}>
+            <Icon name={iconKey} size="lg" />
+          </span>
+        )}
         <span className={s.tag} data-kind={tagKind}>
           {exam && tagKind === 'exam' ? <Icon name="shield" size="sm" /> : null}
+          {tagKind === 'attempted' ? <Icon name="check" size="sm" /> : null}
+          {tag === 'Scheduled' ? <Icon name="calendar" size="sm" /> : null}
           {tag}
         </span>
       </div>
@@ -97,11 +104,13 @@ export function AssessmentCard({
           {more > 0 ? ` + ${more} more` : ''}
         </p>
         <ul className={s.meta}>
-          <li><Icon name="list-checks" size="sm" />{plural(questions, 'question')}</li>
-          <li><Icon name="clock" size="sm" />{minutes} min</li>
-          {opensAt && status === 'available' ? <li><Icon name="calendar" size="sm" />Opens {when(opensAt)}</li> : null}
-          {endedAt && status === 'closed' ? <li><Icon name="calendar" size="sm" />Ended {when(endedAt)}</li> : null}
-          {attempts && attempts.used > 0 ? <li><Icon name="check" size="sm" />{attempts.used} of {attempts.allowed} used</li> : null}
+          <li className={s.row}>
+            <span><Icon name="list-checks" size="sm" />{plural(questions, 'question')}</span>
+            <span><Icon name="clock" size="sm" />{minutes} min</span>
+          </li>
+          {opensAt && status === 'available' ? <li className={s.row}><span><Icon name="calendar" size="sm" />Opens {when(opensAt)}</span></li> : null}
+          {endedAt && status === 'closed' ? <li className={s.row}><span><Icon name="calendar" size="sm" />Ended {when(endedAt)}</span></li> : null}
+          {attempts && attempts.used > 0 ? <li className={s.row}><span><Icon name="rotate-ccw" size="sm" />{attempts.used} of {attempts.allowed} used</span></li> : null}
         </ul>
       </div>
       <div className={s.footer}>
@@ -119,6 +128,7 @@ export function AssessmentCardSkeleton() {
       <div className={s.body}>
         <div className={`${s.sk} ${s.skTitle}`} />
         <div className={`${s.sk} ${s.skLine}`} />
+        <div className={`${s.sk} ${s.skMeta}`} />
       </div>
       <div className={s.footer}>
         <div className={`${s.sk} ${s.action}`} />

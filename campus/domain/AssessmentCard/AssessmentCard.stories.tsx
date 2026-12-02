@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { AssessmentCard } from './AssessmentCard';
+import { stopDemoLinks } from '../../components/shared/docs/demoLinks';
 import { AssessmentCardGuidelines } from './docs/AssessmentCardGuidelines';
 
 const meta = {
@@ -40,5 +41,5 @@ export const Guidelines: Story = {
 /** One card with live controls. Change the ID to change the cover tone. */
 export const Playground: Story = {
   parameters: { layout: 'centered' },
-  render: (args) => <div style={{ width: 280 }}><AssessmentCard {...args} /></div>,
+  render: (args) => <div style={{ width: 280 }} onClickCapture={stopDemoLinks}><AssessmentCard {...args} /></div>,
 };
