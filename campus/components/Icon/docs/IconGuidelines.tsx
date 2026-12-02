@@ -156,6 +156,16 @@ const meaning: Record<IconName, string> = {
   grip: 'Drag to move',
   'cloud-check': 'Saved',
   wifi: 'Connection',
+  'chevron-up': 'Collapse',
+  minimize: 'Exit full screen',
+  maximize: 'Full screen',
+  minus: 'Minimise',
+  'panel-right': 'Side panel',
+  'circle-a': 'Accessibility',
+  'message-square': 'Chat',
+  'ellipsis-vertical': 'More actions',
+  mic: 'Microphone',
+  timer: 'Timer',
   'list-checks': 'The number of questions',
 };
 
