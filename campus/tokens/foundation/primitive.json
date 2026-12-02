@@ -707,6 +707,34 @@
     "120": {
       "$value": "120px",
       "$description": "Avatar size."
+    },
+    "6": {
+      "$value": "6px",
+      "$description": "Status dot, smallest: beside small text and in logs."
+    },
+    "8": {
+      "$value": "8px",
+      "$description": "Status dot, small: beside body text."
+    },
+    "10": {
+      "$value": "10px",
+      "$description": "Status dot on a small avatar."
+    },
+    "12": {
+      "$value": "12px",
+      "$description": "Status dot on a medium avatar."
+    },
+    "14": {
+      "$value": "14px",
+      "$description": "Status dot on a large avatar."
+    },
+    "112": {
+      "$value": "112px",
+      "$description": "Cover height of a card with a cover image."
+    },
+    "260": {
+      "$value": "260px",
+      "$description": "Narrowest a grid card may get."
     }
   },
   "shadow": {
@@ -729,6 +757,10 @@
     "150": {
       "$value": "150ms",
       "$description": "Short transition: colour changes on hover and selection."
+    },
+    "1600": {
+      "$value": "1600ms",
+      "$description": "One slow pulse, for something running right now."
     }
   },
   "easing": {

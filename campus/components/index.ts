@@ -13,3 +13,4 @@ export * from './Toggle';
 export * from './Textarea';
 export * from './Breadcrumb';
 export * from './DateTimeInput';
+export * from './StatusDot';

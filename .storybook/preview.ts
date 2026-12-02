@@ -8,7 +8,7 @@ const preview: Preview = {
   decorators: [withSystemStyles([aiLearnStorybook, campusStorybook])],
   parameters: {
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
-    options: { storySort: { order: ['AI Learn', ['Read me', 'Foundations'], 'Campus', ['Foundations', 'Icons', 'Components']] } },
+    options: { storySort: { order: ['AI Learn', ['Read me', 'Foundations'], 'Campus', ['Foundations', 'Icons', 'Components', 'Domain']] } },
   },
 };
 export default preview;

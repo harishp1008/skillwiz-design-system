@@ -3812,5 +3812,385 @@
       "$value": "{motion.easing.standard}",
       "$description": "Hover colour change easing."
     }
+  },
+  "status-dot": {
+    "size-xs": {
+      "$value": "{size.status-dot.xs}",
+      "$description": "Beside small text and in logs."
+    },
+    "size-sm": {
+      "$value": "{size.status-dot.sm}",
+      "$description": "Default, beside body text."
+    },
+    "size-md": {
+      "$value": "{size.status-dot.md}",
+      "$description": "On a small avatar."
+    },
+    "size-lg": {
+      "$value": "{size.status-dot.lg}",
+      "$description": "On a medium avatar."
+    },
+    "size-xl": {
+      "$value": "{size.status-dot.xl}",
+      "$description": "On a large avatar."
+    },
+    "radius": {
+      "$value": "{radius.pill}",
+      "$description": "A dot is a circle."
+    },
+    "gap": {
+      "$value": "{space.status-dot-gap}",
+      "$description": "Dot to label."
+    },
+    "gap-xs": {
+      "$value": "{space.status-dot-gap-sm}",
+      "$description": "Dot to label beside small text."
+    },
+    "ring-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Ring that separates a dot from the photo behind it."
+    },
+    "ring-color": {
+      "$value": "{color.surface.default}",
+      "$description": "Ring colour."
+    },
+    "success": {
+      "$value": "{color.feedback.success.solid}",
+      "$description": "Active."
+    },
+    "warning": {
+      "$value": "{color.feedback.warning.indicator}",
+      "$description": "Idle and warning."
+    },
+    "info": {
+      "$value": "{color.feedback.info.solid}",
+      "$description": "Reconnecting, live and info."
+    },
+    "error": {
+      "$value": "{color.feedback.danger.solid}",
+      "$description": "Error."
+    },
+    "neutral": {
+      "$value": "{color.feedback.neutral.solid}",
+      "$description": "Routine event."
+    },
+    "offline": {
+      "$value": "{color.text.muted}",
+      "$description": "Offline: hollow ring and the not-joined outline."
+    },
+    "offline-fill": {
+      "$value": "{color.surface.default}",
+      "$description": "Offline: hollow centre."
+    },
+    "submitted": {
+      "$value": "{color.feedback.success.text}",
+      "$description": "Submitted: darker green so the tick has contrast."
+    },
+    "tick": {
+      "$value": "{color.text.on-action}",
+      "$description": "Tick inside a submitted dot."
+    },
+    "unread": {
+      "$value": "{color.action.default}",
+      "$description": "Unread item in a nav."
+    },
+    "pulse-duration": {
+      "$value": "{motion.duration.pulse}",
+      "$description": "Live pulse."
+    },
+    "pulse-easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Live pulse easing."
+    },
+    "pulse-scale": {
+      "$value": "2.4",
+      "$source": "documented",
+      "$description": "How far the pulse ring grows."
+    },
+    "label-color": {
+      "$value": "{color.text.body}",
+      "$description": "Label next to the dot."
+    },
+    "label-size": {
+      "$value": "{type.body.md.size}",
+      "$description": "Label beside body text."
+    },
+    "label-size-xs": {
+      "$value": "{type.caption.size}",
+      "$description": "Label in logs and status bars."
+    },
+    "label-weight": {
+      "$value": "{type.body.md.weight}",
+      "$description": "Label weight."
+    },
+    "high-contrast-ring": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Ring that high contrast mode adds."
+    },
+    "high-contrast-color": {
+      "$value": "{color.text.heading}",
+      "$description": "High contrast ring colour."
+    }
+  },
+  "assessment-card": {
+    "min-width": {
+      "$value": "{size.card.min-width}",
+      "$description": "Narrowest card."
+    },
+    "radius": {
+      "$value": "{radius.card}",
+      "$description": "Card corner."
+    },
+    "surface": {
+      "$value": "{color.surface.default}",
+      "$description": "Card fill."
+    },
+    "ring-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Ring around the card instead of a visible border."
+    },
+    "ring": {
+      "$value": "{color.border.default}",
+      "$description": "Ring at rest."
+    },
+    "ring-hover": {
+      "$value": "{color.border.strong}",
+      "$description": "Ring on hover."
+    },
+    "shadow": {
+      "$value": "{shadow.card}",
+      "$description": "Elevation at rest."
+    },
+    "shadow-hover": {
+      "$value": "{shadow.card-hover}",
+      "$description": "Elevation on hover."
+    },
+    "cover-height": {
+      "$value": "{size.card.cover}",
+      "$description": "Cover art height."
+    },
+    "cover-position": {
+      "$value": "12%",
+      "$source": "documented",
+      "$description": "Where the cover art is anchored."
+    },
+    "tag-offset": {
+      "$value": "{space.card-inset}",
+      "$description": "Tag inset from the cover corner."
+    },
+    "tag-radius": {
+      "$value": "{radius.chip}",
+      "$description": "Tag corner."
+    },
+    "tag-bg": {
+      "$value": "{color.surface.default}",
+      "$description": "Practice tag fill."
+    },
+    "tag-text": {
+      "$value": "{color.text.body}",
+      "$description": "Practice tag text."
+    },
+    "tag-exam-bg": {
+      "$value": "{color.surface.inverse}",
+      "$description": "Proctored exam tag fill."
+    },
+    "tag-exam-text": {
+      "$value": "{color.text.on-action}",
+      "$description": "Proctored exam tag text."
+    },
+    "tag-attempted-bg": {
+      "$value": "{color.feedback.success.subtle}",
+      "$description": "Attempted tag fill."
+    },
+    "tag-attempted-text": {
+      "$value": "{color.feedback.success.text}",
+      "$description": "Attempted tag text."
+    },
+    "tag-muted-bg": {
+      "$value": "{color.surface.muted}",
+      "$description": "Closed, scheduled and used-up tag fill."
+    },
+    "tag-muted-text": {
+      "$value": "{color.text.muted}",
+      "$description": "Muted tag text."
+    },
+    "chip-size": {
+      "$value": "{size.card.icon-chip}",
+      "$description": "Icon chip."
+    },
+    "chip-radius": {
+      "$value": "{radius.card}",
+      "$description": "Icon chip corner."
+    },
+    "chip-bg": {
+      "$value": "{color.surface.default}",
+      "$description": "Icon chip fill."
+    },
+    "icon-size": {
+      "$value": "{size.card.icon}",
+      "$description": "Icon inside the chip."
+    },
+    "body-padding-top": {
+      "$value": "{space.card-gap}",
+      "$description": "Above the title."
+    },
+    "body-padding-x": {
+      "$value": "{space.control-padding-md}",
+      "$description": "Side padding."
+    },
+    "body-gap": {
+      "$value": "{space.card-text-gap}",
+      "$description": "Between title, subject and meta."
+    },
+    "footer-padding-top": {
+      "$value": "{space.card-gap}",
+      "$description": "Above the action."
+    },
+    "footer-padding-bottom": {
+      "$value": "{space.control-padding-md}",
+      "$description": "Below the action."
+    },
+    "title-size": {
+      "$value": "{type.heading.h4.size}",
+      "$description": "Title."
+    },
+    "title-line-height": {
+      "$value": "{type.heading.h4.line-height}",
+      "$description": "Title line height."
+    },
+    "title-weight": {
+      "$value": "{type.heading.h4.weight}",
+      "$description": "Title weight."
+    },
+    "title-color": {
+      "$value": "{color.text.heading}",
+      "$description": "Title."
+    },
+    "title-lines": {
+      "$value": "2",
+      "$source": "documented",
+      "$description": "Lines before the title is cut."
+    },
+    "subject-size": {
+      "$value": "{type.body.md.size}",
+      "$description": "Subject."
+    },
+    "subject-line-height": {
+      "$value": "{type.body.md.line-height}",
+      "$description": "Subject line height."
+    },
+    "subject-color": {
+      "$value": "{color.text.muted}",
+      "$description": "Subject."
+    },
+    "meta-size": {
+      "$value": "{type.body.md.size}",
+      "$description": "Meta."
+    },
+    "meta-color": {
+      "$value": "{color.text.body}",
+      "$description": "Meta text."
+    },
+    "meta-icon-color": {
+      "$value": "{color.text.muted}",
+      "$description": "Meta icon."
+    },
+    "meta-icon-size": {
+      "$value": "{size.icon.sm}",
+      "$description": "Meta icon size."
+    },
+    "meta-gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Between meta items."
+    },
+    "meta-icon-gap": {
+      "$value": "{space.card-text-gap}",
+      "$description": "Icon to value."
+    },
+    "action-height": {
+      "$value": "{size.control.md}",
+      "$description": "Action height."
+    },
+    "action-radius": {
+      "$value": "{radius.control}",
+      "$description": "Action corner."
+    },
+    "action-border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Action outline."
+    },
+    "action-color": {
+      "$value": "{color.action.default}",
+      "$description": "Accent outline colour."
+    },
+    "action-hover-bg": {
+      "$value": "{color.action.tint}",
+      "$description": "Action fill when the card is hovered."
+    },
+    "action-ghost-color": {
+      "$value": "{color.text.body}",
+      "$description": "Ghost action text."
+    },
+    "action-ghost-border": {
+      "$value": "{color.border.control}",
+      "$description": "Ghost action outline."
+    },
+    "action-size": {
+      "$value": "{type.button.size}",
+      "$description": "Action label."
+    },
+    "action-weight": {
+      "$value": "{type.button.weight}",
+      "$description": "Action label weight."
+    },
+    "cover-muted-filter": {
+      "$value": "1",
+      "$source": "documented",
+      "$description": "Grey cover when closed. Full grayscale."
+    },
+    "focus-ring": {
+      "$value": "{color.focus.ring}",
+      "$description": "Focus ring."
+    },
+    "focus-width": {
+      "$value": "3px",
+      "$source": "documented",
+      "$description": "Focus ring width."
+    },
+    "focus-offset": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Focus ring offset."
+    },
+    "hover-duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Hover and press."
+    },
+    "hover-easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Hover and press easing."
+    },
+    "pressed-scale": {
+      "$value": "0.96",
+      "$source": "documented",
+      "$description": "Action scale while pressed."
+    },
+    "grid-gap": {
+      "$value": "{space.card-grid-gap}",
+      "$description": "Gap between cards."
+    },
+    "skeleton-bg": {
+      "$value": "{color.surface.selected}",
+      "$description": "Loading block."
+    },
+    "icon-stroke": {
+      "$value": "2.25",
+      "$source": "documented",
+      "$description": "Line weight of the chip icon."
+    }
   }
 }

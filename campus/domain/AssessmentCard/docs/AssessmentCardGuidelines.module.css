@@ -1,0 +1,9 @@
+.toks { display: flex; flex-direction: column; gap: var(--cmp-space-4); }
+.toks > div { display: flex; flex-wrap: wrap; gap: var(--cmp-space-8); align-items: baseline; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cmp-space-20); align-items: stretch; }
+.slot { margin: 0; display: flex; flex-direction: column; gap: var(--cmp-space-8); min-width: 0; }
+.cardW { width: 100%; min-width: 0; display: flex; flex-direction: column; flex: 1; }
+.cardW > * { flex: 1; }
+.ana { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--cmp-space-32); align-items: start; padding: var(--cmp-space-24); background: var(--cmp-color-surface-page); border-radius: var(--cmp-radius-card); }
+.legend { margin: 0; padding-left: var(--cmp-space-20); display: flex; flex-direction: column; gap: var(--cmp-space-12); font-size: var(--cmp-type-body-md-size); color: var(--cmp-color-text-body); }
+.code { margin: var(--cmp-space-16) 0 0; padding: var(--cmp-space-16); overflow: auto; background: var(--cmp-color-surface-muted); border-radius: var(--cmp-radius-tile); font-size: var(--cmp-type-body-sm-size); color: var(--cmp-color-text-heading); }

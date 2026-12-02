@@ -112,6 +112,9 @@ const meaning: Record<IconName, string> = {
   clock: 'Open a list of times to pick one',
   'chevron-left': 'Previous month, or go back one step',
   check: 'The chosen option in a list',
+  shield: 'A proctored exam',
+  code: 'A coding subject',
+  'list-checks': 'The number of questions',
 };
 
 export function IconGuidelines() {

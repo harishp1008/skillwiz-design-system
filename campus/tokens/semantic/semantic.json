@@ -96,6 +96,10 @@
       "toggle-off": {
         "$value": "{color.grey.8a94a3}",
         "$description": "Track of a switch that is off, strong enough to meet contrast for controls."
+      },
+      "inverse": {
+        "$value": "{color.grey.950}",
+        "$description": "Dark surface for a tag that must stand out, such as proctored."
       }
     },
     "border": {
@@ -326,6 +330,10 @@
         "text": {
           "$value": "{color.orange.800}",
           "$description": "Text and icon on the warning subtle fill."
+        },
+        "indicator": {
+          "$value": "{color.orange.600}",
+          "$description": "Warning fill for small indicators that must meet three to one on white."
         }
       },
       "danger": {
@@ -340,6 +348,12 @@
         "text": {
           "$value": "{color.red.800}",
           "$description": "Text and icon on the danger subtle fill."
+        }
+      },
+      "neutral": {
+        "solid": {
+          "$value": "{color.grey.8a94a3}",
+          "$description": "Neutral indicator fill: routine events."
         }
       }
     },
@@ -807,6 +821,26 @@
     "breadcrumb-title-gap": {
       "$value": "{space.8}",
       "$description": "Between a breadcrumb and the page title below it."
+    },
+    "status-dot-gap": {
+      "$value": "{space.8}",
+      "$description": "Gap from a status dot to its label."
+    },
+    "status-dot-gap-sm": {
+      "$value": "{space.6}",
+      "$description": "Gap from a status dot to a small label."
+    },
+    "card-grid-gap": {
+      "$value": "{space.20}",
+      "$description": "Gap between cards in a grid."
+    },
+    "card-text-gap": {
+      "$value": "{space.4}",
+      "$description": "Gap between stacked lines of text on a card, and between an icon and its value."
+    },
+    "card-inset": {
+      "$value": "{space.12}",
+      "$description": "Inset of a tag from the corner of a card cover."
     }
   },
   "radius": {
@@ -929,6 +963,46 @@
           "$description": "Switch thumb, small."
         }
       }
+    },
+    "status-dot": {
+      "xs": {
+        "$value": "{size.6}",
+        "$description": "Status dot, extra small, beside small text."
+      },
+      "sm": {
+        "$value": "{size.8}",
+        "$description": "Status dot, small, the default beside body text."
+      },
+      "md": {
+        "$value": "{size.10}",
+        "$description": "Status dot, medium, on small avatars."
+      },
+      "lg": {
+        "$value": "{size.12}",
+        "$description": "Status dot, large, on medium avatars."
+      },
+      "xl": {
+        "$value": "{size.14}",
+        "$description": "Status dot, extra large, on large avatars."
+      }
+    },
+    "card": {
+      "cover": {
+        "$value": "{size.112}",
+        "$description": "Cover art height on a card."
+      },
+      "min-width": {
+        "$value": "{size.260}",
+        "$description": "Narrowest a card in a grid may get."
+      },
+      "icon-chip": {
+        "$value": "{size.56}",
+        "$description": "Icon chip on a card cover."
+      },
+      "icon": {
+        "$value": "{size.28}",
+        "$description": "Icon inside the card icon chip."
+      }
     }
   },
   "shadow": {
@@ -939,6 +1013,14 @@
     "thumb": {
       "$value": "{shadow.sm}",
       "$description": "Elevation of a switch thumb."
+    },
+    "card": {
+      "$value": "{shadow.sm}",
+      "$description": "Resting elevation of a card."
+    },
+    "card-hover": {
+      "$value": "{shadow.md}",
+      "$description": "Elevation of a card under the pointer."
     }
   },
   "layer": {
@@ -952,6 +1034,10 @@
       "fast": {
         "$value": "{duration.150}",
         "$description": "Short transition for colour changes."
+      },
+      "pulse": {
+        "$value": "{duration.1600}",
+        "$description": "One pulse of a live marker."
       }
     },
     "easing": {

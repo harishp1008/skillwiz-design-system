@@ -1,0 +1,70 @@
+/* Every visual value comes from a --cmp-status-dot-* token. */
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cmp-status-dot-gap);
+  font-family: var(--cmp-font-family-base);
+  font-size: var(--cmp-status-dot-label-size);
+  font-weight: var(--cmp-status-dot-label-weight);
+  color: var(--cmp-status-dot-label-color);
+}
+.root[data-size='xs'] {
+  gap: var(--cmp-status-dot-gap-xs);
+  font-size: var(--cmp-status-dot-label-size-xs);
+}
+
+.dot {
+  --_d: var(--cmp-status-dot-size-sm);
+  --_c: var(--cmp-status-dot-success);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--_d);
+  height: var(--_d);
+  border-radius: var(--cmp-status-dot-radius);
+  background: var(--_c);
+  color: var(--cmp-status-dot-tick);
+}
+.dot[data-size='xs'] { --_d: var(--cmp-status-dot-size-xs); }
+.dot[data-size='md'] { --_d: var(--cmp-status-dot-size-md); }
+.dot[data-size='lg'] { --_d: var(--cmp-status-dot-size-lg); }
+.dot[data-size='xl'] { --_d: var(--cmp-status-dot-size-xl); }
+
+.dot[data-status='idle'],
+.dot[data-status='warning'] { --_c: var(--cmp-status-dot-warning); }
+.dot[data-status='reconnecting'],
+.dot[data-status='live'] { --_c: var(--cmp-status-dot-info); }
+.dot[data-status='error'] { --_c: var(--cmp-status-dot-error); }
+.dot[data-status='submitted'] { --_c: var(--cmp-status-dot-submitted); }
+.dot[data-status='unread'] { --_c: var(--cmp-status-dot-unread); }
+.dot[data-status='info'] { --_c: var(--cmp-status-dot-neutral); }
+
+/* Offline is hollow, so the state never rests on colour alone. */
+.dot[data-status='offline'] {
+  background: var(--cmp-status-dot-offline-fill);
+  border: var(--cmp-status-dot-ring-width) solid var(--cmp-status-dot-offline);
+}
+
+/* The ring separates the dot from the photo or initials behind it. */
+.dot[data-ring] { box-shadow: 0 0 0 var(--cmp-status-dot-ring-width) var(--cmp-status-dot-ring-color); }
+
+.tick { width: 100%; height: 100%; padding: 1px; box-sizing: border-box; } /* raw-ok: keeps the tick inside the circle */
+
+/* One slow pulse ring on a live dot. Static when the person prefers reduced motion. */
+@media (prefers-reduced-motion: no-preference) { /* raw-ok: media query */
+  .dot[data-status='live']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--cmp-status-dot-info);
+    animation: pulse var(--cmp-status-dot-pulse-duration) var(--cmp-status-dot-pulse-easing) infinite;
+  }
+  @keyframes pulse {
+    from { transform: scale(1); opacity: 0.5; }
+    to { transform: scale(var(--cmp-status-dot-pulse-scale)); opacity: 0; }
+  }
+}
