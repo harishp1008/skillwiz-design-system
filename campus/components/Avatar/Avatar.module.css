@@ -1,0 +1,62 @@
+/* Avatar. Every visual value comes from a --cmp-avatar-* token. */
+.avatar { position: relative; flex: none; display: inline-flex; box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; font: inherit; border-radius: var(--cmp-avatar-radius); width: var(--cmp-avatar-size-md); height: var(--cmp-avatar-size-md); }
+button.avatar { cursor: pointer; }
+button.avatar:focus-visible { outline: var(--cmp-avatar-focus-width) solid var(--cmp-avatar-focus-color); outline-offset: var(--cmp-avatar-focus-offset); }
+.avatar[data-size='xs'] { width: var(--cmp-avatar-size-xs); height: var(--cmp-avatar-size-xs); }
+.avatar[data-size='sm'] { width: var(--cmp-avatar-size-sm); height: var(--cmp-avatar-size-sm); }
+.avatar[data-size='lg'] { width: var(--cmp-avatar-size-lg); height: var(--cmp-avatar-size-lg); }
+.avatar[data-size='xl'] { width: var(--cmp-avatar-size-xl); height: var(--cmp-avatar-size-xl); }
+.avatar[data-size='2xl'] { width: var(--cmp-avatar-size-2xl); height: var(--cmp-avatar-size-2xl); }
+
+.circle {
+  position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden;
+  border-radius: var(--cmp-avatar-radius);
+  background: var(--cmp-avatar-bg-muted); color: var(--cmp-avatar-text-muted);
+  font-family: var(--cmp-font-family-base); font-weight: var(--cmp-avatar-font-weight); line-height: var(--cmp-avatar-line-height);
+  font-size: var(--cmp-avatar-font-size-md);
+  isolation: isolate;
+}
+.avatar[data-size='xs'] .circle { font-size: var(--cmp-avatar-font-size-xs); }
+.avatar[data-size='sm'] .circle { font-size: var(--cmp-avatar-font-size-sm); }
+.avatar[data-size='lg'] .circle { font-size: var(--cmp-avatar-font-size-lg); }
+.avatar[data-size='xl'] .circle { font-size: var(--cmp-avatar-font-size-xl); }
+.avatar[data-size='2xl'] .circle { font-size: var(--cmp-avatar-font-size-2xl); }
+
+.circle[data-tone='blue'] { background: var(--cmp-avatar-tone-blue-bg); color: var(--cmp-avatar-tone-blue-text); }
+.circle[data-tone='violet'] { background: var(--cmp-avatar-tone-violet-bg); color: var(--cmp-avatar-tone-violet-text); }
+.circle[data-tone='green'] { background: var(--cmp-avatar-tone-green-bg); color: var(--cmp-avatar-tone-green-text); }
+.circle[data-tone='orange'] { background: var(--cmp-avatar-tone-orange-bg); color: var(--cmp-avatar-tone-orange-text); }
+.circle[data-tone='yellow'] { background: var(--cmp-avatar-tone-yellow-bg); color: var(--cmp-avatar-tone-yellow-text); }
+.circle[data-tone='pink'] { background: var(--cmp-avatar-tone-pink-bg); color: var(--cmp-avatar-tone-pink-text); }
+.circle[data-tone='teal'] { background: var(--cmp-avatar-tone-teal-bg); color: var(--cmp-avatar-tone-teal-text); }
+.circle[data-tone='indigo'] { background: var(--cmp-avatar-tone-indigo-bg); color: var(--cmp-avatar-tone-indigo-text); }
+
+.art, .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; user-select: none; }
+.initials { position: relative; text-transform: uppercase; white-space: nowrap; letter-spacing: 0; }
+.userIcon.userIcon { width: 50%; height: 50%; }
+
+/* Photo: fades in over the initials. Muted photos are greyscale. */
+.photo { z-index: 1; opacity: 0; transition: opacity var(--cmp-avatar-fade-duration) var(--cmp-avatar-fade-easing); }
+.photo[data-loaded] { opacity: 1; }
+.photo[data-muted] { filter: grayscale(1); }
+.outline { position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 var(--cmp-avatar-outline-width) var(--cmp-avatar-outline-photo); opacity: 0; pointer-events: none; transition: opacity var(--cmp-avatar-fade-duration) var(--cmp-avatar-fade-easing); }
+.outline[data-loaded] { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .photo, .outline { transition: none; } }
+
+/* Status dot: bottom right, a third of the avatar, with a ring. Offline is hollow so colour is never the only signal. */
+.dot { position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: var(--cmp-avatar-dot-md); height: var(--cmp-avatar-dot-md); border-radius: var(--cmp-avatar-radius); box-shadow: 0 0 0 var(--cmp-avatar-ring-width) var(--cmp-avatar-ring-color); background: var(--cmp-avatar-dot-active); }
+.avatar[data-size='xs'] .dot { width: var(--cmp-avatar-dot-xs); height: var(--cmp-avatar-dot-xs); }
+.avatar[data-size='sm'] .dot { width: var(--cmp-avatar-dot-sm); height: var(--cmp-avatar-dot-sm); }
+.avatar[data-size='lg'] .dot { width: var(--cmp-avatar-dot-lg); height: var(--cmp-avatar-dot-lg); }
+.avatar[data-size='xl'] .dot { width: var(--cmp-avatar-dot-xl); height: var(--cmp-avatar-dot-xl); }
+.avatar[data-size='2xl'] .dot { width: var(--cmp-avatar-dot-2xl); height: var(--cmp-avatar-dot-2xl); }
+.dot[data-status='idle'] { background: var(--cmp-avatar-dot-idle); }
+.dot[data-status='reconnecting'] { background: var(--cmp-avatar-dot-reconnecting); }
+.dot[data-status='offline'] { background: var(--cmp-avatar-dot-offline-fill); border: var(--cmp-avatar-ring-width) solid var(--cmp-avatar-dot-offline); }
+
+/* Group */
+.group { display: inline-flex; align-items: center; }
+.groupItem { position: relative; display: inline-flex; border-radius: var(--cmp-avatar-radius); box-shadow: 0 0 0 var(--cmp-avatar-ring-width) var(--cmp-avatar-ring-color); }
+.groupItem + .groupItem, .groupItem + .more { margin-left: var(--cmp-avatar-group-overlap); }
+.more { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--cmp-avatar-radius); box-shadow: 0 0 0 var(--cmp-avatar-ring-width) var(--cmp-avatar-ring-color); background: var(--cmp-avatar-group-more-bg); color: var(--cmp-avatar-group-more-text); font-family: var(--cmp-font-family-base); font-weight: var(--cmp-avatar-font-weight); width: var(--cmp-avatar-size-sm); height: var(--cmp-avatar-size-sm); font-size: var(--cmp-avatar-font-size-sm); }
+.more[data-size='md'] { width: var(--cmp-avatar-size-md); height: var(--cmp-avatar-size-md); font-size: var(--cmp-avatar-font-size-md); }

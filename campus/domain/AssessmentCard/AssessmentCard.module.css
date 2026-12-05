@@ -1,0 +1,166 @@
+/* Every visual value comes from a --cmp-assessment-card-* token. */
+.root {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  min-width: var(--cmp-assessment-card-min-width);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  font-family: var(--cmp-font-family-base);
+  background: var(--cmp-assessment-card-surface);
+  border-radius: var(--cmp-assessment-card-radius);
+  /* The ring is a shadow, not a border: no layout shift, and it still shows in forced-colours mode. */
+  box-shadow: 0 0 0 var(--cmp-assessment-card-ring-width) var(--cmp-assessment-card-ring), var(--cmp-assessment-card-shadow);
+  transition: box-shadow var(--cmp-assessment-card-hover-duration) var(--cmp-assessment-card-hover-easing);
+}
+@media (hover: hover) { /* raw-ok: media query, hover pointers only */
+  .root:hover {
+    box-shadow: 0 0 0 var(--cmp-assessment-card-ring-width) var(--cmp-assessment-card-ring-hover), var(--cmp-assessment-card-shadow-hover);
+  }
+  .root:hover .action:not([data-ghost]) { background: var(--cmp-assessment-card-action-hover-bg); }
+}
+.root[data-force='hover'] {
+  box-shadow: 0 0 0 var(--cmp-assessment-card-ring-width) var(--cmp-assessment-card-ring-hover), var(--cmp-assessment-card-shadow-hover);
+}
+.root:focus-visible,
+.root[data-force='focus'] {
+  outline: var(--cmp-assessment-card-focus-width) solid var(--cmp-assessment-card-focus-ring);
+  outline-offset: var(--cmp-assessment-card-focus-offset);
+}
+.root:active .action { transform: scale(var(--cmp-assessment-card-pressed-scale)); }
+
+.cover { position: relative; height: var(--cmp-assessment-card-cover-height); overflow: hidden; flex: none; }
+.cover[data-muted] .art { filter: grayscale(var(--cmp-assessment-card-cover-muted-filter)); }
+.art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--cmp-assessment-card-cover-position) center; }
+
+.chip {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cmp-assessment-card-chip-size);
+  height: var(--cmp-assessment-card-chip-size);
+  border-radius: var(--cmp-assessment-card-chip-radius);
+  background: var(--cmp-assessment-card-chip-bg);
+}
+.chip > svg[data-size] {
+  width: var(--cmp-assessment-card-icon-size);
+  height: var(--cmp-assessment-card-icon-size);
+  stroke-width: var(--cmp-assessment-card-icon-stroke);
+}
+.chip[data-tone='blue'] { color: var(--cmp-color-avatar-blue-text); }
+.chip[data-tone='violet'] { color: var(--cmp-color-avatar-violet-text); }
+.chip[data-tone='green'] { color: var(--cmp-color-avatar-green-text); }
+.chip[data-tone='orange'] { color: var(--cmp-color-avatar-orange-text); }
+.chip[data-tone='yellow'] { color: var(--cmp-color-avatar-yellow-text); }
+.chip[data-tone='pink'] { color: var(--cmp-color-avatar-pink-text); }
+.chip[data-tone='teal'] { color: var(--cmp-color-avatar-teal-text); }
+.chip[data-tone='indigo'] { color: var(--cmp-color-avatar-indigo-text); }
+
+.tag {
+  position: absolute;
+  top: var(--cmp-assessment-card-tag-offset);
+  left: var(--cmp-assessment-card-tag-offset);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cmp-assessment-card-meta-icon-gap);
+  height: var(--cmp-tag-height-sm);
+  padding: 0 var(--cmp-tag-padding-x-sm);
+  border-radius: var(--cmp-assessment-card-tag-radius);
+  font-size: var(--cmp-tag-font-size);
+  font-weight: var(--cmp-tag-font-weight);
+  background: var(--cmp-assessment-card-tag-bg);
+  color: var(--cmp-assessment-card-tag-text);
+}
+.tag > svg[data-size] { width: var(--cmp-tag-icon-size-sm); height: var(--cmp-tag-icon-size-sm); }
+.tag[data-kind='exam'] { background: var(--cmp-assessment-card-tag-exam-bg); color: var(--cmp-assessment-card-tag-exam-text); }
+.tag[data-kind='attempted'] { background: var(--cmp-assessment-card-tag-attempted-bg); color: var(--cmp-assessment-card-tag-attempted-text); }
+.tag[data-kind='muted'] { background: var(--cmp-assessment-card-tag-muted-bg); color: var(--cmp-assessment-card-tag-muted-text); }
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--cmp-assessment-card-body-gap);
+  padding: var(--cmp-assessment-card-body-padding-top) var(--cmp-assessment-card-body-padding-x) 0;
+}
+.title {
+  margin: 0;
+  font-size: var(--cmp-assessment-card-title-size);
+  line-height: var(--cmp-assessment-card-title-line-height);
+  font-weight: var(--cmp-assessment-card-title-weight);
+  color: var(--cmp-assessment-card-title-color);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--cmp-assessment-card-title-lines);
+  line-clamp: var(--cmp-assessment-card-title-lines);
+  overflow: hidden;  /* Always two lines tall, so every card in the grid has the same height. */
+  min-height: calc(var(--cmp-assessment-card-title-line-height) * var(--cmp-assessment-card-title-lines));
+}
+.subject {
+  margin: 0;
+  font-size: var(--cmp-assessment-card-subject-size);
+  line-height: var(--cmp-assessment-card-subject-line-height);
+  color: var(--cmp-assessment-card-subject-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Pinned to the bottom so rows line up across the grid. */
+.meta {
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  font-size: var(--cmp-assessment-card-meta-size);
+  line-height: var(--cmp-assessment-card-subject-line-height);
+  color: var(--cmp-assessment-card-meta-color);
+}
+.meta { flex-direction: column; justify-content: flex-end; row-gap: var(--cmp-assessment-card-body-gap); min-height: calc(var(--cmp-assessment-card-subject-line-height) * 2 + var(--cmp-assessment-card-body-gap)); }
+.row { display: flex; flex-wrap: wrap; column-gap: var(--cmp-assessment-card-meta-gap); }
+.row span { display: inline-flex; align-items: center; gap: var(--cmp-assessment-card-meta-icon-gap); }
+.meta svg[data-size] { width: var(--cmp-assessment-card-meta-icon-size); height: var(--cmp-assessment-card-meta-icon-size); color: var(--cmp-assessment-card-meta-icon-color); }
+
+.footer { padding: var(--cmp-assessment-card-footer-padding-top) var(--cmp-assessment-card-body-padding-x) var(--cmp-assessment-card-footer-padding-bottom); }
+/* A styled span: the card is the link, so there is one tab stop per card. */
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  height: var(--cmp-assessment-card-action-height);
+  border: var(--cmp-assessment-card-action-border-width) solid var(--cmp-assessment-card-action-color);
+  border-radius: var(--cmp-assessment-card-action-radius);
+  color: var(--cmp-assessment-card-action-color);
+  font-size: var(--cmp-assessment-card-action-size);
+  font-weight: var(--cmp-assessment-card-action-weight);
+  transition: transform var(--cmp-assessment-card-hover-duration) var(--cmp-assessment-card-hover-easing), background var(--cmp-assessment-card-hover-duration) var(--cmp-assessment-card-hover-easing);
+}
+.action[data-ghost] { color: var(--cmp-assessment-card-action-ghost-color); border-color: var(--cmp-assessment-card-action-ghost-border); }
+
+@media (prefers-reduced-motion: reduce) { /* raw-ok: media query */
+  .root, .action { transition: none; }
+  .root:active .action { transform: none; }
+}
+
+.sk { background: var(--cmp-assessment-card-skeleton-bg); border-radius: var(--cmp-assessment-card-tag-radius); }
+.cover.sk { border-radius: 0; }
+.skTitle { height: calc(var(--cmp-assessment-card-title-line-height) * var(--cmp-assessment-card-title-lines)); width: 70%; }
+.skMeta { margin-top: auto; height: calc(var(--cmp-assessment-card-subject-line-height) * 2 + var(--cmp-assessment-card-body-gap)); width: 60%; }
+.skLine { height: var(--cmp-assessment-card-subject-line-height); width: 45%; }
+.action.sk { border: 0; }
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--cmp-assessment-card-min-width), 1fr));
+  gap: var(--cmp-assessment-card-grid-gap);
+}
+.cell { display: flex; min-width: 0; }
+.cell > * { flex: 1; }

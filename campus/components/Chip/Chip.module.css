@@ -1,0 +1,164 @@
+/* Every visual value comes from a --cmp-filter-chip-* token. */
+.group { display: flex; flex-wrap: wrap; gap: var(--cmp-filter-chip-group-gap); }
+
+.root {
+  --_h: var(--cmp-filter-chip-height);
+  --_px: var(--cmp-filter-chip-padding-x);
+  --_gap: var(--cmp-filter-chip-gap);
+  --_fs: var(--cmp-filter-chip-font-size);
+  --_lh: var(--cmp-filter-chip-line-height);
+  --_bg: var(--cmp-filter-chip-bg);
+  --_bd: var(--cmp-filter-chip-border);
+  --_fg: var(--cmp-filter-chip-text);
+  --_count-bg: var(--cmp-count-badge-neutral-bg);
+  --_count-fg: var(--cmp-filter-chip-text);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_gap);
+  height: var(--_h);
+  padding-inline: var(--_px);
+  border: var(--cmp-filter-chip-border-width) solid var(--_bd);
+  border-radius: var(--cmp-filter-chip-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--cmp-font-family-base);
+  font-size: var(--_fs);
+  font-weight: var(--cmp-filter-chip-font-weight);
+  line-height: var(--_lh);
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, border-color, color, scale;
+  transition-duration: var(--cmp-filter-chip-hover-duration);
+  transition-timing-function: var(--cmp-filter-chip-easing);
+}
+.root[data-size='sm'] {
+  --_h: var(--cmp-filter-chip-height-sm);
+  --_px: var(--cmp-filter-chip-padding-x-sm);
+  --_gap: var(--cmp-filter-chip-gap-sm);
+  --_fs: var(--cmp-filter-chip-font-size-sm);
+  --_lh: var(--cmp-filter-chip-line-height-sm);
+}
+/* Beside a check or a count the side padding is smaller. */
+.root[data-affix] { --_px: var(--cmp-filter-chip-padding-x-affix); }
+.root[data-affix][data-size='sm'] { --_px: var(--cmp-filter-chip-padding-x-affix-sm); }
+
+.root[data-on] {
+  --_bg: var(--cmp-filter-chip-selected-bg);
+  --_bd: var(--cmp-filter-chip-selected-border);
+  --_fg: var(--cmp-filter-chip-selected-text);
+  --_count-bg: var(--cmp-count-badge-selected-bg);
+  --_count-fg: var(--cmp-count-badge-selected-text);
+}
+
+@media (hover: hover) {
+  .root:not(:disabled):not([data-on]):hover {
+    --_bg: var(--cmp-filter-chip-hover-bg);
+    --_bd: var(--cmp-filter-chip-hover-border);
+  }
+}
+.root[data-force='hover']:not([data-on]) {
+  --_bg: var(--cmp-filter-chip-hover-bg);
+  --_bd: var(--cmp-filter-chip-hover-border);
+}
+.root[data-force='focus'] {
+  outline: var(--cmp-filter-chip-focus-width) solid var(--cmp-filter-chip-focus-color);
+  outline-offset: var(--cmp-filter-chip-focus-offset);
+}
+.root[data-force='pressed'] { scale: var(--cmp-filter-chip-pressed-scale); }
+.root:not(:disabled):active {
+  scale: var(--cmp-filter-chip-pressed-scale);
+  transition-duration: var(--cmp-filter-chip-pressed-duration);
+}
+.root:focus-visible,
+.remove:focus-visible {
+  outline: var(--cmp-filter-chip-focus-width) solid var(--cmp-filter-chip-focus-color);
+  outline-offset: var(--cmp-filter-chip-focus-offset);
+}
+.root:disabled {
+  --_fg: var(--cmp-filter-chip-disabled-text);
+  --_bd: var(--cmp-filter-chip-disabled-border);
+  cursor: not-allowed;
+}
+
+.check { display: inline-flex; flex-shrink: 0; width: var(--cmp-filter-chip-check-size); height: var(--cmp-filter-chip-check-size); }
+.root[data-size='sm'] .check { width: var(--cmp-filter-chip-remove-size); height: var(--cmp-filter-chip-remove-size); }
+.check > svg, .removeIcon > svg { width: 100%; height: 100%; }
+.label { overflow: hidden; }
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: var(--cmp-count-badge-size);
+  height: var(--cmp-count-badge-size);
+  padding-inline: var(--cmp-count-badge-padding-x);
+  border-radius: var(--cmp-count-badge-radius);
+  background: var(--_count-bg);
+  color: var(--_count-fg);
+  font-size: var(--cmp-count-badge-font-size);
+  font-weight: var(--cmp-count-badge-font-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.root:disabled .count { color: var(--cmp-filter-chip-disabled-text); }
+
+/* Input chip: small, white, text plus a separate remove button. */
+.input {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cmp-filter-chip-gap);
+  height: var(--cmp-filter-chip-height-sm);
+  padding-inline: var(--cmp-filter-chip-input-padding-x);
+  border: var(--cmp-filter-chip-border-width) solid var(--cmp-filter-chip-border);
+  border-radius: var(--cmp-filter-chip-radius);
+  background: var(--cmp-filter-chip-bg);
+  color: var(--cmp-filter-chip-text);
+  font-family: var(--cmp-font-family-base);
+  font-size: var(--cmp-filter-chip-font-size-sm);
+  font-weight: var(--cmp-filter-chip-font-weight);
+  line-height: var(--cmp-filter-chip-line-height-sm);
+  white-space: nowrap;
+}
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--cmp-filter-chip-input-avatar-size);
+  height: var(--cmp-filter-chip-input-avatar-size);
+  border-radius: var(--cmp-filter-chip-radius);
+  background: var(--cmp-filter-chip-input-avatar-bg);
+  color: var(--cmp-filter-chip-input-avatar-text);
+  font-size: var(--cmp-filter-chip-input-avatar-font-size);
+  font-weight: var(--cmp-filter-chip-input-avatar-font-weight);
+}
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--cmp-filter-chip-remove-hit);
+  height: var(--cmp-filter-chip-remove-hit);
+  padding: 0;
+  border: 0;
+  border-radius: var(--cmp-filter-chip-radius);
+  background: transparent;
+  color: var(--cmp-filter-chip-remove-icon);
+  cursor: pointer;
+}
+.removeIcon { display: inline-flex; width: var(--cmp-filter-chip-remove-size); height: var(--cmp-filter-chip-remove-size); }
+@media (hover: hover) {
+  .remove:hover { background: var(--cmp-filter-chip-hover-bg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { transition-duration: 0s; } /* raw-ok: reduced motion turns transitions off */
+  .root:not(:disabled):active { scale: 1; }
+}

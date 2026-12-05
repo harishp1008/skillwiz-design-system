@@ -1,0 +1,40 @@
+/* Every visual value comes from a --cmp-tag-* token. */
+.root {
+  --_h: var(--cmp-tag-height);
+  --_px: var(--cmp-tag-padding-x);
+  --_fs: var(--cmp-tag-font-size);
+  --_icon: var(--cmp-tag-icon-size);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cmp-tag-gap);
+  height: var(--_h);
+  padding-inline: var(--_px);
+  border: var(--cmp-tag-border-width) solid var(--cmp-tag-border);
+  border-radius: var(--cmp-tag-radius);
+  background: var(--cmp-tag-bg);
+  color: var(--cmp-tag-text);
+  font-family: var(--cmp-font-family-base);
+  font-size: var(--_fs);
+  font-weight: var(--cmp-tag-font-weight);
+  line-height: var(--cmp-tag-line-height);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.root[data-size='sm'] {
+  --_h: var(--cmp-tag-height-sm);
+  --_px: var(--cmp-tag-padding-x-sm);
+  --_fs: var(--cmp-tag-font-size-sm);
+  --_icon: var(--cmp-tag-icon-size-sm);
+}
+.icon { display: inline-flex; flex-shrink: 0; width: var(--_icon); height: var(--_icon); color: var(--cmp-tag-icon); }
+.icon > svg { width: 100%; height: 100%; }
+.sr {
+  position: absolute;
+  width: 1px; /* raw-ok: visually hidden pattern */
+  height: 1px; /* raw-ok: visually hidden pattern */
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,3 @@
+.icon { flex: none; display: inline-block; vertical-align: middle; width: var(--cmp-icon-size-md); height: var(--cmp-icon-size-md); stroke-width: var(--cmp-icon-stroke-width); }
+.icon[data-size='sm'] { width: var(--cmp-icon-size-sm); height: var(--cmp-icon-size-sm); }
+.icon[data-size='lg'] { width: var(--cmp-icon-size-lg); height: var(--cmp-icon-size-lg); }

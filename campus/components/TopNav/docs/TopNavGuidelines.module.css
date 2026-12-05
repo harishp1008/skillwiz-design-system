@@ -1,0 +1,81 @@
+/* Layout extras for the Top navigation bar page. Page chrome comes from the Button guidelines module. */
+.frame {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: visible;
+  border: 1px solid var(--cmp-color-border-default);
+  border-radius: var(--cmp-radius-tile);
+  background: var(--cmp-color-surface-page);
+}
+.frame > header {
+  position: relative;
+  border-radius: var(--cmp-radius-tile);
+}
+.variants { display: flex; flex-direction: column; gap: var(--cmp-space-24); }
+.caption { margin: 0 0 var(--cmp-space-8); color: var(--cmp-color-text-body); }
+.states {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(440px, 1fr));
+  gap: var(--cmp-space-32) var(--cmp-space-24);
+  align-items: start;
+  margin: 0 0 var(--cmp-space-32);
+}
+.states figure { margin: 0; display: flex; flex-direction: column; gap: var(--cmp-space-8); }
+.states figcaption { color: var(--cmp-color-text-muted); font-size: var(--cmp-type-body-sm-size); line-height: var(--cmp-type-body-sm-line-height); }
+.menuStage { height: 250px; }
+.menus { display: grid; grid-template-columns: repeat(2, minmax(440px, 1fr)); gap: var(--cmp-space-24); align-items: start; margin: 0 0 var(--cmp-space-32); row-gap: var(--cmp-space-32); }
+.menus figure { margin: 0; display: flex; flex-direction: column; gap: var(--cmp-space-8); }
+.menus figcaption { color: var(--cmp-color-text-muted); font-size: var(--cmp-type-body-sm-size); line-height: var(--cmp-type-body-sm-line-height); }
+.toks { display: flex; flex-direction: column; gap: var(--cmp-space-4); }
+.toks > div { display: flex; flex-wrap: wrap; gap: var(--cmp-space-8); align-items: baseline; }
+.num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cmp-space-24);
+  height: var(--cmp-space-24);
+  border-radius: var(--cmp-radius-pill);
+  background: var(--cmp-color-action-default);
+  color: var(--cmp-color-text-on-action);
+  font-weight: var(--cmp-type-label-sm-weight);
+  font-size: var(--cmp-type-label-sm-size);
+}
+
+/* Wrong examples (section 05): hand-built on purpose */
+.bad {
+  display: flex;
+  align-items: center;
+  gap: var(--cmp-space-12);
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--cmp-top-nav-height);
+  padding: 0 var(--cmp-space-16);
+  border: 1px solid var(--cmp-color-border-default);
+  background: var(--cmp-color-surface-default);
+  color: var(--cmp-color-text-body);
+  font-weight: var(--cmp-type-heading-h4-weight);
+}
+.badPill {
+  padding: var(--cmp-space-8) var(--cmp-space-12);
+  border-radius: var(--cmp-radius-control);
+  background: var(--cmp-color-action-tint);
+  color: var(--cmp-color-action-text);
+}
+.badUnderline { border-bottom: 2px solid var(--cmp-color-action-default); padding-bottom: var(--cmp-space-4); color: var(--cmp-color-action-text); }
+.badBadge {
+  padding: 0 var(--cmp-space-8);
+  border-radius: var(--cmp-radius-pill);
+  background: var(--cmp-color-action-default);
+  color: var(--cmp-color-text-on-action);
+}
+.badDot { width: var(--cmp-space-8); height: var(--cmp-space-8); border-radius: var(--cmp-radius-pill); background: var(--cmp-color-action-default); }
+.badImg {
+  padding: var(--cmp-space-4) var(--cmp-space-8);
+  border: 1px dashed var(--cmp-color-border-strong);
+  color: var(--cmp-color-text-muted);
+  font-weight: var(--cmp-type-body-md-weight);
+}
+
+.span2 { grid-column: span 2; }
+
+.usage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cmp-space-24); align-items: stretch; }

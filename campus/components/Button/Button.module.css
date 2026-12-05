@@ -1,0 +1,240 @@
+/* Every visual value comes from a --cmp-button-* token. Structural keywords (0, none, inherit, 100%) are not design values. */
+.root {
+  --_h: var(--cmp-button-height);
+  --_px: var(--cmp-button-padding-text-side);
+  --_pi: var(--cmp-button-padding-icon-side);
+  --_gap: var(--cmp-button-icon-gap);
+  --_icon: var(--cmp-button-icon-size);
+  --_fs: var(--cmp-button-font-size);
+  --_bg: var(--cmp-button-secondary-bg);
+  --_fg: var(--cmp-button-secondary-text);
+  --_bd: var(--cmp-button-secondary-border);
+  --_bg-hover: var(--cmp-button-secondary-bg-hover);
+  --_bg-pressed: var(--_bg-hover);
+  --_focus: var(--cmp-button-focus-outline-color);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_gap);
+  height: var(--_h);
+  min-width: var(--cmp-button-min-width);
+  padding-inline: var(--_px);
+  border: var(--cmp-button-border-width) solid var(--_bd);
+  border-radius: var(--cmp-button-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--cmp-button-font-family);
+  font-size: var(--_fs);
+  font-weight: var(--cmp-button-font-weight);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, border-color, color, box-shadow, scale;
+  transition-duration: var(--cmp-button-pressed-duration);
+  transition-timing-function: var(--cmp-button-pressed-easing);
+}
+
+/* Sizes */
+.root[data-size='sm'] {
+  --_h: var(--cmp-button-sm-height);
+  --_px: var(--cmp-button-sm-padding-text-side);
+  --_pi: var(--cmp-button-sm-padding-icon-side);
+  --_gap: var(--cmp-button-sm-icon-gap);
+  --_icon: var(--cmp-button-sm-icon-size);
+  --_fs: var(--cmp-button-sm-font-size);
+}
+.root[data-size='lg'] {
+  --_h: var(--cmp-button-lg-height);
+  --_px: var(--cmp-button-lg-padding-text-side);
+  --_pi: var(--cmp-button-lg-padding-icon-side);
+  --_gap: var(--cmp-button-lg-icon-gap);
+  --_icon: var(--cmp-button-lg-icon-size);
+  --_fs: var(--cmp-button-lg-font-size);
+}
+
+/* The icon side gets less padding so the button looks optically centred */
+.root[data-icon='leading'] {
+  padding-inline-start: var(--_pi);
+}
+.root[data-icon='trailing'] {
+  padding-inline-end: var(--_pi);
+}
+.root[data-icon='only'] {
+  width: var(--_h);
+  min-width: 0;
+  padding: 0;
+}
+.root[data-full-width] {
+  width: 100%;
+}
+
+/* Variants */
+.root[data-variant='primary'] {
+  --_bg: var(--cmp-button-primary-bg);
+  --_fg: var(--cmp-button-primary-text);
+  --_bd: var(--cmp-button-primary-border);
+  --_bg-hover: var(--cmp-button-primary-bg-hover);
+}
+.root[data-variant='secondary'] {
+  --_bg: var(--cmp-button-secondary-bg);
+  --_fg: var(--cmp-button-secondary-text);
+  --_bd: var(--cmp-button-secondary-border);
+  --_bg-hover: var(--cmp-button-secondary-bg-hover);
+}
+.root[data-variant='accent'] {
+  --_bg: var(--cmp-button-accent-bg);
+  --_fg: var(--cmp-button-accent-text);
+  --_bd: var(--cmp-button-accent-border);
+  --_bg-hover: var(--cmp-button-accent-bg-hover);
+  --_bg-pressed: var(--cmp-button-accent-bg-pressed);
+}
+.root[data-variant='ghost'] {
+  --_bg: var(--cmp-button-ghost-bg);
+  --_fg: var(--cmp-button-ghost-text);
+  --_bd: var(--cmp-button-ghost-border);
+  --_bg-hover: var(--cmp-button-ghost-bg-hover);
+}
+.root[data-variant='link'] {
+  --_fg: var(--cmp-button-link-text);
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.root[data-variant='danger'] {
+  --_bg: var(--cmp-button-danger-bg);
+  --_fg: var(--cmp-button-danger-text);
+  --_bd: var(--cmp-button-danger-border);
+  --_bg-hover: var(--cmp-button-danger-bg-hover);
+  --_focus: var(--cmp-button-focus-outline-color-danger);
+}
+.root[data-variant='danger-secondary'] {
+  --_bg: var(--cmp-button-danger-secondary-bg);
+  --_fg: var(--cmp-button-danger-secondary-text);
+  --_bd: var(--cmp-button-danger-secondary-border);
+  --_bg-hover: var(--cmp-button-danger-secondary-bg-hover);
+  --_focus: var(--cmp-button-focus-outline-color-danger);
+}
+
+/* Toggle that is switched on, and the running (live) action */
+.root[aria-pressed='true'] {
+  --_bg: var(--cmp-button-pressed-bg);
+  --_fg: var(--cmp-button-pressed-text);
+  --_bd: var(--cmp-button-pressed-border);
+  --_bg-hover: var(--cmp-button-pressed-bg);
+}
+.root[data-live] {
+  --_bg: var(--cmp-button-primary-bg);
+  --_fg: var(--cmp-button-primary-text);
+  --_bd: var(--cmp-button-primary-border);
+  --_bg-hover: var(--cmp-button-primary-bg-hover);
+  box-shadow: 0 0 0 var(--cmp-button-live-ring-width) var(--cmp-button-live-ring-color);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Disabled: aria-disabled, never the disabled attribute, so the button stays focusable */
+.root[aria-disabled='true'] {
+  --_bg: var(--cmp-button-disabled-bg);
+  --_fg: var(--cmp-button-disabled-text);
+  --_bd: var(--cmp-button-disabled-border);
+  cursor: not-allowed;
+}
+.root[data-variant='ghost'][aria-disabled='true'] {
+  --_bg: var(--cmp-button-ghost-bg);
+  --_bd: var(--cmp-button-ghost-border);
+}
+.root[data-variant='link'][aria-disabled='true'] {
+  background: none;
+}
+.root[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* Hover only on devices that can hover */
+@media (hover: hover) {
+  .root:not([aria-disabled='true']):hover {
+    background: var(--_bg-hover);
+  }
+  .root[data-variant='link']:not([aria-disabled='true']):hover {
+    background: none;
+    text-decoration: underline;
+  }
+}
+.root:not([aria-disabled='true']):active {
+  background: var(--_bg-pressed);
+}
+.root[data-variant='link']:not([aria-disabled='true']):active {
+  background: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root:not([aria-disabled='true']):active {
+    scale: var(--cmp-button-pressed-scale);
+  }
+}
+
+/* Focus: keyboard only */
+.root:focus-visible {
+  outline: var(--cmp-button-focus-outline-width) solid var(--_focus);
+  outline-offset: var(--cmp-button-focus-outline-offset);
+}
+
+/* Parts */
+.label {
+  white-space: nowrap;
+}
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+.icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.spinner {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+  border: var(--cmp-button-spinner-width) solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--cmp-button-spinner-radius);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spinner {
+    animation: spin var(--cmp-button-spinner-duration) linear infinite;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Documentation only: data-force lets the States matrix show hover, focus and pressed without a pointer. */
+.root[data-force='hover']:not([aria-disabled='true']),
+.root[data-force='pressed']:not([aria-disabled='true']) {
+  background: var(--_bg-hover);
+}
+.root[data-force='pressed']:not([aria-disabled='true']) {
+  background: var(--_bg-pressed);
+  scale: var(--cmp-button-pressed-scale);
+}
+.root[data-variant='link'][data-force='hover']:not([aria-disabled='true']),
+.root[data-variant='link'][data-force='pressed']:not([aria-disabled='true']) {
+  background: none;
+}
+.root[data-variant='link'][data-force='hover']:not([aria-disabled='true']) {
+  text-decoration: underline;
+}
+.root[data-force='focus'] {
+  outline: var(--cmp-button-focus-outline-width) solid var(--_focus);
+  outline-offset: var(--cmp-button-focus-outline-offset);
+}

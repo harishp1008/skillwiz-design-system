@@ -1,0 +1,129 @@
+/* Select trigger. Every visual value comes from a --cmp-select-* or --cmp-dropdown-* token. */
+.root { position: relative; display: flex; flex-direction: column; gap: var(--cmp-select-label-gap); font-family: var(--cmp-font-family-base); }
+.label {
+  color: var(--cmp-select-label-text);
+  font-size: var(--cmp-select-label-font-size);
+  font-weight: var(--cmp-select-label-font-weight);
+}
+.field { position: relative; }
+
+.trigger {
+  --_h: var(--cmp-select-height-md);
+  --_fs: var(--cmp-select-font-size);
+  display: flex;
+  align-items: center;
+  gap: var(--cmp-select-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--_h);
+  padding: 0 var(--cmp-select-padding-x);
+  border: var(--cmp-select-border-width) solid var(--cmp-select-border);
+  border-radius: var(--cmp-select-radius);
+  background: var(--cmp-select-bg);
+  color: var(--cmp-select-text);
+  font: inherit;
+  font-size: var(--_fs);
+  text-align: left;
+  cursor: pointer;
+}
+.root[data-size='sm'] .trigger { --_h: var(--cmp-select-height-sm); --_fs: var(--cmp-select-font-size-sm); }
+.root[data-size='lg'] .trigger { --_h: var(--cmp-select-height-lg); --_fs: var(--cmp-select-font-size-lg); }
+.trigger:hover, .trigger[data-force='hover'] { border-color: var(--cmp-select-border-hover); }
+.trigger[data-open], .trigger:focus-within, .trigger[data-force='focus'] {
+  border-color: var(--cmp-select-border-open);
+  box-shadow: 0 0 0 var(--cmp-select-ring-width) var(--cmp-select-ring-color);
+}
+.trigger[data-error] { border-color: var(--cmp-select-border-error); }
+.trigger[data-error][data-open], .trigger[data-error]:focus-within { box-shadow: 0 0 0 var(--cmp-select-ring-width) var(--cmp-select-border-error); }
+.trigger[data-disabled] {
+  background: var(--cmp-select-bg-disabled);
+  color: var(--cmp-select-text-disabled);
+  border-color: var(--cmp-select-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+/* The real button stays the keyboard target even when the visible box holds chips. */
+.main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--cmp-select-gap);
+  min-width: 0;
+  min-height: var(--_h);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: inherit;
+  outline: none;
+}
+.value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.placeholder { color: var(--cmp-select-text-placeholder); }
+.icon { display: inline-flex; flex: none; width: var(--cmp-select-chevron-size); height: var(--cmp-select-chevron-size); color: var(--cmp-select-chevron-color); }
+.icon svg { width: 100%; height: 100%; }
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.input::placeholder { color: var(--cmp-select-text-placeholder); }
+
+.chips { display: flex; flex: 1; flex-wrap: nowrap; align-items: center; gap: var(--cmp-select-chip-gap); min-width: 0; overflow: hidden; }
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--cmp-select-chip-gap);
+  box-sizing: border-box;
+  height: var(--cmp-select-chip-height);
+  padding: 0 var(--cmp-select-chip-padding-x);
+  border: var(--cmp-select-border-width) solid var(--cmp-select-chip-border);
+  border-radius: var(--cmp-select-chip-radius);
+  background: var(--cmp-select-chip-bg);
+  color: var(--cmp-select-chip-text);
+  font-size: var(--cmp-select-chip-font-size);
+  font-weight: var(--cmp-select-chip-font-weight);
+}
+.chipRemove {
+  display: inline-flex;
+  width: var(--cmp-select-chip-remove-size);
+  height: var(--cmp-select-chip-remove-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.chipRemove svg { width: 100%; height: 100%; }
+.more { flex: none; color: var(--cmp-select-chip-text); font-size: var(--cmp-select-chip-font-size); font-weight: var(--cmp-select-chip-font-weight); }
+
+.helper { display: flex; align-items: center; gap: var(--cmp-select-gap); margin: 0; color: var(--cmp-select-helper-text); font-size: var(--cmp-select-helper-font-size); line-height: var(--cmp-select-helper-line-height); }
+.helper[data-error] { color: var(--cmp-select-error-text); }
+.helper[data-error] .icon { width: var(--cmp-select-chip-remove-size); height: var(--cmp-select-chip-remove-size); color: var(--cmp-select-error-icon); }
+
+/* The row under a multi-select list: Select all on the left, Clear on the right */
+.actionRow { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--cmp-select-action-bar-padding-x); }
+.rowOption { width: auto; flex: 1; padding-inline: 0; }
+.clear {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cmp-select-action-text);
+  font: inherit;
+  font-size: var(--cmp-dropdown-option-font-size);
+  font-weight: var(--cmp-select-action-font-weight);
+  cursor: pointer;
+}
+.clear:disabled { color: var(--cmp-dropdown-option-disabled-text); cursor: not-allowed; }
+.clear:focus-visible { outline: var(--cmp-dropdown-focus-width) solid var(--cmp-dropdown-focus-color); outline-offset: var(--cmp-dropdown-focus-offset); }
+.footer { color: var(--cmp-select-action-text); }
+.footerIcon { display: inline-flex; flex: none; width: var(--cmp-dropdown-option-icon-size); height: var(--cmp-dropdown-option-icon-size); }
+.footerIcon svg { width: 100%; height: 100%; }
+.count { padding: var(--cmp-dropdown-option-padding-y) var(--cmp-dropdown-option-padding-x); color: var(--cmp-dropdown-description-text); font-size: var(--cmp-dropdown-description-font-size); line-height: var(--cmp-dropdown-description-line-height); }

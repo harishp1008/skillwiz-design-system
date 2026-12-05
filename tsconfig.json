@@ -13,9 +13,10 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "noEmit": true,
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "docs", ".storybook", "scripts", "vite.config.ts"]
+  "include": ["ai-learn", "campus", "tooling", ".storybook", "vite.config.ts"]
 }

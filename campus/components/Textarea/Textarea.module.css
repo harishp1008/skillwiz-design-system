@@ -1,0 +1,34 @@
+/* Textarea. Every visual value comes from a --cmp-textarea-* token. */
+.field { display: flex; flex-direction: column; gap: var(--cmp-textarea-field-gap); font-family: var(--cmp-font-family-base); min-width: 0; }
+.label { color: var(--cmp-textarea-label-text); font-size: var(--cmp-textarea-label-font-size); line-height: var(--cmp-textarea-label-line-height); font-weight: var(--cmp-textarea-label-weight); }
+.optional { color: var(--cmp-textarea-optional-text); font-weight: var(--cmp-textarea-optional-weight); }
+.wrap { position: relative; display: flex; }
+
+.input { box-sizing: border-box; display: block; width: 100%; min-height: var(--cmp-textarea-min-height); max-height: var(--cmp-textarea-max-height); padding: var(--cmp-textarea-padding-y) var(--cmp-textarea-padding-x); border: var(--cmp-textarea-border-width) solid var(--cmp-textarea-border); border-radius: var(--cmp-textarea-radius); background: var(--cmp-textarea-bg); color: var(--cmp-textarea-text); font: inherit; font-size: var(--cmp-textarea-font-size); line-height: var(--cmp-textarea-line-height); resize: vertical; outline: 0; transition: border-color var(--cmp-textarea-duration) var(--cmp-textarea-easing); }
+.input::placeholder { color: var(--cmp-textarea-placeholder); opacity: 1; }
+@media (hover: hover) { .input:hover:not(:disabled):not(:read-only):not([data-error]) { border-color: var(--cmp-textarea-border-hover); } }
+.input[data-force='hover'] { border-color: var(--cmp-textarea-border-hover); }
+/* Focus: border colour plus a ring of the same colour. The ring is a shadow, so nothing moves. */
+.input:focus, .input[data-force='focus'] { border-color: var(--cmp-textarea-focus-color); box-shadow: 0 0 0 var(--cmp-textarea-focus-ring-width) var(--cmp-textarea-focus-color); }
+.input[data-error] { border-color: var(--cmp-textarea-error-color); }
+.input[data-error]:focus { box-shadow: 0 0 0 var(--cmp-textarea-focus-ring-width) var(--cmp-textarea-error-color); }
+.input:disabled { background: var(--cmp-textarea-disabled-bg); border-color: var(--cmp-textarea-disabled-border); color: var(--cmp-textarea-disabled-text); cursor: not-allowed; resize: none; }
+.input:disabled::placeholder { color: var(--cmp-textarea-disabled-text); }
+.input:read-only:not(:disabled) { background: var(--cmp-textarea-readonly-bg); border-color: var(--cmp-textarea-readonly-border); }
+
+.foot { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--cmp-textarea-icon-gap); }
+.help { flex: 1 1 auto; display: flex; align-items: flex-start; gap: var(--cmp-textarea-icon-gap); margin: 0; color: var(--cmp-textarea-helper-text); font-size: var(--cmp-textarea-helper-font-size); line-height: var(--cmp-textarea-helper-line-height); }
+.help:empty { display: block; }
+.help[data-error] { color: var(--cmp-textarea-error-text); }
+.errorIcon.errorIcon { flex: none; width: var(--cmp-textarea-error-icon-size); height: var(--cmp-textarea-error-icon-size); margin-top: var(--cmp-textarea-error-icon-offset); color: var(--cmp-textarea-error-color); }
+.count { flex: none; margin-left: auto; color: var(--cmp-textarea-count-text); font-size: var(--cmp-textarea-helper-font-size); line-height: var(--cmp-textarea-helper-line-height); font-variant-numeric: tabular-nums; text-align: right; }
+.count[data-over] { color: var(--cmp-textarea-count-over-text); font-weight: var(--cmp-textarea-count-over-weight); }
+.sr { position: absolute; width: 1px; height: 1px; /* raw-ok: visually hidden pattern */ overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Composer: one line, send button inside at the bottom right. */
+.field[data-variant='composer'] .input { min-height: var(--cmp-textarea-composer-min-height); max-height: var(--cmp-textarea-composer-max-height); padding-right: calc(var(--cmp-textarea-composer-send-size) + var(--cmp-textarea-composer-send-inset) * 2); resize: none; }
+.send { position: absolute; right: var(--cmp-textarea-composer-send-inset); bottom: var(--cmp-textarea-composer-send-inset); display: inline-flex; align-items: center; justify-content: center; width: var(--cmp-textarea-composer-send-size); height: var(--cmp-textarea-composer-send-size); padding: 0; border: 0; border-radius: var(--cmp-textarea-composer-send-radius); background: var(--cmp-textarea-composer-send-bg); color: var(--cmp-textarea-composer-send-text); cursor: pointer; }
+.send:hover:not(:disabled) { background: var(--cmp-textarea-composer-send-bg-hover); }
+.send:disabled { background: var(--cmp-textarea-composer-send-disabled-bg); color: var(--cmp-textarea-composer-send-disabled-text); cursor: not-allowed; }
+.send:focus-visible { outline: var(--cmp-textarea-focus-ring-width) solid var(--cmp-textarea-focus-color); outline-offset: var(--cmp-textarea-focus-ring-width); }
+.send svg { width: var(--cmp-textarea-composer-send-icon-size); height: var(--cmp-textarea-composer-send-icon-size); }

@@ -1,0 +1,54 @@
+/* Checkbox. Every visual value comes from a --cmp-checkbox-* token. */
+.wrap { display: flex; flex-direction: column; gap: var(--cmp-checkbox-description-gap); font-family: var(--cmp-font-family-base); --box: var(--cmp-checkbox-size-md); --lh: var(--cmp-checkbox-label-line-height-md); --gap: var(--cmp-checkbox-gap-md); --mark: var(--cmp-checkbox-mark-size-md); --dash: var(--cmp-checkbox-dash-width); --r: var(--cmp-checkbox-radius); }
+.wrap[data-size='sm'] { --box: var(--cmp-checkbox-size-sm); --lh: var(--cmp-checkbox-label-line-height-sm); --gap: var(--cmp-checkbox-gap-sm); --mark: var(--cmp-checkbox-mark-size-sm); --dash: var(--cmp-checkbox-dash-width-sm); --r: var(--cmp-checkbox-radius-sm); }
+
+/* The box and label are one label: the whole row is the target, at least as tall as the minimum. */
+.root { position: relative; display: flex; align-items: flex-start; gap: var(--gap); box-sizing: border-box; min-height: var(--cmp-checkbox-row-min-height); padding-block: calc((var(--cmp-checkbox-row-min-height) - var(--lh)) / 2); cursor: pointer; color: var(--cmp-checkbox-label-text); }
+.root[data-disabled] { cursor: not-allowed; color: var(--cmp-checkbox-disabled-text); }
+
+.control { position: relative; flex: none; display: inline-flex; width: var(--box); height: var(--box); margin-top: calc((var(--lh) - var(--box)) / 2); }
+.input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.box { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: var(--cmp-checkbox-border-width) solid var(--cmp-checkbox-border); border-radius: var(--r); background: var(--cmp-checkbox-bg); color: var(--cmp-checkbox-mark); transition: background-color var(--cmp-checkbox-duration) var(--cmp-checkbox-easing), border-color var(--cmp-checkbox-duration) var(--cmp-checkbox-easing); }
+.check, .dash { position: absolute; opacity: 0; stroke-width: var(--cmp-checkbox-mark-stroke); vector-effect: non-scaling-stroke; pointer-events: none; }
+.check { width: var(--mark); height: var(--mark); }
+.dash { width: var(--dash); height: var(--dash); }
+.check *, .dash * { vector-effect: non-scaling-stroke; }
+
+.input:checked + .box, .input:indeterminate + .box { background: var(--cmp-checkbox-bg-checked); border-color: var(--cmp-checkbox-bg-checked); }
+.input:checked + .box .check { opacity: 1; }
+.input:indeterminate + .box .check { opacity: 0; }
+.input:indeterminate + .box .dash { opacity: 1; }
+
+@media (hover: hover) {
+  .root:not([data-disabled]):hover .input:not(:checked):not(:indeterminate) + .box { background: var(--cmp-checkbox-bg-hover); border-color: var(--cmp-checkbox-border-hover); }
+  .root:not([data-disabled]):hover .input:is(:checked, :indeterminate) + .box { background: var(--cmp-checkbox-bg-checked-hover); border-color: var(--cmp-checkbox-bg-checked-hover); }
+}
+.root[data-force='hover'] .input:not(:checked):not(:indeterminate) + .box { background: var(--cmp-checkbox-bg-hover); border-color: var(--cmp-checkbox-border-hover); }
+.input:focus-visible + .box, .root[data-force='focus'] .box { outline: var(--cmp-checkbox-focus-width) solid var(--cmp-checkbox-focus-color); outline-offset: var(--cmp-checkbox-focus-offset); }
+
+.root[data-error] .input:not(:checked):not(:indeterminate) + .box { border-color: var(--cmp-checkbox-error-border); }
+
+.root[data-disabled] .box { background: var(--cmp-checkbox-disabled-bg); border-color: var(--cmp-checkbox-disabled-border); }
+.root[data-disabled] .input:is(:checked, :indeterminate) + .box { background: var(--cmp-checkbox-disabled-checked-bg); border-color: var(--cmp-checkbox-disabled-checked-bg); color: var(--cmp-checkbox-disabled-checked-mark); }
+
+.text { display: flex; flex-direction: column; gap: var(--cmp-checkbox-description-gap); min-width: 0; }
+.label { font-size: var(--cmp-checkbox-label-font-size-md); line-height: var(--cmp-checkbox-label-line-height-md); font-weight: var(--cmp-checkbox-label-weight); }
+.wrap[data-size='sm'] .label { font-size: var(--cmp-checkbox-label-font-size-sm); line-height: var(--cmp-checkbox-label-line-height-sm); }
+.description { font-size: var(--cmp-checkbox-description-font-size); line-height: var(--cmp-checkbox-description-line-height); color: var(--cmp-checkbox-description-text); }
+.root[data-disabled] .description { color: var(--cmp-checkbox-disabled-text); }
+
+.error { display: flex; align-items: flex-start; gap: var(--cmp-checkbox-description-gap); margin: 0; padding-left: calc(var(--box) + var(--gap)); color: var(--cmp-checkbox-error-text); font-size: var(--cmp-checkbox-description-font-size); line-height: var(--cmp-checkbox-description-line-height); }
+.errorIcon.errorIcon { width: var(--cmp-checkbox-error-icon-size); height: var(--cmp-checkbox-error-icon-size); margin-top: var(--cmp-checkbox-error-icon-offset); }
+
+/* Group */
+.group { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--cmp-checkbox-group-legend-gap); font-family: var(--cmp-font-family-base); }
+.legend { padding: 0; margin-bottom: var(--cmp-checkbox-group-legend-gap); color: var(--cmp-checkbox-group-legend-text); font-size: var(--cmp-checkbox-group-legend-font-size); line-height: var(--cmp-checkbox-group-legend-line-height); font-weight: var(--cmp-checkbox-group-legend-weight); }
+.meta { margin-left: var(--cmp-checkbox-group-legend-gap); color: var(--cmp-checkbox-description-text); font-size: var(--cmp-checkbox-description-font-size); font-weight: var(--cmp-checkbox-label-weight); }
+.items { display: flex; flex-direction: column; gap: var(--cmp-checkbox-group-gap); }
+
+/* Option card */
+.wrap[data-variant='card'] .root { align-items: center; gap: var(--cmp-checkbox-card-gap); min-height: 0; padding: var(--cmp-checkbox-card-padding-y) var(--cmp-checkbox-card-padding-x); border: var(--cmp-checkbox-border-width) solid var(--cmp-checkbox-card-border); border-radius: var(--cmp-checkbox-card-radius); background: var(--cmp-checkbox-card-bg); }
+.wrap[data-variant='card'] .control { margin-top: 0; }
+.wrap[data-variant='card'] .root:has(.input:checked) { background: var(--cmp-checkbox-card-bg-checked); border-color: var(--cmp-checkbox-card-border-checked); }
+.wrap[data-variant='card'] .root[data-disabled] { background: var(--cmp-checkbox-disabled-bg); }
+.marker { flex: none; color: var(--cmp-checkbox-card-marker-text); font-weight: var(--cmp-checkbox-card-marker-weight); font-size: var(--cmp-checkbox-label-font-size-md); line-height: var(--cmp-checkbox-label-line-height-md); }

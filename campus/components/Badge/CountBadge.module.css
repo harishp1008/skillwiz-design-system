@@ -1,0 +1,30 @@
+/* Every visual value comes from a --cmp-count-badge-* token. */
+.root {
+  --_size: var(--cmp-count-badge-size);
+  --_fs: var(--cmp-count-badge-font-size);
+  --_bg: var(--cmp-count-badge-danger-bg);
+  --_fg: var(--cmp-count-badge-danger-text);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--_size);
+  height: var(--_size);
+  padding-inline: var(--cmp-count-badge-padding-x);
+  border-radius: var(--cmp-count-badge-radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--cmp-font-family-base);
+  font-size: var(--_fs);
+  font-weight: var(--cmp-count-badge-font-weight);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.root[data-placement='icon'] {
+  --_size: var(--cmp-count-badge-size-icon);
+  --_fs: var(--cmp-count-badge-font-size-icon);
+  box-shadow: 0 0 0 var(--cmp-count-badge-ring-width) var(--cmp-count-badge-ring-color);
+}
+.root[data-tone='neutral'] { --_bg: var(--cmp-count-badge-neutral-bg); --_fg: var(--cmp-count-badge-neutral-text); }
+.root[data-tone='info'] { --_bg: var(--cmp-count-badge-info-bg); --_fg: var(--cmp-count-badge-info-text); }

@@ -1,0 +1,62 @@
+/* Date and time input. Every visual value comes from a --cmp-date-time-input-* token. The field itself is the Text input. */
+.root { --_day: var(--cmp-date-time-input-day-size); position: relative; min-width: 0; font-family: var(--cmp-font-family-base); }
+.row { display: flex; align-items: flex-start; gap: var(--cmp-date-time-input-panel-padding); }
+.row > * { flex: 1 1 0; min-width: 0; }
+
+/* The calendar and clock button sits inside the Text input box. */
+.trigger { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--cmp-date-time-input-trigger-size); height: var(--cmp-date-time-input-trigger-size); margin: 0 calc(var(--cmp-text-input-icon-gap) * -0.5) 0 0; padding: 0; border: 0; border-radius: var(--cmp-date-time-input-trigger-radius); background: transparent; color: var(--cmp-date-time-input-trigger-icon-color); cursor: pointer; transition: background-color var(--cmp-date-time-input-duration) var(--cmp-date-time-input-easing); }
+.trigger[aria-expanded='true'] { color: var(--cmp-date-time-input-trigger-icon-color-open); }
+.trigger:hover { background: var(--cmp-date-time-input-trigger-bg-hover); }
+.trigger:focus-visible { outline: var(--cmp-date-time-input-focus-ring-width) solid var(--cmp-date-time-input-focus-color); outline-offset: 0; }
+.trigger:disabled { cursor: not-allowed; color: var(--cmp-date-time-input-day-disabled-text); background: transparent; }
+.trigger svg { width: var(--cmp-date-time-input-trigger-icon-size); height: var(--cmp-date-time-input-trigger-icon-size); }
+.numbers input { font-variant-numeric: tabular-nums; }
+
+/* One floating panel, opened below the field and flipped above when there is no room. */
+.panel { position: absolute; left: 0; top: calc(100% + var(--cmp-date-time-input-panel-offset)); z-index: var(--cmp-date-time-input-panel-z-index); box-sizing: border-box; border: var(--cmp-date-time-input-panel-border-width) solid var(--cmp-date-time-input-panel-border); border-radius: var(--cmp-date-time-input-panel-radius); background: var(--cmp-date-time-input-panel-bg); box-shadow: var(--cmp-date-time-input-panel-shadow); color: var(--cmp-date-time-input-day-text); font-size: var(--cmp-date-time-input-day-font-size); line-height: var(--cmp-date-time-input-day-line-height); }
+.panel[data-placement='above'] { top: auto; bottom: calc(100% + var(--cmp-date-time-input-panel-offset)); }
+.calendarPanel { width: calc(var(--_day) * 7 + var(--cmp-date-time-input-panel-padding) * 2); }
+
+/* Calendar */
+.calendar { padding: calc(var(--cmp-date-time-input-panel-padding) - var(--cmp-date-time-input-panel-border-width)); }
+.header { display: flex; align-items: center; justify-content: space-between; height: var(--cmp-date-time-input-header-height); }
+.month { margin: 0; color: var(--cmp-date-time-input-header-text); font-size: var(--cmp-date-time-input-header-font-size); line-height: var(--cmp-date-time-input-header-line-height); font-weight: var(--cmp-date-time-input-header-weight); }
+.nav { display: inline-flex; align-items: center; justify-content: center; width: var(--cmp-date-time-input-nav-size); height: var(--cmp-date-time-input-nav-size); padding: 0; border: 0; border-radius: var(--cmp-date-time-input-nav-radius); background: transparent; color: var(--cmp-date-time-input-nav-icon-color); cursor: pointer; }
+.nav svg { width: var(--cmp-date-time-input-nav-icon-size); height: var(--cmp-date-time-input-nav-icon-size); }
+.nav:hover:not(:disabled) { background: var(--cmp-date-time-input-nav-bg-hover); }
+.nav:disabled { color: var(--cmp-date-time-input-nav-disabled); cursor: default; }
+.nav:focus-visible, .day:focus-visible, .footerButton:focus-visible { outline: var(--cmp-date-time-input-focus-ring-width) solid var(--cmp-date-time-input-focus-color); outline-offset: 0; }
+.week { display: grid; grid-template-columns: repeat(7, var(--_day)); }
+.weekday { display: flex; align-items: center; justify-content: center; height: var(--cmp-date-time-input-weekday-line-height); color: var(--cmp-date-time-input-weekday-text); font-size: var(--cmp-date-time-input-weekday-font-size); line-height: var(--cmp-date-time-input-weekday-line-height); font-weight: var(--cmp-date-time-input-weekday-weight); }
+.weekdays { margin-top: calc(var(--cmp-date-time-input-panel-padding) / 2); margin-bottom: calc(var(--cmp-date-time-input-panel-padding) / 2); }
+.cell { width: var(--_day); height: var(--_day); }
+.day { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--cmp-date-time-input-day-radius); background: transparent; color: var(--cmp-date-time-input-day-text); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.day:hover { background: var(--cmp-date-time-input-day-bg-hover); }
+/* Today: an outline drawn inside the cell, so it shows even when another day is selected. */
+.day[data-today] { box-shadow: inset 0 0 0 var(--cmp-date-time-input-today-ring-width) var(--cmp-date-time-input-today-ring); color: var(--cmp-date-time-input-today-text); font-weight: var(--cmp-date-time-input-today-weight); }
+.day[data-selected] { background: var(--cmp-date-time-input-selected-bg); color: var(--cmp-date-time-input-selected-text); font-weight: var(--cmp-date-time-input-selected-weight); }
+/* Range: the two ends are filled, the days between are tinted with square inner corners. */
+.day[data-range='between'] { background: var(--cmp-date-time-input-range-bg); border-radius: 0; box-shadow: none; }
+.day[data-range='start'] { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.day[data-range='end'] { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+.day[aria-disabled='true'] { background: transparent; box-shadow: none; color: var(--cmp-date-time-input-day-disabled-text); font-weight: inherit; cursor: default; }
+.day[data-focus] { outline: var(--cmp-date-time-input-focus-ring-width) solid var(--cmp-date-time-input-focus-color); outline-offset: 0; }
+.footer { display: flex; align-items: center; justify-content: space-between; margin-top: calc(var(--cmp-date-time-input-panel-padding) / 2); border-top: var(--cmp-date-time-input-footer-border-width) solid var(--cmp-date-time-input-footer-border); padding-top: calc(var(--cmp-date-time-input-panel-padding) / 2); }
+.footerButton { height: var(--cmp-date-time-input-footer-height); padding: 0 calc(var(--cmp-date-time-input-panel-padding) / 2); border: 0; border-radius: var(--cmp-date-time-input-footer-radius); background: transparent; color: var(--cmp-date-time-input-footer-text); font: inherit; font-size: var(--cmp-date-time-input-footer-font-size); font-weight: var(--cmp-date-time-input-footer-weight); cursor: pointer; }
+.footerButton:hover:not(:disabled) { background: var(--cmp-date-time-input-footer-bg-hover); }
+.footerButton:disabled { color: var(--cmp-date-time-input-day-disabled-text); cursor: default; }
+.footerButton[data-quiet] { color: var(--cmp-date-time-input-footer-quiet-text); }
+
+/* Time list: the Select panel, 36px options, eight visible. */
+.timePanel { width: calc(var(--cmp-date-time-input-time-option-height) * 4); padding: calc(var(--cmp-date-time-input-time-padding) - var(--cmp-date-time-input-panel-border-width)); max-height: calc(var(--cmp-date-time-input-time-option-height) * 8 + var(--cmp-date-time-input-time-padding) * 2); overflow-y: auto; outline: none; }
+.timeList { margin: 0; padding: 0; list-style: none; }
+.time { display: flex; align-items: center; justify-content: space-between; gap: var(--cmp-date-time-input-time-option-gap); box-sizing: border-box; height: var(--cmp-date-time-input-time-option-height); padding: 0 var(--cmp-date-time-input-time-option-padding-x); border-radius: var(--cmp-date-time-input-time-option-radius); color: var(--cmp-date-time-input-time-option-text); font-size: var(--cmp-date-time-input-time-option-font-size); line-height: var(--cmp-date-time-input-time-option-line-height); font-variant-numeric: tabular-nums; cursor: pointer; }
+.time:hover:not([aria-disabled='true']), .time[data-active] { background: var(--cmp-date-time-input-time-option-hover-bg); }
+.time[aria-selected='true'] { background: var(--cmp-date-time-input-time-selected-bg); color: var(--cmp-date-time-input-time-selected-text); font-weight: var(--cmp-date-time-input-time-selected-weight); }
+.time[aria-disabled='true'] { color: var(--cmp-date-time-input-time-disabled-text); cursor: default; }
+.time[data-focus] { outline: var(--cmp-date-time-input-focus-ring-width) solid var(--cmp-date-time-input-focus-color); outline-offset: calc(-1 * var(--cmp-date-time-input-focus-ring-width)); }
+.check { flex: none; width: var(--cmp-date-time-input-time-check-size); height: var(--cmp-date-time-input-time-check-size); color: var(--cmp-date-time-input-time-check-color); }
+.summary { margin: 0; color: var(--cmp-text-input-helper-text); font-size: var(--cmp-text-input-helper-font-size); line-height: var(--cmp-text-input-helper-line-height); }
+.group { display: flex; flex-direction: column; gap: var(--cmp-text-input-field-gap); }
+
+@media (max-width: 480px) { .row { flex-direction: column; } .row > * { width: 100%; } } /* raw-ok: media queries cannot use custom properties */

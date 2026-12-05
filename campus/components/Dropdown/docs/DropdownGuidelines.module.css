@@ -1,0 +1,62 @@
+/* Layout for the Select, dropdown & menu page. Page chrome (section, table, cards, do/don't) comes from the Button page's module. */
+.meta { margin: var(--cmp-space-8) 0 0; color: var(--cmp-color-text-muted); font-size: var(--cmp-type-body-sm-size); }
+.toks { display: flex; flex-direction: column; gap: var(--cmp-space-4); }
+.toks > div { display: flex; flex-wrap: wrap; gap: var(--cmp-space-8); align-items: baseline; }
+.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.stage { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: var(--cmp-space-8); padding: var(--cmp-space-24); background: var(--cmp-color-surface-page); min-height: var(--cmp-space-64); }
+.stageCenter { align-items: center; justify-content: center; }
+.stageEnd { align-items: flex-end; }
+.stage > * { max-width: 100%; }
+
+/* Anatomy */
+.anaCard { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--cmp-space-32); padding: var(--cmp-space-32); border-radius: var(--cmp-radius-card); background: var(--cmp-color-surface-page); overflow: hidden; }
+.anaGrid { display: grid; grid-template-columns: 1fr minmax(0, calc(var(--cmp-space-64) * 4)) 1fr; column-gap: var(--cmp-space-8); align-items: start; }
+.anaSide { position: relative; }
+.anaMenu { display: flex; flex-direction: column; gap: var(--cmp-space-8); align-items: stretch; }
+.menuHead { margin: 0; color: var(--cmp-color-text-heading); font-size: var(--cmp-type-body-md-size); font-weight: var(--cmp-type-label-md-weight); }
+.menuTrigger { align-self: flex-end; }
+.note {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: var(--cmp-space-8);
+  color: var(--cmp-color-text-heading);
+  font-size: var(--cmp-type-label-sm-size);
+  font-weight: var(--cmp-type-label-sm-weight);
+  white-space: nowrap;
+}
+.note::after { content: ''; display: block; flex: 1; height: 1px; background: var(--cmp-color-text-heading); min-width: var(--cmp-space-32); }
+.noteLeft { right: 0; left: 0; }
+.noteRight { left: 0; right: 0; flex-direction: row-reverse; justify-content: flex-end; }
+.numDark {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--cmp-space-20); height: var(--cmp-space-20); border-radius: var(--cmp-radius-pill);
+  background: var(--cmp-color-text-heading); color: var(--cmp-color-text-on-action);
+  font-size: var(--cmp-type-overline-size); font-weight: var(--cmp-type-overline-weight);
+}
+.anaList { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cmp-space-32); align-items: start; }
+.legend { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--cmp-space-12); }
+.legend li { display: flex; gap: var(--cmp-space-12); align-items: baseline; }
+.spec { overflow: hidden; border: 1px solid var(--cmp-color-border-default); border-radius: var(--cmp-radius-card); }
+.specHead { display: flex; justify-content: space-between; gap: var(--cmp-space-16); padding: var(--cmp-space-12) var(--cmp-space-16); background: var(--cmp-color-surface-muted); font-size: var(--cmp-type-body-sm-size); }
+
+/* Which control: tiny drawings of the other controls, built from tokens */
+.seg { display: inline-flex; gap: var(--cmp-space-4); padding: var(--cmp-space-4); border-radius: var(--cmp-radius-control); background: var(--cmp-color-surface-muted); }
+.segItem { padding: var(--cmp-space-4) var(--cmp-space-12); border-radius: var(--cmp-radius-chip); color: var(--cmp-color-text-body); font-size: var(--cmp-type-label-md-size); font-weight: var(--cmp-type-label-md-weight); }
+.segItem[data-on] { background: var(--cmp-color-surface-default); color: var(--cmp-color-text-heading); }
+.radios { display: flex; flex-direction: column; gap: var(--cmp-space-8); }
+.radio { display: flex; align-items: center; gap: var(--cmp-space-8); font-size: var(--cmp-type-body-md-size); }
+.dot { width: var(--cmp-space-16); height: var(--cmp-space-16); box-sizing: border-box; border: 1px solid var(--cmp-color-border-strong); border-radius: var(--cmp-radius-pill); background: var(--cmp-color-surface-default); }
+.dot[data-on] { border-width: var(--cmp-space-4); border-color: var(--cmp-color-action-default); }
+
+/* Do / don't */
+.usage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cmp-space-24); align-items: stretch; }
+.ddStage { align-items: flex-start; padding: var(--cmp-space-24); }
+.pre {
+  margin: 0; padding: var(--cmp-space-16) var(--cmp-space-20); overflow-x: auto;
+  border-radius: var(--cmp-radius-tile); background: var(--cmp-color-surface-muted); color: var(--cmp-color-text-body);
+  font-family: monospace; font-size: var(--cmp-type-body-sm-size); line-height: var(--cmp-type-body-md-line-height); white-space: pre;
+}
+@media (max-width: 1100px) { .cols4, .cols3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .anaList, .anaCard { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) { .cols4, .cols3, .usage { grid-template-columns: minmax(0, 1fr); } .anaGrid { grid-template-columns: minmax(0, 1fr); } }
