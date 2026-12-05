@@ -19,7 +19,7 @@
 
 
 /* 01 Anatomy: the M switch at 3x with numbered callouts. Positions are in the 1000 x 300 figure space. */
-.figScroll { overflow-x: auto; padding: var(--cmp-space-24); }
+.figScroll { overflow-x: auto; padding: var(--cmp-space-24); background: var(--cmp-color-surface-page); }
 .fig { position: relative; width: 1000px; height: 380px; margin: 0 auto; background: var(--cmp-color-surface-page); border-radius: var(--cmp-radius-card); font-family: var(--cmp-font-family-base); }
 .figGroup { position: absolute; left: 330px; top: 130px; }
 .figLines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
