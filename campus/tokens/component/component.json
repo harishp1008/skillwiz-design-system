@@ -2740,6 +2740,286 @@
       "$description": "Nudges the error icon down to line up with the first line of the message."
     }
   },
+  "radio": {
+    "$description": "Radio button: pick exactly one option from a short list. Sibling of the checkbox.",
+    "size-md": {
+      "$value": "{size.radio.md}",
+      "$description": "Ring, default."
+    },
+    "size-sm": {
+      "$value": "{size.radio.sm}",
+      "$description": "Ring, small."
+    },
+    "dot-md": {
+      "$value": "{size.radio.dot.md}",
+      "$description": "Selected dot, default."
+    },
+    "dot-sm": {
+      "$value": "{size.radio.dot.sm}",
+      "$description": "Selected dot, small."
+    },
+    "radius": {
+      "$value": "{radius.pill}",
+      "$description": "Ring corners: fully round."
+    },
+    "border-width": {
+      "$value": "1.5px",
+      "$description": "Ring border and option card border.",
+      "$source": "documented"
+    },
+    "bg": {
+      "$value": "{color.surface.default}",
+      "$description": "Ring fill."
+    },
+    "border": {
+      "$value": "{color.border.input}",
+      "$description": "Ring border when not selected."
+    },
+    "bg-hover": {
+      "$value": "{color.surface.muted}",
+      "$description": "Ring fill on hover."
+    },
+    "border-hover": {
+      "$value": "{color.text.muted}",
+      "$description": "Ring border on hover. The spec names an input hover border that does not exist yet, so this matches the text field."
+    },
+    "border-selected": {
+      "$value": "{color.action.default}",
+      "$description": "Ring border when selected."
+    },
+    "border-selected-hover": {
+      "$value": "{color.action.hover}",
+      "$description": "Ring border when selected and hovered."
+    },
+    "dot": {
+      "$value": "{color.action.default}",
+      "$description": "Selected dot."
+    },
+    "dot-hover": {
+      "$value": "{color.action.hover}",
+      "$description": "Selected dot on hover."
+    },
+    "contrast-ring": {
+      "$value": "{color.text.heading}",
+      "$description": "Ring when selected and the person asks for more contrast."
+    },
+    "focus-color": {
+      "$value": "{color.focus.outline}",
+      "$description": "Keyboard focus outline."
+    },
+    "focus-width": {
+      "$value": "2px",
+      "$description": "Keyboard focus outline width.",
+      "$source": "documented"
+    },
+    "focus-offset": {
+      "$value": "2px",
+      "$description": "Keyboard focus outline offset.",
+      "$source": "documented"
+    },
+    "error-border": {
+      "$value": "{color.feedback.danger.solid}",
+      "$description": "Every ring in a group with an error."
+    },
+    "error-text": {
+      "$value": "{color.feedback.danger.text}",
+      "$description": "Message under a group with an error."
+    },
+    "error-icon-size": {
+      "$value": "{size.icon.sm}",
+      "$description": "Icon before the error message."
+    },
+    "error-icon-offset": {
+      "$value": "1px",
+      "$description": "Nudge that lines the error icon up with the first line of the message.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "disabled-bg": {
+      "$value": "{color.surface.muted}",
+      "$description": "Ring fill when disabled."
+    },
+    "disabled-border": {
+      "$value": "{color.border.default}",
+      "$description": "Ring border when disabled."
+    },
+    "disabled-dot": {
+      "$value": "{color.border.control}",
+      "$description": "Selected dot when disabled: grey keeps the value readable."
+    },
+    "disabled-text": {
+      "$value": "{color.text.disabled}",
+      "$description": "Label and description when disabled."
+    },
+    "gap-md": {
+      "$value": "10px",
+      "$description": "Between ring and label, default.",
+      "$source": "documented"
+    },
+    "gap-sm": {
+      "$value": "8px",
+      "$description": "Between ring and label, small.",
+      "$source": "documented"
+    },
+    "row-min-height": {
+      "$value": "32px",
+      "$description": "Least height of a row, so the whole row is an easy target.",
+      "$source": "documented"
+    },
+    "label-text": {
+      "$value": "{color.text.heading}",
+      "$description": "Label."
+    },
+    "label-font-size-md": {
+      "$value": "{type.body.md.size}",
+      "$description": "Label size, default."
+    },
+    "label-line-height-md": {
+      "$value": "{type.label.lg.line-height}",
+      "$description": "Label line height, default."
+    },
+    "label-font-size-sm": {
+      "$value": "{type.helper.size}",
+      "$description": "Label size, small."
+    },
+    "label-line-height-sm": {
+      "$value": "{type.helper.line-height}",
+      "$description": "Label line height, small."
+    },
+    "label-weight": {
+      "$value": "{type.body.md.weight}",
+      "$description": "Label weight."
+    },
+    "description-text": {
+      "$value": "{color.text.muted}",
+      "$description": "Description under the label."
+    },
+    "description-font-size": {
+      "$value": "{type.helper.size}",
+      "$description": "Description size."
+    },
+    "description-line-height": {
+      "$value": "{type.helper.line-height}",
+      "$description": "Description line height."
+    },
+    "description-gap": {
+      "$value": "2px",
+      "$description": "Between the label and its description.",
+      "$source": "documented"
+    },
+    "group-gap": {
+      "$value": "12px",
+      "$description": "Between options in a stacked group.",
+      "$source": "documented"
+    },
+    "group-gap-inline": {
+      "$value": "24px",
+      "$description": "Between options in an inline group.",
+      "$source": "documented"
+    },
+    "group-legend-gap": {
+      "$value": "8px",
+      "$description": "Between the group label and the first option.",
+      "$source": "documented"
+    },
+    "group-legend-text": {
+      "$value": "{color.text.heading}",
+      "$description": "Group label."
+    },
+    "group-legend-font-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Group label size."
+    },
+    "group-legend-line-height": {
+      "$value": "{type.label.md.line-height}",
+      "$description": "Group label line height."
+    },
+    "group-legend-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Group label weight."
+    },
+    "card-bg": {
+      "$value": "{color.surface.default}",
+      "$description": "Option card fill."
+    },
+    "card-border": {
+      "$value": "{color.border.default}",
+      "$description": "Option card border."
+    },
+    "card-bg-selected": {
+      "$value": "{color.surface.selected}",
+      "$description": "Option card fill when selected."
+    },
+    "card-border-selected": {
+      "$value": "{color.action.default}",
+      "$description": "Option card border when selected."
+    },
+    "card-radius": {
+      "$value": "{radius.card}",
+      "$description": "Option card corners."
+    },
+    "card-padding-x": {
+      "$value": "{space.control-padding-md}",
+      "$description": "Option card side padding."
+    },
+    "card-padding-y": {
+      "$value": "{space.control-padding-sm}",
+      "$description": "Option card top and bottom padding."
+    },
+    "card-min-height": {
+      "$value": "48px",
+      "$description": "Least height of an option card.",
+      "$source": "documented"
+    },
+    "card-gap": {
+      "$value": "12px",
+      "$description": "Between ring, key letter and text inside an option card.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "marker-size": {
+      "$value": "20px",
+      "$description": "Key letter chip on an exam option card.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "marker-radius": {
+      "$value": "{radius.control}",
+      "$description": "Key letter chip corners."
+    },
+    "marker-bg": {
+      "$value": "{color.surface.muted}",
+      "$description": "Key letter chip fill."
+    },
+    "marker-bg-selected": {
+      "$value": "{color.action.default}",
+      "$description": "Key letter chip fill when the card is selected."
+    },
+    "marker-text": {
+      "$value": "{color.text.heading}",
+      "$description": "Key letter."
+    },
+    "marker-text-selected": {
+      "$value": "{color.text.on-action}",
+      "$description": "Key letter when the card is selected."
+    },
+    "marker-font-size": {
+      "$value": "{type.helper.size}",
+      "$description": "Key letter size."
+    },
+    "marker-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Key letter weight."
+    },
+    "duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Dot fade. The spec asks for a slightly faster fade; the shared fast duration is used."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Dot fade easing."
+    }
+  },
   "text-input": {
     "$description": "Text input: one-line field with label, icons, suffix, helper and error text.",
     "height-sm": {
@@ -2966,8 +3246,7 @@
       "$description": "Track and thumb are fully round."
     },
     "inset": {
-      "$value": "2px",
-      "$source": "documented",
+      "$value": "{space.toggle-inset}",
       "$description": "Space between thumb and track on every side."
     },
     "track-off": {
@@ -3017,7 +3296,7 @@
       "$description": "Ring around a disabled off track."
     },
     "disabled-on-bg": {
-      "$value": "{color.border.default}",
+      "$value": "{color.border.control}",
       "$description": "Track when disabled and on: grey fill keeps the value readable."
     },
     "disabled-text": {
@@ -3042,7 +3321,7 @@
       "$description": "Label to switch, settings row."
     },
     "label-text": {
-      "$value": "{color.text.body}",
+      "$value": "{color.text.heading}",
       "$description": "Label."
     },
     "label-font-size-md": {

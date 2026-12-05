@@ -806,6 +806,10 @@
       "$value": "{space.16}",
       "$description": "Between the label and the switch in a settings row."
     },
+    "toggle-inset": {
+      "$value": "{space.2}",
+      "$description": "Between the thumb and the track on every side of a switch."
+    },
     "input-padding-y": {
       "$value": "{space.8}",
       "$description": "Top and bottom padding of a multi-line text field."
@@ -930,6 +934,26 @@
         "$description": "Checkbox box, small: table rows and menus."
       }
     },
+    "radio": {
+      "md": {
+        "$value": "{size.20}",
+        "$description": "Radio ring, default."
+      },
+      "sm": {
+        "$value": "{size.16}",
+        "$description": "Radio ring, small: sort menus and dense filters."
+      },
+      "dot": {
+        "md": {
+          "$value": "{size.8}",
+          "$description": "Radio dot, default."
+        },
+        "sm": {
+          "$value": "{size.6}",
+          "$description": "Radio dot, small."
+        }
+      }
+    },
     "input-action": {
       "$value": "{size.24}",
       "$description": "Hit area of the clear and show buttons inside a text field."
@@ -959,7 +983,7 @@
           "$description": "Switch track height, small."
         },
         "thumb": {
-          "$value": "{space.12}",
+          "$value": "{size.12}",
           "$description": "Switch thumb, small."
         }
       }

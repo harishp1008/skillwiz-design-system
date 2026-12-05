@@ -29,6 +29,8 @@ const toks = (...paths: string[]) => (
   </div>
 );
 const tg = (...p: string[]) => toks(...p.map((x) => `toggle.${x}`));
+/** Inline token name for prose and tables. */
+const cv = (path: string) => <code>{tokenMeta[path as TokenPath].cssVar}</code>;
 
 function Section({ n, title, intro, children }: { n: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
@@ -108,43 +110,78 @@ export function ToggleGuidelines() {
         <p className={base.lead}>For a setting that is on or off and takes effect immediately: proctor all students, on watchlist, auto-promote alerts, accessibility options.</p>
       </header>
 
-      <Section n="01" title="Anatomy" intro="The M switch at 2×, on, with its label.">
+      <Section n="01" title="Anatomy" intro="The M switch at 3×, on, with its label.">
         <div className={base.card}>
-          <div className={s.ana}>
-            <div className={s.bigStage}>
-              <div className={s.big}><Toggle label="Reduce motion" defaultChecked /></div>
-            </div>
-            <ol className={s.legend}>
+          <div className={s.figScroll}>
+            <div className={s.fig}>
+              <div className={s.figGroup}>
+                <div className={s.big}><Toggle label="Proctor all students" defaultChecked /></div>
+              </div>
+              <svg className={s.figLines} viewBox="0 0 1000 300" aria-hidden="true">
+                <g fill="none" strokeWidth="1">
+                  <polyline points="276,34 360,34 360,110" />
+                  <polyline points="558,34 436,34 436,140" />
+                  <polyline points="408,164 408,232 276,232" />
+                  <polyline points="344,170 344,272 558,272" />
+                  <polyline points="700,172 700,232 714,232" />
+                </g>
+                <g>
+                  <circle cx="360" cy="110" r="3" />
+                  <circle cx="436" cy="140" r="3" />
+                  <circle cx="408" cy="164" r="3" />
+                  <circle cx="344" cy="170" r="3" />
+                  <circle cx="700" cy="172" r="3" />
+                </g>
+              </svg>
               {[
-                ['Track', '36 × 20 (M) or 28 × 16 (S), fully rounded. Off is the toggle-off grey (3.1 to 1 on white), on is the primary blue.'],
-                ['Thumb', 'White circle with a small shadow, 16 (M) or 12 (S). Sits left when off, right when on.'],
-                ['Inset', '2px between thumb and track on every side.'],
-                ['Label', 'Names the setting, not the action: “Reduce motion”, not “Turn on reduced motion”. The whole row is clickable.'],
-                ['Colour', 'Position and colour change together, so on/off never relies on colour alone. Settings lists may add “On” / “Off” text.'],
-              ].map(([t, d], i) => (
-                <li key={t}>
-                  <span className={s.numDark}>{i + 1}</span>
-                  <span><b className={base.strong}>{t}.</b> {d}</span>
-                </li>
+                [1, 'Track · 36 × 20 · radius-full', 24, 24, 'right'],
+                [3, 'Inset · spacing-2', 560, 24, 'left'],
+                [2, 'Thumb · 16 · bg-surface + shadow-sm', 24, 222, 'right'],
+                [5, 'On: action-primary · Off: bg-toggle-off', 560, 262, 'left'],
+                [4, 'Label · 14 / 20', 716, 222, 'left'],
+              ].map(([n, text, x, y, side]) => (
+                <span key={n} className={`${s.figLabel} ${side === 'right' ? s.figLabelRight : ''}`} style={{ left: x as number, top: y as number }}>
+                  <span className={s.numDark}>{n}</span>
+                  {text}
+                </span>
               ))}
-            </ol>
+            </div>
           </div>
         </div>
-        <Table
-          head={['Property', 'Value']}
-          rows={[
-            ['Track', 'M 36 × 20 · S 28 × 16 · fully round'],
-            ['Thumb', 'M 16 · S 12 · white · small shadow · 2px inset'],
-            ['Off', 'Toggle-off grey · hover: muted text colour'],
-            ['On', 'Primary blue · hover: primary hover'],
-            ['Focus', '2px focus outline, 2px offset · keyboard only'],
-            ['Disabled', 'Off: muted fill with a subtle ring · on: default-border grey fill · label disabled text'],
-            ['Label', 'M 14 / 20 · S 12 / 18 · body text · description 12 / 18 muted'],
-            ['Gap', 'Inline (switch first) 8px · settings row (label first) 16px'],
-            ['State text', 'Optional “On” / “Off”, 12 / 20, muted, left of the switch'],
-            ['Motion', 'Thumb slides, track fades, fast duration · none with reduced motion'],
-          ]}
-        />
+        <div className={s.anaCols}>
+          <ol className={s.legend}>
+            {[
+              ['Track', <>36 × 20 (M) or 28 × 16 (S), fully rounded. Off is <code>bg-toggle-off</code> (grey, 3.1 to 1 on white), on is <code>action-primary</code>.</>],
+              ['Thumb', <>White circle with <code>shadow-sm</code>, 16 (M) or 12 (S). Sits left when off, right when on.</>],
+              ['Inset', <><code>spacing-2</code> between thumb and track on every side.</>],
+              ['Label', 'Names the setting, not the action: “Reduce motion”, not “Turn on reduced motion”. The whole row is clickable.'],
+              ['Colour', 'Position and colour change together, so on/off never relies on colour alone. Settings lists may add “On” / “Off” text.'],
+            ].map(([t, d], i) => (
+              <li key={t as string}>
+                <span className={s.numDark}>{i + 1}</span>
+                <span><b className={base.strong}>{t}</b> – {d}</span>
+              </li>
+            ))}
+          </ol>
+          <div className={s.specCard}>
+            <div className={s.specHead}><b className={base.strong}>Component spec · Toggle switch</b><span>M is the default</span></div>
+            <Table
+              head={['Property', 'Value']}
+              rows={[
+                ['Track', <>M {cv('toggle.width-md')} × {cv('toggle.height-md')} (36 × 20) · S 28 × 16 · {cv('toggle.radius')}</>],
+                ['Thumb', <>M {cv('toggle.thumb-md')} · S {cv('toggle.thumb-sm')} · {cv('toggle.thumb-bg')} · {cv('toggle.thumb-shadow')} · inset {cv('toggle.inset')}</>],
+                ['Off', <>Track {cv('toggle.track-off')} · hover {cv('toggle.track-off-hover')}</>],
+                ['On', <>Track {cv('toggle.track-on')} · hover {cv('toggle.track-on-hover')}</>],
+                ['Focus', <>2px {cv('toggle.focus-color')} outline, 2px offset · keyboard only</>],
+                ['Disabled', <>Off: {cv('toggle.disabled-off-bg')} + {cv('toggle.disabled-off-ring')} ring · on: {cv('toggle.disabled-on-bg')} · label {cv('toggle.disabled-text')}</>],
+                ['Label', <>M {cv('toggle.label-font-size-md')} / {cv('toggle.label-line-height-md')} · S 12 / 18 · {cv('toggle.label-text')} · description 12 / 18 {cv('toggle.description-text')}</>],
+                ['Gap', <>Inline (switch first) {cv('toggle.gap-inline')} · settings row (label first) {cv('toggle.gap-row')}</>],
+                ['State text', <>Optional “On” / “Off”, 12 / 20 {cv('toggle.state-text')}, left of the switch</>],
+                ['Motion', <>Thumb slides, track fades: {cv('toggle.duration')} · {cv('toggle.easing')}; none with reduced motion</>],
+              ]}
+            />
+          </div>
+        </div>
       </Section>
 
       <Section n="02" title="Variants" intro="One switch, four places it appears.">
@@ -171,9 +208,9 @@ export function ToggleGuidelines() {
       <Section n="03" title="States" intro="Every state at M size.">
         <div className={s.cards4}>
           <Card white title="Off" text="Grey track, thumb left."><Toggle label="Reduce motion" /></Card>
-          <Card white title="Off · hover" text="Track darkens."><Toggle label="Reduce motion" forceState="hover" /></Card>
+          <Card white title="Off · hover" text={<>Track {cv('toggle.track-off-hover')}.</>}><Toggle label="Reduce motion" forceState="hover" /></Card>
           <Card white title="On" text="Blue track, thumb right."><Toggle label="Reduce motion" defaultChecked /></Card>
-          <Card white title="On · hover" text="Track goes to the primary hover blue."><Toggle label="Reduce motion" defaultChecked forceState="hover" /></Card>
+          <Card white title="On · hover" text={<>Track {cv('toggle.track-on-hover')}.</>}><Toggle label="Reduce motion" defaultChecked forceState="hover" /></Card>
           <Card white title="Focus" text="Keyboard ring, 2px offset."><Toggle label="Reduce motion" forceState="focus" /></Card>
           <Card white title="Saving" text="Spinner in the thumb while the server confirms; reverts with a toast if it fails. Click to try."><SavingDemo /></Card>
           <Card white title="Disabled · off" text="Muted; say why nearby."><Toggle label="Record grades" description="Upgrade to record grades" disabled /></Card>
@@ -255,11 +292,11 @@ export function ToggleGuidelines() {
         />
       </Section>
 
-      <Section n="10" title="Tokens" intro="Existing tokens plus the new ones: the off-track colour, a thumb shadow, switch sizes and two gaps.">
+      <Section n="10" title="Tokens" intro="Existing tokens plus the new ones: the off-track colour, a thumb shadow, switch sizes, two gaps and the thumb inset.">
         <Table
           head={['Element', 'Tokens']}
           rows={[
-            ['New', toks('color.surface.toggle-off', 'shadow.thumb', 'size.toggle.md.width', 'size.toggle.md.height', 'size.toggle.md.thumb', 'size.toggle.sm.width', 'size.toggle.sm.height', 'size.toggle.sm.thumb', 'space.toggle-gap-inline', 'space.toggle-gap-row')],
+            ['New', toks('color.surface.toggle-off', 'shadow.thumb', 'size.toggle.md.width', 'size.toggle.md.height', 'size.toggle.md.thumb', 'size.toggle.sm.width', 'size.toggle.sm.height', 'size.toggle.sm.thumb', 'space.toggle-gap-inline', 'space.toggle-gap-row', 'space.toggle-inset')],
             ['Track', tg('width-md', 'height-md', 'width-sm', 'height-sm', 'radius', 'inset', 'track-off', 'track-off-hover', 'track-on', 'track-on-hover')],
             ['Thumb', tg('thumb-md', 'thumb-sm', 'thumb-bg', 'thumb-shadow')],
             ['Focus', tg('focus-color', 'focus-width', 'focus-offset')],

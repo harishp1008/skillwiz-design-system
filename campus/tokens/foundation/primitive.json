@@ -590,6 +590,10 @@
     }
   },
   "space": {
+    "2": {
+      "$value": "2px",
+      "$description": "Style guide spacing scale, the hairline inset between a thumb and its track."
+    },
     "4": {
       "$value": "4px",
       "$description": "Style guide spacing scale."

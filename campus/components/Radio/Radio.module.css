@@ -1,0 +1,62 @@
+/* Radio. Every visual value comes from a --cmp-radio-* token. */
+.root { position: relative; display: flex; align-items: flex-start; gap: var(--gap); box-sizing: border-box; font-family: var(--cmp-font-family-base); cursor: pointer; color: var(--cmp-radio-label-text); --ring: var(--cmp-radio-size-md); --dot: var(--cmp-radio-dot-md); --lh: var(--cmp-radio-label-line-height-md); --gap: var(--cmp-radio-gap-md); }
+.root[data-size='sm'] { --ring: var(--cmp-radio-size-sm); --dot: var(--cmp-radio-dot-sm); --lh: var(--cmp-radio-label-line-height-sm); --gap: var(--cmp-radio-gap-sm); }
+.root::before { content: ''; position: absolute; inset-inline: 0; inset-block: calc((var(--cmp-radio-row-min-height) - var(--lh)) / -2); } /* the row is at least this tall to click, without spacing the options further apart */
+.root[data-variant='card']::before { content: none; }
+.root[data-disabled] { cursor: not-allowed; color: var(--cmp-radio-disabled-text); }
+
+.control { position: relative; flex: none; display: inline-flex; width: var(--ring); height: var(--ring); margin-top: calc((var(--lh) - var(--ring)) / 2); }
+.input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.ring { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: var(--cmp-radio-border-width) solid var(--cmp-radio-border); border-radius: var(--cmp-radio-radius); background: var(--cmp-radio-bg); transition: background-color var(--cmp-radio-duration) var(--cmp-radio-easing), border-color var(--cmp-radio-duration) var(--cmp-radio-easing); }
+.dot { width: var(--dot); height: var(--dot); border-radius: var(--cmp-radio-radius); background: var(--cmp-radio-dot); opacity: 0; transition: opacity var(--cmp-radio-duration) var(--cmp-radio-easing), background-color var(--cmp-radio-duration) var(--cmp-radio-easing); }
+
+.input:checked + .ring { border-color: var(--cmp-radio-border-selected); }
+.input:checked + .ring .dot { opacity: 1; }
+
+@media (hover: hover) {
+  .root:not([data-disabled]):hover .input:not(:checked) + .ring { background: var(--cmp-radio-bg-hover); border-color: var(--cmp-radio-border-hover); }
+  .root:not([data-disabled]):hover .input:checked + .ring { border-color: var(--cmp-radio-border-selected-hover); }
+  .root:not([data-disabled]):hover .input:checked + .ring .dot { background: var(--cmp-radio-dot-hover); }
+}
+.root[data-force='hover'] .input:not(:checked) + .ring { background: var(--cmp-radio-bg-hover); border-color: var(--cmp-radio-border-hover); }
+.root[data-force='hover'] .input:checked + .ring { border-color: var(--cmp-radio-border-selected-hover); }
+.root[data-force='hover'] .input:checked + .ring .dot { background: var(--cmp-radio-dot-hover); }
+.input:focus-visible + .ring, .root[data-force='focus'] .ring { outline: var(--cmp-radio-focus-width) solid var(--cmp-radio-focus-color); outline-offset: var(--cmp-radio-focus-offset); }
+
+/* Every ring in a group with an error is red. */
+.root[data-error] .ring, .root[data-error] .input:checked + .ring { border-color: var(--cmp-radio-error-border); }
+
+.root[data-disabled] .ring { background: var(--cmp-radio-disabled-bg); border-color: var(--cmp-radio-disabled-border); }
+.root[data-disabled] .dot { background: var(--cmp-radio-disabled-dot); }
+
+.text { display: flex; flex-direction: column; gap: var(--cmp-radio-description-gap); min-width: 0; }
+.label { font-size: var(--cmp-radio-label-font-size-md); line-height: var(--cmp-radio-label-line-height-md); font-weight: var(--cmp-radio-label-weight); }
+.root[data-size='sm'] .label { font-size: var(--cmp-radio-label-font-size-sm); line-height: var(--cmp-radio-label-line-height-sm); }
+.description { font-size: var(--cmp-radio-description-font-size); line-height: var(--cmp-radio-description-line-height); color: var(--cmp-radio-description-text); }
+.root[data-disabled] .description { color: var(--cmp-radio-disabled-text); }
+
+/* Group */
+.group { margin: 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--cmp-radio-group-legend-gap); font-family: var(--cmp-font-family-base); }
+.legend { padding: 0; margin-bottom: var(--cmp-radio-group-legend-gap); color: var(--cmp-radio-group-legend-text); font-size: var(--cmp-radio-group-legend-font-size); line-height: var(--cmp-radio-group-legend-line-height); font-weight: var(--cmp-radio-group-legend-weight); }
+.legend[data-hidden] { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* raw-ok: visually hidden text, still read by screen readers */
+.items { display: flex; flex-direction: column; gap: var(--cmp-radio-group-gap); }
+.group[data-layout='inline'] .items { flex-direction: row; flex-wrap: wrap; column-gap: var(--cmp-radio-group-gap-inline); }
+.error { display: flex; align-items: flex-start; gap: var(--cmp-radio-description-gap); margin: 0; color: var(--cmp-radio-error-text); font-size: var(--cmp-radio-description-font-size); line-height: var(--cmp-radio-description-line-height); }
+.errorIcon.errorIcon { width: var(--cmp-radio-error-icon-size); height: var(--cmp-radio-error-icon-size); margin-top: var(--cmp-radio-error-icon-offset); }
+
+/* Option card: ring, optional key letter, text. The whole card is the hit area. */
+.root[data-variant='card'] { align-items: center; gap: var(--cmp-radio-card-gap); min-height: var(--cmp-radio-card-min-height); padding: var(--cmp-radio-card-padding-y) var(--cmp-radio-card-padding-x); border: var(--cmp-radio-border-width) solid var(--cmp-radio-card-border); border-radius: var(--cmp-radio-card-radius); background: var(--cmp-radio-card-bg); }
+.root[data-variant='card'] .control { margin-top: 0; }
+.root[data-variant='card']:has(.input:checked) { background: var(--cmp-radio-card-bg-selected); border-color: var(--cmp-radio-card-border-selected); }
+.root[data-variant='card'][data-disabled] { background: var(--cmp-radio-disabled-bg); border-color: var(--cmp-radio-card-border); }
+.marker { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--cmp-radio-marker-size); height: var(--cmp-radio-marker-size); border-radius: var(--cmp-radio-marker-radius); background: var(--cmp-radio-marker-bg); color: var(--cmp-radio-marker-text); font-size: var(--cmp-radio-marker-font-size); font-weight: var(--cmp-radio-marker-weight); }
+.root[data-variant='card']:has(.input:checked) .marker { background: var(--cmp-radio-marker-bg-selected); color: var(--cmp-radio-marker-text-selected); }
+
+/* More contrast: a selected ring turns text colour, not just blue. */
+@media (prefers-contrast: more) {
+  .input:checked + .ring { border-color: var(--cmp-radio-contrast-ring); }
+  .input:checked + .ring .dot { background: var(--cmp-radio-contrast-ring); }
+}
+
+/* With reduced motion the dot appears without a fade. */
+@media (prefers-reduced-motion: reduce) { .ring, .dot { transition: none; } }

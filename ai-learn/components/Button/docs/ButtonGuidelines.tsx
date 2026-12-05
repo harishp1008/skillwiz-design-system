@@ -523,7 +523,7 @@ export function ButtonGuidelines() {
             badNote="ALL CAPS, vague labels, or a generic “OK”."
           />
           <Pair
-            good={<div className={s.tipWrap}><B variant="primary" label="Add to bank" disabledReason="Add a correct answer to save this question." /><span className={s.tip}>Add a correct answer to save this question.</span></div>}
+            good={<div className={s.tipWrap}><span className={s.tip}>Add a correct answer to save this question.</span><B variant="primary" label="Add to bank" disabledReason="Add a correct answer to save this question." /></div>}
             bad={<div className={s.tipWrap}><B variant="primary" label="Add to bank" disabled /></div>}
             goodNote="Disabled? A tooltip on hover and focus says why. Use aria-disabled so it stays focusable."
             badNote="A silent disabled button with no reason."

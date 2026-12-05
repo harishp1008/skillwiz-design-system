@@ -8,6 +8,7 @@ export * from './Tabs';
 export * from './Icon';
 export * from './Avatar';
 export * from './Checkbox';
+export * from './Radio';
 export * from './TextInput';
 export * from './Toggle';
 export * from './Textarea';
