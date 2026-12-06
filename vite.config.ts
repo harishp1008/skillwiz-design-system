@@ -10,7 +10,7 @@ export default defineConfig({
     lib: {
       entry: {
         campus: resolve(import.meta.dirname, 'campus/index.ts'),
-        'ai-learn': resolve(import.meta.dirname, 'ai-learn/index.ts'),
+        gateway: resolve(import.meta.dirname, 'gateway/index.ts'),
       },
       formats: ['es'],
     },

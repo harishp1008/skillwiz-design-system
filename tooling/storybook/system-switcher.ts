@@ -81,7 +81,7 @@ export function registerSystemSwitcher(systems: SwitcherSystem[]) {
       return el;
     };
 
-    /* The switch replaces the section headings ("AI LEARN", "CAMPUS"): hide them, and keep each section open,
+    /* The switch replaces the section headings ("GATEWAY", "CAMPUS"): hide them, and keep each section open,
        since a hidden heading can no longer be clicked to expand it. */
     const hideRootHeadings = () => {
       if (!document.getElementById(`${ROOT_ID}-css`)) {

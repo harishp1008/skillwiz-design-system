@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 /** The design systems. They share nothing; only tooling/ is common. */
-export const SYSTEMS = ['ai-learn', 'campus'] as const;
+export const SYSTEMS = ['gateway', 'campus'] as const;
 export type SystemName = (typeof SYSTEMS)[number];
 
 const SKIP = new Set(['node_modules', 'dist', 'storybook-static', '.git']);

@@ -1,6 +1,6 @@
 # Spec map
 
-AI Learn and Campus are two separate design systems. They share no tokens and no components. This file maps every spec to its code and stories.
+Gateway and Campus are two separate design systems. They share no tokens and no components. This file maps every spec to its code and stories.
 
 **Columns**
 
@@ -12,15 +12,16 @@ AI Learn and Campus are two separate design systems. They share no tokens and no
 
 Every story sets `parameters.spec = { source, version }` to match its row. `npm run lint` checks this.
 
-## AI Learn (`ai-learn/`, CSS prefix `--ail-`)
+## Gateway (`gateway/`, CSS prefix `--gw-`)
 
 | Item | Spec | Version | Code | Story IDs | Status | Gaps |
 |---|---|---|---|---|---|---|
-| Read me | `specs/ai-learn/read-me.pdf` | v1.0 | `ai-learn/foundations/ReadMe.stories.tsx` | `ai-learn-read-me--read-me` | built | Top-level page, above Foundations. Describes layers, naming and growth only. No components yet. |
-| Colour | `specs/ai-learn/color-system.pdf` | v1.0 | `ai-learn/foundations/Colour.stories.tsx` | `ai-learn-foundations-colour--colour` | built | Replaces the brief's indigo `#5B47FF`: the PDF makes purple 500 the primary and indigo 500 the focus ring. Emerald ramp unpublished ("needs source"). Orange and gold are primitives only. Placeholder and disabled text (slate 400) are below 4.5:1, as in the PDF. Dark, brand and theme remaps are not built. |
-| Typography | `specs/ai-learn/typography.pdf` | v1.0 | `ai-learn/foundations/Typography.stories.tsx` | `ai-learn-foundations-typography--typography` | built | Four tokens per style (size, line height, weight, tracking), not one `font` shorthand. Inter via `@fontsource/inter`. Tabular figures, balanced wrapping and the 65-character measure are rules, not tokens. |
-| Layout, shape and motion | `specs/ai-learn/layout-shape-motion.pdf` | v1.0 | `ai-learn/foundations/Layout.stories.tsx` | `ai-learn-foundations-layout-shape-and-motion--layout` | built | Field (12px) and card (16px) radius are not on the radius scale: documented component tokens `field.radius`, `card.radius`. No shadow values in the PDF, so no shadow tokens. `data-density` switch and reduced motion not wired. No xs breakpoint value given. |
-| Button | `specs/ai-learn/button.pdf` | undated | `ai-learn/components/Button` | `ai-learn-components-button--guidelines`, `--playground` | built | First AI Learn component. Adds the Workbench Violet ramp (12 steps), red 550/650, black, transparent, sizes 16/18 and eight shadow composites as primitives; semantic action/brand/focus/shadow/control/icon/label tokens; a `btn` component group. Existing values unchanged; `--action-primary` stays purple-500. The PDF's section 05, 11 and 12 (including the machine-readable spec) are not in the file, so they are not built. Gaps: shadow geometry (offsets, blur) and gradient direction are not in the PDF and are measured from its render (provisional); vertical padding 9/10/14 is not tokenised (height sets it); border width 1px is measured; spinner speed is a guess; the PDF's `--radius-focus-inline` reuses the existing `radius.focus`; destructive hover white-on-red-550 is 4.26:1 (the PDF flags it); the anatomy figure lacks the dashed spacing guides. |
+| Read me | `specs/gateway/read-me.pdf` | v1.0 | `gateway/foundations/ReadMe.stories.tsx` | `gateway-read-me--read-me` | built | Top-level page, above Foundations. Describes layers, naming and growth only. No components yet. |
+| Colour | `specs/gateway/color-system.pdf` | v1.0 | `gateway/foundations/Colour.stories.tsx` | `gateway-foundations-colour--colour` | built | Replaces the brief's indigo `#5B47FF`: the PDF makes purple 500 the primary and indigo 500 the focus ring. Emerald ramp unpublished ("needs source"). Orange and gold are primitives only. Placeholder and disabled text (slate 400) are below 4.5:1, as in the PDF. Dark, brand and theme remaps are not built. |
+| Typography | `specs/gateway/typography.pdf` | v1.0 | `gateway/foundations/Typography.stories.tsx` | `gateway-foundations-typography--typography` | built | Four tokens per style (size, line height, weight, tracking), not one `font` shorthand. Inter via `@fontsource/inter`. Tabular figures, balanced wrapping and the 65-character measure are rules, not tokens. |
+| Layout, shape and motion | `specs/gateway/layout-shape-motion.pdf` | v1.0 | `gateway/foundations/Layout.stories.tsx` | `gateway-foundations-layout-shape-and-motion--layout` | built | Field (12px) and card (16px) radius are not on the radius scale: documented component tokens `field.radius`, `card.radius`. No shadow values in the PDF, so no shadow tokens. `data-density` switch and reduced motion not wired. No xs breakpoint value given. |
+| Button | `specs/gateway/button.pdf` | undated | `gateway/components/Button` | `gateway-components-button--guidelines`, `--playground` | built | First Gateway component. Adds the Workbench Violet ramp (12 steps), red 550/650, black, transparent, sizes 16/18 and eight shadow composites as primitives; semantic action/brand/focus/shadow/control/icon/label tokens; a `btn` component group. Existing values unchanged; `--action-primary` stays purple-500. The PDF's section 05, 11 and 12 (including the machine-readable spec) are not in the file, so they are not built. Gaps: shadow geometry (offsets, blur) and gradient direction are not in the PDF and are measured from its render (provisional); vertical padding 9/10/14 is not tokenised (height sets it); border width 1px is measured; spinner speed is a guess; the PDF's `--radius-focus-inline` reuses the existing `radius.focus`; destructive hover white-on-red-550 is 4.26:1 (the PDF flags it); the anatomy figure lacks the dashed spacing guides. |
+| Checkbox | `specs/gateway/checkbox.pdf` | 2026-12-06 | `gateway/components/Checkbox` | `gateway-components-checkbox--guidelines`, `--playground` | built | Adds primitive `size.20`, semantic `size.checkbox.box` and `type.legend.*` (13/600), and a `cbx` component group. Everything else reuses existing tokens. The PDF is cut off after section 09 (no section 10 token table, no amber cards, accessibility table incomplete), so the token set is derived from the visible values. Gaps: the on-state hover `#5323D6` matches no token, so `action.hover` (`#4F1BD6`) is used; border width 1.8px, gap 10px, glyph stroke 2px and the 24px hit minimum are documented raw values; fill transition has no value in the PDF (uses `motion.duration.fast`); disabled label colour unchanged; white glyph on the disabled fill is about 1.1:1 as in the PDF; the 0.25px check nudge is not built. Markup uses `gw-` / `--gw-cbx-*`, not the PDF's `ail-checkbox` / `--cbx-*`. |
 
 ## Campus (`campus/`, CSS prefix `--cmp-`)
 
@@ -57,6 +58,6 @@ Every story sets `parameters.spec = { source, version }` to match its row. `npm 
 
 ## Rules this map relies on
 
-- **Imports:** `ai-learn/` and `campus/` never import from each other, and `tooling/` imports from neither. `npm run lint` enforces this (boundaries).
+- **Imports:** `gateway/` and `campus/` never import from each other, and `tooling/` imports from neither. `npm run lint` enforces this (boundaries).
 - **Raw values:** component CSS takes every value from its own system's tokens. A line carries `/* raw-ok: <reason> */` only where CSS can't use a custom property: media queries, the visually hidden pattern, and reduced-motion overrides. `npm run lint` enforces this (raw values).
 - **Stories:** each component's story file has a Guidelines story (tagged `guidelines`, addon panel hidden) and a Playground story. Multi-part pages use one `<Part>Playground` per part. Extra example stories are allowed.

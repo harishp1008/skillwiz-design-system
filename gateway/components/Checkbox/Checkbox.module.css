@@ -1,0 +1,56 @@
+/* Checkbox. Every visual value comes from a --gw-cbx-* token. */
+.wrap { display: flex; flex-direction: column; gap: var(--gw-cbx-helper-gap); font-family: var(--gw-font-family-base); }
+
+/* The box and label are one label: the whole row is the target, at least as tall as the minimum. */
+.root { position: relative; display: flex; align-items: flex-start; gap: var(--gw-cbx-gap); box-sizing: border-box; min-height: var(--gw-cbx-hit-min); padding-block: var(--gw-cbx-row-pad); cursor: pointer; color: var(--gw-cbx-label-text); }
+.root[data-density='dense'] { align-items: center; min-height: var(--gw-cbx-hit-dense); padding-block: 0; }
+.root[data-density='touch'] { min-height: var(--gw-cbx-hit-touch); padding-block: var(--gw-cbx-row-pad-touch); }
+.root[data-disabled] { cursor: not-allowed; }
+
+.control { position: relative; flex: none; display: inline-flex; width: var(--gw-cbx-size); height: var(--gw-cbx-size); }
+.input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.box { box-sizing: border-box; position: relative; width: 100%; height: 100%; border: var(--gw-cbx-border-width) solid var(--gw-cbx-border); border-radius: var(--gw-cbx-radius); background: var(--gw-cbx-bg); color: var(--gw-cbx-glyph); transition: background-color var(--gw-cbx-transition-duration) var(--gw-cbx-transition-easing), border-color var(--gw-cbx-transition-duration) var(--gw-cbx-transition-easing), box-shadow var(--gw-cbx-transition-duration) var(--gw-cbx-transition-easing); }
+
+/* The glyph is drawn on the full box, border included, so it keeps its drawn size. */
+.glyph { position: absolute; inset: calc(-1 * var(--gw-cbx-border-width)); width: var(--gw-cbx-size); height: var(--gw-cbx-size); pointer-events: none; }
+.check { stroke: currentColor; stroke-width: var(--gw-cbx-glyph-stroke); opacity: 0; }
+.bar { opacity: 0; }
+
+.input:checked + .box, .input:indeterminate + .box { background: var(--gw-cbx-bg-checked); border-color: var(--gw-cbx-border-checked); }
+.input:checked + .box .check { opacity: 1; }
+.input:indeterminate + .box .check { opacity: 0; }
+.input:indeterminate + .box .bar { opacity: 1; }
+
+@media (hover: hover) {
+  .root:not([data-disabled]):not([data-error]):hover .input:not(:checked):not(:indeterminate) + .box { background: var(--gw-cbx-bg-hover); border-color: var(--gw-cbx-border-hover); }
+  .root:not([data-disabled]):not([data-error]):hover .input:is(:checked, :indeterminate) + .box { background: var(--gw-cbx-bg-checked-hover); border-color: var(--gw-cbx-border-checked-hover); }
+}
+.root[data-force='hover']:not([data-disabled]):not([data-error]) .input:not(:checked):not(:indeterminate) + .box { background: var(--gw-cbx-bg-hover); border-color: var(--gw-cbx-border-hover); }
+.root[data-force='hover']:not([data-disabled]):not([data-error]) .input:is(:checked, :indeterminate) + .box { background: var(--gw-cbx-bg-checked-hover); border-color: var(--gw-cbx-border-checked-hover); }
+
+/* Focus is a ring plus a purple edge on an unchecked box. Keyboard focus only. */
+.input:focus-visible + .box, .root[data-force='focus'] .box { box-shadow: var(--gw-cbx-focus); }
+.input:focus-visible:not(:checked):not(:indeterminate) + .box, .root[data-force='focus'] .input:not(:checked):not(:indeterminate) + .box { border-color: var(--gw-cbx-border-focus); }
+
+/* Error swaps the purple for red; the value still reads. */
+.root[data-error] .input:not(:checked):not(:indeterminate) + .box { border-color: var(--gw-cbx-border-error); }
+.root[data-error] .input:is(:checked, :indeterminate) + .box { background: var(--gw-cbx-bg-error); border-color: var(--gw-cbx-border-error); }
+
+/* Disabled greys the box but keeps the glyph, so people see what was chosen. */
+.root[data-disabled] .box, .root[data-disabled] .input:is(:checked, :indeterminate) + .box { background: var(--gw-cbx-bg-disabled); border-color: var(--gw-cbx-border-disabled); }
+
+.text { display: flex; flex-direction: column; gap: var(--gw-cbx-helper-gap); min-width: 0; flex: 1; }
+.label { font-size: var(--gw-cbx-label-font-size); line-height: var(--gw-cbx-label-line-height); font-weight: var(--gw-cbx-label-weight); }
+.helper { color: var(--gw-cbx-helper-text); font-size: var(--gw-cbx-helper-font-size); line-height: var(--gw-cbx-helper-line-height); }
+
+.error { display: flex; align-items: flex-start; gap: var(--gw-cbx-error-gap); margin: 0; padding-left: calc(var(--gw-cbx-size) + var(--gw-cbx-gap)); color: var(--gw-cbx-error-text); font-size: var(--gw-cbx-helper-font-size); line-height: var(--gw-cbx-helper-line-height); }
+.errorIcon { flex: none; width: var(--gw-cbx-error-icon); height: var(--gw-cbx-error-icon); }
+
+/* Group */
+.group { margin: 0; padding: 0; border: 0; min-width: 0; font-family: var(--gw-font-family-base); }
+.legend { padding: 0; margin-bottom: var(--gw-cbx-group-gap); color: var(--gw-cbx-legend-text); font-size: var(--gw-cbx-legend-font-size); line-height: var(--gw-cbx-legend-line-height); font-weight: var(--gw-cbx-legend-weight); }
+.items { display: flex; flex-direction: column; gap: var(--gw-cbx-group-gap); }
+.items[data-layout='inline'] { flex-direction: row; flex-wrap: wrap; gap: var(--gw-cbx-group-inline-gap); }
+.groupHelper { margin: var(--gw-cbx-group-gap) 0 0; color: var(--gw-cbx-helper-text); font-size: var(--gw-cbx-helper-font-size); line-height: var(--gw-cbx-helper-line-height); }
+.group > .error { padding-left: 0; margin-top: var(--gw-cbx-group-gap); }
+.children { display: flex; flex-direction: column; gap: var(--gw-cbx-group-gap); margin-top: var(--gw-cbx-group-gap); padding-inline-start: calc(var(--gw-cbx-size) + var(--gw-cbx-gap)); }

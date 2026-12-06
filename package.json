@@ -15,9 +15,9 @@
       "import": "./dist/campus.js"
     },
     "./campus/style.css": "./dist/campus.css",
-    "./ai-learn": {
-      "types": "./dist/ai-learn/index.d.ts",
-      "import": "./dist/ai-learn.js"
+    "./gateway": {
+      "types": "./dist/gateway/index.d.ts",
+      "import": "./dist/gateway.js"
     }
   },
   "engines": {
@@ -31,8 +31,8 @@
     "lint": "node --disable-warning=ExperimentalWarning tooling/lint/lint.ts",
     "test:tokens": "node --disable-warning=ExperimentalWarning --test tooling/tokens/build-tokens.test.ts",
     "test:components": "node --disable-warning=ExperimentalWarning --test campus/components/DateTimeInput/dateTime.test.ts",
-    "tokens": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system ai-learn",
-    "tokens:check": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus --check && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system ai-learn --check",
+    "tokens": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system gateway",
+    "tokens:check": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus --check && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system gateway --check",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
