@@ -264,15 +264,15 @@
       "$description": "Gap between icon and label, large."
     },
     "font-lg-size": {
-      "$value": "{type.label.lg-semibold.size}",
+      "$value": "{type.label.lg.size}",
       "$description": "Label size, large."
     },
     "font-lg-line-height": {
-      "$value": "{type.label.lg-semibold.line-height}",
+      "$value": "{type.label.lg.line-height}",
       "$description": "Label line height, large."
     },
     "font-lg-weight": {
-      "$value": "{type.label.lg-semibold.weight}",
+      "$value": "{type.label.lg.weight}",
       "$description": "Label weight, large."
     },
     "icon-lg": {

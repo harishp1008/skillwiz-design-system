@@ -390,7 +390,7 @@
           "$description": "Type style display/lg, line height."
         },
         "weight": {
-          "$value": "{font-weight.extrabold}",
+          "$value": "{font-weight.bold}",
           "$description": "Type style display/lg, weight."
         },
         "letter-spacing": {
@@ -408,7 +408,7 @@
           "$description": "Type style display/sm, line height."
         },
         "weight": {
-          "$value": "{font-weight.extrabold}",
+          "$value": "{font-weight.bold}",
           "$description": "Type style display/sm, weight."
         },
         "letter-spacing": {
@@ -428,7 +428,7 @@
           "$description": "Type style heading/h1, line height."
         },
         "weight": {
-          "$value": "{font-weight.extrabold}",
+          "$value": "{font-weight.bold}",
           "$description": "Type style heading/h1, weight."
         },
         "letter-spacing": {
@@ -594,7 +594,7 @@
           "$description": "Type style label/md, line height."
         },
         "weight": {
-          "$value": "{font-weight.semibold}",
+          "$value": "{font-weight.medium}",
           "$description": "Type style label/md, weight."
         },
         "letter-spacing": {
@@ -612,30 +612,12 @@
           "$description": "Type style label/sm, line height."
         },
         "weight": {
-          "$value": "{font-weight.semibold}",
+          "$value": "{font-weight.medium}",
           "$description": "Type style label/sm, weight."
         },
         "letter-spacing": {
           "$value": "{letter-spacing.0}",
           "$description": "Type style label/sm, tracking."
-        }
-      },
-      "lg-semibold": {
-        "size": {
-          "$value": "{font-size.16}",
-          "$description": "Type style label/lg semibold, size."
-        },
-        "line-height": {
-          "$value": "{line-height.20}",
-          "$description": "Type style label/lg semibold, line height."
-        },
-        "weight": {
-          "$value": "{font-weight.semibold}",
-          "$description": "Type style label/lg semibold, weight."
-        },
-        "letter-spacing": {
-          "$value": "{letter-spacing.0}",
-          "$description": "Type style label/lg semibold, tracking."
         }
       }
     },
@@ -685,7 +667,7 @@
         "$description": "Type style group legend, line height."
       },
       "weight": {
-        "$value": "{font-weight.semibold}",
+        "$value": "{font-weight.medium}",
         "$description": "Type style group legend, weight."
       },
       "letter-spacing": {

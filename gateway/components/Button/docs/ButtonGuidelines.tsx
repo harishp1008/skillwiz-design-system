@@ -258,9 +258,9 @@ const ROWS: { group: string; rows: Row[] }[] = [
     { prop: 'Height lg', c: '--btn-h-lg', sem: [['--control-h-xl', true]], prim: [['--size-48', true]], value: [{ text: '48px' }] },
     { prop: 'Padding-x sm / md / lg', c: '--btn-px-sm / -md / -lg', sem: [['--control-px-sm', true], ['--control-px-md', true], ['--control-px-lg', true]], prim: [['--space-4'], ['--space-5'], ['--space-6']], value: [{ text: '16px' }, { text: '20px' }, { text: '24px' }] },
     { prop: 'Gap sm / md·lg', c: '--btn-gap-sm / -md / -lg', sem: [['--control-gap-sm', true], ['--control-gap-md', true]], prim: [['--space-1-5'], ['--space-2']], value: [{ text: '6px' }, { text: '8px' }] },
-    { prop: 'Label sm', c: '--btn-font-sm-*', sem: [['--type-label-sm']], prim: [['--weight-semibold'], ['--font-size-12', true], ['--line-height-15', true]], value: [{ text: '600 · 12 / 15' }] },
-    { prop: 'Label md', c: '--btn-font-md-*', sem: [['--type-label-md']], prim: [['--weight-semibold'], ['--font-size-14', true], ['--line-height-17', true]], value: [{ text: '600 · 14 / 17' }] },
-    { prop: 'Label lg', c: '--btn-font-lg-*', sem: [['--type-label-lg-semibold', true]], prim: [['--weight-semibold'], ['--font-size-16', true], ['--line-height-20', true]], value: [{ text: '600 · 16 / 20' }] },
+    { prop: 'Label sm', c: '--btn-font-sm-*', sem: [['--type-label-sm']], prim: [['--weight-medium'], ['--font-size-12', true], ['--line-height-15', true]], value: [{ text: '500 · 12 / 15' }] },
+    { prop: 'Label md', c: '--btn-font-md-*', sem: [['--type-label-md']], prim: [['--weight-medium'], ['--font-size-14', true], ['--line-height-17', true]], value: [{ text: '500 · 14 / 17' }] },
+    { prop: 'Label lg', c: '--btn-font-lg-*', sem: [['--type-label-lg']], prim: [['--weight-bold'], ['--font-size-16', true], ['--line-height-20', true]], value: [{ text: '700 · 16 / 20' }] },
     { prop: 'Icon / spinner sm·md / lg', c: '--btn-icon-sm / -md / -lg', sem: [['--icon-size-md', true], ['--icon-size-lg', true]], prim: [['--size-16', true], ['--size-18', true]], value: [{ text: '16px' }, { text: '18px' }] },
     { prop: 'Radius', c: '--btn-radius', sem: [['--radius-control', true]], prim: [['--radius-pill']], value: [{ text: '999px' }] },
   ] },
@@ -326,7 +326,7 @@ function Tokens() {
         </div>
         <div className={s.note}>
           <h3>New semantic tokens</h3>
-          <p>Gradient start/end per action state, brand label steps, subtle action fills, two focus rings, shadow recipes, control height/padding/gap/radius, icon sizes and <Code>type/label-lg-semibold</Code>. Marked <NewPill /> above.</p>
+          <p>Gradient start/end per action state, brand label steps, subtle action fills, two focus rings, shadow recipes, control height/padding/gap/radius, and icon sizes. Marked <NewPill /> above.</p>
         </div>
         <div className={s.note}>
           <h3>Nothing existing changed value</h3>

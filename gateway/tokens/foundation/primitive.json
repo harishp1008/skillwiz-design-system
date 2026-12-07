@@ -759,23 +759,15 @@
   "font-weight": {
     "regular": {
       "$value": 400,
-      "$description": "Typography PDF weight."
+      "$description": "Typography style guide v1.1: three weights only."
     },
     "medium": {
       "$value": 500,
-      "$description": "Typography PDF weight."
-    },
-    "semibold": {
-      "$value": 600,
-      "$description": "Typography PDF weight."
+      "$description": "Typography style guide v1.1: three weights only."
     },
     "bold": {
       "$value": 700,
-      "$description": "Typography PDF weight."
-    },
-    "extrabold": {
-      "$value": 800,
-      "$description": "Typography PDF weight."
+      "$description": "Typography style guide v1.1: three weights only."
     }
   },
   "font-size": {
