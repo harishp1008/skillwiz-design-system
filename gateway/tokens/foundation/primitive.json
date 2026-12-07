@@ -678,6 +678,10 @@
         "$scale": "100",
         "$description": "Button colour system. Workbench Violet ramp. Button fills, labels, rings and washes."
       },
+      "150": {
+        "$value": "#CFC9FF",
+        "$description": "Workbench Violet ramp. Side navigation active item under the pointer."
+      },
       "200": {
         "$value": "#C4AEFF",
         "$ramp": "violet",
@@ -832,6 +836,10 @@
     "17": {
       "$value": "17px",
       "$description": "Typography PDF type scale line height."
+    },
+    "18": {
+      "$value": "18px",
+      "$description": "Supporting line under a name."
     },
     "20": {
       "$value": "20px",
@@ -993,6 +1001,10 @@
       "$value": "20px",
       "$description": "Checkbox box edge, fixed."
     },
+    "22": {
+      "$value": "22px",
+      "$description": "Side navigation icon edge."
+    },
     "24": {
       "$value": "24px",
       "$description": "Icon edge, large."
@@ -1016,6 +1028,14 @@
     "60": {
       "$value": "60px",
       "$description": "List row height by density."
+    },
+    "80": {
+      "$value": "80px",
+      "$description": "Side navigation width, collapsed."
+    },
+    "248": {
+      "$value": "248px",
+      "$description": "Side navigation width, expanded."
     },
     "560": {
       "$value": "560px",
@@ -1122,6 +1142,10 @@
     "ring-violet-gap": {
       "$value": "0 0 0 2px rgb(255 255 255), 0 0 0 4px rgb(91 71 255)",
       "$description": "Strong focus ring: a white gap, then the ring. For buttons whose fill would swallow the soft ring."
+    },
+    "ring-violet-gap-wide": {
+      "$value": "0 0 0 3px rgb(255 255 255), 0 0 0 5px rgb(91 71 255)",
+      "$description": "Strong focus ring with a wide white gap, drawn outside the container so nothing shifts."
     }
   }
 }

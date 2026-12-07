@@ -533,5 +533,292 @@
       "$value": "{size.icon-set.stroke}",
       "$description": "Line weight in drawing units. It scales with the icon, so every icon keeps the same proportions."
     }
+  },
+  "sidenav": {
+    "w": {
+      "$value": "{size.sidenav.expanded}",
+      "$description": "Rail width, expanded."
+    },
+    "w-collapsed": {
+      "$value": "{size.sidenav.collapsed}",
+      "$description": "Rail width, collapsed."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Rail fill."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Rail right border."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Side navigation PDF: rail border and divider."
+    },
+    "pad-top": {
+      "$value": "{space.section-gap}",
+      "$description": "Rail padding, top."
+    },
+    "pad-x": {
+      "$value": "{space.card-gap}",
+      "$description": "Rail padding, sides."
+    },
+    "pad-bottom": {
+      "$value": "{space.card-padding}",
+      "$description": "Rail padding, bottom."
+    },
+    "item-h": {
+      "$value": "{size.control.xl}",
+      "$description": "Item height. Collapsed items are this tall and wide."
+    },
+    "item-radius": {
+      "$value": "12px",
+      "$source": "documented",
+      "$description": "Side navigation PDF: item corner radius. It is not on the radius scale; see Decisions needed."
+    },
+    "item-pad-x": {
+      "$value": "14px",
+      "$source": "documented",
+      "$description": "Side navigation PDF: item side padding, expanded. It is not on the spacing scale."
+    },
+    "item-gap": {
+      "$value": "14px",
+      "$source": "documented",
+      "$description": "Side navigation PDF: space between icon and label. It is not on the spacing scale."
+    },
+    "item-stack-gap": {
+      "$value": "{space.control-gap-md}",
+      "$description": "Space between items."
+    },
+    "icon-size": {
+      "$value": "{size.nav-icon}",
+      "$description": "Item icon edge."
+    },
+    "icon-stroke": {
+      "$value": "1.75px",
+      "$source": "documented",
+      "$description": "Side navigation PDF: icon line weight at rest."
+    },
+    "icon-stroke-active": {
+      "$value": "2.25px",
+      "$source": "documented",
+      "$description": "Side navigation PDF: icon line weight on the current page."
+    },
+    "icon-fill-active": {
+      "$value": "0.2",
+      "$source": "observed",
+      "$description": "Fill opacity of the current page icon. The PDF says a light fill and gives no value.",
+      "$status": "provisional"
+    },
+    "item-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Item label and icon at rest."
+    },
+    "item-fg-hover": {
+      "$value": "{color.text.primary}",
+      "$description": "Item label and icon under the pointer."
+    },
+    "item-bg-hover": {
+      "$value": "{color.bg.hover}",
+      "$description": "Item fill under the pointer."
+    },
+    "item-bg-pressed": {
+      "$value": "{color.bg.pressed}",
+      "$description": "Item fill while pressed."
+    },
+    "item-bg-active": {
+      "$value": "{color.bg.nav-active}",
+      "$description": "Current page item fill."
+    },
+    "item-bg-active-hover": {
+      "$value": "{color.bg.nav-active-hover}",
+      "$description": "Current page item fill under the pointer."
+    },
+    "item-fg-active": {
+      "$value": "{color.action.brand-fg-pressed}",
+      "$description": "Current page label and icon."
+    },
+    "label-size": {
+      "$value": "{type.nav.size}",
+      "$description": "Item label size."
+    },
+    "label-line-height": {
+      "$value": "{type.nav.line-height}",
+      "$description": "Item label line height."
+    },
+    "label-weight": {
+      "$value": "{type.nav.weight}",
+      "$description": "Item label weight at rest."
+    },
+    "label-weight-active": {
+      "$value": "{type.nav.weight-active}",
+      "$description": "Item label weight on the current page."
+    },
+    "focus": {
+      "$value": "{shadow.focus-nav}",
+      "$description": "Keyboard focus ring. Never a fill, so it shows on the current page too."
+    },
+    "divider-gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Space above and below the divider."
+    },
+    "badge-bg": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Count badge fill and collapsed dot."
+    },
+    "badge-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Count badge number."
+    },
+    "badge-radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Count badge corner radius."
+    },
+    "badge-font-size": {
+      "$value": "{type.label.sm.size}",
+      "$description": "Count badge number size."
+    },
+    "badge-line-height": {
+      "$value": "{type.label.sm.line-height}",
+      "$description": "Count badge number line height."
+    },
+    "badge-weight": {
+      "$value": "{type.label.sm.weight}",
+      "$description": "Count badge number weight."
+    },
+    "badge-px": {
+      "$value": "{space.control-gap-sm}",
+      "$description": "Count badge side padding."
+    },
+    "badge-min": {
+      "$value": "20px",
+      "$source": "observed",
+      "$description": "Count badge minimum height and width. The PDF gives none.",
+      "$status": "provisional"
+    },
+    "badge-dot": {
+      "$value": "8px",
+      "$source": "documented",
+      "$description": "Side navigation PDF: dot on the icon in the collapsed rail."
+    },
+    "avatar-size": {
+      "$value": "{size.control.md}",
+      "$description": "Student avatar edge."
+    },
+    "avatar-bg": {
+      "$value": "{color.bg.nav-active}",
+      "$description": "Student avatar fill. The PDF names none."
+    },
+    "avatar-fg": {
+      "$value": "{color.action.brand-fg-pressed}",
+      "$description": "Student avatar initials."
+    },
+    "avatar-font-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Student avatar initials size."
+    },
+    "avatar-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Student avatar initials weight."
+    },
+    "name-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Student name."
+    },
+    "name-size": {
+      "$value": "{type.heading.h5.size}",
+      "$description": "Student name size."
+    },
+    "name-line-height": {
+      "$value": "{type.heading.h5.line-height}",
+      "$description": "Student name line height."
+    },
+    "name-weight": {
+      "$value": "{type.heading.h5.weight}",
+      "$description": "Student name weight."
+    },
+    "meta-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Programme and batch line."
+    },
+    "meta-size": {
+      "$value": "{type.nav-meta.size}",
+      "$description": "Programme and batch size."
+    },
+    "meta-line-height": {
+      "$value": "{type.nav-meta.line-height}",
+      "$description": "Programme and batch line height."
+    },
+    "meta-weight": {
+      "$value": "{type.nav-meta.weight}",
+      "$description": "Programme and batch weight."
+    },
+    "tooltip-bg": {
+      "$value": "{color.bg.inverse}",
+      "$description": "Collapsed tooltip fill."
+    },
+    "tooltip-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Collapsed tooltip text."
+    },
+    "tooltip-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Collapsed tooltip corner radius."
+    },
+    "tooltip-px": {
+      "$value": "{space.card-gap}",
+      "$description": "Collapsed tooltip side padding."
+    },
+    "tooltip-py": {
+      "$value": "{space.control-gap-sm}",
+      "$description": "Collapsed tooltip top and bottom padding."
+    },
+    "tooltip-offset": {
+      "$value": "{space.control-gap-md}",
+      "$description": "Space between the rail and the tooltip."
+    },
+    "tooltip-font-size": {
+      "$value": "{type.label.sm.size}",
+      "$description": "Collapsed tooltip text size."
+    },
+    "tooltip-line-height": {
+      "$value": "{type.label.sm.line-height}",
+      "$description": "Collapsed tooltip text line height."
+    },
+    "tooltip-weight": {
+      "$value": "{type.label.sm.weight}",
+      "$description": "Collapsed tooltip text weight."
+    },
+    "transition-duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Fill and colour change over this time. The PDF gives a slightly shorter time that is not on the scale."
+    },
+    "transition-easing": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Easing for the fill and colour change. The PDF says ease out."
+    },
+    "collapse-duration": {
+      "$value": "{motion.duration.base}",
+      "$description": "Rail width change over this time."
+    },
+    "collapse-easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Easing for the rail width change."
+    },
+    "fade-duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Labels fade over this time when the rail collapses. The PDF gives a shorter time that is not on the scale."
+    },
+    "scrim": {
+      "$value": "{color.bg.inverse}",
+      "$description": "Drawer scrim colour."
+    },
+    "scrim-opacity": {
+      "$value": "0.4",
+      "$source": "observed",
+      "$description": "Drawer scrim opacity. The PDF gives none.",
+      "$status": "provisional"
+    }
   }
 }

@@ -57,6 +57,14 @@
       "action-secondary-pressed": {
         "$value": "{color.violet.100}",
         "$description": "Secondary button fill while pressed."
+      },
+      "nav-active": {
+        "$value": "{color.violet.100}",
+        "$description": "Navigation item for the current page."
+      },
+      "nav-active-hover": {
+        "$value": "{color.violet.150}",
+        "$description": "Navigation item for the current page, under the pointer."
       }
     },
     "text": {
@@ -684,6 +692,46 @@
         "$value": "{letter-spacing.0}",
         "$description": "Type style group legend, tracking."
       }
+    },
+    "nav": {
+      "size": {
+        "$value": "{font-size.15}",
+        "$description": "Type style navigation label, size."
+      },
+      "line-height": {
+        "$value": "{line-height.20}",
+        "$description": "Type style navigation label, line height."
+      },
+      "weight": {
+        "$value": "{font-weight.medium}",
+        "$description": "Type style navigation label, weight at rest."
+      },
+      "weight-active": {
+        "$value": "{font-weight.bold}",
+        "$description": "Type style navigation label, weight for the current page."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$description": "Type style navigation label, tracking."
+      }
+    },
+    "nav-meta": {
+      "size": {
+        "$value": "{font-size.13}",
+        "$description": "Type style navigation supporting line, size."
+      },
+      "line-height": {
+        "$value": "{line-height.18}",
+        "$description": "Type style navigation supporting line, line height."
+      },
+      "weight": {
+        "$value": "{font-weight.regular}",
+        "$description": "Type style navigation supporting line, weight."
+      },
+      "letter-spacing": {
+        "$value": "{letter-spacing.0}",
+        "$description": "Type style navigation supporting line, tracking."
+      }
     }
   },
   "space": {
@@ -904,6 +952,20 @@
         "$value": "{size.2}",
         "$description": "Shared line icon, line weight in drawing units. It scales with the icon."
       }
+    },
+    "sidenav": {
+      "expanded": {
+        "$value": "{size.248}",
+        "$description": "Side navigation width, expanded."
+      },
+      "collapsed": {
+        "$value": "{size.80}",
+        "$description": "Side navigation width, collapsed."
+      }
+    },
+    "nav-icon": {
+      "$value": "{size.22}",
+      "$description": "Navigation item icon edge."
     }
   },
   "layout": {
@@ -1068,6 +1130,10 @@
     "focus-strong": {
       "$value": "{shadow.ring-violet-gap}",
       "$description": "Strong focus ring: tertiary, destructive and link buttons."
+    },
+    "focus-nav": {
+      "$value": "{shadow.ring-violet-gap-wide}",
+      "$description": "Focus ring for navigation items. A wide white gap keeps it readable on the current page fill."
     }
   }
 }
