@@ -515,5 +515,23 @@
       "$value": "{size.icon.md}",
       "$description": "Error icon edge."
     }
+  },
+  "icon": {
+    "size-sm": {
+      "$value": "{size.icon-set.sm}",
+      "$description": "Small icon."
+    },
+    "size-md": {
+      "$value": "{size.icon-set.md}",
+      "$description": "Default icon."
+    },
+    "size-lg": {
+      "$value": "{size.icon-set.lg}",
+      "$description": "Large icon."
+    },
+    "stroke-width": {
+      "$value": "{size.icon-set.stroke}",
+      "$description": "Line weight in drawing units. It scales with the icon, so every icon keeps the same proportions."
+    }
   }
 }

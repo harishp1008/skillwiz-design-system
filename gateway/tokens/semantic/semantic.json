@@ -886,6 +886,24 @@
         "$value": "{size.20}",
         "$description": "Checkbox box edge. One size; the row padding changes by context, never the box."
       }
+    },
+    "icon-set": {
+      "sm": {
+        "$value": "{size.16}",
+        "$description": "Shared line icon, small."
+      },
+      "md": {
+        "$value": "{size.20}",
+        "$description": "Shared line icon, default."
+      },
+      "lg": {
+        "$value": "{size.24}",
+        "$description": "Shared line icon, large."
+      },
+      "stroke": {
+        "$value": "{size.2}",
+        "$description": "Shared line icon, line weight in drawing units. It scales with the icon."
+      }
     }
   },
   "layout": {

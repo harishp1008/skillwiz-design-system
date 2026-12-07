@@ -993,6 +993,10 @@
       "$value": "20px",
       "$description": "Checkbox box edge, fixed."
     },
+    "24": {
+      "$value": "24px",
+      "$description": "Icon edge, large."
+    },
     "36": {
       "$value": "36px",
       "$description": "Control height, fixed."

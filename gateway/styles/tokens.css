@@ -190,6 +190,7 @@
   --gw-size-16: 16px;
   --gw-size-18: 18px;
   --gw-size-20: 20px;
+  --gw-size-24: 24px;
   --gw-size-36: 36px;
   --gw-size-40: 40px;
   --gw-size-44: 44px;
@@ -354,6 +355,10 @@
   --gw-size-control-xl: var(--gw-size-48);
   --gw-size-focus-ring-offset: var(--gw-size-2);
   --gw-size-focus-ring-width: var(--gw-size-2);
+  --gw-size-icon-set-lg: var(--gw-size-24);
+  --gw-size-icon-set-md: var(--gw-size-20);
+  --gw-size-icon-set-sm: var(--gw-size-16);
+  --gw-size-icon-set-stroke: var(--gw-size-2);
   --gw-size-icon-lg: var(--gw-size-18);
   --gw-size-icon-md: var(--gw-size-16);
   --gw-size-row-comfortable: var(--gw-size-60);
@@ -569,4 +574,8 @@
   --gw-cbx-transition-duration: var(--gw-motion-duration-fast);
   --gw-cbx-transition-easing: var(--gw-motion-easing-standard);
   --gw-field-radius: 12px;
+  --gw-icon-size-lg: var(--gw-size-icon-set-lg);
+  --gw-icon-size-md: var(--gw-size-icon-set-md);
+  --gw-icon-size-sm: var(--gw-size-icon-set-sm);
+  --gw-icon-stroke-width: var(--gw-size-icon-set-stroke);
 }
