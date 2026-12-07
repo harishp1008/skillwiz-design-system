@@ -129,8 +129,8 @@ function States() {
         {stateCells.map((c) => (
           <div key={c.name} className={s.stateCell}>
             <SideNavStage><SideNavLink item={c.item} active={c.active} /></SideNavStage>
-            <b>{c.name}</b>
-            <span>{c.note}</span>
+            <b className={s.stateName}>{c.name}</b>
+            <span className={s.stateNote}>{c.note}</span>
           </div>
         ))}
       </div>
@@ -139,23 +139,23 @@ function States() {
         {stateCells.map((c) => (
           <div key={c.name} className={s.stateCell}>
             <SideNavStage collapsed><SideNavLink item={c.item} active={c.active} collapsed /></SideNavStage>
-            <b>{c.name}</b>
-            <span>{c.note}</span>
+            <b className={s.stateName}>{c.name}</b>
+            <span className={s.stateNote}>{c.note}</span>
           </div>
         ))}
       </div>
       <div className={s.stateGrid}>
         <div className={s.stateCell}>
           <SideNavStage><SideNavLink item={mk('m', 'Mentors', 'user-check', undefined, 2)} /></SideNavStage>
-          <b>With a badge</b><span>A count beside the label</span>
+          <b className={s.stateName}>With a badge</b><span className={s.stateNote}>A count beside the label</span>
         </div>
         <div className={s.stateCell}>
           <SideNavStage collapsed><SideNavLink item={mk('m', 'Mentors', 'user-check', undefined, 2)} collapsed /></SideNavStage>
-          <b>Badge, collapsed</b><span>8px dot on the icon</span>
+          <b className={s.stateName}>Badge, collapsed</b><span className={s.stateNote}>8px dot on the icon</span>
         </div>
         <div className={`${s.stateCell} ${s.tipDemo}`}>
           <SideNavStage collapsed><SideNavLink item={mk('c', 'Classroom', 'users', 'focus')} collapsed /></SideNavStage>
-          <b>Collapsed tooltip</b><span>Shows on hover and keyboard focus</span>
+          <b className={s.stateName}>Collapsed tooltip</b><span className={s.stateNote}>Shows on hover and keyboard focus</span>
         </div>
       </div>
       <Note title="Hover and pressed only tint in slate">So the violet active item is always the strongest thing in the column. Focus uses a ring with a white gap, never a fill, so it shows on the active item too.</Note>
