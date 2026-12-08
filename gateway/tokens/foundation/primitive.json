@@ -981,6 +981,10 @@
       "$value": "2px",
       "$description": "Focus ring width and offset."
     },
+    "10": {
+      "$value": "10px",
+      "$description": "Radio dot diameter."
+    },
     "16": {
       "$value": "16px",
       "$description": "Icon and spinner size, small and medium buttons."

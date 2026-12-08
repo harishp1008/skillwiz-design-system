@@ -65,6 +65,10 @@
       "nav-active-hover": {
         "$value": "{color.violet.150}",
         "$description": "Navigation item for the current page, under the pointer."
+      },
+      "control-disabled-on": {
+        "$value": "{color.slate.300}",
+        "$description": "Mark drawn on a disabled control: the radio dot."
       }
     },
     "text": {
@@ -948,6 +952,12 @@
     "nav-icon": {
       "$value": "{size.22}",
       "$description": "Navigation item icon edge."
+    },
+    "radio": {
+      "dot": {
+        "$value": "{size.10}",
+        "$description": "Radio dot diameter, centred in the ring."
+      }
     }
   },
   "layout": {

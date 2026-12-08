@@ -820,5 +820,219 @@
       "$description": "Drawer scrim opacity. The PDF gives none.",
       "$status": "provisional"
     }
+  },
+  "rdo": {
+    "size": {
+      "$value": "{size.checkbox.box}",
+      "$description": "Ring diameter. Same as the Checkbox box."
+    },
+    "dot-size": {
+      "$value": "{size.radio.dot}",
+      "$description": "Dot diameter, centred with flex."
+    },
+    "radius": {
+      "$value": "{radius.control}",
+      "$description": "Fully round; a pill radius on a square reads as a circle."
+    },
+    "border-width": {
+      "$value": "1.8px",
+      "$description": "Ring border width, same as the Checkbox.",
+      "$source": "documented"
+    },
+    "gap": {
+      "$value": "10px",
+      "$description": "Ring to label gap, same as the Checkbox.",
+      "$source": "documented"
+    },
+    "hit-min": {
+      "$value": "24px",
+      "$description": "Smallest allowed target, for the ring and its label together.",
+      "$source": "documented"
+    },
+    "hit-touch": {
+      "$value": "{size.target.min}",
+      "$description": "Minimum target on touch."
+    },
+    "row-pad": {
+      "$value": "{space.hairline}",
+      "$description": "Default row padding, top and bottom."
+    },
+    "row-pad-touch": {
+      "$value": "{space.row-gap}",
+      "$description": "Touch row padding, top and bottom."
+    },
+    "group-gap": {
+      "$value": "{space.row-gap}",
+      "$description": "Between options in a group, and legend to first option."
+    },
+    "group-inline-gap": {
+      "$value": "{space.section-gap}",
+      "$description": "Between options in a horizontal group."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Ring fill in every state except disabled."
+    },
+    "bg-disabled": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Disabled ring fill."
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$description": "Off ring border."
+    },
+    "border-hover": {
+      "$value": "{color.border.field}",
+      "$description": "Off ring border on hover."
+    },
+    "border-focus": {
+      "$value": "{color.border.brand}",
+      "$description": "Off ring border when focused."
+    },
+    "border-checked": {
+      "$value": "{color.action.primary}",
+      "$description": "On ring border."
+    },
+    "checked-hover": {
+      "$value": "{color.action.hover}",
+      "$description": "On ring and dot on hover."
+    },
+    "error": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Ring border and dot in error."
+    },
+    "border-disabled": {
+      "$value": "{color.border.subtle}",
+      "$description": "Disabled ring border."
+    },
+    "dot": {
+      "$value": "{color.action.primary}",
+      "$description": "Dot, on."
+    },
+    "dot-disabled": {
+      "$value": "{color.bg.control-disabled-on}",
+      "$description": "Dot, disabled."
+    },
+    "focus": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Keyboard focus ring, outside the circle."
+    },
+    "label-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Label colour."
+    },
+    "label-fg-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Disabled label colour."
+    },
+    "label-font-size": {
+      "$value": "{type.body.md.size}",
+      "$description": "Label size."
+    },
+    "label-line-height": {
+      "$value": "{type.body.md.line-height}",
+      "$description": "Label line height."
+    },
+    "label-weight": {
+      "$value": "{type.body.md.weight}",
+      "$description": "Label weight."
+    },
+    "helper-fg": {
+      "$value": "{color.text.muted}",
+      "$description": "Helper text colour."
+    },
+    "helper-font-size": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Helper size."
+    },
+    "helper-line-height": {
+      "$value": "{type.body.sm.line-height}",
+      "$description": "Helper line height."
+    },
+    "helper-gap": {
+      "$value": "{space.hairline}",
+      "$description": "Label to helper."
+    },
+    "error-fg": {
+      "$value": "{color.status.error.text}",
+      "$description": "Group error message."
+    },
+    "error-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Gap between the message and the group."
+    },
+    "legend-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Group legend colour."
+    },
+    "legend-font-size": {
+      "$value": "{type.legend.size}",
+      "$description": "Legend size."
+    },
+    "legend-line-height": {
+      "$value": "{type.legend.line-height}",
+      "$description": "Legend line height."
+    },
+    "legend-weight": {
+      "$value": "{type.legend.weight}",
+      "$description": "Legend weight."
+    },
+    "card-pad-y": {
+      "$value": "{space.row-gap}",
+      "$description": "Radio card padding, top and bottom."
+    },
+    "card-pad-x": {
+      "$value": "14px",
+      "$description": "Radio card padding, sides.",
+      "$source": "documented"
+    },
+    "card-radius": {
+      "$value": "{radius.list-row}",
+      "$description": "Radio card corners."
+    },
+    "card-border-width": {
+      "$value": "1px",
+      "$description": "Radio card border width.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "card-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Radio card border."
+    },
+    "card-border-checked": {
+      "$value": "{color.border.brand}",
+      "$description": "Selected radio card border."
+    },
+    "card-bg-checked": {
+      "$value": "{color.bg.brand-wash-light}",
+      "$description": "Selected radio card tint."
+    },
+    "card-title-line-height": {
+      "$value": "20px",
+      "$description": "Radio card title line height.",
+      "$source": "documented"
+    },
+    "card-meta-fg": {
+      "$value": "{color.text.muted}",
+      "$description": "Radio card second line colour."
+    },
+    "card-meta-font-size": {
+      "$value": "{type.label.sm.size}",
+      "$description": "Radio card second line size."
+    },
+    "card-meta-line-height": {
+      "$value": "18px",
+      "$description": "Radio card second line height.",
+      "$source": "documented"
+    },
+    "transition-duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Border and dot colour fade."
+    },
+    "transition-easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Border and dot colour fade easing."
+    }
   }
 }

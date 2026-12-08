@@ -1,0 +1,67 @@
+/* Radio. Every visual value comes from a --gw-rdo-* token. */
+
+/* The ring and label are one label: the whole row is the target, at least as tall as the minimum. */
+.root { position: relative; display: flex; align-items: flex-start; gap: var(--gw-rdo-gap); box-sizing: border-box; min-height: var(--gw-rdo-hit-min); padding-block: var(--gw-rdo-row-pad); cursor: pointer; color: var(--gw-rdo-label-fg); font-family: var(--gw-font-family-base); }
+.root[data-density='touch'] { min-height: var(--gw-rdo-hit-touch); padding-block: var(--gw-rdo-row-pad-touch); }
+.root[data-disabled] { cursor: not-allowed; color: var(--gw-rdo-label-fg-disabled); }
+
+.control { position: relative; flex: none; display: inline-flex; width: var(--gw-rdo-size); height: var(--gw-rdo-size); }
+.input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+
+/* The ring. White in every state except disabled. */
+.ring { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: var(--gw-rdo-border-width) solid var(--gw-rdo-border); border-radius: var(--gw-rdo-radius); background: var(--gw-rdo-bg); transition: border-color var(--gw-rdo-transition-duration) var(--gw-rdo-transition-easing), box-shadow var(--gw-rdo-transition-duration) var(--gw-rdo-transition-easing); }
+/* The dot is centred by flex, not by an offset, so it stays exact at any zoom. */
+.dot { width: var(--gw-rdo-dot-size); height: var(--gw-rdo-dot-size); border-radius: var(--gw-rdo-radius); background: var(--gw-rdo-dot); opacity: 0; transition: background-color var(--gw-rdo-transition-duration) var(--gw-rdo-transition-easing), opacity var(--gw-rdo-transition-duration) var(--gw-rdo-transition-easing); }
+@media (prefers-reduced-motion: no-preference) { /* raw-ok: media query */
+  .dot { transform: scale(0); transition-property: background-color, opacity, transform; }
+  .input:checked + .ring .dot { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { /* raw-ok: media query */
+  .ring, .dot { transition: none; }
+}
+
+.input:checked + .ring { border-color: var(--gw-rdo-border-checked); }
+.input:checked + .ring .dot { opacity: 1; }
+
+/* Hover darkens the edge. The fill stays white and nothing moves. */
+@media (hover: hover) {
+  .root:not([data-disabled]):not([data-error]):hover .input:not(:checked) + .ring { border-color: var(--gw-rdo-border-hover); }
+  .root:not([data-disabled]):not([data-error]):hover .input:checked + .ring { border-color: var(--gw-rdo-checked-hover); }
+  .root:not([data-disabled]):not([data-error]):hover .input:checked + .ring .dot { background: var(--gw-rdo-checked-hover); }
+}
+.root[data-force='hover']:not([data-disabled]):not([data-error]) .input:not(:checked) + .ring { border-color: var(--gw-rdo-border-hover); }
+.root[data-force='hover']:not([data-disabled]):not([data-error]) .input:checked + .ring { border-color: var(--gw-rdo-checked-hover); }
+.root[data-force='hover']:not([data-disabled]):not([data-error]) .input:checked + .ring .dot { background: var(--gw-rdo-checked-hover); }
+
+/* Focus is a ring plus a purple edge on an unselected radio. Keyboard focus only. */
+.input:focus-visible + .ring, .root[data-force='focus'] .ring { box-shadow: var(--gw-rdo-focus); }
+.input:focus-visible:not(:checked) + .ring, .root[data-force='focus'] .input:not(:checked) + .ring { border-color: var(--gw-rdo-border-focus); }
+
+/* Error swaps purple for red; the value still reads. */
+.root[data-error] .ring, .root[data-error] .input:checked + .ring { border-color: var(--gw-rdo-error); }
+.root[data-error] .dot { background: var(--gw-rdo-error); }
+.root[data-error] .input:focus-visible + .ring, .root[data-error][data-force='focus'] .ring { border-color: var(--gw-rdo-error); }
+
+/* Disabled greys the ring but keeps the value. */
+.root[data-disabled] .ring, .root[data-disabled] .input:checked + .ring { background: var(--gw-rdo-bg-disabled); border-color: var(--gw-rdo-border-disabled); }
+.root[data-disabled] .dot { background: var(--gw-rdo-dot-disabled); }
+
+.text { display: flex; flex-direction: column; gap: var(--gw-rdo-helper-gap); min-width: 0; flex: 1; }
+.label { font-size: var(--gw-rdo-label-font-size); line-height: var(--gw-rdo-label-line-height); font-weight: var(--gw-rdo-label-weight); }
+.helper { color: var(--gw-rdo-helper-fg); font-size: var(--gw-rdo-helper-font-size); line-height: var(--gw-rdo-helper-line-height); }
+.root[data-disabled] .helper { color: var(--gw-rdo-label-fg-disabled); }
+
+/* Card: the whole card is the label. The selected card tints. */
+.root[data-variant='card'] { align-items: flex-start; padding: var(--gw-rdo-card-pad-y) var(--gw-rdo-card-pad-x); border: var(--gw-rdo-card-border-width) solid var(--gw-rdo-card-border); border-radius: var(--gw-rdo-card-radius); background: var(--gw-rdo-bg); }
+.root[data-variant='card']:has(.input:checked) { border-color: var(--gw-rdo-card-border-checked); background: var(--gw-rdo-card-bg-checked); }
+.root[data-variant='card'] .label { line-height: var(--gw-rdo-card-title-line-height); font-weight: var(--gw-rdo-legend-weight); }
+.root[data-variant='card'] .helper { color: var(--gw-rdo-card-meta-fg); font-size: var(--gw-rdo-card-meta-font-size); line-height: var(--gw-rdo-card-meta-line-height); }
+.root[data-variant='card'][data-error] { border-color: var(--gw-rdo-error); }
+
+/* Group */
+.group { margin: 0; padding: 0; border: 0; min-width: 0; font-family: var(--gw-font-family-base); }
+.legend { padding: 0; margin-bottom: var(--gw-rdo-group-gap); color: var(--gw-rdo-legend-fg); font-size: var(--gw-rdo-legend-font-size); line-height: var(--gw-rdo-legend-line-height); font-weight: var(--gw-rdo-legend-weight); }
+.items { display: flex; flex-direction: column; gap: var(--gw-rdo-group-gap); }
+.items[data-layout='inline'] { flex-direction: row; flex-wrap: wrap; gap: var(--gw-rdo-group-inline-gap); }
+.groupHelper { margin: var(--gw-rdo-group-gap) 0 0; color: var(--gw-rdo-helper-fg); font-size: var(--gw-rdo-helper-font-size); line-height: var(--gw-rdo-helper-line-height); }
+.error { margin: var(--gw-rdo-group-gap) 0 0; color: var(--gw-rdo-error-fg); font-size: var(--gw-rdo-helper-font-size); line-height: var(--gw-rdo-helper-line-height); }
