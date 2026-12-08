@@ -4471,5 +4471,375 @@
       "$source": "documented",
       "$description": "Line weight of the chip icon."
     }
+  },
+  "link": {
+    "fg": {
+      "$value": "{color.action.text}",
+      "$description": "Link text."
+    },
+    "fg-pressed": {
+      "$value": "{color.action.text-pressed}",
+      "$description": "Link text while pressed."
+    },
+    "fg-unavailable": {
+      "$value": "{color.text.disabled}",
+      "$description": "Plain text shown where a link is unavailable."
+    },
+    "font-size-sm": {
+      "$value": "{type.link.sm.size}",
+      "$description": "Small link size."
+    },
+    "line-height-sm": {
+      "$value": "{type.link.sm.line-height}",
+      "$description": "Small link line height."
+    },
+    "font-size-md": {
+      "$value": "{type.link.md.size}",
+      "$description": "Medium link size."
+    },
+    "line-height-md": {
+      "$value": "{type.link.md.line-height}",
+      "$description": "Medium link line height."
+    },
+    "font-size-lg": {
+      "$value": "{type.link.lg.size}",
+      "$description": "Large link size."
+    },
+    "line-height-lg": {
+      "$value": "{type.link.lg.line-height}",
+      "$description": "Large link line height."
+    },
+    "weight-standalone": {
+      "$value": "{type.link.weight-standalone}",
+      "$description": "Standalone and external link weight."
+    },
+    "weight-back": {
+      "$value": "{type.link.weight-back}",
+      "$description": "Back link weight."
+    },
+    "icon-size": {
+      "$value": "{size.icon.sm}",
+      "$description": "Back link arrow."
+    },
+    "icon-size-lg": {
+      "$value": "{size.link.icon-lg}",
+      "$description": "Back link arrow at the large size."
+    },
+    "gap": {
+      "$value": "{space.link-gap}",
+      "$description": "Gap between the back link arrow and its label."
+    },
+    "gap-trailing": {
+      "$value": "{space.link-gap-trailing}",
+      "$description": "Gap between a label and its trailing icon."
+    },
+    "pad-y": {
+      "$value": "{space.link-pad}",
+      "$description": "Back link top and bottom padding."
+    },
+    "title-gap": {
+      "$value": "{space.link-title-gap}",
+      "$description": "Back link to page title."
+    },
+    "underline-width": {
+      "$value": "1px",
+      "$description": "Underline thickness at rest.",
+      "$source": "documented"
+    },
+    "underline-width-active": {
+      "$value": "2px",
+      "$description": "Underline thickness on hover and while pressed.",
+      "$source": "documented"
+    },
+    "underline-offset": {
+      "$value": "3px",
+      "$description": "Distance from the text to the underline.",
+      "$source": "documented"
+    },
+    "hit-min": {
+      "$value": "24px",
+      "$description": "Smallest target height for a standalone or external link.",
+      "$source": "documented"
+    },
+    "focus": {
+      "$value": "{color.focus.outline}",
+      "$description": "Focus outline colour."
+    },
+    "focus-width": {
+      "$value": "2px",
+      "$description": "Focus outline thickness.",
+      "$source": "documented"
+    },
+    "focus-offset": {
+      "$value": "2px",
+      "$description": "Gap between the link and its focus outline.",
+      "$source": "documented"
+    },
+    "focus-radius": {
+      "$value": "{radius.chip}",
+      "$description": "Focus outline corner radius."
+    },
+    "icon-size-trailing": {
+      "$value": "{size.link.icon-trailing}",
+      "$description": "Trailing icon."
+    }
+  },
+  "tooltip": {
+    "bg": {
+      "$value": "{color.surface.tooltip}",
+      "$description": "Tooltip background."
+    },
+    "fg": {
+      "$value": "{color.text.on-action}",
+      "$description": "Label."
+    },
+    "fg-meta": {
+      "$value": "{color.text.inverse-muted}",
+      "$description": "Second line."
+    },
+    "font-size": {
+      "$value": "{type.helper.size}",
+      "$description": "Label and second line."
+    },
+    "line-height": {
+      "$value": "{type.helper.line-height}",
+      "$description": "Label and second line."
+    },
+    "weight": {
+      "$value": "{type.label.sm.weight}",
+      "$description": "Label."
+    },
+    "weight-meta": {
+      "$value": "{type.helper.weight}",
+      "$description": "Second line."
+    },
+    "pad-x": {
+      "$value": "10px",
+      "$description": "Side padding. Composed of two spacing steps in the spec.",
+      "$source": "documented"
+    },
+    "pad-y": {
+      "$value": "{space.tooltip-pad-y}",
+      "$description": "Top and bottom padding."
+    },
+    "radius": {
+      "$value": "{radius.control}",
+      "$description": "Corners."
+    },
+    "shadow": {
+      "$value": "{shadow.overlay}",
+      "$description": "Elevation."
+    },
+    "max-width": {
+      "$value": "{size.tooltip.max}",
+      "$description": "Widest before the text wraps."
+    },
+    "max-lines": {
+      "$value": "3",
+      "$description": "Most lines shown before the text is cut.",
+      "$source": "documented"
+    },
+    "arrow-size": {
+      "$value": "{size.tooltip.arrow}",
+      "$description": "Arrow."
+    },
+    "gap": {
+      "$value": "{space.tooltip-gap}",
+      "$description": "Gap from the trigger."
+    },
+    "fade-duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Fade in and out."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Fade in and out."
+    },
+    "show-delay": {
+      "$value": "300ms",
+      "$description": "Hover time before it shows. Keyboard focus shows it at once.",
+      "$source": "documented"
+    },
+    "hide-delay": {
+      "$value": "100ms",
+      "$description": "Time after the pointer leaves before it hides.",
+      "$source": "documented"
+    }
+  },
+  "number-stepper": {
+    "height-sm": {
+      "$value": "{size.control.sm}",
+      "$description": "Control height, small."
+    },
+    "height-md": {
+      "$value": "{size.control.md}",
+      "$description": "Control height, default."
+    },
+    "height-lg": {
+      "$value": "{size.control.lg}",
+      "$description": "Control height, large."
+    },
+    "field-sm": {
+      "$value": "{size.number-stepper.field-sm}",
+      "$description": "Value field, narrowest, small."
+    },
+    "field-md": {
+      "$value": "{size.number-stepper.field-md}",
+      "$description": "Value field, narrowest, default."
+    },
+    "field-lg": {
+      "$value": "{size.number-stepper.field-lg}",
+      "$description": "Value field, narrowest, large."
+    },
+    "pad-x": {
+      "$value": "{space.input-padding-sm}",
+      "$description": "Value field side padding."
+    },
+    "radius": {
+      "$value": "{radius.control}",
+      "$description": "Box corners."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Box border and dividers.",
+      "$source": "documented"
+    },
+    "ring-width": {
+      "$value": "1px",
+      "$description": "Ring added to the border on focus and error.",
+      "$source": "documented"
+    },
+    "icon-ratio": {
+      "$value": "0.44",
+      "$description": "Button icon size as a share of the control height.",
+      "$source": "documented"
+    },
+    "icon-stroke": {
+      "$value": "2.25",
+      "$description": "Button icon stroke.",
+      "$source": "documented"
+    },
+    "bg": {
+      "$value": "{color.surface.default}",
+      "$description": "Box fill."
+    },
+    "bg-muted": {
+      "$value": "{color.surface.muted}",
+      "$description": "Fill of a pressed button, a button at its limit and the disabled control."
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$description": "Box border and dividers."
+    },
+    "border-hover": {
+      "$value": "{color.border.strong}",
+      "$description": "Box border under the pointer."
+    },
+    "border-focus": {
+      "$value": "{color.focus.outline}",
+      "$description": "Box border and ring while the value has focus."
+    },
+    "border-disabled": {
+      "$value": "{color.border.default}",
+      "$description": "Box border when disabled."
+    },
+    "error": {
+      "$value": "{color.feedback.danger.solid}",
+      "$description": "Box border and ring in the error state."
+    },
+    "error-text": {
+      "$value": "{color.feedback.danger.text}",
+      "$description": "Error message."
+    },
+    "text-value": {
+      "$value": "{color.text.heading}",
+      "$description": "Value, and the button icons."
+    },
+    "text-unit": {
+      "$value": "{color.text.muted}",
+      "$description": "Unit."
+    },
+    "text-helper": {
+      "$value": "{color.text.muted}",
+      "$description": "Helper text."
+    },
+    "text-label": {
+      "$value": "{color.text.heading}",
+      "$description": "Label above the control."
+    },
+    "text-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Value, unit and icons when disabled or at the limit."
+    },
+    "font-size-sm": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Text, small."
+    },
+    "font-size-md": {
+      "$value": "{type.body.md.size}",
+      "$description": "Text, default."
+    },
+    "font-size-lg": {
+      "$value": "{type.body.lg.size}",
+      "$description": "Text, large."
+    },
+    "weight-value": {
+      "$value": "{type.heading.h5.weight}",
+      "$description": "Value."
+    },
+    "weight-unit": {
+      "$value": "{type.body.md.weight}",
+      "$description": "Unit."
+    },
+    "label-font-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Label."
+    },
+    "label-line-height": {
+      "$value": "{type.label.lg.line-height}",
+      "$description": "Label."
+    },
+    "label-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Label."
+    },
+    "helper-font-size": {
+      "$value": "{type.helper.size}",
+      "$description": "Helper and error message."
+    },
+    "helper-line-height": {
+      "$value": "{type.helper.line-height}",
+      "$description": "Helper and error message."
+    },
+    "gap": {
+      "$value": "{space.field-gap}",
+      "$description": "Space between label, control and helper."
+    },
+    "error-icon-size": {
+      "$value": "{size.icon.sm}",
+      "$description": "Error icon."
+    },
+    "error-icon-gap": {
+      "$value": "{space.input-icon-gap}",
+      "$description": "Space between the error icon and its message."
+    },
+    "duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Border colour change on hover."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Border colour change on hover."
+    },
+    "repeat-delay": {
+      "$value": "400ms",
+      "$description": "Hold a button this long before it starts repeating.",
+      "$source": "documented"
+    },
+    "repeat-interval": {
+      "$value": "80ms",
+      "$description": "Time between repeats while a button is held.",
+      "$source": "documented"
+    }
   }
 }

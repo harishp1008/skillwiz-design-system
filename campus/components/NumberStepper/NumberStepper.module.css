@@ -1,0 +1,48 @@
+/* Number stepper. Every visual value comes from a --cmp-number-stepper-* token. */
+
+.root { display: inline-flex; flex-direction: column; text-align: left; gap: var(--cmp-number-stepper-gap); font-family: var(--cmp-font-family-base); }
+.root[data-size='sm'] { --stp-h: var(--cmp-number-stepper-height-sm); --stp-field: var(--cmp-number-stepper-field-sm); --stp-text: var(--cmp-number-stepper-font-size-sm); }
+.root[data-size='md'] { --stp-h: var(--cmp-number-stepper-height-md); --stp-field: var(--cmp-number-stepper-field-md); --stp-text: var(--cmp-number-stepper-font-size-md); }
+.root[data-size='lg'] { --stp-h: var(--cmp-number-stepper-height-lg); --stp-field: var(--cmp-number-stepper-field-lg); --stp-text: var(--cmp-number-stepper-font-size-lg); }
+
+.label { color: var(--cmp-number-stepper-text-label); font-size: var(--cmp-number-stepper-label-font-size); line-height: var(--cmp-number-stepper-label-line-height); font-weight: var(--cmp-number-stepper-label-weight); }
+
+/* The box joins the three parts into one control. */
+.box { box-sizing: border-box; display: flex; align-items: stretch; align-self: flex-start; height: var(--stp-h); overflow: hidden; border: var(--cmp-number-stepper-border-width) solid var(--cmp-number-stepper-border); border-radius: var(--cmp-number-stepper-radius); background: var(--cmp-number-stepper-bg); transition: border-color var(--cmp-number-stepper-duration) var(--cmp-number-stepper-easing); }
+@media (prefers-reduced-motion: reduce) { /* raw-ok: media query */
+  .box { transition: none; }
+}
+
+/* Square buttons, as wide as the box is tall (less the borders). */
+.btn { flex: none; box-sizing: border-box; display: grid; place-items: center; width: calc(var(--stp-h) - 2 * var(--cmp-number-stepper-border-width)); height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--cmp-number-stepper-text-value); cursor: pointer; font: inherit; }
+.btn svg { width: calc(var(--stp-h) * var(--cmp-number-stepper-icon-ratio)); height: calc(var(--stp-h) * var(--cmp-number-stepper-icon-ratio)); stroke-width: var(--cmp-number-stepper-icon-stroke); }
+.btn:active, .btn[data-pressed] { background: var(--cmp-number-stepper-bg-muted); }
+.btn[aria-disabled='true'] { background: var(--cmp-number-stepper-bg-muted); color: var(--cmp-number-stepper-text-disabled); cursor: default; }
+.btn[aria-disabled='true']:active { background: var(--cmp-number-stepper-bg-muted); }
+.btn:disabled { cursor: not-allowed; }
+
+/* The value field: bold digits and a regular unit, centred together. */
+.field { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-width: var(--stp-field); padding-inline: var(--cmp-number-stepper-pad-x); border-inline: var(--cmp-number-stepper-border-width) solid var(--cmp-number-stepper-border); cursor: text; font-size: var(--stp-text); }
+.value { box-sizing: content-box; min-width: 0; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--cmp-number-stepper-text-value); font: inherit; font-weight: var(--cmp-number-stepper-weight-value); font-variant-numeric: tabular-nums; text-align: right; line-height: 1; /* raw-ok: unitless line height */ }
+.unit { margin-left: 0.3em; /* raw-ok: a word space, scales with the text */ color: var(--cmp-number-stepper-text-unit); font-weight: var(--cmp-number-stepper-weight-unit); white-space: nowrap; }
+
+/* Hover darkens the edge. Pointers only. */
+@media (hover: hover) {
+  .root:not([data-disabled]) .box:not([data-error]):hover { border-color: var(--cmp-number-stepper-border-hover); }
+}
+.box[data-force='hover']:not([data-error]) { border-color: var(--cmp-number-stepper-border-hover); }
+
+/* Focus: the value has it. Focus border plus a ring. */
+.box:has(.value:focus), .box[data-force='focus'] { border-color: var(--cmp-number-stepper-border-focus); box-shadow: 0 0 0 var(--cmp-number-stepper-ring-width) var(--cmp-number-stepper-border-focus); /* raw-ok: ring offset */ }
+
+/* Error: red border and ring. */
+.box[data-error], .box[data-error]:has(.value:focus) { border-color: var(--cmp-number-stepper-error); box-shadow: 0 0 0 var(--cmp-number-stepper-ring-width) var(--cmp-number-stepper-error); /* raw-ok: ring offset */ }
+
+/* Disabled is muted. */
+.root[data-disabled] .box { border-color: var(--cmp-number-stepper-border-disabled); background: var(--cmp-number-stepper-bg-muted); }
+.root[data-disabled] .btn, .root[data-disabled] .value, .root[data-disabled] .unit { color: var(--cmp-number-stepper-text-disabled); }
+.root[data-disabled] .field { cursor: not-allowed; border-color: var(--cmp-number-stepper-border-disabled); }
+
+.helper { margin: 0; color: var(--cmp-number-stepper-text-helper); font-size: var(--cmp-number-stepper-helper-font-size); line-height: var(--cmp-number-stepper-helper-line-height); }
+.error { display: flex; align-items: flex-start; gap: var(--cmp-number-stepper-error-icon-gap); margin: 0; color: var(--cmp-number-stepper-error-text); font-size: var(--cmp-number-stepper-helper-font-size); line-height: var(--cmp-number-stepper-helper-line-height); }
+.error svg { flex: none; width: var(--cmp-number-stepper-error-icon-size); height: var(--cmp-number-stepper-error-icon-size); margin-top: calc((var(--cmp-number-stepper-helper-line-height) - var(--cmp-number-stepper-error-icon-size)) / 2); }

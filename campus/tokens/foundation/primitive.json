@@ -739,6 +739,26 @@
     "260": {
       "$value": "260px",
       "$description": "Narrowest a grid card may get."
+    },
+    "5": {
+      "$value": "5px",
+      "$description": "Tooltip arrow."
+    },
+    "72": {
+      "$value": "72px",
+      "$description": "Number stepper value field, default."
+    },
+    "88": {
+      "$value": "88px",
+      "$description": "Number stepper value field, large."
+    },
+    "240": {
+      "$value": "240px",
+      "$description": "Widest a tooltip grows before it wraps."
+    },
+    "18": {
+      "$value": "18px",
+      "$description": "Large link back arrow."
     }
   },
   "shadow": {

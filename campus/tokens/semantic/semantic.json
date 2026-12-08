@@ -21,6 +21,10 @@
       "live-ring": {
         "$value": "{color.blue.200}",
         "$description": "Ring around a running, ongoing-state control such as an active Talk button."
+      },
+      "text-pressed": {
+        "$value": "{color.blue.800}",
+        "$description": "Link text while pressed."
       }
     },
     "focus": {
@@ -54,6 +58,10 @@
         "$value": "{color.white.ffffff}",
         "$description": "Observed on the style guide page as the label colour on solid buttons; not a named palette entry.",
         "$status": "provisional"
+      },
+      "inverse-muted": {
+        "$value": "{color.grey.300}",
+        "$description": "Second line of a tooltip, on the dark background."
       }
     },
     "icon": {
@@ -100,6 +108,10 @@
       "inverse": {
         "$value": "{color.grey.950}",
         "$description": "Dark surface for a tag that must stand out, such as proctored."
+      },
+      "tooltip": {
+        "$value": "{color.grey.950}",
+        "$description": "Tooltip background."
       }
     },
     "border": {
@@ -739,6 +751,46 @@
         "$value": "{font-weight.bold}",
         "$description": "Initials weight."
       }
+    },
+    "link": {
+      "sm": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Small link size."
+        },
+        "line-height": {
+          "$value": "{line-height.18}",
+          "$description": "Small link line height."
+        }
+      },
+      "md": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Medium link size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Medium link line height."
+        }
+      },
+      "lg": {
+        "size": {
+          "$value": "{font-size.16}",
+          "$description": "Large link size."
+        },
+        "line-height": {
+          "$value": "{line-height.24}",
+          "$description": "Large link line height."
+        }
+      },
+      "weight-standalone": {
+        "$value": "{font-weight.semibold}",
+        "$description": "Standalone and external link weight."
+      },
+      "weight-back": {
+        "$value": "{font-weight.bold}",
+        "$description": "Back link weight."
+      }
     }
   },
   "space": {
@@ -845,6 +897,30 @@
     "card-inset": {
       "$value": "{space.12}",
       "$description": "Inset of a tag from the corner of a card cover."
+    },
+    "tooltip-pad-y": {
+      "$value": "{space.6}",
+      "$description": "Tooltip top and bottom padding."
+    },
+    "tooltip-gap": {
+      "$value": "{space.8}",
+      "$description": "Space between a tooltip arrow tip and its trigger."
+    },
+    "link-gap": {
+      "$value": "{space.6}",
+      "$description": "Space between a back link arrow and its label."
+    },
+    "link-gap-trailing": {
+      "$value": "{space.4}",
+      "$description": "Space between a link label and its trailing icon."
+    },
+    "link-pad": {
+      "$value": "{space.6}",
+      "$description": "Back link top and bottom padding."
+    },
+    "link-title-gap": {
+      "$value": "{space.8}",
+      "$description": "Back link to page title."
     }
   },
   "radius": {
@@ -1026,6 +1102,40 @@
       "icon": {
         "$value": "{size.28}",
         "$description": "Icon inside the card icon chip."
+      }
+    },
+    "tooltip": {
+      "max": {
+        "$value": "{size.240}",
+        "$description": "Widest a tooltip grows before it wraps."
+      },
+      "arrow": {
+        "$value": "{size.5}",
+        "$description": "Tooltip arrow."
+      }
+    },
+    "number-stepper": {
+      "field-sm": {
+        "$value": "{size.56}",
+        "$description": "Number stepper value field, narrowest, small."
+      },
+      "field-md": {
+        "$value": "{size.72}",
+        "$description": "Number stepper value field, narrowest, default."
+      },
+      "field-lg": {
+        "$value": "{size.88}",
+        "$description": "Number stepper value field, narrowest, large."
+      }
+    },
+    "link": {
+      "icon-lg": {
+        "$value": "{size.18}",
+        "$description": "Back link arrow at the large size."
+      },
+      "icon-trailing": {
+        "$value": "{size.14}",
+        "$description": "Trailing arrow and chevron on a link."
       }
     }
   },

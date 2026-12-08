@@ -1,0 +1,66 @@
+/* Link. Every value is a --cmp-link-* token. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--cmp-link-fg);
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: var(--cmp-link-focus-radius);
+}
+.link[data-size='sm'] { font-size: var(--cmp-link-font-size-sm); line-height: var(--cmp-link-line-height-sm); }
+.link[data-size='md'] { font-size: var(--cmp-link-font-size-md); line-height: var(--cmp-link-line-height-md); }
+.link[data-size='lg'] { font-size: var(--cmp-link-font-size-lg); line-height: var(--cmp-link-line-height-lg); }
+
+/* Inline: takes the sentence's size and weight, always underlined. */
+.link.inline[data-size] { display: inline; font: inherit; }
+.inline .label { text-decoration-line: underline; }
+
+.standalone,
+.external { min-height: var(--cmp-link-hit-min); font-weight: var(--cmp-link-weight-standalone); }
+.standalone { gap: var(--cmp-link-gap-trailing); }
+.external { gap: var(--cmp-link-gap-trailing); }
+.back {
+  gap: var(--cmp-link-gap);
+  padding-block: var(--cmp-link-pad-y);
+  font-weight: var(--cmp-link-weight-back);
+}
+
+.label {
+  text-decoration-thickness: var(--cmp-link-underline-width);
+  text-underline-offset: var(--cmp-link-underline-offset);
+}
+
+.ico,
+.trail { display: inline-flex; flex: none; }
+.ico { inline-size: var(--cmp-link-icon-size); block-size: var(--cmp-link-icon-size); }
+.ico[data-size='lg'] { inline-size: var(--cmp-link-icon-size-lg); block-size: var(--cmp-link-icon-size-lg); }
+.trail { inline-size: var(--cmp-link-icon-size-trailing); block-size: var(--cmp-link-icon-size-trailing); }
+.ico > svg,
+.trail > svg { inline-size: 100%; block-size: 100%; }
+
+/* Hover and pressed add the underline; the colour does not change on hover. */
+@media (hover: hover) {
+  .link:hover .label { text-decoration-line: underline; text-decoration-thickness: var(--cmp-link-underline-width-active); }
+}
+.link[data-state='hover'] .label { text-decoration-line: underline; text-decoration-thickness: var(--cmp-link-underline-width-active); }
+.link:active,
+.link[data-state='pressed'] { color: var(--cmp-link-fg-pressed); }
+.link:active .label,
+.link[data-state='pressed'] .label { text-decoration-line: underline; text-decoration-thickness: var(--cmp-link-underline-width-active); }
+
+/* Focus ring for the keyboard only. */
+.link:focus-visible,
+.link[data-state='focus'] {
+  outline: var(--cmp-link-focus-width) solid var(--cmp-link-focus);
+  outline-offset: var(--cmp-link-focus-offset);
+}
+
+/* Visually hidden text for screen readers. */
+.sr {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}

@@ -5,8 +5,8 @@ import s from './Tooltip.module.css';
 export type TooltipPlacement = 'top' | 'bottom' | 'right' | 'left';
 
 const ms = (name: string) => parseFloat(String((tokenValues as Record<string, string>)[name]));
-const SHOW_DELAY = ms('tt.show-delay');
-const HIDE_DELAY = ms('tt.hide-delay');
+const SHOW_DELAY = ms('tooltip.show-delay');
+const HIDE_DELAY = ms('tooltip.hide-delay');
 
 /** Only one tooltip is open at a time: showing a new one closes the old one at once. */
 let closeCurrent: (() => void) | null = null;

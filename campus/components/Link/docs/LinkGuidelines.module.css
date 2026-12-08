@@ -1,0 +1,8 @@
+.sent { margin: 0; font-size: var(--cmp-type-body-md-size); line-height: var(--cmp-type-body-md-line-height); color: var(--cmp-color-text-body); text-align: left; }
+.sm { font-size: var(--cmp-type-body-sm-size); line-height: var(--cmp-type-helper-line-height); }
+.lg { font-size: var(--cmp-type-body-lg-size); line-height: var(--cmp-type-body-lg-line-height); }
+.stack { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cmp-space-16); }
+.bare { color: var(--cmp-color-action-text); text-decoration: none; }
+.unavail { color: var(--cmp-color-text-disabled); }
+.figHeight { height: 340px; }
+.big { left: 224px; top: 130px; }
