@@ -1,0 +1,48 @@
+/* Number stepper. Every visual value comes from a --gw-stp-* token. */
+
+.root { display: inline-flex; flex-direction: column; text-align: left; gap: var(--gw-stp-gap); font-family: var(--gw-font-family-base); }
+.root[data-size='sm'] { --stp-h: var(--gw-stp-height-sm); --stp-field: var(--gw-stp-field-sm); --stp-text: var(--gw-stp-size-sm); }
+.root[data-size='md'] { --stp-h: var(--gw-stp-height-md); --stp-field: var(--gw-stp-field-md); --stp-text: var(--gw-stp-size-md); }
+.root[data-size='lg'] { --stp-h: var(--gw-stp-height-lg); --stp-field: var(--gw-stp-field-lg); --stp-text: var(--gw-stp-size-lg); }
+
+.label { color: var(--gw-stp-fg-label); font-size: var(--gw-stp-label-size); line-height: var(--gw-stp-label-line-height); font-weight: var(--gw-stp-label-weight); }
+
+/* The box joins the three parts into one control. */
+.box { box-sizing: border-box; display: flex; align-items: stretch; align-self: flex-start; height: var(--stp-h); overflow: hidden; border: var(--gw-stp-border-width) solid var(--gw-stp-border); border-radius: var(--gw-stp-radius); background: var(--gw-stp-bg); transition: border-color var(--gw-stp-duration) var(--gw-stp-easing); }
+@media (prefers-reduced-motion: reduce) { /* raw-ok: media query */
+  .box { transition: none; }
+}
+
+/* Square buttons, as wide as the box is tall (less the borders). */
+.btn { flex: none; box-sizing: border-box; display: grid; place-items: center; width: calc(var(--stp-h) - 2 * var(--gw-stp-border-width)); height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--gw-stp-fg-value); cursor: pointer; font: inherit; }
+.btn svg { width: calc(var(--stp-h) * var(--gw-stp-icon-ratio)); height: calc(var(--stp-h) * var(--gw-stp-icon-ratio)); stroke-width: var(--gw-stp-icon-stroke); }
+.btn:active, .btn[data-pressed] { background: var(--gw-stp-bg-muted); }
+.btn[aria-disabled='true'] { background: var(--gw-stp-bg-muted); color: var(--gw-stp-fg-disabled); cursor: default; }
+.btn[aria-disabled='true']:active { background: var(--gw-stp-bg-muted); }
+.btn:disabled { cursor: not-allowed; }
+
+/* The value field: bold digits and a regular unit, centred together. */
+.field { box-sizing: border-box; display: flex; align-items: center; justify-content: center; min-width: var(--stp-field); padding-inline: var(--gw-stp-pad-x); border-inline: var(--gw-stp-border-width) solid var(--gw-stp-border); cursor: text; font-size: var(--stp-text); }
+.value { box-sizing: content-box; min-width: 0; margin: 0; padding: 0; border: 0; outline: 0; background: transparent; color: var(--gw-stp-fg-value); font: inherit; font-weight: var(--gw-stp-weight-value); font-variant-numeric: tabular-nums; text-align: right; line-height: 1; /* raw-ok: unitless line height */ }
+.unit { margin-left: 0.3em; /* raw-ok: a word space, scales with the text */ color: var(--gw-stp-fg-unit); font-weight: var(--gw-stp-weight-unit); white-space: nowrap; }
+
+/* Hover darkens the edge. Pointers only. */
+@media (hover: hover) {
+  .root:not([data-disabled]) .box:not([data-error]):hover { border-color: var(--gw-stp-border-hover); }
+}
+.box[data-force='hover']:not([data-error]) { border-color: var(--gw-stp-border-hover); }
+
+/* Focus: the value has it. Focus border plus a ring. */
+.box:has(.value:focus), .box[data-force='focus'] { border-color: var(--gw-stp-border-focus); box-shadow: 0 0 0 var(--gw-stp-ring-width) var(--gw-stp-border-focus); /* raw-ok: ring offset */ }
+
+/* Error: red border and ring. */
+.box[data-error], .box[data-error]:has(.value:focus) { border-color: var(--gw-stp-error); box-shadow: 0 0 0 var(--gw-stp-ring-width) var(--gw-stp-error); /* raw-ok: ring offset */ }
+
+/* Disabled is muted. */
+.root[data-disabled] .box { border-color: var(--gw-stp-border-disabled); background: var(--gw-stp-bg-muted); }
+.root[data-disabled] .btn, .root[data-disabled] .value, .root[data-disabled] .unit { color: var(--gw-stp-fg-disabled); }
+.root[data-disabled] .field { cursor: not-allowed; border-color: var(--gw-stp-border-disabled); }
+
+.helper { margin: 0; color: var(--gw-stp-fg-helper); font-size: var(--gw-stp-helper-size); line-height: var(--gw-stp-helper-line-height); }
+.error { display: flex; align-items: flex-start; gap: var(--gw-stp-error-gap); margin: 0; color: var(--gw-stp-error-fg); font-size: var(--gw-stp-helper-size); line-height: var(--gw-stp-helper-line-height); }
+.error svg { flex: none; width: var(--gw-stp-error-icon); height: var(--gw-stp-error-icon); margin-top: calc((var(--gw-stp-helper-line-height) - var(--gw-stp-error-icon)) / 2); }

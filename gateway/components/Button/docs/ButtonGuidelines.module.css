@@ -350,17 +350,17 @@
 /* 02 / 06 Cards */
 .cards5 {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(220px, 18%), 1fr));
   gap: 16px;
 }
 .cards3 {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(260px, 30%), 1fr));
   gap: 16px;
 }
 .cards2 {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(max(280px, 45%), 1fr));
   gap: 16px;
 }
 .vcard {
@@ -387,7 +387,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 12px;
+  min-width: 0;
   min-height: 100px;
   padding: 16px;
   border-radius: 12px;

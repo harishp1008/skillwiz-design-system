@@ -792,6 +792,48 @@
         "$value": "{font-weight.regular}",
         "$description": "Weight of the second line of a tooltip."
       }
+    },
+    "stepper": {
+      "size-sm": {
+        "$value": "{font-size.12}",
+        "$description": "Number stepper text, small."
+      },
+      "size-md": {
+        "$value": "{font-size.14}",
+        "$description": "Number stepper text, default."
+      },
+      "size-lg": {
+        "$value": "{font-size.16}",
+        "$description": "Number stepper text, large."
+      },
+      "weight-value": {
+        "$value": "{font-weight.bold}",
+        "$description": "Number stepper value."
+      },
+      "weight-unit": {
+        "$value": "{font-weight.regular}",
+        "$description": "Number stepper unit."
+      },
+      "label-size": {
+        "$value": "{font-size.14}",
+        "$description": "Number stepper label above the control."
+      },
+      "label-line-height": {
+        "$value": "{line-height.20}",
+        "$description": "Number stepper label line height."
+      },
+      "label-weight": {
+        "$value": "{font-weight.medium}",
+        "$description": "Number stepper label weight."
+      },
+      "helper-size": {
+        "$value": "{font-size.12}",
+        "$description": "Number stepper helper and error message."
+      },
+      "helper-line-height": {
+        "$value": "{line-height.18}",
+        "$description": "Number stepper helper and error line height."
+      }
     }
   },
   "space": {
@@ -894,6 +936,10 @@
     "tooltip-gap": {
       "$value": "{space.2}",
       "$description": "Gap between a tooltip arrow tip and its trigger."
+    },
+    "stepper-pad": {
+      "$value": "{space.2}",
+      "$description": "Side padding inside the number stepper value field."
     }
   },
   "radius": {
@@ -960,6 +1006,10 @@
     "tooltip": {
       "$value": "{radius.sm}",
       "$description": "Tooltip corner radius."
+    },
+    "stepper": {
+      "$value": "{radius.sm}",
+      "$description": "Number stepper corners."
     }
   },
   "size": {
@@ -1073,6 +1123,32 @@
       "arrow": {
         "$value": "{size.5}",
         "$description": "Tooltip arrow."
+      }
+    },
+    "stepper": {
+      "sm": {
+        "$value": "{size.28}",
+        "$description": "Number stepper height, small. Table rows."
+      },
+      "md": {
+        "$value": "{size.36}",
+        "$description": "Number stepper height, default."
+      },
+      "lg": {
+        "$value": "{size.44}",
+        "$description": "Number stepper height, large. Touch screens."
+      },
+      "field-sm": {
+        "$value": "{size.56}",
+        "$description": "Number stepper value field, narrowest, small."
+      },
+      "field-md": {
+        "$value": "{size.72}",
+        "$description": "Number stepper value field, narrowest, default."
+      },
+      "field-lg": {
+        "$value": "{size.88}",
+        "$description": "Number stepper value field, narrowest, large."
       }
     }
   },

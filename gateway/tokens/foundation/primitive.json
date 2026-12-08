@@ -1066,6 +1066,22 @@
     "240": {
       "$value": "240px",
       "$description": "Widest a tooltip grows before it wraps."
+    },
+    "28": {
+      "$value": "28px",
+      "$description": "Stepper height, small."
+    },
+    "56": {
+      "$value": "56px",
+      "$description": "Stepper value field, small."
+    },
+    "72": {
+      "$value": "72px",
+      "$description": "Stepper value field, medium."
+    },
+    "88": {
+      "$value": "88px",
+      "$description": "Stepper value field, large."
     }
   },
   "breakpoint": {

@@ -1235,5 +1235,182 @@
       "$description": "Grace period after the pointer leaves, so the tooltip can be reached.",
       "$source": "documented"
     }
+  },
+  "stp": {
+    "height-sm": {
+      "$value": "{size.stepper.sm}",
+      "$description": "Control height, small."
+    },
+    "height-md": {
+      "$value": "{size.stepper.md}",
+      "$description": "Control height, default."
+    },
+    "height-lg": {
+      "$value": "{size.stepper.lg}",
+      "$description": "Control height, large."
+    },
+    "field-sm": {
+      "$value": "{size.stepper.field-sm}",
+      "$description": "Value field, narrowest, small."
+    },
+    "field-md": {
+      "$value": "{size.stepper.field-md}",
+      "$description": "Value field, narrowest, default."
+    },
+    "field-lg": {
+      "$value": "{size.stepper.field-lg}",
+      "$description": "Value field, narrowest, large."
+    },
+    "pad-x": {
+      "$value": "{space.stepper-pad}",
+      "$description": "Value field side padding."
+    },
+    "radius": {
+      "$value": "{radius.stepper}",
+      "$description": "Box corners."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Box border and dividers.",
+      "$source": "documented"
+    },
+    "ring-width": {
+      "$value": "1px",
+      "$description": "Ring added to the border on focus and error.",
+      "$source": "documented"
+    },
+    "icon-ratio": {
+      "$value": "0.44",
+      "$description": "Button icon size as a share of the control height.",
+      "$source": "documented"
+    },
+    "icon-stroke": {
+      "$value": "2.25",
+      "$description": "Button icon stroke.",
+      "$source": "documented"
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Box fill."
+    },
+    "bg-muted": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Fill of a pressed button, a button at its limit and the disabled control."
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$description": "Box border and dividers."
+    },
+    "border-hover": {
+      "$value": "{color.border.field}",
+      "$description": "Box border under the pointer."
+    },
+    "border-focus": {
+      "$value": "{color.border.brand}",
+      "$description": "Box border and ring while the value has focus."
+    },
+    "border-disabled": {
+      "$value": "{color.border.subtle}",
+      "$description": "Box border when disabled."
+    },
+    "error": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Box border and ring in the error state."
+    },
+    "error-fg": {
+      "$value": "{color.status.error.text}",
+      "$description": "Error message."
+    },
+    "fg-value": {
+      "$value": "{color.text.primary}",
+      "$description": "Value, and the button icons."
+    },
+    "fg-unit": {
+      "$value": "{color.text.secondary}",
+      "$description": "Unit."
+    },
+    "fg-helper": {
+      "$value": "{color.text.muted}",
+      "$description": "Helper text."
+    },
+    "fg-label": {
+      "$value": "{color.text.primary}",
+      "$description": "Label above the control."
+    },
+    "fg-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Value, unit and icons when disabled or at the limit."
+    },
+    "size-sm": {
+      "$value": "{type.stepper.size-sm}",
+      "$description": "Text, small."
+    },
+    "size-md": {
+      "$value": "{type.stepper.size-md}",
+      "$description": "Text, default."
+    },
+    "size-lg": {
+      "$value": "{type.stepper.size-lg}",
+      "$description": "Text, large."
+    },
+    "weight-value": {
+      "$value": "{type.stepper.weight-value}",
+      "$description": "Value."
+    },
+    "weight-unit": {
+      "$value": "{type.stepper.weight-unit}",
+      "$description": "Unit."
+    },
+    "label-size": {
+      "$value": "{type.stepper.label-size}",
+      "$description": "Label."
+    },
+    "label-line-height": {
+      "$value": "{type.stepper.label-line-height}",
+      "$description": "Label."
+    },
+    "label-weight": {
+      "$value": "{type.stepper.label-weight}",
+      "$description": "Label."
+    },
+    "helper-size": {
+      "$value": "{type.stepper.helper-size}",
+      "$description": "Helper and error message."
+    },
+    "helper-line-height": {
+      "$value": "{type.stepper.helper-line-height}",
+      "$description": "Helper and error message."
+    },
+    "gap": {
+      "$value": "{space.label-field}",
+      "$description": "Space between label, control and helper."
+    },
+    "error-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Space between the error icon and its message."
+    },
+    "error-icon": {
+      "$value": "{size.icon.sm}",
+      "$description": "Error icon."
+    },
+    "duration": {
+      "$value": "120ms",
+      "$description": "Border colour change on hover.",
+      "$source": "documented"
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Border colour change on hover."
+    },
+    "repeat-delay": {
+      "$value": "400ms",
+      "$description": "Hold a button this long before it starts repeating.",
+      "$source": "documented"
+    },
+    "repeat-interval": {
+      "$value": "80ms",
+      "$description": "Time between repeats while a button is held.",
+      "$source": "documented"
+    }
   }
 }

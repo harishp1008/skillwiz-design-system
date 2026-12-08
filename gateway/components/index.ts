@@ -5,3 +5,4 @@ export * from './SideNav';
 export * from './Radio';
 export * from './Link';
 export * from './Tooltip';
+export * from './NumberStepper';

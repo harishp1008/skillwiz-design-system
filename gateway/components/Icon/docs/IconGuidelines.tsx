@@ -156,6 +156,7 @@ const meaning: Record<IconName, string> = {
   minimize: 'Exit full screen',
   maximize: 'Full screen',
   minus: 'Minimise',
+  plus: 'Add',
   'panel-right': 'Side panel',
   'circle-a': 'Accessibility',
   'message-square': 'Chat',
