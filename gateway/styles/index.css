@@ -1,0 +1,4 @@
+/* Gateway stylesheet. Only Gateway tokens (--gw-*), Inter and base styles. */
+@import './tokens.css';
+@import './fonts.css';
+@import './base.css';

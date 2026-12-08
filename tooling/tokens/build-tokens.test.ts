@@ -235,7 +235,7 @@ test('colour scale: $ramp and $scale are validated and emitted', () => {
 });
 
 test('real tokens: pass validation and generated files are current', () => {
-  for (const system of ['campus', 'ai-learn']) {
+  for (const system of ['campus', 'gateway']) {
     const r = spawnSync(process.execPath, ['--disable-warning=ExperimentalWarning', script, '--check', '--system', system], { encoding: 'utf8', cwd: root });
     assert.equal(r.status, 0, `${system}: ${r.stdout}${r.stderr}`);
   }

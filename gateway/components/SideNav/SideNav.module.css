@@ -1,0 +1,66 @@
+/* Side navigation. Every visual value comes from a --gw-sidenav-* token. */
+.root { position: relative; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--gw-sidenav-divider-gap); width: var(--gw-sidenav-w); height: 100%; padding: var(--gw-sidenav-pad-top) var(--gw-sidenav-pad-x) var(--gw-sidenav-pad-bottom); border-right: var(--gw-sidenav-border-width) solid var(--gw-sidenav-border); background: var(--gw-sidenav-bg); font-family: var(--gw-font-family-base); transition: width var(--gw-sidenav-collapse-duration) var(--gw-sidenav-collapse-easing); }
+.root[data-collapsed] { width: var(--gw-sidenav-w-collapsed); }
+.nav { flex: 1; min-height: 0; } /* no overflow here: the collapsed tooltips extend past the rail */
+.list { display: flex; flex-direction: column; gap: var(--gw-sidenav-item-stack-gap); margin: 0; padding: 0; list-style: none; }
+.footer { display: flex; flex-direction: column; gap: var(--gw-sidenav-item-stack-gap); }
+.divider { width: 100%; height: 0; margin: var(--gw-sidenav-divider-gap) 0; border: 0; border-top: var(--gw-sidenav-border-width) solid var(--gw-sidenav-border); }
+
+/* Documentation only: a one-item stage. */
+.stage { height: auto; justify-content: flex-start; border-right: 0; }
+
+/* A nav item: a link or a button, the same shape. */
+.item { position: relative; box-sizing: border-box; display: flex; align-items: center; gap: var(--gw-sidenav-item-gap); width: 100%; height: var(--gw-sidenav-item-h); padding: 0 var(--gw-sidenav-item-pad-x); border: 0; border-radius: var(--gw-sidenav-item-radius); background: transparent; color: var(--gw-sidenav-item-fg); font: inherit; font-size: var(--gw-sidenav-label-size); line-height: var(--gw-sidenav-label-line-height); font-weight: var(--gw-sidenav-label-weight); text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--gw-sidenav-transition-duration) var(--gw-sidenav-transition-easing), color var(--gw-sidenav-transition-duration) var(--gw-sidenav-transition-easing), box-shadow var(--gw-sidenav-transition-duration) var(--gw-sidenav-transition-easing); }
+.root[data-collapsed] .item { justify-content: center; gap: 0; padding: 0; }
+
+.iconWrap { position: relative; flex: none; display: inline-flex; }
+.icon.icon { width: var(--gw-sidenav-icon-size); height: var(--gw-sidenav-icon-size); stroke-width: var(--gw-sidenav-icon-stroke); fill: currentColor; fill-opacity: 0; transition: fill-opacity var(--gw-sidenav-transition-duration) var(--gw-sidenav-transition-easing); }
+.flip { transition: transform var(--gw-sidenav-collapse-duration) var(--gw-sidenav-collapse-easing); }
+.root[data-collapsed] .flip { transform: scaleX(-1); }
+.label { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; transition: opacity var(--gw-sidenav-fade-duration) var(--gw-sidenav-transition-easing); }
+.root[data-collapsed] .label { flex: none; width: 0; opacity: 0; }
+
+/* States: hover and pressed only tint the fill in slate, so the violet current item stays the strongest thing in the column. */
+@media (hover: hover) {
+  .item:hover { background: var(--gw-sidenav-item-bg-hover); color: var(--gw-sidenav-item-fg-hover); }
+  .item[aria-current='page']:hover { background: var(--gw-sidenav-item-bg-active-hover); color: var(--gw-sidenav-item-fg-active); }
+}
+.item[data-force='hover'] { background: var(--gw-sidenav-item-bg-hover); color: var(--gw-sidenav-item-fg-hover); }
+.item[data-force='hover'][aria-current='page'] { background: var(--gw-sidenav-item-bg-active-hover); color: var(--gw-sidenav-item-fg-active); }
+.item:active, .item[data-force='pressed'] { background: var(--gw-sidenav-item-bg-pressed); }
+.item[aria-current='page'] { background: var(--gw-sidenav-item-bg-active); color: var(--gw-sidenav-item-fg-active); font-weight: var(--gw-sidenav-label-weight-active); }
+.item[aria-current='page'] .icon { stroke-width: var(--gw-sidenav-icon-stroke-active); fill-opacity: var(--gw-sidenav-icon-fill-active); }
+/* Focus is a ring with a white gap, never a fill, so it shows on the current item too. */
+.item:focus-visible, .item[data-force='focus'] { outline: none; box-shadow: var(--gw-sidenav-focus); }
+
+/* Badge: a count beside the label, or a dot on the icon when collapsed. */
+.badge { flex: none; box-sizing: border-box; min-width: var(--gw-sidenav-badge-min); height: var(--gw-sidenav-badge-min); padding: 0 var(--gw-sidenav-badge-px); display: inline-flex; align-items: center; justify-content: center; border-radius: var(--gw-sidenav-badge-radius); background: var(--gw-sidenav-badge-bg); color: var(--gw-sidenav-badge-fg); font-size: var(--gw-sidenav-badge-font-size); line-height: var(--gw-sidenav-badge-line-height); font-weight: var(--gw-sidenav-badge-weight); }
+.dot { position: absolute; top: 0; right: 0; display: none; width: var(--gw-sidenav-badge-dot); height: var(--gw-sidenav-badge-dot); border-radius: var(--gw-sidenav-badge-radius); background: var(--gw-sidenav-badge-bg); }
+.root[data-collapsed] .badge { display: none; }
+.root[data-collapsed] .dot { display: block; }
+
+/* Student */
+.student { height: auto; min-height: var(--gw-sidenav-item-h); padding-block: 0; }
+.avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--gw-sidenav-avatar-size); height: var(--gw-sidenav-avatar-size); border-radius: var(--gw-sidenav-badge-radius); background: var(--gw-sidenav-avatar-bg); color: var(--gw-sidenav-avatar-fg); font-size: var(--gw-sidenav-avatar-font-size); font-weight: var(--gw-sidenav-avatar-weight); }
+.who { flex: 1; min-width: 0; display: flex; flex-direction: column; transition: opacity var(--gw-sidenav-fade-duration) var(--gw-sidenav-transition-easing); }
+.root[data-collapsed] .who { flex: none; width: 0; opacity: 0; overflow: hidden; }
+.name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--gw-sidenav-name-fg); font-size: var(--gw-sidenav-name-size); line-height: var(--gw-sidenav-name-line-height); font-weight: var(--gw-sidenav-name-weight); }
+.meta { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--gw-sidenav-meta-fg); font-size: var(--gw-sidenav-meta-size); line-height: var(--gw-sidenav-meta-line-height); font-weight: var(--gw-sidenav-meta-weight); }
+.student[aria-current] .name { color: inherit; }
+
+/* Tooltip: only in the collapsed rail, on hover and keyboard focus. */
+.tip { position: absolute; left: calc(100% + var(--gw-sidenav-tooltip-offset)); top: 50%; z-index: 1; display: none; transform: translateY(-50%); padding: var(--gw-sidenav-tooltip-py) var(--gw-sidenav-tooltip-px); border-radius: var(--gw-sidenav-tooltip-radius); background: var(--gw-sidenav-tooltip-bg); color: var(--gw-sidenav-tooltip-fg); font-size: var(--gw-sidenav-tooltip-font-size); line-height: var(--gw-sidenav-tooltip-line-height); font-weight: var(--gw-sidenav-tooltip-weight); white-space: nowrap; pointer-events: none; }
+@media (hover: hover) {
+  .root[data-collapsed] .item:hover .tip { display: block; }
+}
+.root[data-collapsed] .item:focus-visible .tip, .root[data-collapsed] .item[data-force='focus'] .tip { display: block; }
+
+/* Drawer */
+.drawerRoot { position: fixed; inset: 0; z-index: 10; }
+.scrim { position: absolute; inset: 0; background: var(--gw-sidenav-scrim); opacity: var(--gw-sidenav-scrim-opacity); }
+.drawerPanel { position: absolute; top: 0; bottom: 0; left: 0; }
+
+/* Collapse animates width only. With reduced motion it switches instantly. */
+@media (prefers-reduced-motion: reduce) { /* raw-ok: media query */
+  .root, .flip, .label, .who { transition: none; }
+}

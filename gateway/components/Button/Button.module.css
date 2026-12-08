@@ -1,0 +1,262 @@
+/* Every visual value comes from a --gw-btn-* token. Structural keywords (0, none, inherit, 100%) are not design values. */
+.root {
+  --_h: var(--gw-btn-h-md);
+  --_px: var(--gw-btn-px-md);
+  --_gap: var(--gw-btn-gap-md);
+  --_icon: var(--gw-btn-icon-md);
+  --_fs: var(--gw-btn-font-md-size);
+  --_lh: var(--gw-btn-font-md-line-height);
+  --_fw: var(--gw-btn-font-md-weight);
+  --_fill: var(--gw-btn-secondary-bg);
+  --_fill-hover: var(--gw-btn-secondary-bg-hover);
+  --_fill-pressed: var(--gw-btn-secondary-bg-pressed);
+  --_fg: var(--gw-btn-secondary-fg);
+  --_fg-pressed: var(--gw-btn-secondary-fg);
+  --_bd: var(--gw-btn-secondary-border);
+  --_shadow: var(--gw-btn-secondary-shadow);
+  --_shadow-hover: var(--gw-btn-secondary-shadow);
+  --_shadow-pressed: var(--gw-btn-secondary-shadow);
+  --_focus: var(--gw-btn-secondary-focus);
+
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--_gap);
+  height: var(--_h);
+  min-width: var(--gw-btn-min-width);
+  padding-inline: var(--_px);
+  border: var(--gw-btn-border-width) solid var(--_bd);
+  border-radius: var(--gw-btn-radius);
+  background: var(--_fill);
+  color: var(--_fg);
+  box-shadow: var(--_shadow);
+  font-family: var(--gw-font-family-base);
+  font-size: var(--_fs);
+  line-height: var(--_lh);
+  font-weight: var(--_fw);
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--gw-btn-transition-duration);
+  transition-timing-function: var(--gw-btn-transition-easing);
+}
+
+/* Sizes */
+.root[data-size='sm'] {
+  --_h: var(--gw-btn-h-sm);
+  --_px: var(--gw-btn-px-sm);
+  --_gap: var(--gw-btn-gap-sm);
+  --_icon: var(--gw-btn-icon-sm);
+  --_fs: var(--gw-btn-font-sm-size);
+  --_lh: var(--gw-btn-font-sm-line-height);
+  --_fw: var(--gw-btn-font-sm-weight);
+}
+.root[data-size='lg'] {
+  --_h: var(--gw-btn-h-lg);
+  --_px: var(--gw-btn-px-lg);
+  --_gap: var(--gw-btn-gap-lg);
+  --_icon: var(--gw-btn-icon-lg);
+  --_fs: var(--gw-btn-font-lg-size);
+  --_lh: var(--gw-btn-font-lg-line-height);
+  --_fw: var(--gw-btn-font-lg-weight);
+}
+.root[data-icon='only'] {
+  width: var(--_h);
+  min-width: 0;
+  padding: 0;
+}
+.root[data-full-width] {
+  width: 100%;
+}
+
+/* Variants */
+.root[data-variant='primary'] {
+  --_fill: linear-gradient(var(--gw-btn-gradient-direction), var(--gw-btn-primary-bg-start), var(--gw-btn-primary-bg-end));
+  --_fill-hover: linear-gradient(var(--gw-btn-gradient-direction), var(--gw-btn-primary-bg-hover-start), var(--gw-btn-primary-bg-hover-end));
+  --_fill-pressed: linear-gradient(var(--gw-btn-gradient-direction), var(--gw-btn-primary-bg-pressed-start), var(--gw-btn-primary-bg-pressed-end));
+  --_fg: var(--gw-btn-primary-fg);
+  --_fg-pressed: var(--gw-btn-primary-fg);
+  --_bd: transparent;
+  --_shadow: none;
+  --_shadow-hover: var(--gw-btn-primary-shadow-hover);
+  --_shadow-pressed: var(--gw-btn-primary-shadow-pressed);
+  --_focus: var(--gw-btn-primary-focus);
+}
+.root[data-variant='tertiary'] {
+  --_fill: var(--gw-btn-tertiary-bg);
+  --_fill-hover: var(--gw-btn-tertiary-bg-hover);
+  --_fill-pressed: var(--gw-btn-tertiary-bg-pressed);
+  --_fg: var(--gw-btn-tertiary-fg);
+  --_fg-pressed: var(--gw-btn-tertiary-fg-pressed);
+  --_bd: transparent;
+  --_shadow: none;
+  --_shadow-hover: none;
+  --_shadow-pressed: none;
+  --_focus: var(--gw-btn-tertiary-focus);
+}
+.root[data-variant='destructive'] {
+  --_fill: linear-gradient(var(--gw-btn-gradient-direction), var(--gw-btn-destructive-bg-start), var(--gw-btn-destructive-bg-end));
+  --_fill-hover: linear-gradient(var(--gw-btn-gradient-direction), var(--gw-btn-destructive-bg-hover-start), var(--gw-btn-destructive-bg-hover-end));
+  --_fill-pressed: linear-gradient(var(--gw-btn-gradient-direction), var(--gw-btn-destructive-bg-pressed-start), var(--gw-btn-destructive-bg-pressed-end));
+  --_fg: var(--gw-btn-destructive-fg);
+  --_fg-pressed: var(--gw-btn-destructive-fg);
+  --_bd: transparent;
+  --_shadow: var(--gw-btn-destructive-shadow);
+  --_shadow-hover: var(--gw-btn-destructive-shadow-hover);
+  --_shadow-pressed: var(--gw-btn-destructive-shadow-pressed);
+  --_focus: var(--gw-btn-destructive-focus);
+}
+.root[data-variant='link'] {
+  --_fill: none;
+  --_fill-hover: none;
+  --_fill-pressed: none;
+  --_fg: var(--gw-btn-link-fg);
+  --_fg-pressed: var(--gw-btn-link-fg-pressed);
+  --_bd: transparent;
+  --_shadow: none;
+  --_shadow-hover: none;
+  --_shadow-pressed: none;
+  --_focus: var(--gw-btn-link-focus);
+  height: auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--gw-btn-link-focus-radius);
+}
+/* An invisible hit area so a link is still easy to hit */
+.root[data-variant='link']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: var(--gw-btn-link-hit);
+  translate: 0 -50%;
+}
+
+/* Disabled: aria-disabled, never the disabled attribute, so the button stays focusable and can explain itself */
+.root[aria-disabled='true'] {
+  --_fg: var(--gw-btn-disabled-fg);
+  --_fg-pressed: var(--gw-btn-disabled-fg);
+  --_bd: var(--gw-btn-disabled-border);
+  --_shadow: none;
+  cursor: not-allowed;
+}
+.root[aria-disabled='true']:not([data-variant='tertiary']):not([data-variant='link']) {
+  --_fill: var(--gw-btn-disabled-bg);
+}
+.root[aria-disabled='true'][data-variant='tertiary'],
+.root[aria-disabled='true'][data-variant='link'] {
+  --_bd: transparent;
+}
+.root[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* Hover only on devices that can hover. Primary and destructive lift the label by one step. */
+.root:not([aria-disabled='true']):not([aria-busy='true']):active,
+.root[data-force='pressed']:not([aria-disabled='true']) {
+  background: var(--_fill-pressed);
+  color: var(--_fg-pressed);
+  box-shadow: var(--_shadow-pressed);
+}
+@media (hover: hover) {
+  .root:not([aria-disabled='true']):not([aria-busy='true']):hover {
+    background: var(--_fill-hover);
+    box-shadow: var(--_shadow-hover);
+  }
+  .root:not([aria-disabled='true']):not([aria-busy='true']):active {
+    background: var(--_fill-pressed);
+    box-shadow: var(--_shadow-pressed);
+  }
+  .root[data-variant='link']:not([aria-disabled='true']):not([aria-busy='true']):hover {
+    color: var(--gw-btn-link-fg-hover);
+  }
+}
+.root[data-force='hover']:not([aria-disabled='true']) {
+  background: var(--_fill-hover);
+  box-shadow: var(--_shadow-hover);
+}
+.root[data-variant='link'][data-force='hover']:not([aria-disabled='true']) {
+  color: var(--gw-btn-link-fg-hover);
+}
+.root[data-variant='link'][data-force='pressed']:not([aria-disabled='true']) {
+  background: none;
+}
+.root[data-variant='link']:not([aria-disabled='true']):active {
+  background: none;
+}
+
+/* Focus is a ring, not a colour. Keyboard only, drawn with box-shadow so nothing shifts, and it stays on top of hover. */
+.root:focus-visible,
+.root[data-force='focus'] {
+  outline: none;
+  box-shadow: var(--_focus);
+}
+.root:focus-visible[data-variant='primary']:hover,
+.root:focus-visible[data-variant='destructive']:hover {
+  box-shadow: var(--_focus), var(--_shadow-hover);
+}
+.root[data-variant='tertiary']:focus-visible,
+.root[data-variant='tertiary'][data-force='focus'] {
+  border-color: var(--gw-btn-link-fg);
+  background: var(--gw-btn-secondary-bg);
+}
+
+/* Parts */
+.label {
+  white-space: nowrap;
+}
+.icon {
+  display: inline-flex;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+.icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.root[aria-expanded='true'] .icon {
+  rotate: 0.5turn;
+}
+.spinner {
+  box-sizing: border-box;
+  flex: none;
+  width: var(--_icon);
+  height: var(--_icon);
+  border: var(--gw-btn-spinner-stroke) solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: 100%;
+}
+
+/* Motion: the lift and the spinner only for people who have not asked for less. */
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-variant='primary']:not([aria-disabled='true']):not([aria-busy='true']):hover .label,
+  .root[data-variant='destructive']:not([aria-disabled='true']):not([aria-busy='true']):hover .label,
+  .root[data-variant='primary'][data-force='hover']:not([aria-disabled='true']) .label,
+  .root[data-variant='destructive'][data-force='hover']:not([aria-disabled='true']) .label {
+    translate: 0 calc(var(--gw-btn-lift) * -1);
+  }
+  .root[data-variant='primary']:not([aria-disabled='true']):not([aria-busy='true']):active .label,
+  .root[data-variant='destructive']:not([aria-disabled='true']):not([aria-busy='true']):active .label,
+  .root[data-variant='primary'][data-force='pressed']:not([aria-disabled='true']) .label,
+  .root[data-variant='destructive'][data-force='pressed']:not([aria-disabled='true']) .label {
+    translate: 0 var(--gw-btn-lift);
+  }
+  .label {
+    transition: translate var(--gw-btn-transition-duration) var(--gw-btn-transition-easing);
+  }
+  .spinner {
+    animation: spin var(--gw-btn-spinner-speed) linear infinite;
+  }
+}
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}

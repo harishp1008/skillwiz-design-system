@@ -1,5 +1,5 @@
 // Generates CSS custom properties and TypeScript exports from <system>/tokens/{foundation,semantic,component}/*.json.
-// Usage: node tooling/tokens/build-tokens.ts [--system campus|ai-learn] [--check] [--tokens-dir <dir>] [--out-dir <dir>]
+// Usage: node tooling/tokens/build-tokens.ts [--system campus|gateway] [--check] [--tokens-dir <dir>] [--out-dir <dir>]
 // Token format: { "group": { "name": { "$value": "..." } } }; references are "{group.name}".
 // Strict hierarchy (primitive -> semantic -> component):
 //   primitive: raw values only, no references.
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 /** Each design system has its own folder and CSS variable prefix. They share no tokens. */
-const SYSTEMS = { campus: 'cmp', 'ai-learn': 'ail' } as const;
+const SYSTEMS = { campus: 'cmp', gateway: 'gw' } as const;
 type System = keyof typeof SYSTEMS;
 /** Folder of each layer under <system>/tokens/. */
 const LAYER_DIRS = { primitive: 'foundation', semantic: 'semantic', component: 'component' } as const;

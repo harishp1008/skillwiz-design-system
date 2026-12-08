@@ -1,0 +1,12 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  font-family: var(--gw-font-family-base);
+  font-size: var(--gw-type-body-md-size);
+  line-height: var(--gw-type-body-md-line-height);
+  color: var(--gw-color-text-primary);
+  background: var(--gw-color-bg-surface);
+}

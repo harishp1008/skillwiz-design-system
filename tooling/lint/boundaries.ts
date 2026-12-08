@@ -1,4 +1,4 @@
-// Fails when ai-learn/ imports from campus/ (or the reverse), or when tooling/ imports from either system.
+// Fails when gateway/ imports from campus/ (or the reverse), or when tooling/ imports from either system.
 // Checks relative imports in TS/TSX and @import / url() in CSS.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -8,7 +8,7 @@ const SPEC = /(?:import|export)[^'"]*?from\s*['"]([^'"]+)['"]|import\s*\(\s*['"]
 
 export function boundaryErrors(): string[] {
   const errors: string[] = [];
-  const dirs = ['ai-learn', 'campus', 'tooling'].map((d) => join(root, d)).filter(existsSync);
+  const dirs = ['gateway', 'campus', 'tooling'].map((d) => join(root, d)).filter(existsSync);
   for (const dir of dirs) {
     for (const file of walk(dir, (p) => /\.(tsx?|css)$/.test(p))) {
       const from = ownerOf(file);

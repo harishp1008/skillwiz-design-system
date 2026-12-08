@@ -6,7 +6,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SYSTEMS, rel, root, walk } from './files.ts';
 
-export const SECTION = { 'ai-learn': 'AI Learn', campus: 'Campus' } as const;
+export const SECTION = { gateway: 'Gateway', campus: 'Campus' } as const;
 
 export function storyErrors(): string[] {
   const errors: string[] = [];

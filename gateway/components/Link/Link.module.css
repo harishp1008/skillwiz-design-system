@@ -1,0 +1,66 @@
+/* Link. Every value is a --gw-lnk-* token. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gw-lnk-fg);
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: var(--gw-lnk-focus-radius);
+}
+.link[data-size='sm'] { font-size: var(--gw-lnk-font-size-sm); line-height: var(--gw-lnk-line-height-sm); }
+.link[data-size='md'] { font-size: var(--gw-lnk-font-size-md); line-height: var(--gw-lnk-line-height-md); }
+.link[data-size='lg'] { font-size: var(--gw-lnk-font-size-lg); line-height: var(--gw-lnk-line-height-lg); }
+
+/* Inline: takes the sentence's size and weight, always underlined. */
+.link.inline[data-size] { display: inline; font: inherit; }
+.inline .label { text-decoration-line: underline; }
+
+.standalone,
+.external { min-height: var(--gw-lnk-hit-min); font-weight: var(--gw-lnk-weight-standalone); }
+.standalone { gap: var(--gw-lnk-gap-trailing); }
+.external { gap: var(--gw-lnk-gap-trailing); }
+.back {
+  gap: var(--gw-lnk-gap);
+  padding-block: var(--gw-lnk-pad-y);
+  font-weight: var(--gw-lnk-weight-back);
+}
+
+.label {
+  text-decoration-thickness: var(--gw-lnk-underline-width);
+  text-underline-offset: var(--gw-lnk-underline-offset);
+}
+
+.ico,
+.trail { display: inline-flex; flex: none; }
+.ico { inline-size: var(--gw-lnk-icon-size); block-size: var(--gw-lnk-icon-size); }
+.ico[data-size='lg'] { inline-size: var(--gw-lnk-icon-size-lg); block-size: var(--gw-lnk-icon-size-lg); }
+.trail { inline-size: var(--gw-lnk-icon-size-trailing); block-size: var(--gw-lnk-icon-size-trailing); }
+.ico > svg,
+.trail > svg { inline-size: 100%; block-size: 100%; }
+
+/* Hover and pressed add the underline; the colour does not change on hover. */
+@media (hover: hover) {
+  .link:hover .label { text-decoration-line: underline; text-decoration-thickness: var(--gw-lnk-underline-width-active); }
+}
+.link[data-state='hover'] .label { text-decoration-line: underline; text-decoration-thickness: var(--gw-lnk-underline-width-active); }
+.link:active,
+.link[data-state='pressed'] { color: var(--gw-lnk-fg-pressed); }
+.link:active .label,
+.link[data-state='pressed'] .label { text-decoration-line: underline; text-decoration-thickness: var(--gw-lnk-underline-width-active); }
+
+/* Focus ring for the keyboard only. */
+.link:focus-visible,
+.link[data-state='focus'] {
+  outline: var(--gw-lnk-focus-width) solid var(--gw-lnk-focus);
+  outline-offset: var(--gw-lnk-focus-offset);
+}
+
+/* Visually hidden text for screen readers. */
+.sr {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
