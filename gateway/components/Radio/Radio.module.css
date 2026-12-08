@@ -9,9 +9,9 @@
 .input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
 
 /* The ring. White in every state except disabled. */
-.ring { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: var(--gw-rdo-border-width) solid var(--gw-rdo-border); border-radius: var(--gw-rdo-radius); background: var(--gw-rdo-bg); transition: border-color var(--gw-rdo-transition-duration) var(--gw-rdo-transition-easing), box-shadow var(--gw-rdo-transition-duration) var(--gw-rdo-transition-easing); }
+.ring { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: var(--gw-rdo-border-width) solid var(--gw-rdo-border); border-radius: var(--gw-rdo-radius); background: var(--gw-rdo-bg); transition: border-color var(--gw-rdo-duration) var(--gw-rdo-easing), box-shadow var(--gw-rdo-duration) var(--gw-rdo-easing); }
 /* The dot is centred by flex, not by an offset, so it stays exact at any zoom. */
-.dot { width: var(--gw-rdo-dot-size); height: var(--gw-rdo-dot-size); border-radius: var(--gw-rdo-radius); background: var(--gw-rdo-dot); opacity: 0; transition: background-color var(--gw-rdo-transition-duration) var(--gw-rdo-transition-easing), opacity var(--gw-rdo-transition-duration) var(--gw-rdo-transition-easing); }
+.dot { width: var(--gw-rdo-dot-size); height: var(--gw-rdo-dot-size); border-radius: var(--gw-rdo-radius); background: var(--gw-rdo-dot); opacity: 0; transition: background-color var(--gw-rdo-duration) var(--gw-rdo-easing), opacity var(--gw-rdo-duration) var(--gw-rdo-easing); }
 @media (prefers-reduced-motion: no-preference) { /* raw-ok: media query */
   .dot { transform: scale(0); transition-property: background-color, opacity, transform; }
   .input:checked + .ring .dot { transform: scale(1); }
@@ -64,4 +64,5 @@
 .items { display: flex; flex-direction: column; gap: var(--gw-rdo-group-gap); }
 .items[data-layout='inline'] { flex-direction: row; flex-wrap: wrap; gap: var(--gw-rdo-group-inline-gap); }
 .groupHelper { margin: var(--gw-rdo-group-gap) 0 0; color: var(--gw-rdo-helper-fg); font-size: var(--gw-rdo-helper-font-size); line-height: var(--gw-rdo-helper-line-height); }
-.error { margin: var(--gw-rdo-group-gap) 0 0; color: var(--gw-rdo-error-fg); font-size: var(--gw-rdo-helper-font-size); line-height: var(--gw-rdo-helper-line-height); }
+.error { display: flex; align-items: flex-start; gap: var(--gw-rdo-error-gap); margin: var(--gw-rdo-group-gap) 0 0; color: var(--gw-rdo-error-fg); font-size: var(--gw-rdo-helper-font-size); line-height: var(--gw-rdo-helper-line-height); }
+.errorIcon { flex: none; width: var(--gw-rdo-error-icon); height: var(--gw-rdo-error-icon); margin-top: calc((var(--gw-rdo-helper-line-height) - var(--gw-rdo-error-icon)) / 2); }

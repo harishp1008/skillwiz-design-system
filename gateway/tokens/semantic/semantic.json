@@ -69,6 +69,10 @@
       "control-disabled-on": {
         "$value": "{color.slate.300}",
         "$description": "Mark drawn on a disabled control: the radio dot."
+      },
+      "tooltip": {
+        "$value": "{color.slate.900}",
+        "$description": "Tooltip fill. An alias so the tooltip can change without touching other dark surfaces."
       }
     },
     "text": {
@@ -103,6 +107,18 @@
       "inverse": {
         "$value": "{color.slate.0}",
         "$description": "Text on filled primary, inverse and strong status fills."
+      },
+      "link": {
+        "$value": "{color.cobalt.700}",
+        "$description": "Link text at rest and on hover."
+      },
+      "link-pressed": {
+        "$value": "{color.cobalt.800}",
+        "$description": "Link text while pressed."
+      },
+      "inverse-muted": {
+        "$value": "{color.slate.300}",
+        "$description": "Second line of a tooltip, on a dark fill."
       }
     },
     "border": {
@@ -718,6 +734,64 @@
         "$value": "{letter-spacing.0}",
         "$description": "Type style navigation supporting line, tracking."
       }
+    },
+    "link": {
+      "sm": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Link type, small, size."
+        },
+        "line-height": {
+          "$value": "{line-height.18}",
+          "$description": "Link type, small, line height."
+        }
+      },
+      "md": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Link type, medium, size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Link type, medium, line height."
+        }
+      },
+      "lg": {
+        "size": {
+          "$value": "{font-size.16}",
+          "$description": "Link type, large, size."
+        },
+        "line-height": {
+          "$value": "{line-height.24}",
+          "$description": "Link type, large, line height."
+        }
+      },
+      "weight-standalone": {
+        "$value": "{font-weight.medium}",
+        "$description": "Standalone and external links. The spec asks for semibold, which Gateway no longer has; medium is the nearest weight."
+      },
+      "weight-back": {
+        "$value": "{font-weight.bold}",
+        "$description": "Back links."
+      }
+    },
+    "tooltip": {
+      "size": {
+        "$value": "{font-size.12}",
+        "$description": "Tooltip text size."
+      },
+      "line-height": {
+        "$value": "{line-height.18}",
+        "$description": "Tooltip text line height."
+      },
+      "weight": {
+        "$value": "{font-weight.medium}",
+        "$description": "Tooltip label weight. The spec asks for semibold, which Gateway no longer has; medium is the nearest weight."
+      },
+      "weight-meta": {
+        "$value": "{font-weight.regular}",
+        "$description": "Weight of the second line of a tooltip."
+      }
     }
   },
   "space": {
@@ -800,6 +874,26 @@
     "control-gap-md": {
       "$value": "{space.2}",
       "$description": "Gap between icon and label in medium and large controls."
+    },
+    "link-pad": {
+      "$value": "{space.1-5}",
+      "$description": "Top and bottom padding of a back link; makes it tall enough to hit beside a page title."
+    },
+    "link-gap-trailing": {
+      "$value": "{space.1}",
+      "$description": "Gap between a link label and its trailing icon."
+    },
+    "link-title-gap": {
+      "$value": "{space.2}",
+      "$description": "Space between a back link and the page title below it."
+    },
+    "tooltip-pad-y": {
+      "$value": "{space.1-5}",
+      "$description": "Top and bottom padding of a tooltip."
+    },
+    "tooltip-gap": {
+      "$value": "{space.2}",
+      "$description": "Gap between a tooltip arrow tip and its trigger."
     }
   },
   "radius": {
@@ -858,6 +952,14 @@
     "control": {
       "$value": "{radius.pill}",
       "$description": "Radius of buttons: a full pill."
+    },
+    "link": {
+      "$value": "{radius.sm}",
+      "$description": "Corner radius of the focus outline on a link."
+    },
+    "tooltip": {
+      "$value": "{radius.sm}",
+      "$description": "Tooltip corner radius."
     }
   },
   "size": {
@@ -913,6 +1015,10 @@
       "lg": {
         "$value": "{size.18}",
         "$description": "Icon and spinner size inside large controls."
+      },
+      "sm": {
+        "$value": "{size.14}",
+        "$description": "Trailing arrow on an external link and the chevron on a standalone link."
       }
     },
     "checkbox": {
@@ -957,6 +1063,16 @@
       "dot": {
         "$value": "{size.10}",
         "$description": "Radio dot diameter, centred in the ring."
+      }
+    },
+    "tooltip": {
+      "max": {
+        "$value": "{size.240}",
+        "$description": "Widest a tooltip grows before it wraps."
+      },
+      "arrow": {
+        "$value": "{size.5}",
+        "$description": "Tooltip arrow."
       }
     }
   },

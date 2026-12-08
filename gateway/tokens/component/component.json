@@ -283,11 +283,11 @@
       "$value": "{radius.control}",
       "$description": "Corner radius. A full pill."
     },
-    "transition-duration": {
+    "duration": {
       "$value": "{motion.duration.fast}",
       "$description": "Colour and shadow change over this time."
     },
-    "transition-easing": {
+    "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Easing for the colour and shadow change."
     },
@@ -495,11 +495,11 @@
       "$value": "{type.legend.weight}",
       "$description": "Group legend weight."
     },
-    "transition-duration": {
+    "duration": {
       "$value": "{motion.duration.fast}",
       "$description": "Fill and border change over this time. The PDF gives none."
     },
-    "transition-easing": {
+    "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Easing for the fill and border change."
     },
@@ -790,11 +790,11 @@
       "$value": "{type.label.sm.weight}",
       "$description": "Collapsed tooltip text weight."
     },
-    "transition-duration": {
+    "duration": {
       "$value": "{motion.duration.fast}",
       "$description": "Fill and colour change over this time. The PDF gives a slightly shorter time that is not on the scale."
     },
-    "transition-easing": {
+    "easing": {
       "$value": "{motion.easing.enter}",
       "$description": "Easing for the fill and colour change. The PDF says ease out."
     },
@@ -1026,13 +1026,214 @@
       "$description": "Radio card second line height.",
       "$source": "documented"
     },
-    "transition-duration": {
+    "duration": {
       "$value": "{motion.duration.fast}",
       "$description": "Border and dot colour fade."
     },
-    "transition-easing": {
+    "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Border and dot colour fade easing."
+    },
+    "error-icon": {
+      "$value": "{size.icon.md}",
+      "$description": "Alert icon beside the group error."
+    }
+  },
+  "lnk": {
+    "$description": "Link: inline, standalone, back and external.",
+    "fg": {
+      "$value": "{color.text.link}",
+      "$description": "Link text."
+    },
+    "fg-pressed": {
+      "$value": "{color.text.link-pressed}",
+      "$description": "Link text while pressed."
+    },
+    "fg-unavailable": {
+      "$value": "{color.text.disabled}",
+      "$description": "Plain text shown where a link is unavailable."
+    },
+    "font-size-sm": {
+      "$value": "{type.link.sm.size}",
+      "$description": "Small link size."
+    },
+    "line-height-sm": {
+      "$value": "{type.link.sm.line-height}",
+      "$description": "Small link line height."
+    },
+    "font-size-md": {
+      "$value": "{type.link.md.size}",
+      "$description": "Medium link size."
+    },
+    "line-height-md": {
+      "$value": "{type.link.md.line-height}",
+      "$description": "Medium link line height."
+    },
+    "font-size-lg": {
+      "$value": "{type.link.lg.size}",
+      "$description": "Large link size."
+    },
+    "line-height-lg": {
+      "$value": "{type.link.lg.line-height}",
+      "$description": "Large link line height."
+    },
+    "weight-standalone": {
+      "$value": "{type.link.weight-standalone}",
+      "$description": "Standalone and external link weight."
+    },
+    "weight-back": {
+      "$value": "{type.link.weight-back}",
+      "$description": "Back link weight."
+    },
+    "icon-size": {
+      "$value": "{size.icon.md}",
+      "$description": "Back link arrow."
+    },
+    "icon-size-lg": {
+      "$value": "{size.icon.lg}",
+      "$description": "Back link arrow at the large size."
+    },
+    "icon-size-trailing": {
+      "$value": "{size.icon.sm}",
+      "$description": "Trailing icon."
+    },
+    "gap": {
+      "$value": "{space.control-gap-sm}",
+      "$description": "Gap between the back link arrow and its label."
+    },
+    "gap-trailing": {
+      "$value": "{space.link-gap-trailing}",
+      "$description": "Gap between a label and its trailing icon."
+    },
+    "pad-y": {
+      "$value": "{space.link-pad}",
+      "$description": "Back link top and bottom padding."
+    },
+    "title-gap": {
+      "$value": "{space.link-title-gap}",
+      "$description": "Back link to page title."
+    },
+    "underline-width": {
+      "$value": "1px",
+      "$description": "Underline thickness at rest.",
+      "$source": "documented"
+    },
+    "underline-width-active": {
+      "$value": "2px",
+      "$description": "Underline thickness on hover and while pressed.",
+      "$source": "documented"
+    },
+    "underline-offset": {
+      "$value": "3px",
+      "$description": "Distance from the text to the underline.",
+      "$source": "documented"
+    },
+    "hit-min": {
+      "$value": "24px",
+      "$description": "Smallest target height for a standalone or external link.",
+      "$source": "documented"
+    },
+    "focus": {
+      "$value": "{color.border.brand}",
+      "$description": "Focus outline colour."
+    },
+    "focus-width": {
+      "$value": "2px",
+      "$description": "Focus outline thickness.",
+      "$source": "documented"
+    },
+    "focus-offset": {
+      "$value": "2px",
+      "$description": "Gap between the link and its focus outline.",
+      "$source": "documented"
+    },
+    "focus-radius": {
+      "$value": "{radius.link}",
+      "$description": "Focus outline corner radius."
+    }
+  },
+  "tt": {
+    "$description": "Tooltip: label, why disabled, full text and description.",
+    "bg": {
+      "$value": "{color.bg.tooltip}",
+      "$description": "Tooltip fill and arrow."
+    },
+    "fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Tooltip label."
+    },
+    "fg-meta": {
+      "$value": "{color.text.inverse-muted}",
+      "$description": "Second line."
+    },
+    "font-size": {
+      "$value": "{type.tooltip.size}",
+      "$description": "Text size."
+    },
+    "line-height": {
+      "$value": "{type.tooltip.line-height}",
+      "$description": "Text line height."
+    },
+    "weight": {
+      "$value": "{type.tooltip.weight}",
+      "$description": "Label weight."
+    },
+    "weight-meta": {
+      "$value": "{type.tooltip.weight-meta}",
+      "$description": "Second line weight."
+    },
+    "pad-x": {
+      "$value": "10px",
+      "$description": "Side padding.",
+      "$source": "documented"
+    },
+    "pad-y": {
+      "$value": "{space.tooltip-pad-y}",
+      "$description": "Top and bottom padding."
+    },
+    "radius": {
+      "$value": "{radius.tooltip}",
+      "$description": "Corner radius."
+    },
+    "shadow": {
+      "$value": "{shadow.1}",
+      "$description": "Drop shadow. The spec names a medium shadow without a value; the existing resting shadow is used."
+    },
+    "max-width": {
+      "$value": "{size.tooltip.max}",
+      "$description": "Widest before wrapping."
+    },
+    "max-lines": {
+      "$value": "3",
+      "$description": "Most lines shown.",
+      "$source": "documented"
+    },
+    "arrow-size": {
+      "$value": "{size.tooltip.arrow}",
+      "$description": "Arrow size."
+    },
+    "gap": {
+      "$value": "{space.tooltip-gap}",
+      "$description": "Arrow tip to trigger."
+    },
+    "fade-duration": {
+      "$value": "120ms",
+      "$description": "Fade in and out.",
+      "$source": "documented"
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Fade easing."
+    },
+    "show-delay": {
+      "$value": "300ms",
+      "$description": "Wait before a hover shows the tooltip.",
+      "$source": "documented"
+    },
+    "hide-delay": {
+      "$value": "100ms",
+      "$description": "Grace period after the pointer leaves, so the tooltip can be reached.",
+      "$source": "documented"
     }
   }
 }

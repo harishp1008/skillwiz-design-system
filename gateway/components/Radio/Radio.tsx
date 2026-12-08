@@ -98,7 +98,16 @@ export function RadioGroup({ legend, name, value, defaultValue, onValueChange, l
         <legend className={s.legend}>{legend}</legend>
         <div className={s.items} data-layout={layout}>{children}</div>
         {helper ? <p id={helperId} className={s.groupHelper}>{helper}</p> : null}
-        {error ? <p id={errId} className={s.error}>{error}</p> : null}
+        {error ? (
+          <p id={errId} className={s.error}>
+            <svg className={s.errorIcon} viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="8" fill="currentColor" />
+              <path d="M8 4.2v4.4" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" />
+              <circle cx="8" cy="11.4" r="1" fill="#fff" />
+            </svg>
+            {error}
+          </p>
+        ) : null}
       </fieldset>
     </Group.Provider>
   );

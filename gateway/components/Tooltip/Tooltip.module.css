@@ -1,0 +1,60 @@
+/* Tooltip. Every value is a --gw-tt-* token. */
+.wrap { position: relative; display: inline-flex; }
+
+.tip {
+  position: absolute;
+  z-index: 20; /* raw-ok: stacking above page content */
+  box-sizing: content-box;
+  display: flex;
+  flex-direction: column;
+  inline-size: max-content;
+  max-inline-size: var(--gw-tt-max-width);
+  padding: var(--gw-tt-pad-y) var(--gw-tt-pad-x);
+  border-radius: var(--gw-tt-radius);
+  background: var(--gw-tt-bg);
+  box-shadow: var(--gw-tt-shadow);
+  color: var(--gw-tt-fg);
+  font-family: var(--gw-font-family-base);
+  font-size: var(--gw-tt-font-size);
+  line-height: var(--gw-tt-line-height);
+  font-weight: var(--gw-tt-weight);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--gw-tt-fade-duration) var(--gw-tt-easing), visibility var(--gw-tt-fade-duration) var(--gw-tt-easing);
+}
+.tip[data-open] { opacity: 1; visibility: visible; }
+
+.label,
+.meta {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--gw-tt-max-lines);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.meta { color: var(--gw-tt-fg-meta); font-weight: var(--gw-tt-weight-meta); }
+
+/* The arrow sits on the side facing the trigger, centred on it. */
+.tip::after {
+  content: '';
+  position: absolute;
+  border: var(--gw-tt-arrow-size) solid transparent;
+}
+
+.tip[data-placement='top'] { bottom: calc(100% + var(--gw-tt-gap) + var(--gw-tt-arrow-size)); left: 50%; transform: translateX(-50%); }
+.tip[data-placement='top']::after { top: 100%; left: 50%; margin-left: calc(var(--gw-tt-arrow-size) * -1); border-top-color: var(--gw-tt-bg); }
+
+.tip[data-placement='bottom'] { top: calc(100% + var(--gw-tt-gap) + var(--gw-tt-arrow-size)); left: 50%; transform: translateX(-50%); }
+.tip[data-placement='bottom']::after { bottom: 100%; left: 50%; margin-left: calc(var(--gw-tt-arrow-size) * -1); border-bottom-color: var(--gw-tt-bg); }
+
+.tip[data-placement='right'] { left: calc(100% + var(--gw-tt-gap) + var(--gw-tt-arrow-size)); top: 50%; transform: translateY(-50%); }
+.tip[data-placement='right']::after { right: 100%; top: 50%; margin-top: calc(var(--gw-tt-arrow-size) * -1); border-right-color: var(--gw-tt-bg); }
+
+.tip[data-placement='left'] { right: calc(100% + var(--gw-tt-gap) + var(--gw-tt-arrow-size)); top: 50%; transform: translateY(-50%); }
+.tip[data-placement='left']::after { left: 100%; top: 50%; margin-top: calc(var(--gw-tt-arrow-size) * -1); border-left-color: var(--gw-tt-bg); }
+
+/* Fade only. With reduced motion it appears instantly. */
+@media (prefers-reduced-motion: reduce) { /* raw-ok: media query */
+  .tip { transition: none; }
+}
