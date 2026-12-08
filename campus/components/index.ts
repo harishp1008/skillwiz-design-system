@@ -15,3 +15,6 @@ export * from './Textarea';
 export * from './Breadcrumb';
 export * from './DateTimeInput';
 export * from './StatusDot';
+export * from './Link';
+export * from './Tooltip';
+export * from './NumberStepper';

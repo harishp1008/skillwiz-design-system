@@ -1,0 +1,25 @@
+.anchor { display: inline-block; width: 1px; height: 1px; margin-top: 38px; }
+.iconBtn { box-sizing: border-box; display: inline-grid; place-items: center; width: var(--cmp-size-control-md); height: var(--cmp-size-control-md); margin: 0; padding: 0; border: 1px solid var(--cmp-color-border-input); border-radius: var(--cmp-radius-control); background: var(--cmp-color-surface-default); color: var(--cmp-color-text-heading); cursor: pointer; }
+.iconBtn[aria-disabled='true'] { border-color: var(--cmp-color-border-default); background: var(--cmp-color-surface-muted); color: var(--cmp-color-text-disabled); cursor: default; }
+.iconBtnFocus { outline: 2px solid var(--cmp-color-focus-outline); outline-offset: 2px; }
+.tipStage { display: flex; justify-content: center; padding-top: 72px; min-height: 120px; }
+.tipStageSide { display: flex; justify-content: center; padding-top: 0; }
+.trunc { color: var(--cmp-color-text-body); text-decoration: underline dotted; text-underline-offset: 3px; cursor: default; }
+.popover { display: flex; flex-direction: column; gap: var(--cmp-space-4); padding: var(--cmp-space-12) var(--cmp-space-16); border: 1px solid var(--cmp-color-border-default); border-radius: var(--cmp-radius-tile); background: var(--cmp-color-surface-default); box-shadow: var(--cmp-shadow-overlay); text-align: left; font-size: var(--cmp-type-body-sm-size); }
+.popover > b, .helper > b { color: var(--cmp-color-text-heading); font-weight: var(--cmp-type-label-md-weight); font-size: var(--cmp-type-body-md-size); }
+.popover > span, .helper > span { color: var(--cmp-color-text-body); }
+.helper { display: flex; flex-direction: column; gap: var(--cmp-space-2); text-align: left; font-size: var(--cmp-type-body-sm-size); }
+.helper > span { color: var(--cmp-color-text-muted); }
+.helperRow { display: inline-flex; align-items: center; gap: var(--cmp-space-4); }
+.figHeight { height: 330px; }
+.big { left: 386px; top: 190px; }
+.timeline { position: relative; width: 100%; min-width: 760px; height: 64px; font-size: var(--cmp-type-body-sm-size); line-height: var(--cmp-type-helper-line-height); color: var(--cmp-color-text-muted); }
+.timeline > span { position: absolute; white-space: nowrap; }
+.timeline b { color: var(--cmp-color-text-heading); }
+.tlLine { top: 36px; height: 3px; border-radius: var(--cmp-radius-chip); }
+.tlGrey { background: var(--cmp-color-border-strong); }
+.tlBlue { background: var(--cmp-color-action-default); }
+.tlFaint { background: var(--cmp-color-surface-muted); }
+.tlTick { top: 30px; width: 1px; height: 15px; background: var(--cmp-color-text-muted); }
+.tlWrap { width: 100%; padding: var(--cmp-space-24); box-sizing: border-box; }
+.figRealLow { top: 64px; }

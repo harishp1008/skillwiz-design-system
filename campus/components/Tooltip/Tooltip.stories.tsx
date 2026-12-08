@@ -11,8 +11,8 @@ type PlaygroundArgs = {
 };
 
 const meta = {
-  title: 'Gateway/Components/Tooltip',
-  parameters: { spec: { source: 'specs/gateway/tooltip.pdf', version: '2026-12-08' } },
+  title: 'Campus/Components/Tooltip',
+  parameters: { spec: { source: 'specs/campus/tooltip.pdf', version: '2026-12-08' } },
   component: Tooltip,
 } satisfies Meta<typeof Tooltip>;
 export default meta;

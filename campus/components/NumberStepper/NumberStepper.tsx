@@ -6,8 +6,8 @@ import s from './NumberStepper.module.css';
 export type NumberStepperSize = 'sm' | 'md' | 'lg';
 
 const ms = (name: string) => parseFloat(String((tokenValues as Record<string, string>)[name]));
-const REPEAT_DELAY = ms('stp.repeat-delay');
-const REPEAT_INTERVAL = ms('stp.repeat-interval');
+const REPEAT_DELAY = ms('number-stepper.repeat-delay');
+const REPEAT_INTERVAL = ms('number-stepper.repeat-interval');
 
 export interface NumberStepperProps {
   /** Visible label above the control: “Custom minutes”. Always give it. */

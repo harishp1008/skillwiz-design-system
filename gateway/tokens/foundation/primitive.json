@@ -744,20 +744,6 @@
     "transparent": {
       "$value": "transparent",
       "$description": "No colour. Quiet buttons have no container until hover."
-    },
-    "cobalt": {
-      "700": {
-        "$value": "#0059B8",
-        "$ramp": "cobalt",
-        "$scale": "700",
-        "$description": "Link blue from the Link spec. Link text on white and canvas."
-      },
-      "800": {
-        "$value": "#004DA1",
-        "$ramp": "cobalt",
-        "$scale": "800",
-        "$description": "Link blue from the Link spec. Pressed link."
-      }
     }
   },
   "font-family": {
@@ -1054,34 +1040,6 @@
     "1280": {
       "$value": "1280px",
       "$description": "Maximum content width."
-    },
-    "14": {
-      "$value": "14px",
-      "$description": "Trailing link icon."
-    },
-    "5": {
-      "$value": "5px",
-      "$description": "Tooltip arrow."
-    },
-    "240": {
-      "$value": "240px",
-      "$description": "Widest a tooltip grows before it wraps."
-    },
-    "28": {
-      "$value": "28px",
-      "$description": "Stepper height, small."
-    },
-    "56": {
-      "$value": "56px",
-      "$description": "Stepper value field, small."
-    },
-    "72": {
-      "$value": "72px",
-      "$description": "Stepper value field, medium."
-    },
-    "88": {
-      "$value": "88px",
-      "$description": "Stepper value field, large."
     }
   },
   "breakpoint": {

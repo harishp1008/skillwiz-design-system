@@ -12,8 +12,8 @@ type PlaygroundArgs = {
 };
 
 const meta = {
-  title: 'Gateway/Components/Number stepper',
-  parameters: { spec: { source: 'specs/gateway/number-stepper.pdf', version: '2026-12-08' } },
+  title: 'Campus/Components/Number stepper',
+  parameters: { spec: { source: 'specs/campus/number-stepper.pdf', version: '2026-12-08' } },
   component: NumberStepper,
 } satisfies Meta<typeof NumberStepper>;
 export default meta;

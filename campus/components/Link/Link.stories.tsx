@@ -11,8 +11,8 @@ type PlaygroundArgs = {
 };
 
 const meta = {
-  title: 'Gateway/Components/Link',
-  parameters: { spec: { source: 'specs/gateway/link.pdf', version: '2026-12-08' } },
+  title: 'Campus/Components/Link',
+  parameters: { spec: { source: 'specs/campus/link.pdf', version: '2026-12-08' } },
   component: Link,
 } satisfies Meta<typeof Link>;
 export default meta;
