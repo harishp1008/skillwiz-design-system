@@ -8,7 +8,7 @@ const preview: Preview = {
   decorators: [withSystemStyles([gatewayStorybook, campusStorybook])],
   parameters: {
     controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
-    options: { storySort: { order: ['Gateway', ['Read me', 'Foundations', 'Icons', 'Components'], 'Campus', ['Foundations', 'Icons', 'Components', 'Domain']] } },
+    options: { storySort: { order: ['Gateway', ['Read me', 'Foundations', 'Icons', 'Components', 'Patterns', ['Top navigation', ['Top navigation bar', 'Streak popover', 'Search popover']]], 'Campus', ['Foundations', 'Icons', 'Components', 'Domain']] } },
   },
 };
 export default preview;

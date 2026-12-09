@@ -1,7 +1,7 @@
 // Story rules for both systems:
 // - every story file sets parameters.spec = { source, version } on its meta, and a non-null source must exist on disk;
 // - every story title starts with its system's section;
-// - every component story file exports Guidelines (tagged 'guidelines') and Playground.
+// - every component and pattern story file exports Guidelines (tagged 'guidelines') and Playground.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SYSTEMS, rel, root, walk } from './files.ts';
@@ -25,7 +25,7 @@ export function storyErrors(): string[] {
         if (!src.startsWith(`specs/${system}/`)) errors.push(`${r}: spec source must be under specs/${system}/`);
         if (!existsSync(join(root, src))) errors.push(`${r}: spec file ${src} does not exist`);
       }
-      if (r.startsWith(`${system}/components/`)) {
+      if (r.startsWith(`${system}/components/`) || r.startsWith(`${system}/patterns/`)) {
         if (!/export const Guidelines\b/.test(text)) errors.push(`${r}: missing Guidelines story`);
         if (!/tags:\s*\[[^\]]*'guidelines'/.test(text)) errors.push(`${r}: Guidelines must be tagged 'guidelines'`);
         if (!/export const \w*Playground\b/.test(text)) errors.push(`${r}: missing a Playground story (Playground, or <Part>Playground on multi-part pages)`);

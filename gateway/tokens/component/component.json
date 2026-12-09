@@ -1038,5 +1038,1265 @@
       "$value": "{size.icon.md}",
       "$description": "Alert icon beside the group error."
     }
+  },
+  "topbar": {
+    "h": {
+      "$value": "74px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: bar height. Marked new there."
+    },
+    "pad-y": {
+      "$value": "{space.card-gap}",
+      "$description": "Bar padding, top and bottom."
+    },
+    "pad-x": {
+      "$value": "{space.page-gutter}",
+      "$description": "Bar padding, sides."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Bar fill."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Line under the bar."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: line under the bar."
+    },
+    "gap-left": {
+      "$value": "{space.empty-state}",
+      "$description": "Logo to search."
+    },
+    "gap-right": {
+      "$value": "{space.card-padding}",
+      "$description": "Between the groups on the right."
+    },
+    "gap-icons": {
+      "$value": "{space.row-gap}",
+      "$description": "Between the three icon buttons."
+    },
+    "z": {
+      "$value": "40",
+      "$source": "documented",
+      "$description": "Top navigation PDF: stacking order of the bar."
+    },
+    "z-popover": {
+      "$value": "50",
+      "$source": "documented",
+      "$description": "Top navigation PDF: stacking order of popovers."
+    },
+    "logo-w": {
+      "$value": "72.6px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: logo width."
+    },
+    "logo-h": {
+      "$value": "32px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: logo height."
+    },
+    "font-family": {
+      "$value": "{font.family.base}",
+      "$description": "Bar and popover text."
+    },
+    "duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Hover, focus and open transitions."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Hover, focus and open transitions."
+    }
+  },
+  "search": {
+    "w": {
+      "$value": "380px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: field width. Marked new there."
+    },
+    "h": {
+      "$value": "37px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: field height. Marked new there."
+    },
+    "bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Field fill at rest."
+    },
+    "bg-focus": {
+      "$value": "{color.bg.surface}",
+      "$description": "Field fill while focused."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Field outline at rest."
+    },
+    "border-hover": {
+      "$value": "{color.border.default}",
+      "$description": "Field outline under the pointer."
+    },
+    "border-focus": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Field outline while focused."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: field outline."
+    },
+    "ring": {
+      "$value": "{color.focus.ring-soft}",
+      "$description": "Focus halo around the field."
+    },
+    "ring-width": {
+      "$value": "3px",
+      "$source": "documented",
+      "$description": "Search popover PDF: focus halo width."
+    },
+    "radius": {
+      "$value": "{radius.control}",
+      "$description": "Pill field."
+    },
+    "pad-x": {
+      "$value": "{space.card-gap}",
+      "$description": "Field side padding."
+    },
+    "pad-y": {
+      "$value": "10px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: field top and bottom padding. Not on the spacing scale."
+    },
+    "gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Icon to text."
+    },
+    "icon-size": {
+      "$value": "{size.icon.md}",
+      "$description": "Search icon."
+    },
+    "icon-stroke": {
+      "$value": "{size.icon-set.stroke}",
+      "$description": "Search icon stroke."
+    },
+    "icon-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Search icon."
+    },
+    "fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Typed text."
+    },
+    "placeholder": {
+      "$value": "{color.text.secondary}",
+      "$description": "Placeholder text."
+    },
+    "font-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Placeholder and typed text size."
+    },
+    "line-height": {
+      "$value": "17px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: placeholder line height."
+    },
+    "weight": {
+      "$value": "{type.body.md.weight}",
+      "$description": "Placeholder and typed text weight."
+    },
+    "clear-size": {
+      "$value": "{size.icon.md}",
+      "$description": "Clear button icon."
+    },
+    "clear-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Clear button icon."
+    },
+    "w-compact": {
+      "$value": "260px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: field width between the compact and full breakpoints."
+    }
+  },
+  "iconbtn": {
+    "size": {
+      "$value": "{size.control.md}",
+      "$description": "Button width and height."
+    },
+    "radius": {
+      "$value": "{radius.control}",
+      "$description": "Round button."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Button fill."
+    },
+    "bg-hover": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Button fill under the pointer."
+    },
+    "bg-pressed": {
+      "$value": "{color.bg.hover}",
+      "$description": "Button fill while pressed."
+    },
+    "bg-open": {
+      "$value": "{color.bg.action-subtle-pressed}",
+      "$description": "Button fill while its popover is open."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Button outline."
+    },
+    "border-hover": {
+      "$value": "{color.border.default}",
+      "$description": "Button outline under the pointer."
+    },
+    "border-open": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Button outline while its popover is open."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: button outline."
+    },
+    "fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Icon colour."
+    },
+    "icon-size": {
+      "$value": "{size.icon.lg}",
+      "$description": "Icon size."
+    },
+    "icon-stroke": {
+      "$value": "{size.icon-set.stroke}",
+      "$description": "Icon stroke."
+    },
+    "focus": {
+      "$value": "{shadow.focus-strong}",
+      "$description": "Focus ring with a white gap."
+    }
+  },
+  "badge": {
+    "size": {
+      "$value": "16px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: count badge. Marked new there."
+    },
+    "radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Fully round."
+    },
+    "bg": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Badge fill."
+    },
+    "fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Badge count."
+    },
+    "font-size": {
+      "$value": "9px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: badge count size. Below the smallest Gateway size, see Against Gateway foundations."
+    },
+    "line-height": {
+      "$value": "11px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: badge count line height."
+    },
+    "weight": {
+      "$value": "{type.heading.h3.weight}",
+      "$description": "Badge count weight."
+    },
+    "px": {
+      "$value": "{space.segment}",
+      "$description": "Side padding, so a nine plus count widens the badge."
+    },
+    "top": {
+      "$value": "-2px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: badge offset from the button's outer edge, chat and messages."
+    },
+    "right": {
+      "$value": "-2px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: badge offset from the button's outer edge, chat and messages."
+    },
+    "bell-top": {
+      "$value": "0px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: badge offset on the bell."
+    },
+    "bell-right": {
+      "$value": "0px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: badge offset on the bell."
+    }
+  },
+  "streak": {
+    "h": {
+      "$value": "42px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: streak badge height."
+    },
+    "radius": {
+      "$value": "{radius.control}",
+      "$description": "Pill."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Badge fill."
+    },
+    "bg-hover": {
+      "$value": "{color.streak.fill-hover}",
+      "$description": "Badge fill under the pointer and while open."
+    },
+    "border": {
+      "$value": "{color.streak.border}",
+      "$description": "Badge outline."
+    },
+    "border-hover": {
+      "$value": "{color.streak.border-hover}",
+      "$description": "Badge outline under the pointer."
+    },
+    "border-open": {
+      "$value": "{color.streak.accent}",
+      "$description": "Badge outline while its popover is open."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: badge outline."
+    },
+    "pad-x": {
+      "$value": "{space.card-gap}",
+      "$description": "Badge side padding."
+    },
+    "gap": {
+      "$value": "{space.row-gap}",
+      "$description": "Mascot to count."
+    },
+    "mascot-w": {
+      "$value": "19px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: flame mascot width on the bar."
+    },
+    "mascot-h": {
+      "$value": "24px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: flame mascot height on the bar."
+    },
+    "fg": {
+      "$value": "{color.streak.fg}",
+      "$description": "Count text."
+    },
+    "font-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Count size."
+    },
+    "line-height": {
+      "$value": "17px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: count line height."
+    },
+    "weight": {
+      "$value": "600",
+      "$source": "documented",
+      "$description": "Top navigation PDF: count weight. Gateway has only regular, medium and bold, see Against Gateway foundations."
+    },
+    "dot-size": {
+      "$value": "8px",
+      "$source": "documented",
+      "$description": "Not counted dot. The PDF shows it and gives no size."
+    },
+    "dot-bg": {
+      "$value": "{color.streak.accent}",
+      "$description": "Not counted dot."
+    },
+    "none-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Outline when there is no streak yet."
+    },
+    "none-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Start label when there is no streak yet."
+    },
+    "focus": {
+      "$value": "{shadow.focus-strong}",
+      "$description": "Focus ring with a white gap."
+    },
+    "mascot-canvas": {
+      "$value": "1.06",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Mascot image height over flame height. The image keeps room for sparkles, alert waves and the shield. Measured from the PDF, which gives no value."
+    }
+  },
+  "location": {
+    "h": {
+      "$value": "32px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: location selector height. Marked new there."
+    },
+    "radius": {
+      "$value": "{radius.control}",
+      "$description": "Pill."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Selector fill."
+    },
+    "bg-hover": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Selector fill under the pointer."
+    },
+    "bg-open": {
+      "$value": "{color.bg.action-subtle-pressed}",
+      "$description": "Selector fill while the list is open."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Selector outline."
+    },
+    "border-hover": {
+      "$value": "{color.border.default}",
+      "$description": "Selector outline under the pointer."
+    },
+    "border-open": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Selector outline while the list is open."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: selector outline."
+    },
+    "pad-x": {
+      "$value": "{space.card-gap}",
+      "$description": "Selector side padding."
+    },
+    "gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Between pin, label and chevron."
+    },
+    "pin-size": {
+      "$value": "14px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: map-pin size."
+    },
+    "chevron-size": {
+      "$value": "12px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: chevron size."
+    },
+    "fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Pin, label and chevron."
+    },
+    "font-size": {
+      "$value": "{type.legend.size}",
+      "$description": "Label size."
+    },
+    "line-height": {
+      "$value": "16px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: label line height."
+    },
+    "weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Label weight."
+    },
+    "focus": {
+      "$value": "{shadow.focus-strong}",
+      "$description": "Focus ring with a white gap."
+    }
+  },
+  "popover": {
+    "w": {
+      "$value": "380px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Popover width for search and streak, level with the search field. Measured from the PDF, which gives no value."
+    },
+    "radius": {
+      "$value": "{radius.popover}",
+      "$description": "Popover corner."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Popover fill."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Popover outline."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Popover outline width. Measured from the PDF, which gives no value."
+    },
+    "shadow": {
+      "$value": "{shadow.popover}",
+      "$description": "Popover elevation."
+    },
+    "offset": {
+      "$value": "10px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Gap between the bar's bottom line and the popover. Measured from the PDF, which gives no value."
+    },
+    "list-w": {
+      "$value": "280px",
+      "$source": "documented",
+      "$description": "Top navigation PDF: location list width."
+    },
+    "fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Primary popover text."
+    },
+    "fg-secondary": {
+      "$value": "{color.text.secondary}",
+      "$description": "Secondary popover text."
+    },
+    "divider": {
+      "$value": "{color.border.subtle}",
+      "$description": "Lines between popover sections."
+    },
+    "hint-gap": {
+      "$value": "16px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Gap between key hints. Measured from the PDF, which gives no value."
+    },
+    "radius-pill": {
+      "$value": "{radius.control}",
+      "$description": "Pill shapes inside popovers: chips, skeleton bars and the progress bar."
+    }
+  },
+  "searchpop": {
+    "pad": {
+      "$value": "6px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "List padding around groups and rows. Measured from the PDF, which gives no value."
+    },
+    "label-pt": {
+      "$value": "10px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Group label top padding. Measured from the PDF, which gives no value."
+    },
+    "label-pb": {
+      "$value": "4px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Group label bottom padding. Measured from the PDF, which gives no value."
+    },
+    "label-px": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Group label side padding. Measured from the PDF, which gives no value."
+    },
+    "label-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Group label colour."
+    },
+    "label-size": {
+      "$value": "{type.overline.size}",
+      "$description": "Group label size."
+    },
+    "label-line-height": {
+      "$value": "{type.overline.line-height}",
+      "$description": "Group label line height."
+    },
+    "label-weight": {
+      "$value": "{type.overline.weight}",
+      "$description": "Group label weight."
+    },
+    "label-tracking": {
+      "$value": "{type.overline.letter-spacing}",
+      "$description": "Group label tracking."
+    },
+    "row-pad-y": {
+      "$value": "8px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Result row top and bottom padding. Measured from the PDF, which gives no value."
+    },
+    "row-pad-x": {
+      "$value": "10px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Result row side padding. Measured from the PDF, which gives no value."
+    },
+    "row-gap": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Tile to text. Measured from the PDF, which gives no value."
+    },
+    "row-radius": {
+      "$value": "{radius.menu-item}",
+      "$description": "Highlighted row corner."
+    },
+    "row-bg-active": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Highlighted row fill."
+    },
+    "tile": {
+      "$value": "32px",
+      "$source": "documented",
+      "$description": "Search popover PDF: type tile size."
+    },
+    "tile-radius": {
+      "$value": "{radius.icon-tile}",
+      "$description": "Type tile corner."
+    },
+    "tile-icon": {
+      "$value": "{size.icon.md}",
+      "$description": "Type tile icon."
+    },
+    "tile-course-bg": {
+      "$value": "{color.bg.action-subtle-pressed}",
+      "$description": "Course tile fill."
+    },
+    "tile-course-fg": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Course tile icon."
+    },
+    "tile-assess-bg": {
+      "$value": "{color.status.info.wash}",
+      "$description": "Assessment tile fill."
+    },
+    "tile-assess-fg": {
+      "$value": "{color.status.info.fill-strong}",
+      "$description": "Assessment tile icon."
+    },
+    "title-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Result title size."
+    },
+    "title-line-height": {
+      "$value": "{type.heading.h5.line-height}",
+      "$description": "Result title line height."
+    },
+    "title-weight": {
+      "$value": "{type.body.md.weight}",
+      "$description": "Result title weight."
+    },
+    "match-weight": {
+      "$value": "{type.heading.h3.weight}",
+      "$description": "Matched part of the title."
+    },
+    "meta-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Result meta size."
+    },
+    "meta-line-height": {
+      "$value": "16px",
+      "$source": "documented",
+      "$description": "Search popover PDF: result meta line height."
+    },
+    "kind-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Type label on the right."
+    },
+    "enter-size": {
+      "$value": "{size.icon.md}",
+      "$description": "Enter hint icon."
+    },
+    "see-all-h": {
+      "$value": "40px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "See all row height. Measured from the PDF, which gives no value."
+    },
+    "see-all-fg": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "See all link."
+    },
+    "see-all-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "See all weight."
+    },
+    "hints-h": {
+      "$value": "36px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Key hints row height. Measured from the PDF, which gives no value."
+    },
+    "hints-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Key hints size."
+    },
+    "hints-line-height": {
+      "$value": "16px",
+      "$source": "documented",
+      "$description": "Search popover PDF: key hint line height."
+    },
+    "recent-row-h": {
+      "$value": "36px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Recent search row height. Measured from the PDF, which gives no value."
+    },
+    "recent-px": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Recent search row side padding. Measured from the PDF, which gives no value."
+    },
+    "recent-icon": {
+      "$value": "{size.icon.md}",
+      "$description": "Recent search icon."
+    },
+    "recent-icon-fg": {
+      "$value": "{color.text.muted}",
+      "$description": "Recent search icon."
+    },
+    "chip-h": {
+      "$value": "30px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Suggestion chip height. Measured from the PDF, which gives no value."
+    },
+    "chip-px": {
+      "$value": "10px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Suggestion chip side padding. Measured from the PDF, which gives no value."
+    },
+    "chip-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Between suggestion chips."
+    },
+    "chip-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Suggestion chip outline."
+    },
+    "chip-size": {
+      "$value": "{type.legend.size}",
+      "$description": "Suggestion chip text."
+    },
+    "skeleton-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Skeleton blocks."
+    },
+    "skeleton-bar-h": {
+      "$value": "8px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Skeleton bar height. Measured from the PDF, which gives no value."
+    },
+    "skeleton-bar-1": {
+      "$value": "183px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Skeleton title bar width. Measured from the PDF, which gives no value."
+    },
+    "skeleton-bar-2": {
+      "$value": "105px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Skeleton meta bar width. Measured from the PDF, which gives no value."
+    },
+    "empty-pad": {
+      "$value": "{space.empty-state}",
+      "$description": "No results padding."
+    },
+    "empty-icon-box": {
+      "$value": "{size.control.xl}",
+      "$description": "No results icon tile."
+    },
+    "empty-icon-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "No results icon tile fill."
+    },
+    "empty-title-weight": {
+      "$value": "{type.heading.h3.weight}",
+      "$description": "No results title."
+    },
+    "empty-gap": {
+      "$value": "{space.row-gap}",
+      "$description": "Between no results parts."
+    }
+  },
+  "streakpop": {
+    "head-pad-y": {
+      "$value": "18px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Header top and bottom padding. Measured from the PDF, which gives no value."
+    },
+    "head-pad-x": {
+      "$value": "{space.card-padding}",
+      "$description": "Header side padding."
+    },
+    "head-gap": {
+      "$value": "6px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Mascot to title. Measured from the PDF, which gives no value."
+    },
+    "mascot": {
+      "$value": "{size.control.md}",
+      "$description": "Mascot box in the header."
+    },
+    "title-size": {
+      "$value": "{type.heading.h3.size}",
+      "$description": "Header title size."
+    },
+    "title-line-height": {
+      "$value": "{type.heading.h3.line-height}",
+      "$description": "Header title line height."
+    },
+    "title-weight": {
+      "$value": "{type.heading.h3.weight}",
+      "$description": "Header title weight."
+    },
+    "status-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Status line size."
+    },
+    "status-line-height": {
+      "$value": "16px",
+      "$source": "documented",
+      "$description": "Streak popover PDF: status line height."
+    },
+    "status-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Status line weight."
+    },
+    "status-alert": {
+      "$value": "{color.streak.accent-text}",
+      "$description": "Status line when today is not counted."
+    },
+    "status-safe": {
+      "$value": "{color.status.success.text}",
+      "$description": "Status line when today counted."
+    },
+    "status-urgent": {
+      "$value": "{color.status.error.text}",
+      "$description": "Status line after eight in the evening."
+    },
+    "status-shield": {
+      "$value": "{color.status.info.text}",
+      "$description": "Status line when a shield covered yesterday."
+    },
+    "close": {
+      "$value": "{size.control.sm}",
+      "$description": "Close button hit area."
+    },
+    "close-icon": {
+      "$value": "{size.icon-set.md}",
+      "$description": "Close icon."
+    },
+    "body-pad": {
+      "$value": "{space.card-padding}",
+      "$description": "Body side padding."
+    },
+    "body-pt": {
+      "$value": "{space.card-gap}",
+      "$description": "Body top padding."
+    },
+    "body-pb": {
+      "$value": "{space.card-gap}",
+      "$description": "Body bottom padding."
+    },
+    "section-gap": {
+      "$value": "{space.section-gap}",
+      "$description": "Between task card, month and stats."
+    },
+    "task-bg": {
+      "$value": "{color.streak.wash}",
+      "$description": "Task card fill."
+    },
+    "task-radius": {
+      "$value": "{radius.list-row}",
+      "$description": "Task card corner."
+    },
+    "task-pad": {
+      "$value": "16px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Task card padding. Measured from the PDF, which gives no value."
+    },
+    "task-gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Task text to Start button."
+    },
+    "task-title-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Task title size."
+    },
+    "task-title-line-height": {
+      "$value": "{type.heading.h5.line-height}",
+      "$description": "Task title line height."
+    },
+    "task-title-weight": {
+      "$value": "{type.heading.h3.weight}",
+      "$description": "Task title weight."
+    },
+    "task-meta-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Task meta size."
+    },
+    "task-meta-line-height": {
+      "$value": "16px",
+      "$source": "documented",
+      "$description": "Streak popover PDF: task meta line height."
+    },
+    "start-h": {
+      "$value": "{size.control.sm}",
+      "$description": "Start button height."
+    },
+    "start-px": {
+      "$value": "{space.control-px-sm}",
+      "$description": "Start button side padding."
+    },
+    "start-bg": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Start button fill."
+    },
+    "start-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Start button label."
+    },
+    "start-size": {
+      "$value": "{type.legend.size}",
+      "$description": "Start button label size."
+    },
+    "start-weight": {
+      "$value": "{type.heading.h3.weight}",
+      "$description": "Start button label weight."
+    },
+    "rest-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Rest card fill, shown when the streak is paused."
+    },
+    "month-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Month title size."
+    },
+    "month-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Month title weight."
+    },
+    "month-btn": {
+      "$value": "32px",
+      "$source": "documented",
+      "$description": "Streak popover PDF: previous and next button size."
+    },
+    "month-btn-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Previous and next button fill."
+    },
+    "month-btn-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Between previous and next."
+    },
+    "month-btn-icon": {
+      "$value": "{size.icon.md}",
+      "$description": "Previous and next icon."
+    },
+    "week-size": {
+      "$value": "{type.overline.size}",
+      "$description": "Weekday letters size."
+    },
+    "week-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Weekday letters."
+    },
+    "week-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Weekday letters weight."
+    },
+    "cell-h": {
+      "$value": "40px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Calendar row height. Measured from the PDF, which gives no value."
+    },
+    "day": {
+      "$value": "30px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Day circle size. Measured from the PDF, which gives no value."
+    },
+    "day-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Day number size."
+    },
+    "day-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Day number."
+    },
+    "day-fg-muted": {
+      "$value": "{color.border.default}",
+      "$description": "Days of other months."
+    },
+    "day-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Day number weight."
+    },
+    "full-bg": {
+      "$value": "{color.streak.accent}",
+      "$description": "Full day fill."
+    },
+    "kept-bg": {
+      "$value": "{color.streak.wash}",
+      "$description": "Kept day fill."
+    },
+    "kept-ring": {
+      "$value": "{color.streak.accent}",
+      "$description": "Kept day ring."
+    },
+    "today-ring": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Today ring."
+    },
+    "ring-width": {
+      "$value": "2px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Kept and today ring width. Measured from the PDF, which gives no value."
+    },
+    "legend-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Legend size."
+    },
+    "legend-line-height": {
+      "$value": "16px",
+      "$source": "documented",
+      "$description": "Streak popover PDF: legend line height."
+    },
+    "legend-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Legend."
+    },
+    "stat-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Stat tile fill."
+    },
+    "stat-shield-bg": {
+      "$value": "{color.status.info.wash-strong}",
+      "$description": "Shields tile fill."
+    },
+    "stat-shield-fg": {
+      "$value": "{color.status.info.text}",
+      "$description": "Shields tile text."
+    },
+    "stat-radius": {
+      "$value": "{radius.menu}",
+      "$description": "Stat tile corner."
+    },
+    "stat-pad": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Stat tile padding. Measured from the PDF, which gives no value."
+    },
+    "stat-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Between stat tiles."
+    },
+    "stat-label-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Stat label size."
+    },
+    "stat-value-size": {
+      "$value": "{type.heading.h3.size}",
+      "$description": "Stat value size."
+    },
+    "stat-value-line-height": {
+      "$value": "{type.heading.h3.line-height}",
+      "$description": "Stat value line height."
+    },
+    "stat-value-weight": {
+      "$value": "{type.heading.h3.weight}",
+      "$description": "Stat value weight."
+    },
+    "mark-label-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Next mark label."
+    },
+    "mark-days-size": {
+      "$value": "{type.legend.size}",
+      "$description": "Days to go."
+    },
+    "mark-days-fg": {
+      "$value": "{color.streak.accent-text}",
+      "$description": "Days to go."
+    },
+    "bar-h": {
+      "$value": "6px",
+      "$source": "documented",
+      "$description": "Streak popover PDF: progress bar height."
+    },
+    "bar-fill": {
+      "$value": "{color.streak.accent}",
+      "$description": "Progress bar fill."
+    },
+    "bar-track": {
+      "$value": "{color.border.subtle}",
+      "$description": "Progress bar track."
+    },
+    "bar-radius": {
+      "$value": "{radius.control}",
+      "$description": "Progress bar ends."
+    },
+    "foot-pad-y": {
+      "$value": "16px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Footer top and bottom padding. Measured from the PDF, which gives no value."
+    },
+    "foot-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Footer text."
+    },
+    "foot-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Footer icon to text."
+    },
+    "foot-link": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "How streaks work."
+    },
+    "foot-link-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "How streaks work weight."
+    }
+  },
+  "locationpop": {
+    "pad": {
+      "$value": "6px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "List padding around the label and rows. Measured from the PDF, which gives no value."
+    },
+    "label-px": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Label side padding. Measured from the PDF, which gives no value."
+    },
+    "label-pt": {
+      "$value": "10px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Label top padding. Measured from the PDF, which gives no value."
+    },
+    "label-pb": {
+      "$value": "4px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Label bottom padding. Measured from the PDF, which gives no value."
+    },
+    "label-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Label colour."
+    },
+    "label-size": {
+      "$value": "{type.overline.size}",
+      "$description": "Label size."
+    },
+    "label-line-height": {
+      "$value": "{type.overline.line-height}",
+      "$description": "Label line height."
+    },
+    "label-weight": {
+      "$value": "{type.overline.weight}",
+      "$description": "Label weight."
+    },
+    "label-tracking": {
+      "$value": "{type.overline.letter-spacing}",
+      "$description": "Label tracking."
+    },
+    "row-pad-y": {
+      "$value": "8px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Row top and bottom padding. Measured from the PDF, which gives no value."
+    },
+    "row-pad-x": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Row side padding. Measured from the PDF, which gives no value."
+    },
+    "row-gap": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Pin to text. Measured from the PDF, which gives no value."
+    },
+    "row-radius": {
+      "$value": "{radius.menu-item}",
+      "$description": "Current row corner."
+    },
+    "row-bg-current": {
+      "$value": "{color.bg.action-subtle-pressed}",
+      "$description": "Current row fill."
+    },
+    "row-bg-hover": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Row fill under the pointer."
+    },
+    "name-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Location name size."
+    },
+    "name-line-height": {
+      "$value": "{type.heading.h5.line-height}",
+      "$description": "Location name line height."
+    },
+    "name-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Location name weight."
+    },
+    "name-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Location name."
+    },
+    "name-fg-current": {
+      "$value": "{color.text.brand}",
+      "$description": "Current location name."
+    },
+    "detail-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Location detail size."
+    },
+    "detail-line-height": {
+      "$value": "16px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Matches the other popover meta lines. The PDF gives no value."
+    },
+    "detail-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Location detail."
+    },
+    "pin-size": {
+      "$value": "{size.icon.md}",
+      "$description": "Pin icon."
+    },
+    "pin-fg": {
+      "$value": "{color.text.muted}",
+      "$description": "Pin icon."
+    },
+    "pin-fg-current": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Pin icon of the current location."
+    },
+    "check-fg": {
+      "$value": "{color.action.brand-fg}",
+      "$description": "Tick on the current location."
+    }
   }
 }

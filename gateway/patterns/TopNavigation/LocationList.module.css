@@ -1,0 +1,15 @@
+/* Location list. Every visual value comes from a --gw-popover-* or --gw-locationpop-* token. */
+.panel { box-sizing: border-box; width: var(--gw-popover-list-w); padding: var(--gw-locationpop-pad); border: var(--gw-popover-border-width) solid var(--gw-popover-border); border-radius: var(--gw-popover-radius); background: var(--gw-popover-bg); box-shadow: var(--gw-popover-shadow); font-family: var(--gw-topbar-font-family); }
+.label { padding: var(--gw-locationpop-label-pt) var(--gw-locationpop-label-px) var(--gw-locationpop-label-pb); color: var(--gw-locationpop-label-fg); font-size: var(--gw-locationpop-label-size); line-height: var(--gw-locationpop-label-line-height); font-weight: var(--gw-locationpop-label-weight); letter-spacing: var(--gw-locationpop-label-tracking); text-transform: uppercase; }
+.list { margin: 0; padding: 0; list-style: none; }
+.row { box-sizing: border-box; display: flex; align-items: center; gap: var(--gw-locationpop-row-gap); padding: var(--gw-locationpop-row-pad-y) var(--gw-locationpop-row-pad-x); border-radius: var(--gw-locationpop-row-radius); cursor: pointer; outline: none; }
+@media (hover: hover) { .row:hover { background: var(--gw-locationpop-row-bg-hover); } .row[data-current]:hover { background: var(--gw-locationpop-row-bg-current); } }
+.row[data-current] { background: var(--gw-locationpop-row-bg-current); }
+.row:focus-visible { box-shadow: var(--gw-iconbtn-focus); }
+.pin.pin { flex: none; width: var(--gw-locationpop-pin-size); height: var(--gw-locationpop-pin-size); color: var(--gw-locationpop-pin-fg); }
+.row[data-current] .pin { color: var(--gw-locationpop-pin-fg-current); }
+.text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.name { color: var(--gw-locationpop-name-fg); font-size: var(--gw-locationpop-name-size); line-height: var(--gw-locationpop-name-line-height); font-weight: var(--gw-locationpop-name-weight); }
+.row[data-current] .name { color: var(--gw-locationpop-name-fg-current); }
+.detail { color: var(--gw-locationpop-detail-fg); font-size: var(--gw-locationpop-detail-size); line-height: var(--gw-locationpop-detail-line-height); }
+.check.check { flex: none; width: var(--gw-locationpop-pin-size); height: var(--gw-locationpop-pin-size); color: var(--gw-locationpop-check-fg); }

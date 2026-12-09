@@ -383,6 +383,12 @@
         "$ramp": "amber",
         "$scale": "900",
         "$description": "Gateway colour system. Warning status ramp."
+      },
+      "125": {
+        "$value": "#FEF3C7",
+        "$ramp": "amber",
+        "$scale": "125",
+        "$description": "Streak popover PDF, called amber step one hundred there. It is a light yellow, not Gateway amber step one hundred, so it sits between steps one hundred and two hundred. Task card and kept calendar days."
       }
     },
     "red": {
@@ -1142,6 +1148,10 @@
     "ring-violet-gap-wide": {
       "$value": "0 0 0 3px rgb(255 255 255), 0 0 0 5px rgb(91 71 255)",
       "$description": "Strong focus ring with a wide white gap, drawn outside the container so nothing shifts."
+    },
+    "float-slate": {
+      "$value": "0 10px 30px rgb(15 23 42 / 0.14)",
+      "$description": "Popover elevation, measured from the Search and Streak popover PDFs. The popover base spec gives no value."
     }
   }
 }
