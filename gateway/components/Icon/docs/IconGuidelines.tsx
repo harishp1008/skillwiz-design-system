@@ -165,6 +165,10 @@ const meaning: Record<IconName, string> = {
   timer: 'Timer',
   history: 'History',
   'corner-down-left': 'Enter key',
+  'arrow-up': 'Send a message',
+  'arrow-right': 'Go to the next step',
+  sparkle: 'Genie, or what Genie can see',
+  square: 'Stop, with the shape filled',
   'list-checks': 'The number of questions',
 };
 

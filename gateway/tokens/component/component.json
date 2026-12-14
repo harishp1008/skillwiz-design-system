@@ -3467,5 +3467,186 @@
       "$description": "Distance the menu moves as it fades in.",
       "$source": "documented"
     }
+  },
+  "chatbox": {
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Box fill."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Box border at rest."
+    },
+    "border-active": {
+      "$value": "{color.action.primary}",
+      "$description": "Box border while focused or typing."
+    },
+    "focus": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Keyboard focus ring."
+    },
+    "border-error": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Box border when sending failed."
+    },
+    "error-text": {
+      "$value": "{color.status.error.text}",
+      "$description": "Error message and the counter over the limit."
+    },
+    "retry": {
+      "$value": "{color.action.primary}",
+      "$description": "Try again link."
+    },
+    "fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Typed text."
+    },
+    "placeholder": {
+      "$value": "{color.text.muted}",
+      "$description": "Placeholder text."
+    },
+    "hint": {
+      "$value": "{color.text.muted}",
+      "$description": "Keyboard hint and counter."
+    },
+    "bg-unavailable": {
+      "$value": "{color.bg.subtle-2}",
+      "$description": "Box fill when Genie is unavailable."
+    },
+    "fg-unavailable": {
+      "$value": "{color.text.disabled}",
+      "$description": "Text that says why it is unavailable."
+    },
+    "chip-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Context chip fill."
+    },
+    "chip-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Context chip text and icon."
+    },
+    "send-off-bg": {
+      "$value": "{color.bg.disabled}",
+      "$description": "Send fill with nothing to send."
+    },
+    "send-off-fg": {
+      "$value": "{color.text.disabled}",
+      "$description": "Send arrow with nothing to send."
+    },
+    "send-bg": {
+      "$value": "{color.action.primary}",
+      "$description": "Send fill with text to send."
+    },
+    "send-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Send arrow."
+    },
+    "stop-bg": {
+      "$value": "{color.bg.inverse}",
+      "$description": "Stop fill while Genie replies."
+    },
+    "stop-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Stop mark."
+    },
+    "dot": {
+      "$value": "{color.action.primary}",
+      "$description": "Replying dot."
+    },
+    "skeleton": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Skeleton lines while the draft is written."
+    },
+    "editor-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Prompt editor read box fill."
+    },
+    "editor-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Prompt editor read box border."
+    },
+    "editor-halo": {
+      "$value": "{shadow.focus-tint}",
+      "$description": "Halo around the prompt editor box while editing."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Box border thickness.",
+      "$source": "documented"
+    },
+    "radius": {
+      "$value": "{radius.chatbox}",
+      "$description": "Box corner radius."
+    },
+    "chip-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Context chip corner radius."
+    },
+    "editor-radius": {
+      "$value": "{radius.chatbox-editor}",
+      "$description": "Prompt editor box corner radius."
+    },
+    "send": {
+      "$value": "{size.control.sm}",
+      "$description": "Send button diameter."
+    },
+    "hit-touch": {
+      "$value": "{size.target.min}",
+      "$description": "Send hit area on touch."
+    },
+    "min-h-s": {
+      "$value": "{size.chatbox-s}",
+      "$description": "Minimum height of the small size."
+    },
+    "chip-h": {
+      "$value": "{size.chatbox-chip}",
+      "$description": "Context chip height."
+    },
+    "pad-s": {
+      "$value": "{space.inset-xs}",
+      "$description": "Small size padding: top, right and bottom."
+    },
+    "pad-m": {
+      "$value": "{space.inset-sm}",
+      "$description": "Medium size padding: top, right and bottom."
+    },
+    "pad-l": {
+      "$value": "{space.inset-md}",
+      "$description": "Large size padding: top, right and bottom."
+    },
+    "pad-start-s": {
+      "$value": "{space.inset-md}",
+      "$description": "Small and medium size left padding."
+    },
+    "pad-start-l": {
+      "$value": "20px",
+      "$description": "Large size left padding.",
+      "$source": "documented"
+    },
+    "gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Gap between chip, text and toolbar."
+    },
+    "dot-size": {
+      "$value": "6px",
+      "$description": "Replying dot diameter.",
+      "$source": "documented"
+    },
+    "skeleton-h": {
+      "$value": "{space.icon-label}",
+      "$description": "Skeleton line height."
+    },
+    "duration": {
+      "$value": "{motion.duration.slow}",
+      "$description": "Replying dot pulse."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Replying dot pulse easing."
+    },
+    "round": {
+      "$value": "{radius.rounded}",
+      "$description": "Send button and replying dot: a circle."
+    }
   }
 }

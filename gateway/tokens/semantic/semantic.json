@@ -1246,6 +1246,64 @@
           "$description": "Select PDF: Field label. Weight."
         }
       }
+    },
+    "chatbox": {
+      "text": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Chat box PDF: text area. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Chat box PDF: text area. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Chat box PDF: text area. Weight."
+        }
+      },
+      "text-lg": {
+        "size": {
+          "$value": "{font-size.15}",
+          "$description": "Chat box PDF: text area, large. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.22}",
+          "$description": "Chat box PDF: text area, large. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Chat box PDF: text area, large. Weight."
+        }
+      },
+      "hint": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Chat box PDF: hint and counter. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Chat box PDF: hint and counter. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Chat box PDF: hint and counter. Weight."
+        }
+      },
+      "chip": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Chat box PDF: context chip. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Chat box PDF: context chip. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Chat box PDF: context chip. Weight."
+        }
+      }
     }
   },
   "space": {
@@ -1442,6 +1500,14 @@
     "select-menu": {
       "$value": "{radius.16}",
       "$description": "Select menu."
+    },
+    "chatbox": {
+      "$value": "{radius.16}",
+      "$description": "Chat box container."
+    },
+    "chatbox-editor": {
+      "$value": "{radius.12}",
+      "$description": "Chat box prompt editor, the read box and the text box."
     }
   },
   "size": {
@@ -1598,6 +1664,14 @@
     "disclosure-inset": {
       "$value": "{size.22}",
       "$description": "Disclosure panel inset so it lines up with the label."
+    },
+    "chatbox-s": {
+      "$value": "{size.52}",
+      "$description": "Chat box, small: single line plus the send button."
+    },
+    "chatbox-chip": {
+      "$value": "{size.24}",
+      "$description": "Chat box context chip height."
     }
   },
   "layout": {
