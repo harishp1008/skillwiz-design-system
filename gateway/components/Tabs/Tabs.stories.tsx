@@ -4,9 +4,14 @@ import { TabsGuidelines } from './docs/TabsGuidelines';
 
 type PlaygroundArgs = {
   variant: TabsVariant;
+  tabCount: number;
   counts: boolean;
+  selected: number;
+  previewState: 'none' | 'hover' | 'focus';
   disabledTab: boolean;
   activation: TabsActivation;
+  width: number;
+  rtl: boolean;
 };
 
 const meta = {
@@ -26,63 +31,43 @@ export const Guidelines: Story = {
 
 const Body = ({ children }: { children: string }) => <p style={{ margin: 0, padding: '16px 0', color: 'var(--gw-color-text-secondary)', fontFamily: 'var(--gw-font-family-base)', fontSize: 14 }}>{children}</p>;
 
-const sections: TabItem[] = [
-  { id: 'overview', label: 'Overview', panel: <Body>What is this assessment all about?</Body> },
-  { id: 'marking', label: 'Marking scheme', count: 4, panel: <Body>How each question is marked.</Body> },
-  { id: 'questions', label: 'Questions', count: 15, panel: <Body>Every question in the set.</Body> },
-];
+const PAGE = ['Overview', 'Marking scheme', 'Questions', 'Your result', 'Leaderboard', 'Review'];
+const COUNTS = [undefined, 4, 15, undefined, 8, 2];
+const SEG = ['By subject', 'By category', 'By topic'];
 
-/** Page, boards 18, 20, 21: the sections of an assessment. 52 tall, 14px, up to six tabs, counts allowed. */
-export const Page: Story = {
-  parameters: { layout: 'centered' },
-  render: () => <div style={{ width: 640 }}><Tabs label="Assessment sections" items={sections} syncHash={false} /></div>,
-};
-
-/** Compact, board 31: filters inside a popover or side panel. 36 tall, 13px, two or three tabs. */
-export const Compact: Story = {
-  parameters: { layout: 'centered' },
-  render: () => (
-    <div style={{ width: 360 }}>
-      <Tabs variant="compact" label="Notifications" items={[
-        { id: 'all', label: 'All', panel: <Body>Everything, newest first.</Body> },
-        { id: 'unread', label: 'Unread', count: 1, panel: <Body>One notification you have not opened.</Body> },
-      ]} />
-    </div>
-  ),
-};
-
-/** Segmented, boards 20 and 21: two or three ways to view the same data in one card. Short labels, no counts. */
-export const Segmented: Story = {
-  parameters: { layout: 'centered' },
-  render: () => (
-    <Tabs variant="segmented" label="Question distribution" defaultValue="category" items={[
-      { id: 'subject', label: 'By subject' },
-      { id: 'category', label: 'By category' },
-    ]} />
-  ),
-};
-
-function Live({ variant, counts, disabledTab, activation }: PlaygroundArgs) {
-  const base = variant === 'segmented'
-    ? [{ id: 'a', label: 'By subject' }, { id: 'b', label: 'By category' }, { id: 'c', label: 'By topic' }]
-    : [{ id: 'a', label: 'Overview', count: 0 }, { id: 'b', label: 'Marking scheme', count: 4 }, { id: 'c', label: 'Questions', count: 15 }, { id: 'd', label: 'Your result' }];
-  const items: TabItem[] = base.map((t, i) => ({
-    id: t.id,
-    label: t.label,
-    count: counts && variant !== 'segmented' && i > 0 && i < 3 ? (t as { count?: number }).count : undefined,
-    disabled: disabledTab && i === base.length - 1,
-    disabledReason: disabledTab && i === base.length - 1 ? 'Opens on 18 Dec' : undefined,
-    panel: variant === 'segmented' ? undefined : <Body>{`Panel for ${t.label}.`}</Body>,
+function Live({ variant, tabCount, counts, selected, previewState, disabledTab, activation, width, rtl }: PlaygroundArgs) {
+  const names = variant === 'segmented' ? SEG : PAGE;
+  const n = Math.min(tabCount, variant === 'segmented' ? 3 : variant === 'compact' ? 3 : 6, names.length);
+  const sel = Math.min(selected, n - 1);
+  const items: TabItem[] = names.slice(0, n).map((label, i) => ({
+    id: `t${i}`,
+    label,
+    count: counts && variant !== 'segmented' ? COUNTS[i] : undefined,
+    disabled: disabledTab && i === n - 1 && i !== sel,
+    disabledReason: disabledTab && i === n - 1 && i !== sel ? 'Opens on 18 Dec' : undefined,
+    forceState: previewState !== 'none' && i === (sel === 1 ? 0 : 1) && i < n ? previewState : undefined,
+    panel: variant === 'segmented' ? undefined : <Body>{`Panel for ${label}.`}</Body>,
   }));
-  return <div style={{ width: variant === 'segmented' ? 'auto' : 640 }}><Tabs label="Playground tabs" variant={variant} activation={activation} items={items} /></div>;
+  return (
+    <div dir={rtl ? 'rtl' : 'ltr'} style={{ width: variant === 'segmented' ? 'auto' : width, maxWidth: '100%' }}>
+      <Tabs key={`${variant}-${n}-${sel}`} label="Playground tabs" variant={variant} activation={activation} defaultValue={`t${sel}`} items={items} />
+    </div>
+  );
 }
 
-/** One set of tabs with controls for variant, counts, a disabled tab and the activation mode. */
+/** One set of tabs with controls for variant, number of tabs, counts, selected tab, a previewed hover or focus state, a disabled tab, activation mode, container width and direction. Narrow the width to see the row scroll. */
 export const Playground: Story = {
-  args: { variant: 'page', counts: true, disabledTab: false, activation: 'automatic' },
+  args: { variant: 'page', tabCount: 3, counts: true, selected: 0, previewState: 'none', disabledTab: false, activation: 'automatic', width: 640, rtl: false },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['page', 'compact', 'segmented'] },
+    variant: { control: 'inline-radio', options: ['page', 'compact', 'segmented'], description: 'Page 52 tall, compact 36, segmented 32 in a 40 track.' },
+    tabCount: { control: { type: 'range', min: 2, max: 6, step: 1 }, description: 'Compact and segmented cap at three.' },
+    counts: { control: 'boolean', description: 'Not on the segmented variant.' },
+    selected: { control: { type: 'range', min: 0, max: 5, step: 1 } },
+    previewState: { control: 'inline-radio', options: ['none', 'hover', 'focus'], description: 'Draws the state on an unselected tab without the pointer or keyboard.' },
+    disabledTab: { control: 'boolean', description: 'Disables the last tab, with a reason.' },
     activation: { control: 'inline-radio', options: ['automatic', 'manual'] },
+    width: { control: { type: 'range', min: 240, max: 800, step: 20 }, description: 'Container width. Narrow it to see scroll, fade and chevron.' },
+    rtl: { control: 'boolean' },
   },
   parameters: { layout: 'centered' },
   render: (args) => <Live {...args} />,

@@ -397,7 +397,7 @@ export function TabsGuidelines() {
             </tbody>
           </table>
         </div>
-        <p className={s.foot}>Story IDs when built: <Code>gateway-components-tabs--guidelines</Code>, <Code>--page</Code>, <Code>--compact</Code>, <Code>--segmented</Code>. Inventory row A-P09 on the SkillWiz AI Learn sheet.</p>
+        <p className={s.foot}>Story IDs when built: <Code>gateway-components-tabs--guidelines</Code>, <Code>--playground</Code>. Inventory row A-P09 on the SkillWiz AI Learn sheet.</p>
       </Section>
     </div>
   );
