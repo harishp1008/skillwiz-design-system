@@ -1066,6 +1066,10 @@
     "32": {
       "$value": "32px",
       "$description": "Stepper PDF: vertical marker diameter."
+    },
+    "52": {
+      "$value": "52px",
+      "$description": "Tabs PDF: page tab height. Marked new there."
     }
   },
   "breakpoint": {
@@ -1116,6 +1120,10 @@
     "360": {
       "$value": "360ms",
       "$description": "Motion duration."
+    },
+    "150": {
+      "$value": "150ms",
+      "$description": "Tabs PDF: label colour change. Marked as an existing motion token there."
     }
   },
   "easing": {

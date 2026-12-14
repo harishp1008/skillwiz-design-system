@@ -904,6 +904,58 @@
           "$description": "Stepper type style number sm, weight on the current step."
         }
       }
+    },
+    "tab": {
+      "label": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Tabs type style label, size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Tabs type style label, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Tabs type style label, weight."
+        },
+        "weight-active": {
+          "$value": "{font-weight.bold}",
+          "$description": "Tabs type style label, weight on the selected tab."
+        }
+      },
+      "label-sm": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Tabs type style compact label, size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Tabs type style compact label, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Tabs type style compact label, weight."
+        },
+        "weight-active": {
+          "$value": "{font-weight.bold}",
+          "$description": "Tabs type style compact label, weight on the selected tab."
+        }
+      },
+      "count": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Tabs type style count, size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Tabs type style count, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Tabs type style count, weight."
+        }
+      }
     }
   },
   "space": {
@@ -994,6 +1046,26 @@
     "stack-lg": {
       "$value": "{space.5}",
       "$description": "Stepper PDF: gap between steps."
+    },
+    "inline-xl": {
+      "$value": "{space.8}",
+      "$description": "Tabs PDF: gap between page tabs."
+    },
+    "inline-md": {
+      "$value": "{space.5}",
+      "$description": "Tabs PDF: gap between compact tabs."
+    },
+    "inset-lg": {
+      "$value": "{space.8}",
+      "$description": "Tabs PDF: page tab list side padding."
+    },
+    "inset-md": {
+      "$value": "{space.4}",
+      "$description": "Tabs PDF: compact tab list side padding."
+    },
+    "inset-sm": {
+      "$value": "{space.3}",
+      "$description": "Segmented tab side padding. Measured from the Tabs PDF figures; the PDF gives no number."
     }
   },
   "radius": {
@@ -1166,6 +1238,18 @@
         "$value": "{size.28}",
         "$description": "Stepper PDF: marker in the horizontal stepper. Marked new there."
       }
+    },
+    "control-tab": {
+      "$value": "{size.52}",
+      "$description": "Tabs PDF: page tab height."
+    },
+    "control-seg": {
+      "$value": "{size.32}",
+      "$description": "Tabs PDF: segmented pill height."
+    },
+    "tab-indicator": {
+      "$value": "{size.2}",
+      "$description": "Tabs PDF: indicator line thickness."
     }
   },
   "layout": {
@@ -1281,6 +1365,10 @@
       "page": {
         "$value": "{duration.360}",
         "$description": "Route change."
+      },
+      "quick": {
+        "$value": "{duration.150}",
+        "$description": "Tabs PDF: colour change on a label."
       }
     },
     "easing": {

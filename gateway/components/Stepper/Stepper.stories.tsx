@@ -11,7 +11,7 @@ type PlaygroundArgs = {
 };
 
 const meta = {
-  title: 'Gateway/Components/Progress/Stepper',
+  title: 'Gateway/Components/Stepper',
   parameters: { spec: { source: 'specs/gateway/stepper.pdf', version: '2026-12-14' } },
   component: Stepper,
 } satisfies Meta<typeof Stepper>;

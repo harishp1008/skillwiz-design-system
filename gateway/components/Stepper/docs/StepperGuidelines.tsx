@@ -382,7 +382,7 @@ export function StepperGuidelines() {
             </tbody>
           </table>
         </div>
-        <p className={s.foot}>Story IDs when built: <Code>gateway-components-progress-stepper--guidelines</Code>, <Code>--vertical</Code>, <Code>--horizontal</Code>. Inventory row A-T15 on the SkillWiz AI Learn sheet.</p>
+        <p className={s.foot}>Story IDs when built: <Code>gateway-components-stepper--guidelines</Code>, <Code>--vertical</Code>, <Code>--horizontal</Code>. Inventory row A-T15 on the SkillWiz AI Learn sheet.</p>
       </Section>
     </div>
   );

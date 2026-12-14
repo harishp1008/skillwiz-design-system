@@ -2601,5 +2601,241 @@
       "$value": "{space.row-gap}",
       "$description": "Title to the Revisit link."
     }
+  },
+  "tabs": {
+    "divider": {
+      "$value": "{color.border.subtle}",
+      "$description": "Line under the tab list."
+    },
+    "divider-width": {
+      "$value": "1px",
+      "$description": "Line under the tab list, thickness.",
+      "$source": "documented"
+    },
+    "gap": {
+      "$value": "{space.inline-xl}",
+      "$description": "Gap between page tabs."
+    },
+    "gap-compact": {
+      "$value": "{space.inline-md}",
+      "$description": "Gap between compact tabs."
+    },
+    "pad-x": {
+      "$value": "{space.inset-lg}",
+      "$description": "Page tab list side padding."
+    },
+    "pad-x-compact": {
+      "$value": "{space.inset-md}",
+      "$description": "Compact tab list side padding."
+    },
+    "h": {
+      "$value": "{size.control-tab}",
+      "$description": "Page tab height."
+    },
+    "h-compact": {
+      "$value": "{size.control.sm}",
+      "$description": "Compact tab height."
+    },
+    "hit-touch": {
+      "$value": "{size.target.min}",
+      "$description": "Compact tab hit area on touch."
+    },
+    "fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Label."
+    },
+    "fg-hover": {
+      "$value": "{color.text.primary}",
+      "$description": "Label on hover and focus."
+    },
+    "fg-selected": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Label of the selected tab."
+    },
+    "fg-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Label of a disabled tab."
+    },
+    "indicator": {
+      "$value": "{color.action.primary}",
+      "$description": "Indicator under the selected tab."
+    },
+    "indicator-hover": {
+      "$value": "{color.border.default}",
+      "$description": "Indicator preview on hover."
+    },
+    "indicator-width": {
+      "$value": "{size.tab-indicator}",
+      "$description": "Indicator thickness."
+    },
+    "focus": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Keyboard focus ring."
+    },
+    "focus-room": {
+      "$value": "4px",
+      "$description": "Room kept around the tab list so the focus ring is not clipped by the scroller.",
+      "$source": "documented"
+    },
+    "focus-radius": {
+      "$value": "{radius.focus}",
+      "$description": "Focus ring corners on page and compact tabs."
+    },
+    "count-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Count pill fill."
+    },
+    "count-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Count pill text."
+    },
+    "count-bg-selected": {
+      "$value": "{color.bg.brand-subtle}",
+      "$description": "Count pill fill, selected tab."
+    },
+    "count-fg-selected": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Count pill text, selected tab."
+    },
+    "count-fg-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Count pill text, disabled tab."
+    },
+    "count-radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Count pill shape."
+    },
+    "count-gap": {
+      "$value": "{space.control-gap-sm}",
+      "$description": "Label to count."
+    },
+    "count-px": {
+      "$value": "7px",
+      "$description": "Count pill side padding.",
+      "$source": "documented"
+    },
+    "count-py": {
+      "$value": "1px",
+      "$description": "Count pill top and bottom padding.",
+      "$source": "documented"
+    },
+    "label-font-size": {
+      "$value": "{type.tab.label.size}",
+      "$description": "Label font size."
+    },
+    "label-font-line-height": {
+      "$value": "{type.tab.label.line-height}",
+      "$description": "Label line height."
+    },
+    "label-font-weight": {
+      "$value": "{type.tab.label.weight}",
+      "$description": "Label font weight."
+    },
+    "label-font-weight-active": {
+      "$value": "{type.tab.label.weight-active}",
+      "$description": "Label font weight, selected."
+    },
+    "label-sm-font-size": {
+      "$value": "{type.tab.label-sm.size}",
+      "$description": "Compact label font size."
+    },
+    "label-sm-font-line-height": {
+      "$value": "{type.tab.label-sm.line-height}",
+      "$description": "Compact label line height."
+    },
+    "label-sm-font-weight": {
+      "$value": "{type.tab.label-sm.weight}",
+      "$description": "Compact label font weight."
+    },
+    "label-sm-font-weight-active": {
+      "$value": "{type.tab.label-sm.weight-active}",
+      "$description": "Compact label font weight, selected."
+    },
+    "count-font-size": {
+      "$value": "{type.tab.count.size}",
+      "$description": "Count font size."
+    },
+    "count-font-line-height": {
+      "$value": "{type.tab.count.line-height}",
+      "$description": "Count line height."
+    },
+    "count-font-weight": {
+      "$value": "{type.tab.count.weight}",
+      "$description": "Count font weight."
+    },
+    "transition-indicator-duration": {
+      "$value": "{motion.duration.base}",
+      "$description": "Indicator slide."
+    },
+    "transition-indicator-easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Indicator slide easing."
+    },
+    "transition-duration": {
+      "$value": "{motion.duration.quick}",
+      "$description": "Label colour change."
+    },
+    "transition-easing": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Label colour change easing. The PDF says ease-out; Gateway has no such curve, so the decelerating enter curve is used."
+    },
+    "seg-track-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Segmented track."
+    },
+    "seg-track-h": {
+      "$value": "{size.control.md}",
+      "$description": "Segmented track height."
+    },
+    "seg-track-pad": {
+      "$value": "{space.segment}",
+      "$description": "Segmented track padding."
+    },
+    "seg-gap": {
+      "$value": "{space.hairline}",
+      "$description": "Between segmented tabs."
+    },
+    "seg-h": {
+      "$value": "{size.control-seg}",
+      "$description": "Segmented pill height."
+    },
+    "seg-px": {
+      "$value": "{space.inset-sm}",
+      "$description": "Segmented tab side padding."
+    },
+    "seg-thumb-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Selected pill fill."
+    },
+    "seg-thumb-shadow": {
+      "$value": "{shadow.1}",
+      "$description": "Selected pill shadow."
+    },
+    "seg-radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Segmented track and pill shape."
+    },
+    "more-size": {
+      "$value": "28px",
+      "$description": "Scroll chevron button. Not in the PDF text; measured from its narrow-width figure.",
+      "$source": "documented"
+    },
+    "more-fade": {
+      "$value": "40px",
+      "$description": "Fade beside the scroll chevron. Not in the PDF text; measured from its narrow-width figure.",
+      "$source": "documented"
+    },
+    "more-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Scroll chevron button and fade fill."
+    },
+    "more-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Scroll chevron button border."
+    },
+    "more-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Scroll chevron icon."
+    }
   }
 }
