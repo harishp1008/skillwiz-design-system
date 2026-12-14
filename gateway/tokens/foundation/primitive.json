@@ -1110,6 +1110,18 @@
     "pill": {
       "$value": "999px",
       "$description": "Radius scale."
+    },
+    "8": {
+      "$value": "8px",
+      "$description": "Disclosure PDF: radius between the named steps."
+    },
+    "12": {
+      "$value": "12px",
+      "$description": "Disclosure PDF: radius between the named steps."
+    },
+    "16": {
+      "$value": "16px",
+      "$description": "Disclosure PDF: radius between the named steps."
     }
   },
   "size": {

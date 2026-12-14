@@ -73,6 +73,10 @@
       "brand-subtle": {
         "$value": "{color.violet.100}",
         "$description": "Stepper PDF: status tag fill."
+      },
+      "subtle-2": {
+        "$value": "{color.slate.50}",
+        "$description": "Disclosure PDF: lighter quiet fill, panel and hover."
       }
     },
     "text": {
@@ -137,6 +141,10 @@
       "image": {
         "$value": "{color.black-10}",
         "$description": "Avatar PDF: inner outline on photos, so a light photo does not melt into a white card. Marked new there."
+      },
+      "faint": {
+        "$value": "{color.slate.100}",
+        "$description": "Disclosure PDF: faintest divider, between rows."
       }
     },
     "action": {
@@ -509,6 +517,12 @@
           "$value": "{color.paper.indigo.800}",
           "$description": "Avatar tone indigo: initials."
         }
+      }
+    },
+    "icon": {
+      "disabled": {
+        "$value": "{color.slate.300}",
+        "$description": "Disclosure PDF: icon on a disabled control."
       }
     }
   },
@@ -1084,6 +1098,78 @@
         "$value": "{font-weight.bold}",
         "$description": "Avatar initials weight."
       }
+    },
+    "disclosure": {
+      "label": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Disclosure PDF: Row label. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Disclosure PDF: Row label. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Disclosure PDF: Row label. Weight."
+        }
+      },
+      "value": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Disclosure PDF: Row summary value. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Disclosure PDF: Row summary value. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Disclosure PDF: Row summary value. Weight."
+        }
+      },
+      "link": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Disclosure PDF: Inline trigger words. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Disclosure PDF: Inline trigger words. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Disclosure PDF: Inline trigger words. Weight."
+        }
+      },
+      "meta": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Disclosure PDF: Card meta line. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.18}",
+          "$description": "Disclosure PDF: Card meta line. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Disclosure PDF: Card meta line. Weight."
+        }
+      },
+      "caption": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Disclosure PDF: Panel caption. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Disclosure PDF: Panel caption. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Disclosure PDF: Panel caption. Weight."
+        }
+      }
     }
   },
   "space": {
@@ -1256,6 +1342,18 @@
     "popover": {
       "$value": "{radius.xl}",
       "$description": "Popover corner."
+    },
+    "disc-trigger": {
+      "$value": "{radius.8}",
+      "$description": "Disclosure trigger hover and focus shape."
+    },
+    "disc-panel": {
+      "$value": "{radius.12}",
+      "$description": "Disclosure panel."
+    },
+    "disc-card": {
+      "$value": "{radius.16}",
+      "$description": "Disclosure card container."
     }
   },
   "size": {
@@ -1404,6 +1502,10 @@
         "$value": "{size.120}",
         "$description": "Avatar PDF: 2xl avatar diameter."
       }
+    },
+    "disclosure-inset": {
+      "$value": "{size.22}",
+      "$description": "Disclosure panel inset so it lines up with the label."
     }
   },
   "layout": {

@@ -3049,5 +3049,182 @@
       "$value": "{size.target.min}",
       "$description": "Button hit area on touch."
     }
+  },
+  "disclosure": {
+    "fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Trigger label."
+    },
+    "value-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Summary value."
+    },
+    "chevron": {
+      "$value": "{color.text.secondary}",
+      "$description": "Chevron at rest."
+    },
+    "chevron-active": {
+      "$value": "{color.text.primary}",
+      "$description": "Chevron on hover and when open."
+    },
+    "chevron-size": {
+      "$value": "{size.icon.md}",
+      "$description": "Chevron size."
+    },
+    "marker-icon": {
+      "$value": "{size.icon-set.md}",
+      "$description": "Leading marker, icon form."
+    },
+    "marker-dot": {
+      "$value": "10px",
+      "$description": "Leading marker, dot form. Measured from the PDF anatomy.",
+      "$source": "documented"
+    },
+    "bg-hover": {
+      "$value": "{color.bg.subtle-2}",
+      "$description": "Hover fill behind the trigger."
+    },
+    "link-fg": {
+      "$value": "{color.action.primary}",
+      "$description": "Inline and card trigger words."
+    },
+    "fg-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Disabled label and marker."
+    },
+    "chevron-disabled": {
+      "$value": "{color.icon.disabled}",
+      "$description": "Disabled chevron."
+    },
+    "row-h": {
+      "$value": "{size.control.md}",
+      "$description": "Row trigger height."
+    },
+    "row-pad-y": {
+      "$value": "10px",
+      "$description": "Row trigger vertical padding. The PDF gives ten, twenty, ten.",
+      "$source": "documented"
+    },
+    "row-pad-x": {
+      "$value": "{space.icon-label}",
+      "$description": "Row trigger side padding. Measured from the PDF states figure."
+    },
+    "row-gap": {
+      "$value": "{space.row-gap}",
+      "$description": "Between marker, label, value and chevron."
+    },
+    "trigger-radius": {
+      "$value": "{radius.disc-trigger}",
+      "$description": "Trigger hover and focus shape."
+    },
+    "hit-touch": {
+      "$value": "{size.target.min}",
+      "$description": "Inline trigger hit area on touch."
+    },
+    "inline-h": {
+      "$value": "{size.icon-set.lg}",
+      "$description": "Inline trigger height."
+    },
+    "focus": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Focus ring around the whole trigger."
+    },
+    "panel-bg": {
+      "$value": "{color.bg.subtle-2}",
+      "$description": "Panel fill."
+    },
+    "panel-radius": {
+      "$value": "{radius.disc-panel}",
+      "$description": "Panel corner."
+    },
+    "panel-pad-y": {
+      "$value": "14px",
+      "$description": "Row panel vertical padding.",
+      "$source": "documented"
+    },
+    "panel-pad-x": {
+      "$value": "{space.card-gap}",
+      "$description": "Row panel side padding."
+    },
+    "panel-inline-pad-y": {
+      "$value": "{space.inset-sm}",
+      "$description": "Inline panel vertical padding."
+    },
+    "panel-inline-pad-x": {
+      "$value": "14px",
+      "$description": "Inline panel side padding.",
+      "$source": "documented"
+    },
+    "panel-inline-gap": {
+      "$value": "10px",
+      "$description": "Inline panel distance below its trigger.",
+      "$source": "documented"
+    },
+    "panel-inset": {
+      "$value": "{size.disclosure-inset}",
+      "$description": "Row panel inset."
+    },
+    "panel-caption": {
+      "$value": "{color.text.secondary}",
+      "$description": "Panel caption."
+    },
+    "divider": {
+      "$value": "{color.border.faint}",
+      "$description": "Between rows of an accordion."
+    },
+    "divider-width": {
+      "$value": "1px",
+      "$description": "Divider thickness.",
+      "$source": "documented"
+    },
+    "card-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Card outline."
+    },
+    "card-radius": {
+      "$value": "{radius.disc-card}",
+      "$description": "Card corner."
+    },
+    "card-divider": {
+      "$value": "{color.border.subtle}",
+      "$description": "Line above the card panel."
+    },
+    "card-head-pad-y": {
+      "$value": "18px",
+      "$description": "Card header vertical padding.",
+      "$source": "documented"
+    },
+    "card-head-pad-x": {
+      "$value": "{space.section-gap}",
+      "$description": "Card header side padding."
+    },
+    "card-panel-pad-top": {
+      "$value": "{space.segment}",
+      "$description": "Card panel top padding."
+    },
+    "card-panel-pad": {
+      "$value": "{space.section-gap}",
+      "$description": "Card panel side and bottom padding."
+    },
+    "card-chevron": {
+      "$value": "{size.icon.lg}",
+      "$description": "Card chevron size."
+    },
+    "chip-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Summary chip fill in the card."
+    },
+    "chip-radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Summary chip shape."
+    },
+    "duration": {
+      "$value": "{motion.duration.base}",
+      "$description": "Chevron and panel motion."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Chevron and panel easing."
+    }
   }
 }

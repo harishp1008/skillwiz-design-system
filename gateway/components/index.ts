@@ -6,3 +6,4 @@ export * from './Radio';
 export * from './Stepper';
 export * from './Tabs';
 export * from './Avatar';
+export * from './Disclosure';
