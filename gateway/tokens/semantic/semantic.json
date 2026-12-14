@@ -145,6 +145,10 @@
       "faint": {
         "$value": "{color.slate.100}",
         "$description": "Disclosure PDF: faintest divider, between rows."
+      },
+      "strong": {
+        "$value": "{color.slate.400}",
+        "$description": "Select PDF: border on hover."
       }
     },
     "action": {
@@ -1170,6 +1174,78 @@
           "$description": "Disclosure PDF: Panel caption. Weight."
         }
       }
+    },
+    "select": {
+      "prefix": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Select PDF: Select prefix. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Select PDF: Select prefix. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Select PDF: Select prefix. Weight."
+        }
+      },
+      "value": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Select PDF: Select value. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Select PDF: Select value. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Select PDF: Select value. Weight."
+        }
+      },
+      "field": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Select PDF: Select field text and option. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Select PDF: Select field text and option. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Select PDF: Select field text and option. Weight."
+        }
+      },
+      "selected": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Select PDF: Selected option. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Select PDF: Selected option. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Select PDF: Selected option. Weight."
+        }
+      },
+      "label": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Select PDF: Field label. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Select PDF: Field label. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Select PDF: Field label. Weight."
+        }
+      }
     }
   },
   "space": {
@@ -1280,6 +1356,10 @@
     "inset-sm": {
       "$value": "{space.3}",
       "$description": "Segmented tab side padding. Measured from the Tabs PDF figures; the PDF gives no number."
+    },
+    "inset-xs": {
+      "$value": "{space.1-5}",
+      "$description": "Select PDF: menu padding."
     }
   },
   "radius": {
@@ -1354,6 +1434,14 @@
     "disc-card": {
       "$value": "{radius.16}",
       "$description": "Disclosure card container."
+    },
+    "select-field": {
+      "$value": "{radius.12}",
+      "$description": "Select field."
+    },
+    "select-menu": {
+      "$value": "{radius.16}",
+      "$description": "Select menu."
     }
   },
   "size": {
@@ -1373,6 +1461,10 @@
       "xl": {
         "$value": "{size.48}",
         "$description": "Control height, extra large. Large buttons."
+      },
+      "xs": {
+        "$value": "{size.32}",
+        "$description": "Control height, extra small. Top bar select."
       }
     },
     "row": {

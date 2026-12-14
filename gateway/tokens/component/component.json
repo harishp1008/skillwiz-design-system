@@ -3226,5 +3226,246 @@
       "$value": "{motion.easing.standard}",
       "$description": "Chevron and panel easing."
     }
+  },
+  "select": {
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Trigger fill."
+    },
+    "bg-hover": {
+      "$value": "{color.bg.subtle-2}",
+      "$description": "Trigger fill on hover."
+    },
+    "bg-disabled": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Trigger fill when disabled."
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$description": "Trigger border."
+    },
+    "border-hover": {
+      "$value": "{color.border.strong}",
+      "$description": "Trigger border on hover."
+    },
+    "border-open": {
+      "$value": "{color.action.primary}",
+      "$description": "Trigger border while the menu is open."
+    },
+    "border-quiet": {
+      "$value": "{color.border.subtle}",
+      "$description": "Top bar trigger border."
+    },
+    "border-disabled": {
+      "$value": "{color.border.subtle}",
+      "$description": "Disabled trigger border."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Trigger border thickness.",
+      "$source": "documented"
+    },
+    "prefix-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Prefix."
+    },
+    "value-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Value."
+    },
+    "fg-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Disabled text."
+    },
+    "chevron": {
+      "$value": "{color.text.secondary}",
+      "$description": "Chevron at rest."
+    },
+    "chevron-active": {
+      "$value": "{color.text.primary}",
+      "$description": "Chevron on hover and open."
+    },
+    "h-pill": {
+      "$value": "{size.control.sm}",
+      "$description": "Pill filter height."
+    },
+    "h-bar": {
+      "$value": "{size.control.xs}",
+      "$description": "Top bar height."
+    },
+    "h-field": {
+      "$value": "{size.control.lg}",
+      "$description": "Field height."
+    },
+    "hit-touch": {
+      "$value": "{size.target.min}",
+      "$description": "Top bar hit area on touch."
+    },
+    "icon-pill": {
+      "$value": "{size.icon.md}",
+      "$description": "Pill chevron and clear icon."
+    },
+    "icon-bar": {
+      "$value": "14px",
+      "$description": "Top bar icon and pin.",
+      "$source": "documented"
+    },
+    "icon-field": {
+      "$value": "{size.icon.lg}",
+      "$description": "Field chevron."
+    },
+    "pad-pill-start": {
+      "$value": "{space.inset-md}",
+      "$description": "Pill start padding."
+    },
+    "pad-pill-end": {
+      "$value": "{space.inset-sm}",
+      "$description": "Pill end padding."
+    },
+    "pad-bar": {
+      "$value": "{space.inset-sm}",
+      "$description": "Top bar side padding."
+    },
+    "pad-field-start": {
+      "$value": "14px",
+      "$description": "Field start padding.",
+      "$source": "documented"
+    },
+    "pad-field-end": {
+      "$value": "{space.inset-sm}",
+      "$description": "Field end padding."
+    },
+    "gap-pill": {
+      "$value": "{space.control-gap-sm}",
+      "$description": "Pill gap."
+    },
+    "gap-bar": {
+      "$value": "{space.icon-label}",
+      "$description": "Top bar gap."
+    },
+    "focus": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Focus ring."
+    },
+    "applied-bg": {
+      "$value": "{color.bg.brand-wash-light}",
+      "$description": "Applied fill."
+    },
+    "applied-border": {
+      "$value": "{color.action.primary}",
+      "$description": "Applied border."
+    },
+    "applied-fg": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Applied text, chevron and clear."
+    },
+    "field-radius": {
+      "$value": "{radius.select-field}",
+      "$description": "Field corner."
+    },
+    "pill-radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Pill and top bar shape."
+    },
+    "placeholder": {
+      "$value": "{color.text.muted}",
+      "$description": "Placeholder."
+    },
+    "error-border": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Error border."
+    },
+    "error-text": {
+      "$value": "{color.status.error.text}",
+      "$description": "Error message."
+    },
+    "menu-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Menu surface."
+    },
+    "menu-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Menu outline."
+    },
+    "menu-shadow": {
+      "$value": "{shadow.popover}",
+      "$description": "Menu shadow."
+    },
+    "menu-radius": {
+      "$value": "{radius.select-menu}",
+      "$description": "Menu corner."
+    },
+    "menu-pad": {
+      "$value": "{space.inset-xs}",
+      "$description": "Menu padding."
+    },
+    "menu-offset": {
+      "$value": "{space.icon-label}",
+      "$description": "Gap between trigger and menu."
+    },
+    "menu-min-w": {
+      "$value": "220px",
+      "$description": "Menu smallest width.",
+      "$source": "documented"
+    },
+    "menu-max-w": {
+      "$value": "320px",
+      "$description": "Menu widest.",
+      "$source": "documented"
+    },
+    "menu-w-bar": {
+      "$value": "280px",
+      "$description": "Top bar location menu width.",
+      "$source": "documented"
+    },
+    "option-h": {
+      "$value": "{size.control.sm}",
+      "$description": "Option height."
+    },
+    "option-h-sheet": {
+      "$value": "{size.control.xl}",
+      "$description": "Option height in the bottom sheet."
+    },
+    "option-radius": {
+      "$value": "{radius.menu-item}",
+      "$description": "Option corner."
+    },
+    "option-pad-x": {
+      "$value": "{space.inset-sm}",
+      "$description": "Option side padding."
+    },
+    "option-bg-active": {
+      "$value": "{color.bg.hover}",
+      "$description": "Option under the pointer or keyboard."
+    },
+    "option-fg-selected": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Selected option label."
+    },
+    "check": {
+      "$value": "{color.action.primary}",
+      "$description": "Selected check."
+    },
+    "search-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Search field in the menu."
+    },
+    "skeleton": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Loading rows."
+    },
+    "duration": {
+      "$value": "{motion.duration.quick}",
+      "$description": "Menu and chevron motion."
+    },
+    "easing": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Menu and chevron easing."
+    },
+    "travel": {
+      "$value": "4px",
+      "$description": "Distance the menu moves as it fades in.",
+      "$source": "documented"
+    }
   }
 }

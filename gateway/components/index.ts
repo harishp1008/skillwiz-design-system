@@ -7,3 +7,4 @@ export * from './Stepper';
 export * from './Tabs';
 export * from './Avatar';
 export * from './Disclosure';
+export * from './Select';
