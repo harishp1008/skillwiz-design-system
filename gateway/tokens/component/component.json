@@ -2298,5 +2298,308 @@
       "$value": "{color.action.brand-fg}",
       "$description": "Tick on the current location."
     }
+  },
+  "stp": {
+    "done-bg": {
+      "$value": "{color.status.success.fill-step}",
+      "$description": "Done marker fill."
+    },
+    "done-bg-hover": {
+      "$value": "{color.status.success.fill-strong}",
+      "$description": "Done marker fill on hover."
+    },
+    "done-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Check on the done marker."
+    },
+    "line-done": {
+      "$value": "{color.status.success.fill-step}",
+      "$description": "Connector after a done step."
+    },
+    "current-bg": {
+      "$value": "{color.action.primary}",
+      "$description": "Current marker fill."
+    },
+    "current-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Number on the current marker."
+    },
+    "current-halo": {
+      "$value": "{shadow.focus-tint}",
+      "$description": "Halo around the current marker."
+    },
+    "tag-bg": {
+      "$value": "{color.bg.brand-subtle}",
+      "$description": "Status tag fill."
+    },
+    "tag-fg": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Status tag text."
+    },
+    "upcoming-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Upcoming marker fill."
+    },
+    "upcoming-border": {
+      "$value": "{color.border.default}",
+      "$description": "Upcoming marker border."
+    },
+    "upcoming-border-width": {
+      "$value": "1.5px",
+      "$description": "Upcoming marker border width.",
+      "$source": "documented"
+    },
+    "upcoming-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Number on the upcoming marker."
+    },
+    "line": {
+      "$value": "{color.border.subtle}",
+      "$description": "Connector ahead of the learner."
+    },
+    "gate-bg": {
+      "$value": "{color.status.gate.bg}",
+      "$description": "Gate marker fill."
+    },
+    "gate-fg": {
+      "$value": "{color.status.gate.fg}",
+      "$description": "Gate flag and caption."
+    },
+    "locked-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Locked marker fill."
+    },
+    "locked-fg": {
+      "$value": "{color.text.muted}",
+      "$description": "Lock icon."
+    },
+    "locked-title": {
+      "$value": "{color.text.muted}",
+      "$description": "Locked step title."
+    },
+    "title-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Step title."
+    },
+    "desc-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Step description."
+    },
+    "action-fg": {
+      "$value": "{color.action.primary}",
+      "$description": "Revisit link."
+    },
+    "focus-title-fg": {
+      "$value": "{color.action.primary}",
+      "$description": "Title colour while the row has keyboard focus."
+    },
+    "marker-lg": {
+      "$value": "{size.control-step.lg}",
+      "$description": "Marker in the vertical stepper."
+    },
+    "marker-md": {
+      "$value": "{size.control-step.md}",
+      "$description": "Marker in the horizontal stepper."
+    },
+    "line-width": {
+      "$value": "2px",
+      "$description": "Connector thickness.",
+      "$source": "documented"
+    },
+    "line-gap": {
+      "$value": "4px",
+      "$description": "Clear space between a marker and its connector.",
+      "$source": "documented"
+    },
+    "line-radius": {
+      "$value": "1px",
+      "$description": "Connector end radius.",
+      "$source": "documented"
+    },
+    "gap": {
+      "$value": "{space.inline-lg}",
+      "$description": "Marker to text, vertical."
+    },
+    "step-gap": {
+      "$value": "{space.stack-lg}",
+      "$description": "Between steps, vertical."
+    },
+    "step-gap-dense": {
+      "$value": "{space.card-gap}",
+      "$description": "Between steps in the dense variant."
+    },
+    "gap-h": {
+      "$value": "{space.icon-label}",
+      "$description": "Marker to title, horizontal."
+    },
+    "step-gap-h": {
+      "$value": "{space.row-gap}",
+      "$description": "Between steps, horizontal."
+    },
+    "line-gap-h": {
+      "$value": "{space.icon-label}",
+      "$description": "Clear space between a marker and its connector, horizontal."
+    },
+    "text-gap": {
+      "$value": "{space.segment}",
+      "$description": "Between the lines of text inside a step."
+    },
+    "row-pad": {
+      "$value": "{space.icon-label}",
+      "$description": "Space the focus ring keeps around an interactive row."
+    },
+    "row-radius": {
+      "$value": "{radius.menu-item}",
+      "$description": "Corner of the focus ring."
+    },
+    "tag-px": {
+      "$value": "{space.icon-label}",
+      "$description": "Status tag side padding."
+    },
+    "tag-py": {
+      "$value": "{space.hairline}",
+      "$description": "Status tag top and bottom padding."
+    },
+    "tag-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Status tag corners."
+    },
+    "touch-min": {
+      "$value": "{size.target.min}",
+      "$description": "Smallest interactive row on touch."
+    },
+    "hit-min": {
+      "$value": "24px",
+      "$description": "Smallest interactive row.",
+      "$source": "documented"
+    },
+    "focus": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Keyboard focus ring around the row."
+    },
+    "duration": {
+      "$value": "{motion.duration.base}",
+      "$description": "Marker fill and connector fade."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Marker fill and connector fade easing."
+    },
+    "title-font-size": {
+      "$value": "{type.step.title.size}",
+      "$description": "Title font size."
+    },
+    "title-font-line-height": {
+      "$value": "{type.step.title.line-height}",
+      "$description": "Title font line height."
+    },
+    "title-font-weight": {
+      "$value": "{type.step.title.weight}",
+      "$description": "Title font weight."
+    },
+    "title-font-weight-active": {
+      "$value": "{type.step.title.weight-active}",
+      "$description": "Title font weight active."
+    },
+    "title-sm-font-size": {
+      "$value": "{type.step.title-sm.size}",
+      "$description": "Title sm font size."
+    },
+    "title-sm-font-line-height": {
+      "$value": "{type.step.title-sm.line-height}",
+      "$description": "Title sm font line height."
+    },
+    "title-sm-font-weight": {
+      "$value": "{type.step.title-sm.weight}",
+      "$description": "Title sm font weight."
+    },
+    "title-sm-font-weight-active": {
+      "$value": "{type.step.title-sm.weight-active}",
+      "$description": "Title sm font weight active."
+    },
+    "desc-font-size": {
+      "$value": "{type.step.desc.size}",
+      "$description": "Desc font size."
+    },
+    "desc-font-line-height": {
+      "$value": "{type.step.desc.line-height}",
+      "$description": "Desc font line height."
+    },
+    "desc-font-weight": {
+      "$value": "{type.step.desc.weight}",
+      "$description": "Desc font weight."
+    },
+    "desc-sm-font-size": {
+      "$value": "{type.step.desc-sm.size}",
+      "$description": "Desc sm font size."
+    },
+    "desc-sm-font-line-height": {
+      "$value": "{type.step.desc-sm.line-height}",
+      "$description": "Desc sm font line height."
+    },
+    "desc-sm-font-weight": {
+      "$value": "{type.step.desc-sm.weight}",
+      "$description": "Desc sm font weight."
+    },
+    "tag-font-size": {
+      "$value": "{type.step.tag.size}",
+      "$description": "Tag font size."
+    },
+    "tag-font-line-height": {
+      "$value": "{type.step.tag.line-height}",
+      "$description": "Tag font line height."
+    },
+    "tag-font-weight": {
+      "$value": "{type.step.tag.weight}",
+      "$description": "Tag font weight."
+    },
+    "action-font-size": {
+      "$value": "{type.step.action.size}",
+      "$description": "Action font size."
+    },
+    "action-font-line-height": {
+      "$value": "{type.step.action.line-height}",
+      "$description": "Action font line height."
+    },
+    "action-font-weight": {
+      "$value": "{type.step.action.weight}",
+      "$description": "Action font weight."
+    },
+    "number-font-size": {
+      "$value": "{type.step.number.size}",
+      "$description": "Number font size."
+    },
+    "number-font-line-height": {
+      "$value": "{type.step.number.line-height}",
+      "$description": "Number font line height."
+    },
+    "number-font-weight": {
+      "$value": "{type.step.number.weight}",
+      "$description": "Number font weight."
+    },
+    "number-font-weight-active": {
+      "$value": "{type.step.number.weight-active}",
+      "$description": "Number font weight active."
+    },
+    "number-sm-font-size": {
+      "$value": "{type.step.number-sm.size}",
+      "$description": "Number sm font size."
+    },
+    "number-sm-font-line-height": {
+      "$value": "{type.step.number-sm.line-height}",
+      "$description": "Number sm font line height."
+    },
+    "number-sm-font-weight": {
+      "$value": "{type.step.number-sm.weight}",
+      "$description": "Number sm font weight."
+    },
+    "number-sm-font-weight-active": {
+      "$value": "{type.step.number-sm.weight-active}",
+      "$description": "Number sm font weight active."
+    },
+    "action-gap": {
+      "$value": "{space.row-gap}",
+      "$description": "Title to the Revisit link."
+    }
   }
 }

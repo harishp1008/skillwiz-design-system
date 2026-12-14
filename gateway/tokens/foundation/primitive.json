@@ -866,6 +866,18 @@
     "58": {
       "$value": "58px",
       "$description": "Typography PDF type scale line height."
+    },
+    "16": {
+      "$value": "16px",
+      "$description": "Stepper PDF: status tag line height."
+    },
+    "19": {
+      "$value": "19px",
+      "$description": "Stepper PDF: description line height."
+    },
+    "22": {
+      "$value": "22px",
+      "$description": "Stepper PDF: title line height."
     }
   },
   "letter-spacing": {
@@ -1046,6 +1058,14 @@
     "1280": {
       "$value": "1280px",
       "$description": "Maximum content width."
+    },
+    "28": {
+      "$value": "28px",
+      "$description": "Stepper PDF: horizontal marker diameter."
+    },
+    "32": {
+      "$value": "32px",
+      "$description": "Stepper PDF: vertical marker diameter."
     }
   },
   "breakpoint": {
@@ -1152,6 +1172,10 @@
     "float-slate": {
       "$value": "0 10px 30px rgb(15 23 42 / 0.14)",
       "$description": "Popover elevation, measured from the Search and Streak popover PDFs. The popover base spec gives no value."
+    },
+    "ring-violet-tint": {
+      "$value": "0 0 0 4px rgb(222 218 255)",
+      "$description": "Stepper PDF: halo around the current marker, a ring in the lightest violet."
     }
   }
 }
