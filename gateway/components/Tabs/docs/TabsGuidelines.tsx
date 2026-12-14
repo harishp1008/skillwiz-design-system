@@ -41,7 +41,6 @@ const Note = ({ title, children, warn, n }: { title: string; children: ReactNode
 
 /* ---------- Shared pieces ---------- */
 const Bars = () => <div className={s.bars}><i /><i /></div>;
-const Bar = () => <div className={s.bars}><i /></div>;
 
 const sections = (): TabItem[] => [
   { id: 'overview', label: 'Overview' },
@@ -315,7 +314,6 @@ export function TabsGuidelines() {
           </Usage>
           <Usage ok={false} note="Segmented for page sections: it reads as a filter, not navigation.">
             <Tabs variant="segmented" label="Sections" items={[{ id: 'a', label: 'Overview' }, { id: 'b', label: 'Marking' }, { id: 'c', label: 'Questions' }]} />
-            <Bar />
           </Usage>
           <Usage ok note="Counts that say how many items a tab holds.">
             <div className={s.z75}><Tabs variant="compact" label="Filter" defaultValue="practice" items={filters} /></div>
