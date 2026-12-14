@@ -750,6 +750,124 @@
     "transparent": {
       "$value": "transparent",
       "$description": "No colour. Quiet buttons have no container until hover."
+    },
+    "paper": {
+      "blue": {
+        "50": {
+          "$value": "#D5E8FD",
+          "$description": "Avatar paper tone, blue background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-blue",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#1B4C9C",
+          "$description": "Avatar paper tone, blue initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-blue",
+          "$scale": "800"
+        }
+      },
+      "violet": {
+        "50": {
+          "$value": "#EBDEFD",
+          "$description": "Avatar paper tone, violet background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-violet",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#5530A8",
+          "$description": "Avatar paper tone, violet initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-violet",
+          "$scale": "800"
+        }
+      },
+      "green": {
+        "50": {
+          "$value": "#E3F7EA",
+          "$description": "Avatar paper tone, green background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-green",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#11654A",
+          "$description": "Avatar paper tone, green initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-green",
+          "$scale": "800"
+        }
+      },
+      "orange": {
+        "50": {
+          "$value": "#FDE5D3",
+          "$description": "Avatar paper tone, orange background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-orange",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#94400F",
+          "$description": "Avatar paper tone, orange initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-orange",
+          "$scale": "800"
+        }
+      },
+      "yellow": {
+        "50": {
+          "$value": "#FEF3CF",
+          "$description": "Avatar paper tone, yellow background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-yellow",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#744E00",
+          "$description": "Avatar paper tone, yellow initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-yellow",
+          "$scale": "800"
+        }
+      },
+      "pink": {
+        "50": {
+          "$value": "#FDDBEE",
+          "$description": "Avatar paper tone, pink background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-pink",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#9C1F55",
+          "$description": "Avatar paper tone, pink initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-pink",
+          "$scale": "800"
+        }
+      },
+      "teal": {
+        "50": {
+          "$value": "#CFF5F8",
+          "$description": "Avatar paper tone, teal background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-teal",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#0C5F70",
+          "$description": "Avatar paper tone, teal initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-teal",
+          "$scale": "800"
+        }
+      },
+      "indigo": {
+        "50": {
+          "$value": "#C8D1FD",
+          "$description": "Avatar paper tone, indigo background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-indigo",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#28348F",
+          "$description": "Avatar paper tone, indigo initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-indigo",
+          "$scale": "800"
+        }
+      }
+    },
+    "black-10": {
+      "$value": "rgba(0, 0, 0, 0.1)",
+      "$description": "Black at a tenth of full strength: a faint outline on photos. Avatar PDF."
     }
   },
   "font-family": {
@@ -1070,6 +1188,14 @@
     "52": {
       "$value": "52px",
       "$description": "Tabs PDF: page tab height. Marked new there."
+    },
+    "56": {
+      "$value": "56px",
+      "$description": "Avatar PDF: L avatar."
+    },
+    "120": {
+      "$value": "120px",
+      "$description": "Avatar PDF: largest avatar, for the profile page."
     }
   },
   "breakpoint": {

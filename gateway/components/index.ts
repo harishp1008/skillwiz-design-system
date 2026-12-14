@@ -5,3 +5,4 @@ export * from './SideNav';
 export * from './Radio';
 export * from './Stepper';
 export * from './Tabs';
+export * from './Avatar';

@@ -2837,5 +2837,217 @@
       "$value": "{color.text.secondary}",
       "$description": "Scroll chevron icon."
     }
+  },
+  "avatar": {
+    "size-xs": {
+      "$value": "{size.avatar.xs}",
+      "$description": "Avatar size, xs."
+    },
+    "size-sm": {
+      "$value": "{size.avatar.sm}",
+      "$description": "Avatar size, sm."
+    },
+    "size-md": {
+      "$value": "{size.avatar.md}",
+      "$description": "Avatar size, md."
+    },
+    "size-lg": {
+      "$value": "{size.avatar.lg}",
+      "$description": "Avatar size, lg."
+    },
+    "size-xl": {
+      "$value": "{size.avatar.xl}",
+      "$description": "Avatar size, xl."
+    },
+    "size-2xl": {
+      "$value": "{size.avatar.2xl}",
+      "$description": "Avatar size, 2xl."
+    },
+    "font-size-xs": {
+      "$value": "{type.avatar.xs.size}",
+      "$description": "Initials size, xs."
+    },
+    "font-size-sm": {
+      "$value": "{type.avatar.sm.size}",
+      "$description": "Initials size, sm."
+    },
+    "font-size-md": {
+      "$value": "{type.avatar.md.size}",
+      "$description": "Initials size, md."
+    },
+    "font-size-lg": {
+      "$value": "{type.avatar.lg.size}",
+      "$description": "Initials size, lg."
+    },
+    "font-size-xl": {
+      "$value": "{type.avatar.xl.size}",
+      "$description": "Initials size, xl."
+    },
+    "font-size-2xl": {
+      "$value": "{type.avatar.2xl.size}",
+      "$description": "Initials size, 2xl."
+    },
+    "font-weight": {
+      "$value": "{type.avatar.weight}",
+      "$description": "Initials weight."
+    },
+    "line-height": {
+      "$value": "1",
+      "$description": "Initials line height, so the letters centre exactly.",
+      "$source": "documented"
+    },
+    "radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Every avatar is a circle."
+    },
+    "tone-blue-bg": {
+      "$value": "{color.avatar.blue.bg}",
+      "$description": "Flat fill, blue."
+    },
+    "tone-blue-text": {
+      "$value": "{color.avatar.blue.text}",
+      "$description": "Initials, blue."
+    },
+    "tone-violet-bg": {
+      "$value": "{color.avatar.violet.bg}",
+      "$description": "Flat fill, violet."
+    },
+    "tone-violet-text": {
+      "$value": "{color.avatar.violet.text}",
+      "$description": "Initials, violet."
+    },
+    "tone-green-bg": {
+      "$value": "{color.avatar.green.bg}",
+      "$description": "Flat fill, green."
+    },
+    "tone-green-text": {
+      "$value": "{color.avatar.green.text}",
+      "$description": "Initials, green."
+    },
+    "tone-orange-bg": {
+      "$value": "{color.avatar.orange.bg}",
+      "$description": "Flat fill, orange."
+    },
+    "tone-orange-text": {
+      "$value": "{color.avatar.orange.text}",
+      "$description": "Initials, orange."
+    },
+    "tone-yellow-bg": {
+      "$value": "{color.avatar.yellow.bg}",
+      "$description": "Flat fill, yellow."
+    },
+    "tone-yellow-text": {
+      "$value": "{color.avatar.yellow.text}",
+      "$description": "Initials, yellow."
+    },
+    "tone-pink-bg": {
+      "$value": "{color.avatar.pink.bg}",
+      "$description": "Flat fill, pink."
+    },
+    "tone-pink-text": {
+      "$value": "{color.avatar.pink.text}",
+      "$description": "Initials, pink."
+    },
+    "tone-teal-bg": {
+      "$value": "{color.avatar.teal.bg}",
+      "$description": "Flat fill, teal."
+    },
+    "tone-teal-text": {
+      "$value": "{color.avatar.teal.text}",
+      "$description": "Initials, teal."
+    },
+    "tone-indigo-bg": {
+      "$value": "{color.avatar.indigo.bg}",
+      "$description": "Flat fill, indigo."
+    },
+    "tone-indigo-text": {
+      "$value": "{color.avatar.indigo.text}",
+      "$description": "Initials, indigo."
+    },
+    "neutral-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "No name, and the plus count in a group."
+    },
+    "neutral-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "User icon and the plus count text."
+    },
+    "photo-outline": {
+      "$value": "{color.border.image}",
+      "$description": "Inner outline on photos."
+    },
+    "outline-width": {
+      "$value": "1px",
+      "$description": "Photo outline width.",
+      "$source": "documented"
+    },
+    "status-online": {
+      "$value": "{color.status.success.fill-step}",
+      "$description": "Online dot."
+    },
+    "dot-xs": {
+      "$value": "8px",
+      "$description": "Online dot, xs: a third of the avatar, about three tenths.",
+      "$source": "documented"
+    },
+    "dot-sm": {
+      "$value": "10px",
+      "$description": "Online dot, sm: a third of the avatar, about three tenths.",
+      "$source": "documented"
+    },
+    "dot-md": {
+      "$value": "12px",
+      "$description": "Online dot, md: a third of the avatar, about three tenths.",
+      "$source": "documented"
+    },
+    "dot-lg": {
+      "$value": "14px",
+      "$description": "Online dot, lg: a third of the avatar, about three tenths.",
+      "$source": "documented"
+    },
+    "dot-xl": {
+      "$value": "18px",
+      "$description": "Online dot, xl: a third of the avatar, about three tenths.",
+      "$source": "documented"
+    },
+    "dot-2xl": {
+      "$value": "24px",
+      "$description": "Online dot, 2xl: a third of the avatar, about three tenths.",
+      "$source": "documented"
+    },
+    "ring": {
+      "$value": "{color.bg.surface}",
+      "$description": "Ring around the online dot and between grouped avatars."
+    },
+    "ring-width": {
+      "$value": "2px",
+      "$description": "Ring width.",
+      "$source": "documented"
+    },
+    "group-overlap": {
+      "$value": "{space.icon-label}",
+      "$description": "How far grouped avatars overlap. Applied as a negative margin."
+    },
+    "focus-color": {
+      "$value": "{color.focus.ring-soft}",
+      "$description": "Focus ring when the avatar is a button."
+    },
+    "focus-width": {
+      "$value": "{size.focus-ring.width}",
+      "$description": "Focus ring width."
+    },
+    "focus-offset": {
+      "$value": "{size.focus-ring.offset}",
+      "$description": "Focus ring offset."
+    },
+    "hit-min": {
+      "$value": "24px",
+      "$description": "Smallest button hit area, from the target size rule.",
+      "$source": "documented"
+    },
+    "hit-touch": {
+      "$value": "{size.target.min}",
+      "$description": "Button hit area on touch."
+    }
   }
 }

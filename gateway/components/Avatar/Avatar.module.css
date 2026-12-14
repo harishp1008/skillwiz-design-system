@@ -1,0 +1,53 @@
+/* Avatar. Every visual value comes from a --gw-avatar-* token. */
+.avatar { --d: var(--gw-avatar-size-md); --dot: var(--gw-avatar-dot-md); --fs: var(--gw-avatar-font-size-md); position: relative; flex: none; display: inline-flex; box-sizing: border-box; width: var(--d); height: var(--d); margin: 0; padding: 0; border: 0; background: none; font: inherit; border-radius: var(--gw-avatar-radius); }
+.avatar[data-size='xs'] { --d: var(--gw-avatar-size-xs); --dot: var(--gw-avatar-dot-xs); --fs: var(--gw-avatar-font-size-xs); }
+.avatar[data-size='sm'] { --d: var(--gw-avatar-size-sm); --dot: var(--gw-avatar-dot-sm); --fs: var(--gw-avatar-font-size-sm); }
+.avatar[data-size='lg'] { --d: var(--gw-avatar-size-lg); --dot: var(--gw-avatar-dot-lg); --fs: var(--gw-avatar-font-size-lg); }
+.avatar[data-size='xl'] { --d: var(--gw-avatar-size-xl); --dot: var(--gw-avatar-dot-xl); --fs: var(--gw-avatar-font-size-xl); }
+.avatar[data-size='2xl'] { --d: var(--gw-avatar-size-2xl); --dot: var(--gw-avatar-dot-2xl); --fs: var(--gw-avatar-font-size-2xl); }
+
+/* No name: the user icon on the neutral fill. Tones colour the circle when there are initials. */
+.circle {
+  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; overflow: hidden;
+  border-radius: var(--gw-avatar-radius); background: var(--gw-avatar-neutral-bg); color: var(--gw-avatar-neutral-fg);
+  font-family: var(--gw-font-family-base); font-weight: var(--gw-avatar-font-weight); line-height: var(--gw-avatar-line-height); font-size: var(--fs);
+}
+.circle[data-tone='blue'] { background: var(--gw-avatar-tone-blue-bg); color: var(--gw-avatar-tone-blue-text); }
+.circle[data-tone='violet'] { background: var(--gw-avatar-tone-violet-bg); color: var(--gw-avatar-tone-violet-text); }
+.circle[data-tone='green'] { background: var(--gw-avatar-tone-green-bg); color: var(--gw-avatar-tone-green-text); }
+.circle[data-tone='orange'] { background: var(--gw-avatar-tone-orange-bg); color: var(--gw-avatar-tone-orange-text); }
+.circle[data-tone='yellow'] { background: var(--gw-avatar-tone-yellow-bg); color: var(--gw-avatar-tone-yellow-text); }
+.circle[data-tone='pink'] { background: var(--gw-avatar-tone-pink-bg); color: var(--gw-avatar-tone-pink-text); }
+.circle[data-tone='teal'] { background: var(--gw-avatar-tone-teal-bg); color: var(--gw-avatar-tone-teal-text); }
+.circle[data-tone='indigo'] { background: var(--gw-avatar-tone-indigo-bg); color: var(--gw-avatar-tone-indigo-text); }
+
+.art, .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.art { z-index: -1; }
+.initials { position: relative; text-transform: uppercase; white-space: nowrap; letter-spacing: 0; }
+.userIcon.userIcon { width: 50%; height: 50%; }
+
+/* Photo: replaces art and initials once it loads, with no fade. Until then the initials show. */
+.photo { z-index: 1; opacity: 0; }
+.photo[data-loaded] { opacity: 1; }
+.outline { position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 var(--gw-avatar-outline-width) var(--gw-avatar-photo-outline); pointer-events: none; }
+
+/* Online dot: bottom right, 30% of the size, with a white ring. */
+.dot { position: absolute; inset-inline-end: 0; bottom: 0; box-sizing: border-box; width: var(--dot); height: var(--dot); border-radius: var(--gw-avatar-radius); background: var(--gw-avatar-status-online); box-shadow: 0 0 0 var(--gw-avatar-ring-width) var(--gw-avatar-ring); }
+
+/* As a button: a 2px violet 200 ring offset 2px. The hit area is at least 24, and 44 on touch. */
+button.avatar { cursor: pointer; }
+button.avatar::after { content: ''; position: absolute; inset: calc((var(--d) - max(var(--d), var(--gw-avatar-hit-min))) / 2); }
+@media (pointer: coarse) { button.avatar::after { inset: calc((var(--d) - max(var(--d), var(--gw-avatar-hit-touch))) / 2); } }
+button.avatar:focus-visible { outline: var(--gw-avatar-focus-width) solid var(--gw-avatar-focus-color); outline-offset: var(--gw-avatar-focus-offset); }
+
+/* Group: overlap by 8 with a 2px ring, left-most on top, then a grey plus count. */
+.group { display: inline-flex; align-items: center; }
+.groupItem { position: relative; display: inline-flex; border-radius: var(--gw-avatar-radius); box-shadow: 0 0 0 var(--gw-avatar-ring-width) var(--gw-avatar-ring); }
+.groupItem + .groupItem, .groupItem + .more { margin-inline-start: calc(-1 * var(--gw-avatar-group-overlap)); }
+.more {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--gw-avatar-radius);
+  box-shadow: 0 0 0 var(--gw-avatar-ring-width) var(--gw-avatar-ring); background: var(--gw-avatar-neutral-bg); color: var(--gw-avatar-neutral-fg);
+  font-family: var(--gw-font-family-base); font-weight: var(--gw-avatar-font-weight); line-height: var(--gw-avatar-line-height);
+}
+.more[data-size='sm'] { width: var(--gw-avatar-size-sm); height: var(--gw-avatar-size-sm); font-size: var(--gw-avatar-font-size-sm); }
+.more[data-size='xs'] { width: var(--gw-avatar-size-xs); height: var(--gw-avatar-size-xs); font-size: var(--gw-avatar-font-size-xs); }
