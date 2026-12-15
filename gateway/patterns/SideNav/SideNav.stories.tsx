@@ -12,7 +12,7 @@ type PlaygroundArgs = {
 };
 
 const meta = {
-  title: 'Gateway/Components/Side navigation',
+  title: 'Gateway/Patterns/Side navigation',
   parameters: { spec: { source: 'specs/gateway/side-navigation.pdf', version: null } },
   component: SideNav,
 } satisfies Meta<typeof SideNav>;

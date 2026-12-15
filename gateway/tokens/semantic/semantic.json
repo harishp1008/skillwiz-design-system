@@ -69,6 +69,14 @@
       "control-disabled-on": {
         "$value": "{color.slate.300}",
         "$description": "Mark drawn on a disabled control: the radio dot."
+      },
+      "brand-subtle": {
+        "$value": "{color.violet.100}",
+        "$description": "Stepper PDF: status tag fill."
+      },
+      "subtle-2": {
+        "$value": "{color.slate.50}",
+        "$description": "Disclosure PDF: lighter quiet fill, panel and hover."
       }
     },
     "text": {
@@ -103,6 +111,10 @@
       "inverse": {
         "$value": "{color.slate.0}",
         "$description": "Text on filled primary, inverse and strong status fills."
+      },
+      "on-brand-subtle": {
+        "$value": "{color.violet.800}",
+        "$description": "Stepper PDF: text on the brand subtle fill. The PDF calls it text brand, which Gateway already uses for another value."
       }
     },
     "border": {
@@ -125,6 +137,18 @@
       "brand": {
         "$value": "{color.purple.500}",
         "$description": "Selected or active edge."
+      },
+      "image": {
+        "$value": "{color.black-10}",
+        "$description": "Avatar PDF: inner outline on photos, so a light photo does not melt into a white card. Marked new there."
+      },
+      "faint": {
+        "$value": "{color.slate.100}",
+        "$description": "Disclosure PDF: faintest divider, between rows."
+      },
+      "strong": {
+        "$value": "{color.slate.400}",
+        "$description": "Select PDF: border on hover."
       }
     },
     "action": {
@@ -256,6 +280,10 @@
         "border": {
           "$value": "{color.green.200}",
           "$description": "success status outline."
+        },
+        "fill-step": {
+          "$value": "{color.green.600}",
+          "$description": "Stepper PDF: done marker fill and the connector behind the learner. Strong enough for a white check."
         }
       },
       "warning": {
@@ -322,6 +350,10 @@
         "border": {
           "$value": "{color.blue.200}",
           "$description": "info status outline."
+        },
+        "wash-strong": {
+          "$value": "{color.blue.100}",
+          "$description": "info status, stronger wash. Shields stat tile."
         }
       },
       "progress": {
@@ -366,6 +398,262 @@
         "border": {
           "$value": "{color.slate.200}",
           "$description": "neutral status outline."
+        }
+      },
+      "gate": {
+        "bg": {
+          "$value": "{color.orange.50}",
+          "$description": "Stepper PDF: gate marker fill. Marked new there."
+        },
+        "fg": {
+          "$value": "{color.orange.700}",
+          "$description": "Stepper PDF: gate flag and caption. Marked new there."
+        }
+      }
+    },
+    "streak": {
+      "border": {
+        "$value": "{color.gold.500}",
+        "$description": "Streak badge outline."
+      },
+      "border-hover": {
+        "$value": "{color.gold.400}",
+        "$description": "Streak badge outline under the pointer."
+      },
+      "fill-hover": {
+        "$value": "{color.gold.50}",
+        "$description": "Streak badge fill under the pointer and while its popover is open."
+      },
+      "fg": {
+        "$value": "{color.orange.700}",
+        "$description": "Streak count text."
+      },
+      "accent": {
+        "$value": "{color.amber.500}",
+        "$description": "Streak full day fill, kept day ring, progress bar, open outline and the not-counted dot."
+      },
+      "wash": {
+        "$value": "{color.amber.125}",
+        "$description": "Streak task card and kept day fill."
+      },
+      "accent-text": {
+        "$value": "{color.amber.700}",
+        "$description": "Streak status text when today is not counted, and the days to go figure."
+      }
+    },
+    "avatar": {
+      "blue": {
+        "bg": {
+          "$value": "{color.paper.blue.50}",
+          "$description": "Avatar tone blue: background and flat fill."
+        },
+        "text": {
+          "$value": "{color.paper.blue.800}",
+          "$description": "Avatar tone blue: initials."
+        }
+      },
+      "violet": {
+        "bg": {
+          "$value": "{color.paper.violet.50}",
+          "$description": "Avatar tone violet: background and flat fill."
+        },
+        "text": {
+          "$value": "{color.paper.violet.800}",
+          "$description": "Avatar tone violet: initials."
+        }
+      },
+      "green": {
+        "bg": {
+          "$value": "{color.paper.green.50}",
+          "$description": "Avatar tone green: background and flat fill."
+        },
+        "text": {
+          "$value": "{color.paper.green.800}",
+          "$description": "Avatar tone green: initials."
+        }
+      },
+      "orange": {
+        "bg": {
+          "$value": "{color.paper.orange.50}",
+          "$description": "Avatar tone orange: background and flat fill."
+        },
+        "text": {
+          "$value": "{color.paper.orange.800}",
+          "$description": "Avatar tone orange: initials."
+        }
+      },
+      "yellow": {
+        "bg": {
+          "$value": "{color.paper.yellow.50}",
+          "$description": "Avatar tone yellow: background and flat fill."
+        },
+        "text": {
+          "$value": "{color.paper.yellow.800}",
+          "$description": "Avatar tone yellow: initials."
+        }
+      },
+      "pink": {
+        "bg": {
+          "$value": "{color.paper.pink.50}",
+          "$description": "Avatar tone pink: background and flat fill."
+        },
+        "text": {
+          "$value": "{color.paper.pink.800}",
+          "$description": "Avatar tone pink: initials."
+        }
+      },
+      "teal": {
+        "bg": {
+          "$value": "{color.paper.teal.50}",
+          "$description": "Avatar tone teal: background and flat fill."
+        },
+        "text": {
+          "$value": "{color.paper.teal.800}",
+          "$description": "Avatar tone teal: initials."
+        }
+      },
+      "indigo": {
+        "bg": {
+          "$value": "{color.paper.indigo.50}",
+          "$description": "Avatar tone indigo: background and flat fill."
+        },
+        "text": {
+          "$value": "{color.paper.indigo.800}",
+          "$description": "Avatar tone indigo: initials."
+        }
+      }
+    },
+    "icon": {
+      "disabled": {
+        "$value": "{color.slate.300}",
+        "$description": "Disclosure PDF: icon on a disabled control."
+      }
+    },
+    "tone": {
+      "neutral": {
+        "bg": {
+          "$value": "{color.slate.100}",
+          "$description": "Status pill PDF: Neutral tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.slate.200}",
+          "$description": "Status pill PDF: Neutral tone, outline."
+        },
+        "fg": {
+          "$value": "{color.slate.600}",
+          "$description": "Status pill PDF: Neutral tone, label."
+        },
+        "indicator": {
+          "$value": "{color.slate.600}",
+          "$description": "Status pill PDF: Neutral tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "brand": {
+        "bg": {
+          "$value": "{color.purple.50}",
+          "$description": "Status pill PDF: Yours tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.violet.100}",
+          "$description": "Status pill PDF: Yours tone, outline."
+        },
+        "fg": {
+          "$value": "{color.violet.800}",
+          "$description": "Status pill PDF: Yours tone, label."
+        },
+        "indicator": {
+          "$value": "{color.violet.800}",
+          "$description": "Status pill PDF: Yours tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "live": {
+        "bg": {
+          "$value": "{color.purple.500}",
+          "$description": "Status pill PDF: Live tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.purple.500}",
+          "$description": "Status pill PDF: Live tone, outline."
+        },
+        "fg": {
+          "$value": "{color.slate.0}",
+          "$description": "Status pill PDF: Live tone, label."
+        },
+        "indicator": {
+          "$value": "{color.slate.0}",
+          "$description": "Status pill PDF: Live tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "progress": {
+        "bg": {
+          "$value": "{color.amber.25}",
+          "$description": "Status pill PDF: In progress tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.amber.150}",
+          "$description": "Status pill PDF: In progress tone, outline."
+        },
+        "fg": {
+          "$value": "{color.amber.800}",
+          "$description": "Status pill PDF: In progress tone, label."
+        },
+        "indicator": {
+          "$value": "{color.amber.800}",
+          "$description": "Status pill PDF: In progress tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "success": {
+        "bg": {
+          "$value": "{color.green.50}",
+          "$description": "Status pill PDF: Done tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.green.200}",
+          "$description": "Status pill PDF: Done tone, outline."
+        },
+        "fg": {
+          "$value": "{color.green.700}",
+          "$description": "Status pill PDF: Done tone, label."
+        },
+        "indicator": {
+          "$value": "{color.green.700}",
+          "$description": "Status pill PDF: Done tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{color.red.50}",
+          "$description": "Status pill PDF: Needs attention tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.red.200}",
+          "$description": "Status pill PDF: Needs attention tone, outline."
+        },
+        "fg": {
+          "$value": "{color.red.700}",
+          "$description": "Status pill PDF: Needs attention tone, label."
+        },
+        "indicator": {
+          "$value": "{color.red.700}",
+          "$description": "Status pill PDF: Needs attention tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "ended": {
+        "bg": {
+          "$value": "{color.slate.200}",
+          "$description": "Status pill PDF: Closed tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.slate.300}",
+          "$description": "Status pill PDF: Closed tone, outline."
+        },
+        "fg": {
+          "$value": "{color.slate.700}",
+          "$description": "Status pill PDF: Closed tone, label."
+        },
+        "indicator": {
+          "$value": "{color.slate.700}",
+          "$description": "Status pill PDF: Closed tone, indicator. The PDF gives no separate colour, so it follows the label."
         }
       }
     }
@@ -718,6 +1006,476 @@
         "$value": "{letter-spacing.0}",
         "$description": "Type style navigation supporting line, tracking."
       }
+    },
+    "step": {
+      "title": {
+        "size": {
+          "$value": "{font-size.15}",
+          "$description": "Stepper type style title, size."
+        },
+        "line-height": {
+          "$value": "{line-height.22}",
+          "$description": "Stepper type style title, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Stepper type style title, weight."
+        },
+        "weight-active": {
+          "$value": "{font-weight.bold}",
+          "$description": "Stepper type style title, weight on the current step."
+        }
+      },
+      "title-sm": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Stepper type style title sm, size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Stepper type style title sm, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Stepper type style title sm, weight."
+        },
+        "weight-active": {
+          "$value": "{font-weight.bold}",
+          "$description": "Stepper type style title sm, weight on the current step."
+        }
+      },
+      "desc": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Stepper type style desc, size."
+        },
+        "line-height": {
+          "$value": "{line-height.19}",
+          "$description": "Stepper type style desc, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Stepper type style desc, weight."
+        }
+      },
+      "desc-sm": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Stepper type style desc sm, size."
+        },
+        "line-height": {
+          "$value": "{line-height.17}",
+          "$description": "Stepper type style desc sm, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Stepper type style desc sm, weight."
+        }
+      },
+      "tag": {
+        "size": {
+          "$value": "{font-size.11}",
+          "$description": "Stepper type style tag, size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Stepper type style tag, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Stepper type style tag, weight."
+        }
+      },
+      "action": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Stepper type style action, size."
+        },
+        "line-height": {
+          "$value": "{line-height.18}",
+          "$description": "Stepper type style action, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Stepper type style action, weight."
+        }
+      },
+      "number": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Stepper type style number, size."
+        },
+        "line-height": {
+          "$value": "{line-height.17}",
+          "$description": "Stepper type style number, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Stepper type style number, weight."
+        },
+        "weight-active": {
+          "$value": "{font-weight.bold}",
+          "$description": "Stepper type style number, weight on the current step."
+        }
+      },
+      "number-sm": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Stepper type style number sm, size."
+        },
+        "line-height": {
+          "$value": "{line-height.15}",
+          "$description": "Stepper type style number sm, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Stepper type style number sm, weight."
+        },
+        "weight-active": {
+          "$value": "{font-weight.bold}",
+          "$description": "Stepper type style number sm, weight on the current step."
+        }
+      }
+    },
+    "tab": {
+      "label": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Tabs type style label, size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Tabs type style label, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Tabs type style label, weight."
+        },
+        "weight-active": {
+          "$value": "{font-weight.bold}",
+          "$description": "Tabs type style label, weight on the selected tab."
+        }
+      },
+      "label-sm": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Tabs type style compact label, size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Tabs type style compact label, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Tabs type style compact label, weight."
+        },
+        "weight-active": {
+          "$value": "{font-weight.bold}",
+          "$description": "Tabs type style compact label, weight on the selected tab."
+        }
+      },
+      "count": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Tabs type style count, size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Tabs type style count, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Tabs type style count, weight."
+        }
+      }
+    },
+    "avatar": {
+      "xs": {
+        "size": {
+          "$value": "{font-size.11}",
+          "$description": "Avatar initials, xs, size."
+        }
+      },
+      "sm": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Avatar initials, sm, size."
+        }
+      },
+      "md": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Avatar initials, md, size."
+        }
+      },
+      "lg": {
+        "size": {
+          "$value": "{font-size.18}",
+          "$description": "Avatar initials, lg, size."
+        }
+      },
+      "xl": {
+        "size": {
+          "$value": "{font-size.28}",
+          "$description": "Avatar initials, xl, size."
+        }
+      },
+      "2xl": {
+        "size": {
+          "$value": "{font-size.48}",
+          "$description": "Avatar initials, 2xl, size."
+        }
+      },
+      "weight": {
+        "$value": "{font-weight.bold}",
+        "$description": "Avatar initials weight."
+      }
+    },
+    "disclosure": {
+      "label": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Disclosure PDF: Row label. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Disclosure PDF: Row label. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Disclosure PDF: Row label. Weight."
+        }
+      },
+      "value": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Disclosure PDF: Row summary value. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Disclosure PDF: Row summary value. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Disclosure PDF: Row summary value. Weight."
+        }
+      },
+      "link": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Disclosure PDF: Inline trigger words. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Disclosure PDF: Inline trigger words. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Disclosure PDF: Inline trigger words. Weight."
+        }
+      },
+      "meta": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Disclosure PDF: Card meta line. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.18}",
+          "$description": "Disclosure PDF: Card meta line. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Disclosure PDF: Card meta line. Weight."
+        }
+      },
+      "caption": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Disclosure PDF: Panel caption. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Disclosure PDF: Panel caption. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Disclosure PDF: Panel caption. Weight."
+        }
+      }
+    },
+    "select": {
+      "prefix": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Select PDF: Select prefix. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Select PDF: Select prefix. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Select PDF: Select prefix. Weight."
+        }
+      },
+      "value": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Select PDF: Select value. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Select PDF: Select value. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Select PDF: Select value. Weight."
+        }
+      },
+      "field": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Select PDF: Select field text and option. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Select PDF: Select field text and option. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Select PDF: Select field text and option. Weight."
+        }
+      },
+      "selected": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Select PDF: Selected option. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Select PDF: Selected option. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Select PDF: Selected option. Weight."
+        }
+      },
+      "label": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Select PDF: Field label. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Select PDF: Field label. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Select PDF: Field label. Weight."
+        }
+      }
+    },
+    "chatbox": {
+      "text": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Chat box PDF: text area. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Chat box PDF: text area. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Chat box PDF: text area. Weight."
+        }
+      },
+      "text-lg": {
+        "size": {
+          "$value": "{font-size.15}",
+          "$description": "Chat box PDF: text area, large. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.22}",
+          "$description": "Chat box PDF: text area, large. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Chat box PDF: text area, large. Weight."
+        }
+      },
+      "hint": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Chat box PDF: hint and counter. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Chat box PDF: hint and counter. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Chat box PDF: hint and counter. Weight."
+        }
+      },
+      "chip": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Chat box PDF: context chip. Size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Chat box PDF: context chip. Line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Chat box PDF: context chip. Weight."
+        }
+      }
+    },
+    "status-pill": {
+      "sm": {
+        "size": {
+          "$value": "{font-size.11}",
+          "$description": "Status pill PDF: label size, sm."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Status pill PDF: label line height, sm."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Status pill PDF: label weight, sm."
+        }
+      },
+      "md": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Status pill PDF: label size, md."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Status pill PDF: label line height, md."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Status pill PDF: label weight, md."
+        }
+      },
+      "lg": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Status pill PDF: label size, lg."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Status pill PDF: label line height, lg."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Status pill PDF: label weight, lg."
+        }
+      }
     }
   },
   "space": {
@@ -800,6 +1558,50 @@
     "control-gap-md": {
       "$value": "{space.2}",
       "$description": "Gap between icon and label in medium and large controls."
+    },
+    "inline-lg": {
+      "$value": "{space.4}",
+      "$description": "Stepper PDF: marker to text gap."
+    },
+    "stack-lg": {
+      "$value": "{space.5}",
+      "$description": "Stepper PDF: gap between steps."
+    },
+    "inline-xl": {
+      "$value": "{space.8}",
+      "$description": "Tabs PDF: gap between page tabs."
+    },
+    "inline-md": {
+      "$value": "{space.5}",
+      "$description": "Tabs PDF: gap between compact tabs."
+    },
+    "inset-lg": {
+      "$value": "{space.8}",
+      "$description": "Tabs PDF: page tab list side padding."
+    },
+    "inset-md": {
+      "$value": "{space.4}",
+      "$description": "Tabs PDF: compact tab list side padding."
+    },
+    "inset-sm": {
+      "$value": "{space.3}",
+      "$description": "Segmented tab side padding. Measured from the Tabs PDF figures; the PDF gives no number."
+    },
+    "inset-xs": {
+      "$value": "{space.1-5}",
+      "$description": "Select PDF: menu padding."
+    },
+    "status-pill-px-sm": {
+      "$value": "{space.2}",
+      "$description": "Status pill PDF: pill side padding, sm."
+    },
+    "status-pill-px-md": {
+      "$value": "{space.2-5}",
+      "$description": "Status pill PDF: pill side padding, md."
+    },
+    "status-pill-px-lg": {
+      "$value": "{space.3}",
+      "$description": "Status pill PDF: pill side padding, lg."
     }
   },
   "radius": {
@@ -858,6 +1660,38 @@
     "control": {
       "$value": "{radius.pill}",
       "$description": "Radius of buttons: a full pill."
+    },
+    "popover": {
+      "$value": "{radius.xl}",
+      "$description": "Popover corner."
+    },
+    "disc-trigger": {
+      "$value": "{radius.8}",
+      "$description": "Disclosure trigger hover and focus shape."
+    },
+    "disc-panel": {
+      "$value": "{radius.12}",
+      "$description": "Disclosure panel."
+    },
+    "disc-card": {
+      "$value": "{radius.16}",
+      "$description": "Disclosure card container."
+    },
+    "select-field": {
+      "$value": "{radius.12}",
+      "$description": "Select field."
+    },
+    "select-menu": {
+      "$value": "{radius.16}",
+      "$description": "Select menu."
+    },
+    "chatbox": {
+      "$value": "{radius.16}",
+      "$description": "Chat box container."
+    },
+    "chatbox-editor": {
+      "$value": "{radius.12}",
+      "$description": "Chat box prompt editor, the read box and the text box."
     }
   },
   "size": {
@@ -877,6 +1711,10 @@
       "xl": {
         "$value": "{size.48}",
         "$description": "Control height, extra large. Large buttons."
+      },
+      "xs": {
+        "$value": "{size.32}",
+        "$description": "Control height, extra small. Top bar select."
       }
     },
     "row": {
@@ -958,6 +1796,102 @@
         "$value": "{size.10}",
         "$description": "Radio dot diameter, centred in the ring."
       }
+    },
+    "control-step": {
+      "lg": {
+        "$value": "{size.32}",
+        "$description": "Stepper PDF: marker in the vertical stepper. Marked new there."
+      },
+      "md": {
+        "$value": "{size.28}",
+        "$description": "Stepper PDF: marker in the horizontal stepper. Marked new there."
+      }
+    },
+    "control-tab": {
+      "$value": "{size.52}",
+      "$description": "Tabs PDF: page tab height."
+    },
+    "control-seg": {
+      "$value": "{size.32}",
+      "$description": "Tabs PDF: segmented pill height."
+    },
+    "tab-indicator": {
+      "$value": "{size.2}",
+      "$description": "Tabs PDF: indicator line thickness."
+    },
+    "avatar": {
+      "xs": {
+        "$value": "{size.24}",
+        "$description": "Avatar PDF: xs avatar diameter."
+      },
+      "sm": {
+        "$value": "{size.32}",
+        "$description": "Avatar PDF: sm avatar diameter."
+      },
+      "md": {
+        "$value": "{size.40}",
+        "$description": "Avatar PDF: md avatar diameter."
+      },
+      "lg": {
+        "$value": "{size.56}",
+        "$description": "Avatar PDF: lg avatar diameter."
+      },
+      "xl": {
+        "$value": "{size.80}",
+        "$description": "Avatar PDF: xl avatar diameter."
+      },
+      "2xl": {
+        "$value": "{size.120}",
+        "$description": "Avatar PDF: 2xl avatar diameter."
+      }
+    },
+    "disclosure-inset": {
+      "$value": "{size.22}",
+      "$description": "Disclosure panel inset so it lines up with the label."
+    },
+    "chatbox-s": {
+      "$value": "{size.52}",
+      "$description": "Chat box, small: single line plus the send button."
+    },
+    "chatbox-chip": {
+      "$value": "{size.24}",
+      "$description": "Chat box context chip height."
+    },
+    "status-pill-sm": {
+      "$value": "{size.20}",
+      "$description": "Status pill PDF: pill height, sm."
+    },
+    "status-pill-md": {
+      "$value": "{size.24}",
+      "$description": "Status pill PDF: pill height, md."
+    },
+    "status-pill-lg": {
+      "$value": "{size.28}",
+      "$description": "Status pill PDF: pill height, lg."
+    },
+    "status-pill-dot-sm": {
+      "$value": "{size.6}",
+      "$description": "Status pill PDF: dot indicator, sm."
+    },
+    "status-pill-dot-md": {
+      "$value": "{size.6}",
+      "$description": "Status pill PDF: dot indicator, md."
+    },
+    "status-pill-dot-lg": {
+      "$value": "{size.8}",
+      "$description": "Status pill PDF: dot indicator, lg."
+    },
+    "status-pill-icon-sm": {
+      "$value": "{size.10}",
+      "$description": "Status pill PDF: icon indicator, sm."
+    },
+    "status-pill-icon-md": {
+      "$value": "{size.12}",
+      "$description": "Status pill PDF: icon indicator, md."
+    },
+    "status-pill-icon-lg": {
+      "$value": "{size.14}",
+      "$description": "Status pill PDF: icon indicator, lg."
     }
   },
   "layout": {
@@ -1073,6 +2007,14 @@
       "page": {
         "$value": "{duration.360}",
         "$description": "Route change."
+      },
+      "quick": {
+        "$value": "{duration.150}",
+        "$description": "Tabs PDF: colour change on a label."
+      },
+      "ambient": {
+        "$value": "{duration.2000}",
+        "$description": "Status pill PDF: ambient breathing, only without reduced motion. New."
       }
     },
     "easing": {
@@ -1126,6 +2068,14 @@
     "focus-nav": {
       "$value": "{shadow.ring-violet-gap-wide}",
       "$description": "Focus ring for navigation items. A wide white gap keeps it readable on the current page fill."
+    },
+    "popover": {
+      "$value": "{shadow.float-slate}",
+      "$description": "Elevation of every popover."
+    },
+    "focus-tint": {
+      "$value": "{shadow.ring-violet-tint}",
+      "$description": "Stepper PDF: halo on the current step. Marked new there."
     }
   }
 }

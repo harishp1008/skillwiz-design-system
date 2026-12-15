@@ -383,6 +383,24 @@
         "$ramp": "amber",
         "$scale": "900",
         "$description": "Gateway colour system. Warning status ramp."
+      },
+      "125": {
+        "$value": "#FEF3C7",
+        "$ramp": "amber",
+        "$scale": "125",
+        "$description": "Streak popover PDF, called amber step one hundred there. It is a light yellow, not Gateway amber step one hundred, so it sits between steps one hundred and two hundred. Task card and kept calendar days."
+      },
+      "25": {
+        "$value": "#FFFBEB",
+        "$ramp": "amber",
+        "$scale": "25",
+        "$description": "Status pill PDF, called amber in its In progress tone. A pale yellow, not Gateway amber, so it sits before step fifty. In progress tint."
+      },
+      "150": {
+        "$value": "#FDE68A",
+        "$ramp": "amber",
+        "$scale": "150",
+        "$description": "Status pill PDF, called amber in its In progress tone. A yellow, not Gateway amber, so it sits between steps one hundred and two hundred. In progress border."
       }
     },
     "red": {
@@ -744,6 +762,124 @@
     "transparent": {
       "$value": "transparent",
       "$description": "No colour. Quiet buttons have no container until hover."
+    },
+    "paper": {
+      "blue": {
+        "50": {
+          "$value": "#D5E8FD",
+          "$description": "Avatar paper tone, blue background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-blue",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#1B4C9C",
+          "$description": "Avatar paper tone, blue initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-blue",
+          "$scale": "800"
+        }
+      },
+      "violet": {
+        "50": {
+          "$value": "#EBDEFD",
+          "$description": "Avatar paper tone, violet background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-violet",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#5530A8",
+          "$description": "Avatar paper tone, violet initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-violet",
+          "$scale": "800"
+        }
+      },
+      "green": {
+        "50": {
+          "$value": "#E3F7EA",
+          "$description": "Avatar paper tone, green background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-green",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#11654A",
+          "$description": "Avatar paper tone, green initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-green",
+          "$scale": "800"
+        }
+      },
+      "orange": {
+        "50": {
+          "$value": "#FDE5D3",
+          "$description": "Avatar paper tone, orange background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-orange",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#94400F",
+          "$description": "Avatar paper tone, orange initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-orange",
+          "$scale": "800"
+        }
+      },
+      "yellow": {
+        "50": {
+          "$value": "#FEF3CF",
+          "$description": "Avatar paper tone, yellow background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-yellow",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#744E00",
+          "$description": "Avatar paper tone, yellow initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-yellow",
+          "$scale": "800"
+        }
+      },
+      "pink": {
+        "50": {
+          "$value": "#FDDBEE",
+          "$description": "Avatar paper tone, pink background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-pink",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#9C1F55",
+          "$description": "Avatar paper tone, pink initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-pink",
+          "$scale": "800"
+        }
+      },
+      "teal": {
+        "50": {
+          "$value": "#CFF5F8",
+          "$description": "Avatar paper tone, teal background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-teal",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#0C5F70",
+          "$description": "Avatar paper tone, teal initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-teal",
+          "$scale": "800"
+        }
+      },
+      "indigo": {
+        "50": {
+          "$value": "#C8D1FD",
+          "$description": "Avatar paper tone, indigo background. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-indigo",
+          "$scale": "50"
+        },
+        "800": {
+          "$value": "#28348F",
+          "$description": "Avatar paper tone, indigo initials. Same value as Campus; Gateway keeps its own copy because the two systems share no tokens.",
+          "$ramp": "paper-indigo",
+          "$scale": "800"
+        }
+      }
+    },
+    "black-10": {
+      "$value": "rgba(0, 0, 0, 0.1)",
+      "$description": "Black at a tenth of full strength: a faint outline on photos. Avatar PDF."
     }
   },
   "font-family": {
@@ -860,6 +996,18 @@
     "58": {
       "$value": "58px",
       "$description": "Typography PDF type scale line height."
+    },
+    "16": {
+      "$value": "16px",
+      "$description": "Stepper PDF: status tag line height."
+    },
+    "19": {
+      "$value": "19px",
+      "$description": "Stepper PDF: description line height."
+    },
+    "22": {
+      "$value": "22px",
+      "$description": "Stepper PDF: title line height."
     }
   },
   "letter-spacing": {
@@ -944,6 +1092,10 @@
     "20": {
       "$value": "80px",
       "$description": "Spacing scale, four pixel base. Only these values are allowed."
+    },
+    "2-5": {
+      "$value": "10px",
+      "$description": "Status pill PDF: medium pill side padding. Four pixel base with a half step."
     }
   },
   "radius": {
@@ -974,6 +1126,18 @@
     "pill": {
       "$value": "999px",
       "$description": "Radius scale."
+    },
+    "8": {
+      "$value": "8px",
+      "$description": "Disclosure PDF: radius between the named steps."
+    },
+    "12": {
+      "$value": "12px",
+      "$description": "Disclosure PDF: radius between the named steps."
+    },
+    "16": {
+      "$value": "16px",
+      "$description": "Disclosure PDF: radius between the named steps."
     }
   },
   "size": {
@@ -1040,6 +1204,42 @@
     "1280": {
       "$value": "1280px",
       "$description": "Maximum content width."
+    },
+    "28": {
+      "$value": "28px",
+      "$description": "Stepper PDF: horizontal marker diameter."
+    },
+    "32": {
+      "$value": "32px",
+      "$description": "Stepper PDF: vertical marker diameter."
+    },
+    "52": {
+      "$value": "52px",
+      "$description": "Tabs PDF: page tab height. Marked new there."
+    },
+    "56": {
+      "$value": "56px",
+      "$description": "Avatar PDF: L avatar."
+    },
+    "120": {
+      "$value": "120px",
+      "$description": "Avatar PDF: largest avatar, for the profile page."
+    },
+    "6": {
+      "$value": "6px",
+      "$description": "Status pill PDF: dot indicator, small and medium."
+    },
+    "8": {
+      "$value": "8px",
+      "$description": "Status pill PDF: dot indicator, large."
+    },
+    "12": {
+      "$value": "12px",
+      "$description": "Status pill PDF: icon indicator, medium."
+    },
+    "14": {
+      "$value": "14px",
+      "$description": "Status pill PDF: icon indicator, large."
     }
   },
   "breakpoint": {
@@ -1090,6 +1290,14 @@
     "360": {
       "$value": "360ms",
       "$description": "Motion duration."
+    },
+    "150": {
+      "$value": "150ms",
+      "$description": "Tabs PDF: label colour change. Marked as an existing motion token there."
+    },
+    "2000": {
+      "$value": "2000ms",
+      "$description": "Status pill PDF: ambient breathing motion."
     }
   },
   "easing": {
@@ -1142,6 +1350,14 @@
     "ring-violet-gap-wide": {
       "$value": "0 0 0 3px rgb(255 255 255), 0 0 0 5px rgb(91 71 255)",
       "$description": "Strong focus ring with a wide white gap, drawn outside the container so nothing shifts."
+    },
+    "float-slate": {
+      "$value": "0 10px 30px rgb(15 23 42 / 0.14)",
+      "$description": "Popover elevation, measured from the Search and Streak popover PDFs. The popover base spec gives no value."
+    },
+    "ring-violet-tint": {
+      "$value": "0 0 0 4px rgb(222 218 255)",
+      "$description": "Stepper PDF: halo around the current marker, a ring in the lightest violet."
     }
   }
 }

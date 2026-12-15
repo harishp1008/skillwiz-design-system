@@ -1,5 +1,5 @@
 // Fails on raw design values in component CSS: hex colours, rgb()/hsl(), and numbers with a length or time unit.
-// Component CSS is <system>/components/**/*.module.css outside docs/ folders. Values belong in tokens.
+// Component CSS is <system>/components/** and <system>/patterns/** *.module.css outside docs/ folders. Values belong in tokens.
 // A line may carry "/* raw-ok: <reason> */" for values CSS cannot take from a token (media queries,
 // the visually hidden pattern, reduced-motion overrides).
 import { existsSync, readFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ const RAW = /#[0-9a-f]{3,8}\b|\b(?:rgba?|hsla?)\(|(?<![\w-])-?\d*\.?\d+(?:px|rem
 export function rawValueErrors(): string[] {
   const errors: string[] = [];
   for (const system of SYSTEMS) {
-    const dir = join(root, system, 'components');
+    for (const dir of ['components', 'patterns'].map((d) => join(root, system, d))) {
     if (!existsSync(dir)) continue;
     for (const file of walk(dir, (p) => p.endsWith('.module.css') && !/[\\/]docs[\\/]/.test(p))) {
       const lines = readFileSync(file, 'utf8').split('\n');
@@ -26,6 +26,7 @@ export function rawValueErrors(): string[] {
         }
         for (const m of code.matchAll(RAW)) errors.push(`${rel(file)}:${i + 1}: raw value "${m[0]}"; use a token`);
       });
+    }
     }
   }
   return errors;

@@ -3,6 +3,7 @@ import { pathsWhere, val } from '../../../foundations/foundations';
 import { SideNav, SideNavDrawer, SideNavLink, SideNavStage, type SideNavItem } from '../SideNav';
 import { demoItems } from './demoItems';
 import s from './SideNavGuidelines.module.css';
+import { SideNavSpec } from './SideNavSpec';
 
 /* The Side navigation page, laid out like the PDF: eight numbered sections. Section 08 (tokens) is generated from the token files. */
 
@@ -293,6 +294,7 @@ export function SideNavGuidelines() {
       </Section>
 
       <Section n="08" title="Tokens" lead="Component tokens point at Gateway semantic tokens, so a brand change flows through."><Tokens /></Section>
+      <Section n="09" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><SideNavSpec /></Section>
     </div>
   );
 }

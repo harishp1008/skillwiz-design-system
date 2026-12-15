@@ -1,6 +1,7 @@
 import { Fragment, useState, type ReactNode } from 'react';
 import { Radio, RadioGroup } from '../Radio';
 import s from './RadioGuidelines.module.css';
+import { RadioSpec } from './RadioSpec';
 
 /* The Radio page, written from the PDF: same sections, numbers, wording and order. */
 
@@ -313,6 +314,7 @@ export function RadioGuidelines() {
       </Section>
 
       <Section n="10" title="Tokens" lead="Component → semantic → primitive. NEW: added for the Radio. SHARED: proposed with the Checkbox; one decision covers both."><Tokens /></Section>
+      <Section n="11" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><RadioSpec /></Section>
     </div>
   );
 }

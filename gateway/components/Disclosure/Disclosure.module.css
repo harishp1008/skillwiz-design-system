@@ -1,0 +1,93 @@
+/* Disclosure / Accordion. Every visual value comes from a --gw-disclosure-* token. */
+.chevron { flex: none; color: var(--gw-disclosure-chevron); transition: transform var(--gw-disclosure-duration) var(--gw-disclosure-easing), color var(--gw-disclosure-duration) var(--gw-disclosure-easing); }
+.chevron[data-size='md'] { width: var(--gw-disclosure-chevron-size); height: var(--gw-disclosure-chevron-size); }
+
+/* The panel: height and opacity ease together; with reduced motion it just appears. */
+.region { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--gw-disclosure-duration) var(--gw-disclosure-easing), opacity var(--gw-disclosure-duration) var(--gw-disclosure-easing); }
+.region[data-open] { grid-template-rows: 1fr; opacity: 1; }
+.regionInner { min-height: 0; overflow: hidden; }
+.regionInner[hidden='until-found'] { display: block; }
+.regionClip { min-height: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .region, .chevron { transition: none; }
+}
+
+button { font: inherit; }
+
+/* ---------- Focus: a soft ring around the whole trigger, keyboard only ---------- */
+.rowTrigger:focus-visible, .inlineTrigger:focus-visible, .cardHead:focus-visible,
+.rowTrigger[data-force='focus'], .inlineTrigger[data-force='focus'], .cardHead[data-force='focus'] { outline: none; box-shadow: var(--gw-disclosure-focus); }
+
+/* ---------- Row accordion ---------- */
+.accordion { display: flex; flex-direction: column; }
+.row + .row { border-top: var(--gw-disclosure-divider-width) solid var(--gw-disclosure-divider); }
+.heading { margin: 0; font: inherit; }
+.rowTrigger {
+  box-sizing: border-box; display: flex; align-items: center; gap: var(--gw-disclosure-row-gap); width: 100%; min-height: var(--gw-disclosure-row-h);
+  padding: var(--gw-disclosure-row-pad-y) var(--gw-disclosure-row-pad-x); margin: 0; border: 0; background: none; text-align: start; cursor: pointer;
+  border-radius: var(--gw-disclosure-trigger-radius); color: var(--gw-disclosure-fg);
+  font-family: var(--gw-font-family-base); font-size: var(--gw-type-disclosure-label-size); line-height: var(--gw-type-disclosure-label-line-height); font-weight: var(--gw-type-disclosure-label-weight);
+}
+.marker { flex: none; width: var(--gw-disclosure-marker-dot); height: var(--gw-disclosure-marker-dot); border-radius: 50%; margin-inline-end: calc(var(--gw-disclosure-panel-inset) - var(--gw-disclosure-marker-dot) - var(--gw-disclosure-row-gap)); }
+.markerIcon { flex: none; display: inline-flex; width: var(--gw-disclosure-marker-icon); height: var(--gw-disclosure-marker-icon); }
+.rowLabel { flex: 1; min-width: 0; }
+.rowValue { font-size: var(--gw-type-disclosure-value-size); line-height: var(--gw-type-disclosure-value-line-height); font-weight: var(--gw-type-disclosure-value-weight); color: var(--gw-disclosure-value-fg); font-variant-numeric: tabular-nums; }
+@media (hover: hover) {
+  .rowTrigger:not([aria-disabled='true']):hover { background: var(--gw-disclosure-bg-hover); }
+  .rowTrigger:not([aria-disabled='true']):hover .chevron { color: var(--gw-disclosure-chevron-active); }
+}
+.rowTrigger[data-force='hover'] { background: var(--gw-disclosure-bg-hover); }
+.rowTrigger[data-force='hover'] .chevron { color: var(--gw-disclosure-chevron-active); }
+.row[data-open] .rowTrigger .chevron { transform: rotate(180deg); color: var(--gw-disclosure-chevron-active); }
+.rowTrigger[aria-disabled='true'] { cursor: default; color: var(--gw-disclosure-fg-disabled); }
+.rowTrigger[aria-disabled='true'] .rowValue { color: var(--gw-disclosure-fg-disabled); }
+.rowTrigger[aria-disabled='true'] .marker { opacity: 0.4; }
+.rowTrigger[aria-disabled='true'] .chevron { color: var(--gw-disclosure-chevron-disabled); }
+.rowPanel { padding-block-start: 0; }
+.rowBody {
+  background: var(--gw-disclosure-panel-bg); border-radius: var(--gw-disclosure-panel-radius); padding: var(--gw-disclosure-panel-pad-y) var(--gw-disclosure-panel-pad-x);
+  margin-block-end: var(--gw-disclosure-row-pad-y);
+  /* Inset so the panel lines up with the label: row padding plus marker and gap. */
+  margin-inline-start: calc(var(--gw-disclosure-row-pad-x) + var(--gw-disclosure-panel-inset));
+}
+.rowBody:not([data-inset]) { margin-inline-start: 0; }
+
+/* ---------- Inline ---------- */
+.inline { display: flex; flex-direction: column; align-items: flex-start; }
+.inlineTrigger {
+  display: inline-flex; align-items: center; gap: var(--gw-disclosure-row-gap); height: var(--gw-disclosure-inline-h); margin: 0; padding: 0; border: 0; background: none; cursor: pointer; position: relative;
+  border-radius: var(--gw-disclosure-trigger-radius); color: var(--gw-disclosure-link-fg);
+  font-family: var(--gw-font-family-base); font-size: var(--gw-type-disclosure-link-size); line-height: var(--gw-type-disclosure-link-line-height); font-weight: var(--gw-type-disclosure-link-weight);
+}
+.inlineTrigger .chevron { color: var(--gw-disclosure-link-fg); }
+/* 44 hit area on touch. */
+@media (pointer: coarse) { .inlineTrigger::after { content: ''; position: absolute; inset: calc((var(--gw-disclosure-inline-h) - var(--gw-disclosure-hit-touch)) / 2) 0; } }
+@media (hover: hover) { .inlineTrigger:not([aria-disabled='true']):hover span { text-decoration: underline; } }
+.inlineTrigger[data-force='hover'] span { text-decoration: underline; }
+.inlineTrigger[data-open] .chevron { transform: rotate(180deg); }
+.inlineTrigger[aria-disabled='true'] { cursor: default; color: var(--gw-disclosure-fg-disabled); }
+.inlineTrigger[aria-disabled='true'] .chevron { color: var(--gw-disclosure-chevron-disabled); }
+.inlinePanel { align-self: stretch; }
+.inlineBody { background: var(--gw-disclosure-panel-bg); border-radius: var(--gw-disclosure-panel-radius); padding: var(--gw-disclosure-panel-inline-pad-y) var(--gw-disclosure-panel-inline-pad-x); margin-block-start: var(--gw-disclosure-panel-inline-gap); }
+
+/* ---------- Card ---------- */
+.card { box-sizing: border-box; overflow: hidden; border: var(--gw-disclosure-divider-width) solid var(--gw-disclosure-card-border); border-radius: var(--gw-disclosure-card-radius); background: var(--gw-color-bg-surface); }
+.cardHead {
+  box-sizing: border-box; display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gw-disclosure-row-gap); width: 100%; margin: 0; border: 0; background: none; text-align: start; cursor: pointer;
+  padding: var(--gw-disclosure-card-head-pad-y) var(--gw-disclosure-card-head-pad-x); color: var(--gw-disclosure-fg); font-family: var(--gw-font-family-base);
+}
+.cardHead:focus-visible, .cardHead[data-force='focus'] { border-radius: var(--gw-disclosure-trigger-radius); }
+@media (hover: hover) { .cardHead:hover { background: var(--gw-disclosure-bg-hover); } .cardHead:hover .chevron { color: var(--gw-disclosure-chevron-active); } }
+.cardHead[data-force='hover'] { background: var(--gw-disclosure-bg-hover); }
+.cardSummary { display: flex; flex-direction: column; gap: var(--gw-disclosure-row-gap); min-width: 0; flex: 1 1 auto; }
+.cardTop { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--gw-disclosure-row-gap); }
+.cardTitle { font-size: var(--gw-type-heading-h5-size); line-height: var(--gw-type-heading-h5-line-height); font-weight: var(--gw-type-heading-h5-weight); }
+.cardMeta { color: var(--gw-disclosure-panel-caption); font-size: var(--gw-type-disclosure-meta-size); line-height: var(--gw-type-disclosure-meta-line-height); font-weight: var(--gw-type-disclosure-meta-weight); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--gw-disclosure-row-gap); }
+.chip { display: inline-flex; align-items: center; gap: var(--gw-disclosure-row-pad-x); padding: 0 var(--gw-disclosure-row-pad-x); height: var(--gw-disclosure-inline-h); border-radius: var(--gw-disclosure-chip-radius); background: var(--gw-disclosure-chip-bg); font-size: var(--gw-type-disclosure-caption-size); line-height: var(--gw-type-disclosure-caption-line-height); font-weight: var(--gw-type-disclosure-caption-weight); }
+.chip b { font-weight: var(--gw-type-disclosure-value-weight); color: var(--gw-color-status-success-text); }
+.chipDot { width: var(--gw-disclosure-row-pad-x); height: var(--gw-disclosure-row-pad-x); border-radius: 50%; }
+.cardAction { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: var(--gw-disclosure-row-pad-x); color: var(--gw-disclosure-link-fg); font-size: var(--gw-type-disclosure-link-size); line-height: var(--gw-type-disclosure-link-line-height); font-weight: var(--gw-type-disclosure-link-weight); }
+.cardAction .chevron { color: var(--gw-disclosure-link-fg); width: var(--gw-disclosure-card-chevron); height: var(--gw-disclosure-card-chevron); }
+.card[data-open] .cardAction .chevron { transform: rotate(180deg); }
+.cardBody { border-top: var(--gw-disclosure-divider-width) solid var(--gw-disclosure-card-divider); padding: var(--gw-disclosure-card-panel-pad-top) var(--gw-disclosure-card-panel-pad) var(--gw-disclosure-card-panel-pad); }

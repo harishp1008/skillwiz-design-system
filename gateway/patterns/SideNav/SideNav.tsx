@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { tokenValues } from '../../tokens/tokens.generated';
-import { Icon } from '../Icon';
-import type { IconName } from '../Icon';
+import { Icon } from '../../components/Icon';
+import type { IconName } from '../../components/Icon';
 import s from './SideNav.module.css';
 
 export interface SideNavItem {

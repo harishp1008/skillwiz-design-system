@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { pathsWhere, val } from '../../../foundations/foundations';
 import { Checkbox, CheckboxChildren, CheckboxGroup } from '../Checkbox';
 import s from './CheckboxGuidelines.module.css';
+import { CheckboxSpec } from './CheckboxSpec';
 
 /* The Checkbox page, laid out like the PDF: numbered sections with the PDF's own numbers. Section 10 (tokens) is generated from the token files. */
 
@@ -364,6 +365,7 @@ export function CheckboxGuidelines() {
       <Section n="10" title="Tokens" lead="Every value resolves component → semantic → primitive. Don’t ship raw hex.">
         <Tokens />
       </Section>
+      <Section n="11" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><CheckboxSpec /></Section>
     </div>
   );
 }

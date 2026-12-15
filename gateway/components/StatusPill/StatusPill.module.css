@@ -1,0 +1,43 @@
+/* Status pill. Colour comes from the --gw-color-tone-* sets, everything else from --gw-statuspill-* tokens. */
+.pill {
+  box-sizing: border-box; display: inline-flex; align-items: center; gap: var(--gw-statuspill-gap); max-width: 100%;
+  border: var(--gw-statuspill-border-width) solid var(--gw-statuspill-border); border-radius: var(--gw-statuspill-radius);
+  background: var(--gw-statuspill-bg); color: var(--gw-statuspill-fg);
+  font-family: var(--gw-font-family-base); white-space: normal; vertical-align: middle;
+}
+.pill[data-tone='neutral'] { --gw-statuspill-bg: var(--gw-color-tone-neutral-bg); --gw-statuspill-border: var(--gw-color-tone-neutral-border); --gw-statuspill-fg: var(--gw-color-tone-neutral-fg); --gw-statuspill-ind: var(--gw-color-tone-neutral-indicator); }
+.pill[data-tone='brand'] { --gw-statuspill-bg: var(--gw-color-tone-brand-bg); --gw-statuspill-border: var(--gw-color-tone-brand-border); --gw-statuspill-fg: var(--gw-color-tone-brand-fg); --gw-statuspill-ind: var(--gw-color-tone-brand-indicator); }
+.pill[data-tone='live'] { --gw-statuspill-bg: var(--gw-color-tone-live-bg); --gw-statuspill-border: var(--gw-color-tone-live-border); --gw-statuspill-fg: var(--gw-color-tone-live-fg); --gw-statuspill-ind: var(--gw-color-tone-live-indicator); }
+.pill[data-tone='progress'] { --gw-statuspill-bg: var(--gw-color-tone-progress-bg); --gw-statuspill-border: var(--gw-color-tone-progress-border); --gw-statuspill-fg: var(--gw-color-tone-progress-fg); --gw-statuspill-ind: var(--gw-color-tone-progress-indicator); }
+.pill[data-tone='success'] { --gw-statuspill-bg: var(--gw-color-tone-success-bg); --gw-statuspill-border: var(--gw-color-tone-success-border); --gw-statuspill-fg: var(--gw-color-tone-success-fg); --gw-statuspill-ind: var(--gw-color-tone-success-indicator); }
+.pill[data-tone='danger'] { --gw-statuspill-bg: var(--gw-color-tone-danger-bg); --gw-statuspill-border: var(--gw-color-tone-danger-border); --gw-statuspill-fg: var(--gw-color-tone-danger-fg); --gw-statuspill-ind: var(--gw-color-tone-danger-indicator); }
+.pill[data-tone='ended'] { --gw-statuspill-bg: var(--gw-color-tone-ended-bg); --gw-statuspill-border: var(--gw-color-tone-ended-border); --gw-statuspill-fg: var(--gw-color-tone-ended-fg); --gw-statuspill-ind: var(--gw-color-tone-ended-indicator); }
+
+.pill[data-size='sm'] { min-height: var(--gw-statuspill-height-sm); padding: 0 var(--gw-statuspill-px-sm); font-size: var(--gw-statuspill-font-size-sm); line-height: var(--gw-statuspill-line-height-sm); font-weight: var(--gw-statuspill-weight-sm); --dot: var(--gw-statuspill-dot-sm); --icon: var(--gw-statuspill-icon-sm); }
+.pill[data-size='md'] { min-height: var(--gw-statuspill-height-md); padding: 0 var(--gw-statuspill-px-md); font-size: var(--gw-statuspill-font-size-md); line-height: var(--gw-statuspill-line-height-md); font-weight: var(--gw-statuspill-weight-md); --dot: var(--gw-statuspill-dot-md); --icon: var(--gw-statuspill-icon-md); }
+.pill[data-size='lg'] { min-height: var(--gw-statuspill-height-lg); padding: 0 var(--gw-statuspill-px-lg); font-size: var(--gw-statuspill-font-size-lg); line-height: var(--gw-statuspill-line-height-lg); font-weight: var(--gw-statuspill-weight-lg); --dot: var(--gw-statuspill-dot-lg); --icon: var(--gw-statuspill-icon-lg); }
+
+/* Indicators. Each tone owns one shape. */
+.ring, .dot { flex: none; box-sizing: border-box; width: var(--dot); height: var(--dot); border-radius: var(--gw-statuspill-radius); }
+.ring { border: var(--gw-statuspill-border-width) solid var(--gw-statuspill-ind); }
+.dot { background: var(--gw-statuspill-ind); }
+.pulse {
+  flex: none; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: var(--icon); height: var(--icon);
+  border: var(--gw-statuspill-border-width) solid var(--gw-statuspill-ind); border-radius: var(--gw-statuspill-radius);
+}
+.pulseDot { width: var(--dot); height: var(--dot); border-radius: var(--gw-statuspill-radius); background: var(--gw-statuspill-ind); }
+.icon { flex: none; display: inline-flex; width: var(--icon); height: var(--icon); color: var(--gw-statuspill-ind); }
+.icon svg[data-size] { width: 100%; height: 100%; }
+
+@keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } } /* raw-ok: breathing between full and part opacity, no token for opacity */
+@media (prefers-reduced-motion: no-preference) { /* raw-ok: media query */
+  .pulse { animation: breathe var(--gw-statuspill-pulse) ease-in-out infinite; }
+}
+
+/* Tag: not a status. */
+.tag {
+  box-sizing: border-box; display: inline-flex; align-items: center; min-height: var(--gw-statuspill-height-md); padding: 0 var(--gw-statuspill-px-md);
+  border: var(--gw-statuspill-border-width) solid var(--gw-statuspill-tag-border); border-radius: var(--gw-statuspill-tag-radius);
+  background: var(--gw-statuspill-tag-bg); color: var(--gw-statuspill-tag-fg); font-family: var(--gw-font-family-base);
+  font-size: var(--gw-statuspill-font-size-md); line-height: var(--gw-statuspill-line-height-md); font-weight: var(--gw-statuspill-weight-md);
+}

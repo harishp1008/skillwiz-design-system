@@ -1,0 +1,15 @@
+/* Documentation only. Colours, type and radii come from --gw-* tokens. */
+.spec { display: flex; flex-direction: column; gap: 24px; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.pre {
+  margin: 0; padding: 24px; overflow-x: auto; border-radius: var(--gw-radius-16); background: var(--gw-color-bg-canvas); color: var(--gw-color-text-primary);
+  font-family: var(--gw-font-family-code); font-size: 13px; line-height: 20px; white-space: pre;
+}
+.card { overflow-x: auto; border: 1px solid var(--gw-color-border-subtle); border-radius: var(--gw-radius-16); background: var(--gw-color-bg-surface); }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; color: var(--gw-color-text-primary); }
+.table th { padding: 14px 16px; background: var(--gw-color-bg-canvas); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-align: start; text-transform: uppercase; }
+.table td { padding: 16px; vertical-align: top; border-bottom: 1px solid var(--gw-color-border-subtle); }
+.table tr:last-child td { border-bottom: 0; }
+.table td:first-child { white-space: nowrap; }
+.table td:nth-child(2) { color: var(--gw-color-text-secondary); }
+.code { padding: 2px 6px; border-radius: var(--gw-radius-sm); background: var(--gw-color-bg-canvas); font-family: var(--gw-font-family-code); font-size: 13px; font-weight: 700; }
