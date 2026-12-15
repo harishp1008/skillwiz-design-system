@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Icon } from '../../Icon';
 import { Accordion, Disclosure, DisclosureCard } from '../Disclosure';
 import s from './DisclosureGuidelines.module.css';
+import { DisclosureSpec } from './DisclosureSpec';
 
 /* The Disclosure / Accordion page, written from the PDF: same sections, numbers, wording and order. */
 
@@ -410,6 +411,7 @@ export function DisclosureGuidelines() {
         </div>
         <p className={s.foot}>Story IDs when built: <Code>gateway-components-disclosure--guidelines</Code>, <Code>--playground</Code>. Inventory row A-P16 on the SkillWiz AI Learn sheet.</p>
       </Section>
+      <Section n="11" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><DisclosureSpec /></Section>
     </div>
   );
 }

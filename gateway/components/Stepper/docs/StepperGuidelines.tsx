@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Checkbox } from '../../Checkbox';
 import { StepMarker, Stepper, type StepperStep } from '../Stepper';
 import s from './StepperGuidelines.module.css';
+import { StepperSpec } from './StepperSpec';
 
 /* The Stepper page, written from the PDF: same sections, numbers, wording and order. */
 
@@ -384,6 +385,7 @@ export function StepperGuidelines() {
         </div>
         <p className={s.foot}>Story IDs when built: <Code>gateway-components-stepper--guidelines</Code>, <Code>--vertical</Code>, <Code>--horizontal</Code>. Inventory row A-T15 on the SkillWiz AI Learn sheet.</p>
       </Section>
+      <Section n="11" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><StepperSpec /></Section>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 import { Icon } from '../../Icon';
 import { ChatBox, PromptEditor, type ChatBoxProps } from '../ChatBox';
 import s from './ChatBoxGuidelines.module.css';
+import { ChatBoxSpec } from './ChatBoxSpec';
 
 /* The Chat box page, written from the PDF: same sections, numbers, wording and order. */
 
@@ -336,6 +337,7 @@ export function ChatBoxGuidelines() {
           <Note title="Goal page not on the canvas">The L size assumes Goals › New goal shows the handed-on prompt in an editable box. Confirm with the live goal page.</Note>
         </div>
       </Section>
+      <Section n="11" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><ChatBoxSpec /></Section>
     </div>
   );
 }

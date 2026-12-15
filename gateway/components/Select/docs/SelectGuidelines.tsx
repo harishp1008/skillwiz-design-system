@@ -3,6 +3,7 @@ import { Icon } from '../../Icon';
 import { Tabs } from '../../Tabs';
 import { Select, SelectMenu, type SelectOption } from '../Select';
 import s from './SelectGuidelines.module.css';
+import { SelectSpec } from './SelectSpec';
 
 /* The Select page, written from the PDF: same sections, numbers, wording and order. */
 
@@ -380,6 +381,7 @@ export function SelectGuidelines() {
         <p className={s.foot}>Story IDs when built: <Code>gateway-components-select--guidelines</Code>, <Code>--playground</Code>. Inventory row A-P11 on the SkillWiz AI Learn sheet.</p>
       </Section>
       <span hidden><Icon name="check" /></span>
+      <Section n="12" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><SelectSpec /></Section>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { Tabs, type TabItem } from '../Tabs';
 import s from './TabsGuidelines.module.css';
+import { TabsSpec } from './TabsSpec';
 
 /* The Tabs page, written from the PDF: same sections, numbers, wording and order. */
 
@@ -397,6 +398,7 @@ export function TabsGuidelines() {
         </div>
         <p className={s.foot}>Story IDs when built: <Code>gateway-components-tabs--guidelines</Code>, <Code>--playground</Code>. Inventory row A-P09 on the SkillWiz AI Learn sheet.</p>
       </Section>
+      <Section n="11" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><TabsSpec /></Section>
     </div>
   );
 }

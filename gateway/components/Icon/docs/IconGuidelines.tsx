@@ -7,6 +7,7 @@ import { iconNames, type IconName } from '../icons';
 import { downloadIcon, downloadSprite, downloadZip } from './download';
 import { KeylineGrid } from './KeylineGrid';
 import s from './IconGuidelines.module.css';
+import { IconSpec } from './IconSpec';
 
 /* The Icon set page, in the Gateway page pattern: numbered sections with a lead line, tables, cards and do/don't pairs. The icons, drawing rules and sizes are the same as Campus's. */
 
@@ -351,6 +352,7 @@ export function IconGuidelines() {
           <li><span className={s.dnum}>3</span><span>Add one line to the “Use for” list on this page.</span></li>
         </ol>
       </Section>
+      <Section n="11" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><IconSpec /></Section>
     </div>
   );
 }

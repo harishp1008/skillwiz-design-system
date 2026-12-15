@@ -3,6 +3,7 @@ import { val } from '../../../foundations/foundations';
 import { Button, type ButtonProps, type ButtonTextProps } from '../Button';
 import { icons } from './icons';
 import s from './ButtonGuidelines.module.css';
+import { ButtonSpec } from './ButtonSpec';
 
 /* The Button page, laid out like the PDF: numbered sections with the PDF's own numbers (05 is not in the PDF). */
 
@@ -550,6 +551,7 @@ export function ButtonGuidelines() {
       <Section n="10" title="Tokens" lead="Every value resolves component → semantic → primitive. Don’t ship raw hex.">
         <Tokens />
       </Section>
+      <Section n="11" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><ButtonSpec /></Section>
     </div>
   );
 }

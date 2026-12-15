@@ -4,6 +4,7 @@ import { AvatarGroup } from '../AvatarGroup';
 import type { AvatarTone } from '../tones';
 import type { AvatarGroupProps } from '../AvatarGroup';
 import s from './AvatarGuidelines.module.css';
+import { AvatarSpec } from './AvatarSpec';
 
 /* The Avatar page, written from the PDF: same sections, numbers, wording and order. */
 
@@ -367,6 +368,7 @@ export function AvatarGuidelines() {
         </div>
         <p className={s.foot}>Story IDs when built: <Code>gateway-components-avatar--guidelines</Code>, <Code>--playground</Code>. Inventory row A-P04 on the SkillWiz AI Learn sheet.</p>
       </Section>
+      <Section n="12" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><AvatarSpec /></Section>
     </div>
   );
 }
