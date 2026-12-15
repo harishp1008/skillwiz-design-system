@@ -9,3 +9,4 @@ export * from './Disclosure';
 export * from './Select';
 export * from './StatusPill';
 export * from './TextField';
+export * from './FileDropZone';

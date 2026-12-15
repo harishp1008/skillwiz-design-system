@@ -1244,6 +1244,18 @@
     "14": {
       "$value": "14px",
       "$description": "Status pill PDF: icon indicator, large."
+    },
+    "4": {
+      "$value": "4px",
+      "$description": "File drop zone PDF: Progress bar thickness."
+    },
+    "64": {
+      "$value": "64px",
+      "$description": "File drop zone PDF: Inline drop zone height."
+    },
+    "168": {
+      "$value": "168px",
+      "$description": "File drop zone PDF: Large drop zone minimum height."
     }
   },
   "breakpoint": {

@@ -3966,5 +3966,318 @@
       "$value": "{size.field-action}",
       "$description": "Tappable trailing action, a square button."
     }
+  },
+  "dropzone": {
+    "h-lg": {
+      "$value": "{size.dropzone-l}",
+      "$description": "Large zone minimum height."
+    },
+    "h-sm": {
+      "$value": "{size.dropzone-s}",
+      "$description": "Inline zone height."
+    },
+    "radius-lg": {
+      "$value": "{radius.dropzone}",
+      "$description": "Large zone corner."
+    },
+    "radius-sm": {
+      "$value": "{radius.field}",
+      "$description": "Inline zone corner."
+    },
+    "border-width": {
+      "$value": "1.5px",
+      "$description": "File drop zone PDF: dashed edge thickness. Not on a Gateway token.",
+      "$source": "documented"
+    },
+    "border": {
+      "$value": "{color.border.strong}",
+      "$description": "Dashed edge at rest."
+    },
+    "bg": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Zone fill at rest."
+    },
+    "border-active": {
+      "$value": "{color.border.brand}",
+      "$description": "Edge on hover and while a file is over."
+    },
+    "bg-active": {
+      "$value": "{color.bg.brand-wash-light}",
+      "$description": "Fill on hover and while a file is over."
+    },
+    "border-danger": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Edge while a wrong file is over."
+    },
+    "bg-danger": {
+      "$value": "{color.status.error.wash}",
+      "$description": "Fill while a wrong file is over."
+    },
+    "text-danger": {
+      "$value": "{color.status.error.text}",
+      "$description": "Title and helper while a wrong file is over."
+    },
+    "border-disabled": {
+      "$value": "{color.border.subtle}",
+      "$description": "Edge when disabled."
+    },
+    "text-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Text and icon when disabled."
+    },
+    "icon-bg": {
+      "$value": "{color.bg.brand-wash-light}",
+      "$description": "Icon circle at rest."
+    },
+    "icon-fg": {
+      "$value": "{color.action.primary}",
+      "$description": "Upload icon at rest."
+    },
+    "icon-bg-hover": {
+      "$value": "{color.bg.brand-wash}",
+      "$description": "Icon circle on hover."
+    },
+    "icon-bg-active": {
+      "$value": "{color.action.primary}",
+      "$description": "Icon circle while a file is over."
+    },
+    "icon-fg-active": {
+      "$value": "{color.text.inverse}",
+      "$description": "Icon on the filled circle."
+    },
+    "icon-bg-danger": {
+      "$value": "{color.status.error.border}",
+      "$description": "Icon circle for a wrong file."
+    },
+    "icon-fg-danger": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Icon for a wrong file."
+    },
+    "icon-bg-disabled": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Icon circle when disabled."
+    },
+    "icon-size-lg": {
+      "$value": "{size.dropzone-icon}",
+      "$description": "Icon circle, large zone."
+    },
+    "icon-size-sm": {
+      "$value": "{size.dropzone-icon-s}",
+      "$description": "Icon circle, inline zone."
+    },
+    "glyph-lg": {
+      "$value": "{size.dropzone-glyph}",
+      "$description": "Upload icon, large zone."
+    },
+    "glyph-sm": {
+      "$value": "{size.dropzone-glyph-s}",
+      "$description": "Upload icon, inline zone."
+    },
+    "title": {
+      "$value": "{color.text.primary}",
+      "$description": "Title colour."
+    },
+    "limits": {
+      "$value": "{color.text.secondary}",
+      "$description": "Limits and template link text colour."
+    },
+    "link": {
+      "$value": "{color.text.link}",
+      "$description": "Browse and template links."
+    },
+    "focus": {
+      "$value": "{shadow.focus-strong}",
+      "$description": "Keyboard focus: white gap then purple ring."
+    },
+    "pad-lg": {
+      "$value": "{space.dropzone-pad}",
+      "$description": "Padding around the content, large zone."
+    },
+    "pad-sm": {
+      "$value": "{space.inset-md}",
+      "$description": "Side padding, inline zone."
+    },
+    "gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Between icon, title, limits and links."
+    },
+    "gap-sm": {
+      "$value": "{space.field-padding}",
+      "$description": "Icon to text, inline zone."
+    },
+    "title-font-size": {
+      "$value": "{type.dropzone.title.size}",
+      "$description": "title size."
+    },
+    "title-line-height": {
+      "$value": "{type.dropzone.title.line-height}",
+      "$description": "title line height."
+    },
+    "title-weight": {
+      "$value": "{type.dropzone.title.weight}",
+      "$description": "title weight."
+    },
+    "limits-font-size": {
+      "$value": "{type.dropzone.limits.size}",
+      "$description": "limits size."
+    },
+    "limits-line-height": {
+      "$value": "{type.dropzone.limits.line-height}",
+      "$description": "limits line height."
+    },
+    "limits-weight": {
+      "$value": "{type.dropzone.limits.weight}",
+      "$description": "limits weight."
+    }
+  },
+  "filerow": {
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Row outline."
+    },
+    "border-error": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Row outline when failed or too large."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Row fill."
+    },
+    "radius": {
+      "$value": "{radius.field}",
+      "$description": "Row corner."
+    },
+    "pad-y": {
+      "$value": "{space.field-padding}",
+      "$description": "Row padding, top and bottom."
+    },
+    "pad-x": {
+      "$value": "{space.field-px-md}",
+      "$description": "Row padding, sides."
+    },
+    "gap": {
+      "$value": "{space.field-padding}",
+      "$description": "Between badge and text."
+    },
+    "badge-size": {
+      "$value": "{size.file-badge}",
+      "$description": "Type badge square."
+    },
+    "badge-radius": {
+      "$value": "{radius.file-badge}",
+      "$description": "Type badge corner."
+    },
+    "progress-fill": {
+      "$value": "{color.action.primary}",
+      "$description": "Upload bar fill."
+    },
+    "progress-track": {
+      "$value": "{color.bg.progress-track}",
+      "$description": "Upload bar track."
+    },
+    "progress-h": {
+      "$value": "{size.file-progress}",
+      "$description": "Upload bar thickness."
+    },
+    "done": {
+      "$value": "{color.status.success.text}",
+      "$description": "Uploaded status and check."
+    },
+    "error": {
+      "$value": "{color.status.error.text}",
+      "$description": "Failure reason and icon."
+    },
+    "name": {
+      "$value": "{color.text.primary}",
+      "$description": "File name."
+    },
+    "meta": {
+      "$value": "{color.text.secondary}",
+      "$description": "Size and status."
+    },
+    "action": {
+      "$value": "{color.text.link}",
+      "$description": "Replace, Try again."
+    },
+    "action-quiet": {
+      "$value": "{color.text.secondary}",
+      "$description": "Cancel and remove."
+    },
+    "icon-size": {
+      "$value": "{size.file-icon}",
+      "$description": "Status and action icons."
+    },
+    "xlsx-bg": {
+      "$value": "{color.status.success.wash}",
+      "$description": "XLSX badge fill."
+    },
+    "xlsx-fg": {
+      "$value": "{color.status.success.text}",
+      "$description": "XLSX badge text."
+    },
+    "docx-bg": {
+      "$value": "{color.filetype.docx-bg}",
+      "$description": "DOCX badge fill."
+    },
+    "docx-fg": {
+      "$value": "{color.filetype.docx-fg}",
+      "$description": "DOCX badge text."
+    },
+    "zip-bg": {
+      "$value": "{color.tone.neutral.bg}",
+      "$description": "ZIP badge fill."
+    },
+    "zip-fg": {
+      "$value": "{color.tone.neutral.fg}",
+      "$description": "ZIP badge text."
+    },
+    "mp3-bg": {
+      "$value": "{color.tone.brand.bg}",
+      "$description": "MP3 badge fill."
+    },
+    "mp3-fg": {
+      "$value": "{color.tone.brand.fg}",
+      "$description": "MP3 badge text."
+    },
+    "name-font-size": {
+      "$value": "{type.dropzone.title.size}",
+      "$description": "name size."
+    },
+    "name-line-height": {
+      "$value": "{type.dropzone.title.line-height}",
+      "$description": "name line height."
+    },
+    "name-weight": {
+      "$value": "{type.dropzone.title.weight}",
+      "$description": "name weight."
+    },
+    "meta-font-size": {
+      "$value": "{type.dropzone.limits.size}",
+      "$description": "meta size."
+    },
+    "meta-line-height": {
+      "$value": "{type.dropzone.limits.line-height}",
+      "$description": "meta line height."
+    },
+    "meta-weight": {
+      "$value": "{type.dropzone.limits.weight}",
+      "$description": "meta weight."
+    },
+    "badge-font-size": {
+      "$value": "{type.dropzone.badge.size}",
+      "$description": "Type badge text size."
+    },
+    "badge-font-line-height": {
+      "$value": "{type.dropzone.badge.line-height}",
+      "$description": "Type badge text line-height."
+    },
+    "badge-font-weight": {
+      "$value": "{type.dropzone.badge.weight}",
+      "$description": "Type badge text weight."
+    },
+    "icon-gap": {
+      "$value": "{space.label-field}",
+      "$description": "Between a small icon and its text in a file row."
+    }
   }
 }

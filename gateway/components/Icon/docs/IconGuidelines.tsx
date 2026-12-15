@@ -142,6 +142,8 @@ const meaning: Record<IconName, string> = {
   image: 'An image',
   'grid-2x2': 'Grid view',
   'refresh-cw': 'Replace, or refresh',
+  upload: 'Add a file from this device',
+  ban: 'Not allowed, a wrong file type',
   settings: 'Settings',
   'circle-check': 'Done',
   'square-pen': 'Edit in a form',
