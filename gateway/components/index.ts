@@ -8,3 +8,4 @@ export * from './Avatar';
 export * from './Disclosure';
 export * from './Select';
 export * from './StatusPill';
+export * from './TextField';

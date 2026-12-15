@@ -3767,5 +3767,204 @@
       "$value": "{radius.badge}",
       "$description": "Tag corner radius."
     }
+  },
+  "textfield": {
+    "h-sm": {
+      "$value": "{size.field-sm}",
+      "$description": "Field height, sm."
+    },
+    "px-sm": {
+      "$value": "{space.field-px-sm}",
+      "$description": "Side padding, sm."
+    },
+    "icon-sm": {
+      "$value": "{size.field-icon-sm}",
+      "$description": "Icon size, sm."
+    },
+    "font-size-sm": {
+      "$value": "{type.field.sm.size}",
+      "$description": "Input size, sm."
+    },
+    "line-height-sm": {
+      "$value": "{type.field.sm.line-height}",
+      "$description": "Input line height, sm."
+    },
+    "weight-sm": {
+      "$value": "{type.field.sm.weight}",
+      "$description": "Input weight, sm."
+    },
+    "h-md": {
+      "$value": "{size.field-md}",
+      "$description": "Field height, md."
+    },
+    "px-md": {
+      "$value": "{space.field-px-md}",
+      "$description": "Side padding, md."
+    },
+    "icon-md": {
+      "$value": "{size.field-icon-md}",
+      "$description": "Icon size, md."
+    },
+    "font-size-md": {
+      "$value": "{type.field.md.size}",
+      "$description": "Input size, md."
+    },
+    "line-height-md": {
+      "$value": "{type.field.md.line-height}",
+      "$description": "Input line height, md."
+    },
+    "weight-md": {
+      "$value": "{type.field.md.weight}",
+      "$description": "Input weight, md."
+    },
+    "h-lg": {
+      "$value": "{size.field-lg}",
+      "$description": "Field height, lg."
+    },
+    "px-lg": {
+      "$value": "{space.field-px-lg}",
+      "$description": "Side padding, lg."
+    },
+    "icon-lg": {
+      "$value": "{size.field-icon-lg}",
+      "$description": "Icon size, lg."
+    },
+    "font-size-lg": {
+      "$value": "{type.field.lg.size}",
+      "$description": "Input size, lg."
+    },
+    "line-height-lg": {
+      "$value": "{type.field.lg.line-height}",
+      "$description": "Input line height, lg."
+    },
+    "weight-lg": {
+      "$value": "{type.field.lg.weight}",
+      "$description": "Input weight, lg."
+    },
+    "radius": {
+      "$value": "{radius.field}",
+      "$description": "Container radius."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Text field PDF: one pixel border. Not on a Gateway token, kept as a documented value.",
+      "$source": "documented"
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Container fill."
+    },
+    "border": {
+      "$value": "{color.border.field}",
+      "$description": "Container border at rest. Passes the three to one rule on white."
+    },
+    "border-hover": {
+      "$value": "{color.border.hover}",
+      "$description": "Border under the pointer. Pointer devices only."
+    },
+    "border-focus": {
+      "$value": "{color.border.brand}",
+      "$description": "Border while focused."
+    },
+    "ring": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Focus ring, drawn outside the container so nothing shifts."
+    },
+    "border-error": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Border in error."
+    },
+    "ring-error": {
+      "$value": "{shadow.focus-error}",
+      "$description": "Ring while an error field is focused."
+    },
+    "bg-disabled": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Disabled fill."
+    },
+    "bg-readonly": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Read-only fill."
+    },
+    "label": {
+      "$value": "{color.text.primary}",
+      "$description": "Label colour."
+    },
+    "label-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Label colour when disabled."
+    },
+    "text": {
+      "$value": "{color.text.primary}",
+      "$description": "Value colour."
+    },
+    "text-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Value colour when disabled."
+    },
+    "placeholder": {
+      "$value": "{color.text.muted}",
+      "$description": "Placeholder, a format example."
+    },
+    "helper": {
+      "$value": "{color.text.secondary}",
+      "$description": "Helper and counter colour."
+    },
+    "error": {
+      "$value": "{color.status.error.text}",
+      "$description": "Error message and counter over the limit."
+    },
+    "icon": {
+      "$value": "{color.text.secondary}",
+      "$description": "Leading and trailing icon."
+    },
+    "affix-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Prefix cell fill."
+    },
+    "affix-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Prefix cell and suffix text."
+    },
+    "gap": {
+      "$value": "{space.label-field}",
+      "$description": "Label to field to helper."
+    },
+    "inner-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Between parts inside the container."
+    },
+    "form-gap": {
+      "$value": "{space.form-gap}",
+      "$description": "Field to field in a form."
+    },
+    "label-font-size": {
+      "$value": "{type.field.label.size}",
+      "$description": "Label size."
+    },
+    "label-line-height": {
+      "$value": "{type.field.label.line-height}",
+      "$description": "Label line height."
+    },
+    "label-weight": {
+      "$value": "{type.field.label.weight}",
+      "$description": "Label weight."
+    },
+    "helper-font-size": {
+      "$value": "{type.field.helper.size}",
+      "$description": "Helper size."
+    },
+    "helper-line-height": {
+      "$value": "{type.field.helper.line-height}",
+      "$description": "Helper line height."
+    },
+    "helper-weight": {
+      "$value": "{type.field.helper.weight}",
+      "$description": "Helper weight."
+    },
+    "action": {
+      "$value": "{size.field-action}",
+      "$description": "Tappable trailing action, a square button."
+    }
   }
 }

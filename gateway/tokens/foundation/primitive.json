@@ -1096,6 +1096,10 @@
     "2-5": {
       "$value": "10px",
       "$description": "Status pill PDF: medium pill side padding. Four pixel base with a half step."
+    },
+    "3-5": {
+      "$value": "14px",
+      "$description": "Text field PDF: medium field side padding. Four pixel base with a half step."
     }
   },
   "radius": {
@@ -1358,6 +1362,10 @@
     "ring-violet-tint": {
       "$value": "0 0 0 4px rgb(222 218 255)",
       "$description": "Stepper PDF: halo around the current marker, a ring in the lightest violet."
+    },
+    "ring-red-soft": {
+      "$value": "0 0 0 4px rgb(254 202 202)",
+      "$description": "Text field PDF: the red ring while a field in error is being fixed. The PDF draws it without a value, so it mirrors the soft focus ring in the error ramp."
     }
   }
 }

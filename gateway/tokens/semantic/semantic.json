@@ -1476,6 +1476,78 @@
           "$description": "Status pill PDF: label weight, lg."
         }
       }
+    },
+    "field": {
+      "sm": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Text field PDF: input text, sm."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Text field PDF: input line height, sm."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Text field PDF: input weight, sm."
+        }
+      },
+      "md": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Text field PDF: input text, md."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Text field PDF: input line height, md."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Text field PDF: input weight, md."
+        }
+      },
+      "lg": {
+        "size": {
+          "$value": "{font-size.16}",
+          "$description": "Text field PDF: input text, lg."
+        },
+        "line-height": {
+          "$value": "{line-height.24}",
+          "$description": "Text field PDF: input line height, lg."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Text field PDF: input weight, lg."
+        }
+      },
+      "label": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Text field PDF: label size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Text field PDF: label line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Text field PDF: label weight."
+        }
+      },
+      "helper": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Text field PDF: helper, error and counter size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Text field PDF: helper line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Text field PDF: helper weight."
+        }
+      }
     }
   },
   "space": {
@@ -1602,6 +1674,22 @@
     "status-pill-px-lg": {
       "$value": "{space.3}",
       "$description": "Status pill PDF: pill side padding, lg."
+    },
+    "field-px-sm": {
+      "$value": "{space.3}",
+      "$description": "Text field PDF: field side padding, sm."
+    },
+    "field-px-md": {
+      "$value": "{space.3-5}",
+      "$description": "Text field PDF: field side padding, md."
+    },
+    "field-px-lg": {
+      "$value": "{space.4}",
+      "$description": "Text field PDF: field side padding, lg."
+    },
+    "form-gap": {
+      "$value": "{space.4}",
+      "$description": "Text field PDF: gap between fields in a form."
     }
   },
   "radius": {
@@ -1692,6 +1780,10 @@
     "chatbox-editor": {
       "$value": "{radius.12}",
       "$description": "Chat box prompt editor, the read box and the text box."
+    },
+    "field": {
+      "$value": "{radius.12}",
+      "$description": "Text field PDF: field container radius."
     }
   },
   "size": {
@@ -1892,6 +1984,34 @@
     "status-pill-icon-lg": {
       "$value": "{size.14}",
       "$description": "Status pill PDF: icon indicator, lg."
+    },
+    "field-sm": {
+      "$value": "{size.36}",
+      "$description": "Text field PDF: field height, sm."
+    },
+    "field-md": {
+      "$value": "{size.44}",
+      "$description": "Text field PDF: field height, md."
+    },
+    "field-lg": {
+      "$value": "{size.52}",
+      "$description": "Text field PDF: field height, lg."
+    },
+    "field-icon-sm": {
+      "$value": "{size.14}",
+      "$description": "Text field PDF: leading and trailing icon, sm."
+    },
+    "field-icon-md": {
+      "$value": "{size.16}",
+      "$description": "Text field PDF: leading and trailing icon, md."
+    },
+    "field-icon-lg": {
+      "$value": "{size.18}",
+      "$description": "Text field PDF: leading and trailing icon, lg."
+    },
+    "field-action": {
+      "$value": "{size.28}",
+      "$description": "Text field PDF: tappable trailing action, Clear and Show password."
     }
   },
   "layout": {
@@ -2076,6 +2196,10 @@
     "focus-tint": {
       "$value": "{shadow.ring-violet-tint}",
       "$description": "Stepper PDF: halo on the current step. Marked new there."
+    },
+    "focus-error": {
+      "$value": "{shadow.ring-red-soft}",
+      "$description": "Text field PDF: red ring while fixing an error."
     }
   }
 }
