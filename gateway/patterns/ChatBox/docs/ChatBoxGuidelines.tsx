@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { Icon } from '../../Icon';
+import { Icon } from '../../../components/Icon';
 import { ChatBox, PromptEditor, type ChatBoxProps } from '../ChatBox';
 import s from './ChatBoxGuidelines.module.css';
 import { ChatBoxSpec } from './ChatBoxSpec';

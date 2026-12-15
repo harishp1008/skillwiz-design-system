@@ -528,6 +528,134 @@
         "$value": "{color.slate.300}",
         "$description": "Disclosure PDF: icon on a disabled control."
       }
+    },
+    "tone": {
+      "neutral": {
+        "bg": {
+          "$value": "{color.slate.100}",
+          "$description": "Status pill PDF: Neutral tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.slate.200}",
+          "$description": "Status pill PDF: Neutral tone, outline."
+        },
+        "fg": {
+          "$value": "{color.slate.600}",
+          "$description": "Status pill PDF: Neutral tone, label."
+        },
+        "indicator": {
+          "$value": "{color.slate.600}",
+          "$description": "Status pill PDF: Neutral tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "brand": {
+        "bg": {
+          "$value": "{color.purple.50}",
+          "$description": "Status pill PDF: Yours tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.violet.100}",
+          "$description": "Status pill PDF: Yours tone, outline."
+        },
+        "fg": {
+          "$value": "{color.violet.800}",
+          "$description": "Status pill PDF: Yours tone, label."
+        },
+        "indicator": {
+          "$value": "{color.violet.800}",
+          "$description": "Status pill PDF: Yours tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "live": {
+        "bg": {
+          "$value": "{color.purple.500}",
+          "$description": "Status pill PDF: Live tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.purple.500}",
+          "$description": "Status pill PDF: Live tone, outline."
+        },
+        "fg": {
+          "$value": "{color.slate.0}",
+          "$description": "Status pill PDF: Live tone, label."
+        },
+        "indicator": {
+          "$value": "{color.slate.0}",
+          "$description": "Status pill PDF: Live tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "progress": {
+        "bg": {
+          "$value": "{color.amber.25}",
+          "$description": "Status pill PDF: In progress tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.amber.150}",
+          "$description": "Status pill PDF: In progress tone, outline."
+        },
+        "fg": {
+          "$value": "{color.amber.800}",
+          "$description": "Status pill PDF: In progress tone, label."
+        },
+        "indicator": {
+          "$value": "{color.amber.800}",
+          "$description": "Status pill PDF: In progress tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "success": {
+        "bg": {
+          "$value": "{color.green.50}",
+          "$description": "Status pill PDF: Done tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.green.200}",
+          "$description": "Status pill PDF: Done tone, outline."
+        },
+        "fg": {
+          "$value": "{color.green.700}",
+          "$description": "Status pill PDF: Done tone, label."
+        },
+        "indicator": {
+          "$value": "{color.green.700}",
+          "$description": "Status pill PDF: Done tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "danger": {
+        "bg": {
+          "$value": "{color.red.50}",
+          "$description": "Status pill PDF: Needs attention tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.red.200}",
+          "$description": "Status pill PDF: Needs attention tone, outline."
+        },
+        "fg": {
+          "$value": "{color.red.700}",
+          "$description": "Status pill PDF: Needs attention tone, label."
+        },
+        "indicator": {
+          "$value": "{color.red.700}",
+          "$description": "Status pill PDF: Needs attention tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      },
+      "ended": {
+        "bg": {
+          "$value": "{color.slate.200}",
+          "$description": "Status pill PDF: Closed tone, background. Shared by every component that shows state."
+        },
+        "border": {
+          "$value": "{color.slate.300}",
+          "$description": "Status pill PDF: Closed tone, outline."
+        },
+        "fg": {
+          "$value": "{color.slate.700}",
+          "$description": "Status pill PDF: Closed tone, label."
+        },
+        "indicator": {
+          "$value": "{color.slate.700}",
+          "$description": "Status pill PDF: Closed tone, indicator. The PDF gives no separate colour, so it follows the label."
+        }
+      }
     }
   },
   "font": {
@@ -1304,6 +1432,50 @@
           "$description": "Chat box PDF: context chip. Weight."
         }
       }
+    },
+    "status-pill": {
+      "sm": {
+        "size": {
+          "$value": "{font-size.11}",
+          "$description": "Status pill PDF: label size, sm."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Status pill PDF: label line height, sm."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Status pill PDF: label weight, sm."
+        }
+      },
+      "md": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Status pill PDF: label size, md."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Status pill PDF: label line height, md."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Status pill PDF: label weight, md."
+        }
+      },
+      "lg": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Status pill PDF: label size, lg."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Status pill PDF: label line height, lg."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Status pill PDF: label weight, lg."
+        }
+      }
     }
   },
   "space": {
@@ -1418,6 +1590,18 @@
     "inset-xs": {
       "$value": "{space.1-5}",
       "$description": "Select PDF: menu padding."
+    },
+    "status-pill-px-sm": {
+      "$value": "{space.2}",
+      "$description": "Status pill PDF: pill side padding, sm."
+    },
+    "status-pill-px-md": {
+      "$value": "{space.2-5}",
+      "$description": "Status pill PDF: pill side padding, md."
+    },
+    "status-pill-px-lg": {
+      "$value": "{space.3}",
+      "$description": "Status pill PDF: pill side padding, lg."
     }
   },
   "radius": {
@@ -1672,6 +1856,42 @@
     "chatbox-chip": {
       "$value": "{size.24}",
       "$description": "Chat box context chip height."
+    },
+    "status-pill-sm": {
+      "$value": "{size.20}",
+      "$description": "Status pill PDF: pill height, sm."
+    },
+    "status-pill-md": {
+      "$value": "{size.24}",
+      "$description": "Status pill PDF: pill height, md."
+    },
+    "status-pill-lg": {
+      "$value": "{size.28}",
+      "$description": "Status pill PDF: pill height, lg."
+    },
+    "status-pill-dot-sm": {
+      "$value": "{size.6}",
+      "$description": "Status pill PDF: dot indicator, sm."
+    },
+    "status-pill-dot-md": {
+      "$value": "{size.6}",
+      "$description": "Status pill PDF: dot indicator, md."
+    },
+    "status-pill-dot-lg": {
+      "$value": "{size.8}",
+      "$description": "Status pill PDF: dot indicator, lg."
+    },
+    "status-pill-icon-sm": {
+      "$value": "{size.10}",
+      "$description": "Status pill PDF: icon indicator, sm."
+    },
+    "status-pill-icon-md": {
+      "$value": "{size.12}",
+      "$description": "Status pill PDF: icon indicator, md."
+    },
+    "status-pill-icon-lg": {
+      "$value": "{size.14}",
+      "$description": "Status pill PDF: icon indicator, lg."
     }
   },
   "layout": {
@@ -1791,6 +2011,10 @@
       "quick": {
         "$value": "{duration.150}",
         "$description": "Tabs PDF: colour change on a label."
+      },
+      "ambient": {
+        "$value": "{duration.2000}",
+        "$description": "Status pill PDF: ambient breathing, only without reduced motion. New."
       }
     },
     "easing": {

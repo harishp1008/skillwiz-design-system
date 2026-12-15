@@ -14,7 +14,7 @@ type PlaygroundArgs = {
 };
 
 const meta = {
-  title: 'Gateway/Components/Chat box',
+  title: 'Gateway/Patterns/Chat box',
   parameters: { spec: { source: 'specs/gateway/chat-box.pdf', version: '2026-12-14' } },
   component: ChatBox,
 } satisfies Meta<typeof ChatBox>;

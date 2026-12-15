@@ -1,11 +1,11 @@
-import { SpecForCode } from '../../shared/docs/SpecForCode';
+import { SpecForCode } from '../../../components/shared/docs/SpecForCode';
 
 export function SideNavSpec() {
   return (
     <SpecForCode
       sourceLabel="Side navigation source"
-      sourcePath="gateway/components/SideNav"
-      code={`import { SideNav } from '@/components';
+      sourcePath="gateway/patterns/SideNav"
+      code={`import { SideNav } from '@/patterns';
 
 <SideNav
   items={items}                       // { id, label, icon, href, badge? }[]

@@ -389,6 +389,18 @@
         "$ramp": "amber",
         "$scale": "125",
         "$description": "Streak popover PDF, called amber step one hundred there. It is a light yellow, not Gateway amber step one hundred, so it sits between steps one hundred and two hundred. Task card and kept calendar days."
+      },
+      "25": {
+        "$value": "#FFFBEB",
+        "$ramp": "amber",
+        "$scale": "25",
+        "$description": "Status pill PDF, called amber in its In progress tone. A pale yellow, not Gateway amber, so it sits before step fifty. In progress tint."
+      },
+      "150": {
+        "$value": "#FDE68A",
+        "$ramp": "amber",
+        "$scale": "150",
+        "$description": "Status pill PDF, called amber in its In progress tone. A yellow, not Gateway amber, so it sits between steps one hundred and two hundred. In progress border."
       }
     },
     "red": {
@@ -1080,6 +1092,10 @@
     "20": {
       "$value": "80px",
       "$description": "Spacing scale, four pixel base. Only these values are allowed."
+    },
+    "2-5": {
+      "$value": "10px",
+      "$description": "Status pill PDF: medium pill side padding. Four pixel base with a half step."
     }
   },
   "radius": {
@@ -1208,6 +1224,22 @@
     "120": {
       "$value": "120px",
       "$description": "Avatar PDF: largest avatar, for the profile page."
+    },
+    "6": {
+      "$value": "6px",
+      "$description": "Status pill PDF: dot indicator, small and medium."
+    },
+    "8": {
+      "$value": "8px",
+      "$description": "Status pill PDF: dot indicator, large."
+    },
+    "12": {
+      "$value": "12px",
+      "$description": "Status pill PDF: icon indicator, medium."
+    },
+    "14": {
+      "$value": "14px",
+      "$description": "Status pill PDF: icon indicator, large."
     }
   },
   "breakpoint": {
@@ -1262,6 +1294,10 @@
     "150": {
       "$value": "150ms",
       "$description": "Tabs PDF: label colour change. Marked as an existing motion token there."
+    },
+    "2000": {
+      "$value": "2000ms",
+      "$description": "Status pill PDF: ambient breathing motion."
     }
   },
   "easing": {

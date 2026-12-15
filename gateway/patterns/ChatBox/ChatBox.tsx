@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { Button } from '../Button';
-import { Icon } from '../Icon';
+import { Button } from '../../components/Button';
+import { Icon } from '../../components/Icon';
 import s from './ChatBox.module.css';
 
 export type ChatBoxSize = 's' | 'm' | 'l';

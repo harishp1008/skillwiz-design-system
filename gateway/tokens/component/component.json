@@ -3648,5 +3648,124 @@
       "$value": "{radius.rounded}",
       "$description": "Send button and replying dot: a circle."
     }
+  },
+  "statuspill": {
+    "height-sm": {
+      "$value": "{size.status-pill-sm}",
+      "$description": "Pill height, sm."
+    },
+    "px-sm": {
+      "$value": "{space.status-pill-px-sm}",
+      "$description": "Side padding, sm."
+    },
+    "font-size-sm": {
+      "$value": "{type.status-pill.sm.size}",
+      "$description": "Label size, sm."
+    },
+    "line-height-sm": {
+      "$value": "{type.status-pill.sm.line-height}",
+      "$description": "Label line height, sm."
+    },
+    "weight-sm": {
+      "$value": "{type.status-pill.sm.weight}",
+      "$description": "Label weight, sm."
+    },
+    "dot-sm": {
+      "$value": "{size.status-pill-dot-sm}",
+      "$description": "Dot and ring indicator, sm."
+    },
+    "icon-sm": {
+      "$value": "{size.status-pill-icon-sm}",
+      "$description": "Icon indicator, sm."
+    },
+    "height-md": {
+      "$value": "{size.status-pill-md}",
+      "$description": "Pill height, md."
+    },
+    "px-md": {
+      "$value": "{space.status-pill-px-md}",
+      "$description": "Side padding, md."
+    },
+    "font-size-md": {
+      "$value": "{type.status-pill.md.size}",
+      "$description": "Label size, md."
+    },
+    "line-height-md": {
+      "$value": "{type.status-pill.md.line-height}",
+      "$description": "Label line height, md."
+    },
+    "weight-md": {
+      "$value": "{type.status-pill.md.weight}",
+      "$description": "Label weight, md."
+    },
+    "dot-md": {
+      "$value": "{size.status-pill-dot-md}",
+      "$description": "Dot and ring indicator, md."
+    },
+    "icon-md": {
+      "$value": "{size.status-pill-icon-md}",
+      "$description": "Icon indicator, md."
+    },
+    "height-lg": {
+      "$value": "{size.status-pill-lg}",
+      "$description": "Pill height, lg."
+    },
+    "px-lg": {
+      "$value": "{space.status-pill-px-lg}",
+      "$description": "Side padding, lg."
+    },
+    "font-size-lg": {
+      "$value": "{type.status-pill.lg.size}",
+      "$description": "Label size, lg."
+    },
+    "line-height-lg": {
+      "$value": "{type.status-pill.lg.line-height}",
+      "$description": "Label line height, lg."
+    },
+    "weight-lg": {
+      "$value": "{type.status-pill.lg.weight}",
+      "$description": "Label weight, lg."
+    },
+    "dot-lg": {
+      "$value": "{size.status-pill-dot-lg}",
+      "$description": "Dot and ring indicator, lg."
+    },
+    "icon-lg": {
+      "$value": "{size.status-pill-icon-lg}",
+      "$description": "Icon indicator, lg."
+    },
+    "radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Fully round."
+    },
+    "gap": {
+      "$value": "{space.label-field}",
+      "$description": "Indicator to label. The PDF gives no value, so the six pixel step is used."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Status pill PDF: one pixel border. Not on a Gateway token, kept as a documented value.",
+      "$source": "documented"
+    },
+    "pulse": {
+      "$value": "{motion.duration.ambient}",
+      "$description": "Live pulse breathing time. Off with reduced motion."
+    },
+    "tag-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Tag fill. A tag is not a status."
+    },
+    "tag-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Tag outline."
+    },
+    "tag-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Tag label."
+    },
+    "tag-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Tag corner radius."
+    }
   }
 }

@@ -1,11 +1,11 @@
-import { SpecForCode } from '../../shared/docs/SpecForCode';
+import { SpecForCode } from '../../../components/shared/docs/SpecForCode';
 
 export function ChatBoxSpec() {
   return (
     <SpecForCode
       sourceLabel="Chat box source"
-      sourcePath="gateway/components/ChatBox"
-      code={`import { ChatBox, PromptEditor } from '@/components';
+      sourcePath="gateway/patterns/ChatBox"
+      code={`import { ChatBox, PromptEditor } from '@/patterns';
 
 <ChatBox size="s" placeholder="Ask about your matches…" onSend={send} />
 <ChatBox size="m" context="Phase 1 · Milestone 5" onRemoveContext={clear} onSend={send} />
