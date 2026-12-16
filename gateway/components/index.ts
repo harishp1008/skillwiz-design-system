@@ -10,3 +10,7 @@ export * from './Select';
 export * from './StatusPill';
 export * from './TextField';
 export * from './FileDropZone';
+export * from './RichTextEditor';
+export * from './NumberField';
+export * from './Textarea';
+export * from './Switch';

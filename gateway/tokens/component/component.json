@@ -4279,5 +4279,934 @@
       "$value": "{space.label-field}",
       "$description": "Between a small icon and its text in a file row."
     }
+  },
+  "cover": {
+    "violet-base-start": {
+      "$value": "{color.cover.violet.base-start}",
+      "$description": "Assessment cover PDF: violet base start."
+    },
+    "violet-base-mid": {
+      "$value": "{color.cover.violet.base-mid}",
+      "$description": "Assessment cover PDF: violet base mid."
+    },
+    "violet-base-end": {
+      "$value": "{color.cover.violet.base-end}",
+      "$description": "Assessment cover PDF: violet base end."
+    },
+    "violet-accent": {
+      "$value": "{color.cover.violet.accent}",
+      "$description": "Assessment cover PDF: violet accent."
+    },
+    "violet-ink": {
+      "$value": "{color.cover.violet.ink}",
+      "$description": "Assessment cover PDF: violet ink."
+    },
+    "indigo-base-start": {
+      "$value": "{color.cover.indigo.base-start}",
+      "$description": "Assessment cover PDF: indigo base start."
+    },
+    "indigo-base-mid": {
+      "$value": "{color.cover.indigo.base-mid}",
+      "$description": "Assessment cover PDF: indigo base mid."
+    },
+    "indigo-base-end": {
+      "$value": "{color.cover.indigo.base-end}",
+      "$description": "Assessment cover PDF: indigo base end."
+    },
+    "indigo-accent": {
+      "$value": "{color.cover.indigo.accent}",
+      "$description": "Assessment cover PDF: indigo accent."
+    },
+    "indigo-ink": {
+      "$value": "{color.cover.indigo.ink}",
+      "$description": "Assessment cover PDF: indigo ink."
+    },
+    "blue-base-start": {
+      "$value": "{color.cover.blue.base-start}",
+      "$description": "Assessment cover PDF: blue base start."
+    },
+    "blue-base-mid": {
+      "$value": "{color.cover.blue.base-mid}",
+      "$description": "Assessment cover PDF: blue base mid."
+    },
+    "blue-base-end": {
+      "$value": "{color.cover.blue.base-end}",
+      "$description": "Assessment cover PDF: blue base end."
+    },
+    "blue-accent": {
+      "$value": "{color.cover.blue.accent}",
+      "$description": "Assessment cover PDF: blue accent."
+    },
+    "blue-ink": {
+      "$value": "{color.cover.blue.ink}",
+      "$description": "Assessment cover PDF: blue ink."
+    },
+    "teal-base-start": {
+      "$value": "{color.cover.teal.base-start}",
+      "$description": "Assessment cover PDF: teal base start."
+    },
+    "teal-base-mid": {
+      "$value": "{color.cover.teal.base-mid}",
+      "$description": "Assessment cover PDF: teal base mid."
+    },
+    "teal-base-end": {
+      "$value": "{color.cover.teal.base-end}",
+      "$description": "Assessment cover PDF: teal base end."
+    },
+    "teal-accent": {
+      "$value": "{color.cover.teal.accent}",
+      "$description": "Assessment cover PDF: teal accent."
+    },
+    "teal-ink": {
+      "$value": "{color.cover.teal.ink}",
+      "$description": "Assessment cover PDF: teal ink."
+    },
+    "green-base-start": {
+      "$value": "{color.cover.green.base-start}",
+      "$description": "Assessment cover PDF: green base start."
+    },
+    "green-base-mid": {
+      "$value": "{color.cover.green.base-mid}",
+      "$description": "Assessment cover PDF: green base mid."
+    },
+    "green-base-end": {
+      "$value": "{color.cover.green.base-end}",
+      "$description": "Assessment cover PDF: green base end."
+    },
+    "green-accent": {
+      "$value": "{color.cover.green.accent}",
+      "$description": "Assessment cover PDF: green accent."
+    },
+    "green-ink": {
+      "$value": "{color.cover.green.ink}",
+      "$description": "Assessment cover PDF: green ink."
+    },
+    "yellow-base-start": {
+      "$value": "{color.cover.yellow.base-start}",
+      "$description": "Assessment cover PDF: yellow base start."
+    },
+    "yellow-base-mid": {
+      "$value": "{color.cover.yellow.base-mid}",
+      "$description": "Assessment cover PDF: yellow base mid."
+    },
+    "yellow-base-end": {
+      "$value": "{color.cover.yellow.base-end}",
+      "$description": "Assessment cover PDF: yellow base end."
+    },
+    "yellow-accent": {
+      "$value": "{color.cover.yellow.accent}",
+      "$description": "Assessment cover PDF: yellow accent."
+    },
+    "yellow-ink": {
+      "$value": "{color.cover.yellow.ink}",
+      "$description": "Assessment cover PDF: yellow ink."
+    },
+    "orange-base-start": {
+      "$value": "{color.cover.orange.base-start}",
+      "$description": "Assessment cover PDF: orange base start."
+    },
+    "orange-base-mid": {
+      "$value": "{color.cover.orange.base-mid}",
+      "$description": "Assessment cover PDF: orange base mid."
+    },
+    "orange-base-end": {
+      "$value": "{color.cover.orange.base-end}",
+      "$description": "Assessment cover PDF: orange base end."
+    },
+    "orange-accent": {
+      "$value": "{color.cover.orange.accent}",
+      "$description": "Assessment cover PDF: orange accent."
+    },
+    "orange-ink": {
+      "$value": "{color.cover.orange.ink}",
+      "$description": "Assessment cover PDF: orange ink."
+    },
+    "pink-base-start": {
+      "$value": "{color.cover.pink.base-start}",
+      "$description": "Assessment cover PDF: pink base start."
+    },
+    "pink-base-mid": {
+      "$value": "{color.cover.pink.base-mid}",
+      "$description": "Assessment cover PDF: pink base mid."
+    },
+    "pink-base-end": {
+      "$value": "{color.cover.pink.base-end}",
+      "$description": "Assessment cover PDF: pink base end."
+    },
+    "pink-accent": {
+      "$value": "{color.cover.pink.accent}",
+      "$description": "Assessment cover PDF: pink accent."
+    },
+    "pink-ink": {
+      "$value": "{color.cover.pink.ink}",
+      "$description": "Assessment cover PDF: pink ink."
+    },
+    "radius": {
+      "$value": "{radius.cover}",
+      "$description": "Assessment cover PDF: Cover corner. The top corners only on a card."
+    },
+    "ratio": {
+      "$value": "16 / 9",
+      "$description": "Assessment cover PDF: card cover ratio, wide.",
+      "$source": "documented"
+    },
+    "border": {
+      "$value": "{color.border.cover}",
+      "$description": "Assessment cover PDF: Banner outline."
+    },
+    "tile-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Assessment cover PDF: Subject icon tile fill."
+    },
+    "tile-radius": {
+      "$value": "{radius.cover-tile}",
+      "$description": "Assessment cover PDF: Subject icon tile corner."
+    },
+    "tile-size": {
+      "$value": "{size.cover-tile}",
+      "$description": "Assessment cover PDF: Subject icon tile on a card cover."
+    },
+    "icon-size": {
+      "$value": "{size.cover-icon}",
+      "$description": "Assessment cover PDF: Subject icon on a card cover."
+    },
+    "tag-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Assessment cover PDF: Type tag fill."
+    },
+    "tag-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Assessment cover PDF: Type tag text."
+    },
+    "tag-inset": {
+      "$value": "{space.cover-tag-inset}",
+      "$description": "Assessment cover PDF: Type tag inset from the corner."
+    },
+    "tag-font-size": {
+      "$value": "{type.status-pill.md.size}",
+      "$description": "Assessment cover PDF: Type tag size."
+    },
+    "tag-line-height": {
+      "$value": "{type.status-pill.md.line-height}",
+      "$description": "Assessment cover PDF: Type tag line height."
+    },
+    "tag-weight": {
+      "$value": "{type.status-pill.md.weight}",
+      "$description": "Assessment cover PDF: Type tag weight."
+    },
+    "title": {
+      "$value": "{color.text.primary}",
+      "$description": "Assessment cover PDF: Card title colour."
+    },
+    "title-font-size": {
+      "$value": "{type.cover.title.size}",
+      "$description": "Assessment cover PDF: Card title size."
+    },
+    "title-line-height": {
+      "$value": "{type.cover.title.line-height}",
+      "$description": "Assessment cover PDF: Card title line height."
+    },
+    "title-weight": {
+      "$value": "{type.cover.title.weight}",
+      "$description": "Assessment cover PDF: Card title weight."
+    },
+    "text-primary": {
+      "$value": "{color.text.primary}",
+      "$description": "Assessment cover PDF: Title and numbers."
+    },
+    "text-secondary-on-cover": {
+      "$value": "{color.text.on-cover}",
+      "$description": "Assessment cover PDF: Meta, labels and breadcrumb text."
+    },
+    "hill-fill": {
+      "$value": "{color.bg.surface}",
+      "$description": "Assessment cover PDF: Hill fill."
+    },
+    "hill-opacity-top": {
+      "$value": "0.75",
+      "$description": "Assessment cover PDF: Hill, white at the top.",
+      "$source": "documented"
+    },
+    "hill-opacity-bottom": {
+      "$value": "0.35",
+      "$description": "Assessment cover PDF: Hill, white at the bottom.",
+      "$source": "documented"
+    },
+    "grain-opacity": {
+      "$value": "0.5",
+      "$description": "Assessment cover PDF: Paper grain strength, blended as overlay.",
+      "$source": "documented"
+    },
+    "leaf-back-opacity": {
+      "$value": "0.35",
+      "$description": "Assessment cover PDF: Back leaf, accent strength. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "leaf-front-opacity": {
+      "$value": "0.9",
+      "$description": "Assessment cover PDF: Front leaf, accent strength. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "curl-opacity": {
+      "$value": "0.35",
+      "$description": "Assessment cover PDF: Curl, white strength. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "edge-opacity": {
+      "$value": "0.3",
+      "$description": "Assessment cover PDF: Blob edge, accent strength. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "dot-small-opacity": {
+      "$value": "0.4",
+      "$description": "Assessment cover PDF: Small dot, accent strength. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "art-leaf-w": {
+      "$value": "161px",
+      "$description": "Assessment cover PDF: Leaves, width at one times. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "art-leaf-h": {
+      "$value": "120px",
+      "$description": "Assessment cover PDF: Leaves, height at one times. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "art-hill-w": {
+      "$value": "170px",
+      "$description": "Assessment cover PDF: Hill, width at one times. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "art-hill-h": {
+      "$value": "40px",
+      "$description": "Assessment cover PDF: Hill, height at one times. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "art-blob-w": {
+      "$value": "105px",
+      "$description": "Assessment cover PDF: Blob and edge, width at one times. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "art-blob-h": {
+      "$value": "91px",
+      "$description": "Assessment cover PDF: Blob and edge, height at one times. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "art-sparkle": {
+      "$value": "38px",
+      "$description": "Assessment cover PDF: Sparkle. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "art-dot": {
+      "$value": "14px",
+      "$description": "Assessment cover PDF: Large dot. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "art-dot-small": {
+      "$value": "6px",
+      "$description": "Assessment cover PDF: Small dot. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    }
+  },
+  "banner": {
+    "radius": {
+      "$value": "{radius.cover}",
+      "$description": "Assessment cover PDF: Banner corner. Top corners only when a card is joined underneath."
+    },
+    "pad-y": {
+      "$value": "{space.banner-pad-y}",
+      "$description": "Assessment cover PDF: Padding, top and bottom."
+    },
+    "pad-x": {
+      "$value": "{space.banner-pad-x}",
+      "$description": "Assessment cover PDF: Padding, sides."
+    },
+    "tile-size": {
+      "$value": "{size.banner-tile}",
+      "$description": "Assessment cover PDF: Subject icon tile."
+    },
+    "icon-size": {
+      "$value": "{size.banner-icon}",
+      "$description": "Assessment cover PDF: Subject icon."
+    },
+    "tile-gap": {
+      "$value": "{space.banner-tile-gap}",
+      "$description": "Assessment cover PDF: Icon tile to the text."
+    },
+    "title-font-size": {
+      "$value": "{type.cover.banner-title.size}",
+      "$description": "Assessment cover PDF: Title size."
+    },
+    "title-line-height": {
+      "$value": "{type.cover.banner-title.line-height}",
+      "$description": "Assessment cover PDF: Title line height."
+    },
+    "title-weight": {
+      "$value": "{type.cover.banner-title.weight}",
+      "$description": "Assessment cover PDF: Title weight."
+    },
+    "leaf-scale": {
+      "$value": "0.6",
+      "$description": "Assessment cover PDF: Leaves, behind the icon tile.",
+      "$source": "documented"
+    },
+    "corner-scale": {
+      "$value": "1.25",
+      "$description": "Assessment cover PDF: Hill and blob in the bottom-right corner.",
+      "$source": "documented"
+    },
+    "sparkle-right": {
+      "$value": "140px",
+      "$description": "Assessment cover PDF: Sparkle, distance from the right edge.",
+      "$source": "documented"
+    },
+    "dot-inset": {
+      "$value": "18px",
+      "$description": "Assessment cover PDF: Large dot, distance from the bottom-left corner.",
+      "$source": "documented"
+    },
+    "sparkle-top": {
+      "$value": "28px",
+      "$description": "Assessment cover PDF: Sparkle, distance from the top. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "hill-right": {
+      "$value": "150px",
+      "$description": "Assessment cover PDF: Hill, distance from the right edge. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "dot-small-top": {
+      "$value": "84px",
+      "$description": "Assessment cover PDF: Small dot, distance from the top. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "dot-small-right": {
+      "$value": "20px",
+      "$description": "Assessment cover PDF: Small dot, distance from the right edge. Measured from the PDF, which gives no value.",
+      "$source": "observed",
+      "$status": "provisional"
+    }
+  },
+  "rte": {
+    "radius": {
+      "$value": "{radius.field}",
+      "$description": "Rich-text editor PDF: container corner, as Text field."
+    },
+    "border": {
+      "$value": "{color.border.field}",
+      "$description": "Rich-text editor PDF: container border."
+    },
+    "border-hover": {
+      "$value": "{color.border.hover}",
+      "$description": "Rich-text editor PDF: border on hover."
+    },
+    "border-focus": {
+      "$value": "{color.border.brand}",
+      "$description": "Rich-text editor PDF: border on focus."
+    },
+    "border-error": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Rich-text editor PDF: border on error."
+    },
+    "ring": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Rich-text editor PDF: focus ring."
+    },
+    "ring-error": {
+      "$value": "{shadow.focus-error}",
+      "$description": "Rich-text editor PDF: focus ring on error."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Rich-text editor PDF: content fill."
+    },
+    "bg-disabled": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Rich-text editor PDF: disabled fill."
+    },
+    "placeholder": {
+      "$value": "{color.text.muted}",
+      "$description": "Rich-text editor PDF: placeholder."
+    },
+    "text": {
+      "$value": "{color.text.primary}",
+      "$description": "Rich-text editor PDF: body text."
+    },
+    "text-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Rich-text editor PDF: disabled text."
+    },
+    "label": {
+      "$value": "{color.text.primary}",
+      "$description": "Rich-text editor PDF: label."
+    },
+    "label-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Rich-text editor PDF: disabled label."
+    },
+    "helper": {
+      "$value": "{color.text.secondary}",
+      "$description": "Rich-text editor PDF: helper and word count."
+    },
+    "error": {
+      "$value": "{color.status.error.text}",
+      "$description": "Rich-text editor PDF: error message."
+    },
+    "pad-y": {
+      "$value": "{space.rte-pad-y}",
+      "$description": "Rich-text editor PDF: content padding, top and bottom."
+    },
+    "pad-x": {
+      "$value": "{space.rte-pad-x}",
+      "$description": "Rich-text editor PDF: content padding, sides."
+    },
+    "pad-y-compact": {
+      "$value": "{space.rte-pad-y-compact}",
+      "$description": "Rich-text editor PDF: compact padding, top and bottom."
+    },
+    "pad-x-compact": {
+      "$value": "{space.rte-pad-x-compact}",
+      "$description": "Rich-text editor PDF: compact padding, sides."
+    },
+    "min-h": {
+      "$value": "{size.rte-min}",
+      "$description": "Rich-text editor PDF: content minimum height."
+    },
+    "min-h-compact": {
+      "$value": "{size.rte-min-compact}",
+      "$description": "Rich-text editor PDF: compact content minimum height."
+    },
+    "max-h": {
+      "$value": "{size.rte-max}",
+      "$description": "Rich-text editor PDF: content maximum height."
+    },
+    "toolbar-bg": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Rich-text editor PDF: toolbar fill."
+    },
+    "toolbar-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Rich-text editor PDF: line under the toolbar and group dividers."
+    },
+    "toolbar-h": {
+      "$value": "{size.rte-toolbar}",
+      "$description": "Rich-text editor PDF: toolbar height, full."
+    },
+    "toolbar-h-compact": {
+      "$value": "{size.rte-toolbar-compact}",
+      "$description": "Rich-text editor PDF: toolbar height, compact."
+    },
+    "toolbar-pad": {
+      "$value": "{space.rte-toolbar-pad}",
+      "$description": "Rich-text editor PDF: toolbar padding."
+    },
+    "tool-size": {
+      "$value": "{size.rte-tool}",
+      "$description": "Rich-text editor PDF: tool button, full."
+    },
+    "tool-size-compact": {
+      "$value": "{size.rte-tool-compact}",
+      "$description": "Rich-text editor PDF: tool button, compact."
+    },
+    "tool-radius": {
+      "$value": "{radius.tool}",
+      "$description": "Rich-text editor PDF: tool button corner."
+    },
+    "tool-icon": {
+      "$value": "{size.rte-tool-icon}",
+      "$description": "Rich-text editor PDF: tool icon."
+    },
+    "tool-gap": {
+      "$value": "{space.rte-tool-gap}",
+      "$description": "Rich-text editor PDF: between buttons."
+    },
+    "divider-h": {
+      "$value": "{size.rte-divider}",
+      "$description": "Rich-text editor PDF: group divider height."
+    },
+    "divider-mx": {
+      "$value": "{space.rte-divider-mx}",
+      "$description": "Rich-text editor PDF: space around a group divider."
+    },
+    "tool-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Rich-text editor PDF: tool icon at rest."
+    },
+    "tool-bg-hover": {
+      "$value": "{color.bg.hover}",
+      "$description": "Rich-text editor PDF: tool button on hover."
+    },
+    "tool-fg-hover": {
+      "$value": "{color.text.primary}",
+      "$description": "Rich-text editor PDF: tool icon on hover."
+    },
+    "tool-bg-on": {
+      "$value": "{color.bg.violet-wash}",
+      "$description": "Rich-text editor PDF: tool button on."
+    },
+    "tool-fg-on": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Rich-text editor PDF: tool icon on."
+    },
+    "tool-fg-off": {
+      "$value": "{color.icon.disabled}",
+      "$description": "Rich-text editor PDF: tool icon unavailable."
+    },
+    "tool-ring": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Rich-text editor PDF: tool button focus ring."
+    },
+    "text-font-size": {
+      "$value": "{type.rte.text.size}",
+      "$description": "Rich-text editor PDF: body size."
+    },
+    "text-line-height": {
+      "$value": "{type.rte.text.line-height}",
+      "$description": "Rich-text editor PDF: body line height."
+    },
+    "text-weight": {
+      "$value": "{type.rte.text.weight}",
+      "$description": "Rich-text editor PDF: body weight."
+    },
+    "bold-weight": {
+      "$value": "{type.rte.strong.weight}",
+      "$description": "Rich-text editor PDF: bold text, the bold weight and never the semibold one."
+    },
+    "list-indent": {
+      "$value": "{space.rte-list-indent}",
+      "$description": "Rich-text editor PDF: list indent."
+    },
+    "list-gap": {
+      "$value": "{space.rte-list-gap}",
+      "$description": "Rich-text editor PDF: between list items."
+    },
+    "list-block": {
+      "$value": "{space.rte-list-block}",
+      "$description": "Rich-text editor PDF: above and below a list."
+    },
+    "math-bg": {
+      "$value": "{color.bg.violet-wash}",
+      "$description": "Rich-text editor PDF: maths chip fill."
+    },
+    "math-fg": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Rich-text editor PDF: maths chip text."
+    },
+    "math-family": {
+      "$value": "{font.family.math}",
+      "$description": "Rich-text editor PDF: maths chip font."
+    },
+    "math-font-size": {
+      "$value": "{type.rte.math.size}",
+      "$description": "Rich-text editor PDF: maths chip size."
+    },
+    "math-line-height": {
+      "$value": "{type.rte.math.line-height}",
+      "$description": "Rich-text editor PDF: maths chip line height."
+    },
+    "math-weight": {
+      "$value": "{type.rte.math.weight}",
+      "$description": "Rich-text editor PDF: maths chip weight."
+    },
+    "math-px": {
+      "$value": "{space.rte-chip-px}",
+      "$description": "Rich-text editor PDF: maths chip padding."
+    },
+    "code-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Rich-text editor PDF: inline code fill."
+    },
+    "code-block-bg": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Rich-text editor PDF: code block panel."
+    },
+    "code-radius": {
+      "$value": "{radius.code}",
+      "$description": "Rich-text editor PDF: inline code corner."
+    },
+    "code-family": {
+      "$value": "{font.family.code}",
+      "$description": "Rich-text editor PDF: code font."
+    },
+    "code-font-size": {
+      "$value": "{type.rte.code.size}",
+      "$description": "Rich-text editor PDF: code size."
+    },
+    "code-line-height": {
+      "$value": "{type.rte.code.line-height}",
+      "$description": "Rich-text editor PDF: code line height."
+    },
+    "code-weight": {
+      "$value": "{type.rte.code.weight}",
+      "$description": "Rich-text editor PDF: code weight."
+    },
+    "table-border": {
+      "$value": "{color.border.default}",
+      "$description": "Rich-text editor PDF: table cell lines."
+    },
+    "table-head-bg": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Rich-text editor PDF: table header fill."
+    },
+    "table-font-size": {
+      "$value": "{type.rte.table.size}",
+      "$description": "Rich-text editor PDF: table size."
+    },
+    "table-line-height": {
+      "$value": "{type.rte.table.line-height}",
+      "$description": "Rich-text editor PDF: table line height."
+    },
+    "table-weight": {
+      "$value": "{type.rte.table.weight}",
+      "$description": "Rich-text editor PDF: table weight."
+    },
+    "image-radius": {
+      "$value": "{radius.tool}",
+      "$description": "Rich-text editor PDF: image corner."
+    },
+    "count-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Rich-text editor PDF: between helper and word count."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Rich-text editor PDF: container border width, as Text field.",
+      "$source": "documented"
+    }
+  },
+  "numberfield": {
+    "step-w-sm": {
+      "$value": "{size.number-step-sm}",
+      "$description": "Number field PDF: step button width, small."
+    },
+    "step-w-md": {
+      "$value": "{size.number-step-md}",
+      "$description": "Number field PDF: step button width, medium."
+    },
+    "step-w-lg": {
+      "$value": "{size.number-step-lg}",
+      "$description": "Number field PDF: step button width, large."
+    },
+    "step-divider": {
+      "$value": "{color.border.subtle}",
+      "$description": "Number field PDF: divider between a step button and the value."
+    },
+    "step-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Number field PDF: step icon."
+    },
+    "step-fg-off": {
+      "$value": "{color.text.disabled}",
+      "$description": "Number field PDF: step icon at a limit."
+    },
+    "step-bg-hover": {
+      "$value": "{color.bg.hover}",
+      "$description": "Number field PDF: step button on hover."
+    },
+    "marks-chip-bg": {
+      "$value": "{color.bg.violet-wash}",
+      "$description": "Number field PDF: marks chip fill."
+    },
+    "marks-chip-fg": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Number field PDF: marks chip text and icon."
+    },
+    "marks-chip-h": {
+      "$value": "{size.marks-chip}",
+      "$description": "Number field PDF: marks chip height."
+    },
+    "marks-chip-radius": {
+      "$value": "{radius.marks-chip}",
+      "$description": "Number field PDF: marks chip corner."
+    },
+    "marks-chip-px": {
+      "$value": "{space.marks-chip-px}",
+      "$description": "Number field PDF: marks chip side padding."
+    }
+  },
+  "textarea": {
+    "pad-y": {
+      "$value": "{space.textarea-pad-y}",
+      "$description": "Textarea PDF: pad y."
+    },
+    "pad-x": {
+      "$value": "{space.textarea-pad-x}",
+      "$description": "Textarea PDF: pad x."
+    },
+    "rows-min": {
+      "$value": "{size.textarea-min}",
+      "$description": "Textarea PDF: rows min."
+    },
+    "rows-max": {
+      "$value": "{size.textarea-max}",
+      "$description": "Textarea PDF: rows max."
+    },
+    "text": {
+      "$value": "{color.text.primary}",
+      "$description": "Textarea PDF: text."
+    },
+    "counter": {
+      "$value": "{color.text.secondary}",
+      "$description": "Textarea PDF: counter."
+    },
+    "counter-over": {
+      "$value": "{color.status.error.text}",
+      "$description": "Textarea PDF: counter over."
+    },
+    "scroll": {
+      "$value": "{color.border.default}",
+      "$description": "Textarea PDF: scroll."
+    }
+  },
+  "switch": {
+    "w-md": {
+      "$value": "{size.switch-w-md}",
+      "$description": "Switch PDF: w md."
+    },
+    "h-md": {
+      "$value": "{size.switch-h-md}",
+      "$description": "Switch PDF: h md."
+    },
+    "w-sm": {
+      "$value": "{size.switch-w-sm}",
+      "$description": "Switch PDF: w sm."
+    },
+    "h-sm": {
+      "$value": "{size.switch-h-sm}",
+      "$description": "Switch PDF: h sm."
+    },
+    "thumb-md": {
+      "$value": "{size.switch-thumb-md}",
+      "$description": "Switch PDF: thumb md."
+    },
+    "thumb-sm": {
+      "$value": "{size.switch-thumb-sm}",
+      "$description": "Switch PDF: thumb sm."
+    },
+    "inset": {
+      "$value": "{space.switch-inset}",
+      "$description": "Switch PDF: inset."
+    },
+    "gap": {
+      "$value": "{space.switch-gap}",
+      "$description": "Switch PDF: gap."
+    },
+    "track-off": {
+      "$value": "{color.border.field}",
+      "$description": "Switch PDF: track off."
+    },
+    "track-off-hover": {
+      "$value": "{color.border.hover}",
+      "$description": "Switch PDF: track off hover."
+    },
+    "track-on": {
+      "$value": "{color.action.primary}",
+      "$description": "Switch PDF: track on."
+    },
+    "track-on-hover": {
+      "$value": "{color.action.hover}",
+      "$description": "Switch PDF: track on hover."
+    },
+    "track-disabled": {
+      "$value": "{color.bg.disabled}",
+      "$description": "Switch PDF: track disabled."
+    },
+    "track-on-disabled": {
+      "$value": "{color.border.brand-subtle}",
+      "$description": "Switch PDF: track on disabled."
+    },
+    "thumb": {
+      "$value": "{color.bg.surface}",
+      "$description": "Switch PDF: thumb."
+    },
+    "thumb-shadow": {
+      "$value": "{shadow.1}",
+      "$description": "Switch PDF: thumb shadow."
+    },
+    "ring": {
+      "$value": "{shadow.focus-strong}",
+      "$description": "Switch PDF: ring."
+    },
+    "duration": {
+      "$value": "{motion.duration.quick}",
+      "$description": "Switch PDF: duration."
+    },
+    "easing": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Switch PDF: easing."
+    },
+    "label": {
+      "$value": "{color.text.primary}",
+      "$description": "Switch PDF: label."
+    },
+    "desc": {
+      "$value": "{color.text.secondary}",
+      "$description": "Switch PDF: desc."
+    },
+    "label-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Switch PDF: label disabled."
+    },
+    "label-size-md": {
+      "$value": "{type.switch.label-md.size}",
+      "$description": "Switch PDF: label size md."
+    },
+    "label-lh-md": {
+      "$value": "{type.switch.label-md.line-height}",
+      "$description": "Switch PDF: label lh md."
+    },
+    "label-weight-md": {
+      "$value": "{type.switch.label-md.weight}",
+      "$description": "Switch PDF: label weight md."
+    },
+    "label-size-sm": {
+      "$value": "{type.switch.label-sm.size}",
+      "$description": "Switch PDF: label size sm."
+    },
+    "label-lh-sm": {
+      "$value": "{type.switch.label-sm.line-height}",
+      "$description": "Switch PDF: label lh sm."
+    },
+    "label-weight-sm": {
+      "$value": "{type.switch.label-sm.weight}",
+      "$description": "Switch PDF: label weight sm."
+    },
+    "desc-size": {
+      "$value": "{type.switch.desc.size}",
+      "$description": "Switch PDF: desc size."
+    },
+    "desc-lh": {
+      "$value": "{type.switch.desc.line-height}",
+      "$description": "Switch PDF: desc lh."
+    },
+    "desc-weight": {
+      "$value": "{type.switch.desc.weight}",
+      "$description": "Switch PDF: desc weight."
+    },
+    "row-min-h": {
+      "$value": "{size.switch-row-min}",
+      "$description": "Switch PDF: row min h."
+    },
+    "state-gap": {
+      "$value": "{space.switch-gap}",
+      "$description": "Switch PDF: space between the On / Off text and the track. The PDF gives no value."
+    }
   }
 }

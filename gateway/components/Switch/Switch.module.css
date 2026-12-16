@@ -1,0 +1,60 @@
+/* Switch. Every visual value comes from a --gw-switch-* token. */
+.root {
+  box-sizing: border-box; display: flex; align-items: flex-start; gap: var(--gw-switch-gap); width: 100%; margin: 0; padding: 0; border: 0; background: none;
+  text-align: start; font-family: var(--gw-font-family-base); color: var(--gw-switch-label); cursor: pointer;
+}
+.root[data-size='md'] { min-height: var(--gw-switch-row-min-h); }
+.root:not([data-start]) { width: auto; flex: none; white-space: nowrap; flex-direction: row-reverse; justify-content: flex-end; }
+.root:not([data-desc]) { align-items: center; }
+.root[data-start] .text { flex: 1; }
+.root:focus-visible { outline: none; }
+.root:disabled { cursor: default; }
+.root[data-saving] { cursor: default; }
+
+.text { display: flex; flex-direction: column; min-width: 0; }
+.label { font-weight: var(--gw-switch-label-weight-md); }
+.root[data-size='md'] .label { font-size: var(--gw-switch-label-size-md); line-height: var(--gw-switch-label-lh-md); font-weight: var(--gw-switch-label-weight-md); }
+.root[data-size='sm'] .label { font-size: var(--gw-switch-label-size-sm); line-height: var(--gw-switch-label-lh-sm); font-weight: var(--gw-switch-label-weight-sm); }
+.desc { font-size: var(--gw-switch-desc-size); line-height: var(--gw-switch-desc-lh); font-weight: var(--gw-switch-desc-weight); color: var(--gw-switch-desc); }
+.root:disabled .label { color: var(--gw-switch-label-disabled); }
+.state { flex: none; font-size: var(--gw-switch-desc-size); line-height: var(--gw-switch-label-lh-md); font-weight: var(--gw-switch-label-weight-md); color: var(--gw-switch-desc); margin-inline-end: calc(var(--gw-switch-state-gap) - var(--gw-switch-gap)); }
+.root:not([data-start]) .state { margin-inline-end: 0; margin-inline-start: calc(var(--gw-switch-state-gap) - var(--gw-switch-gap)); order: 3; }
+
+.track {
+  flex: none; position: relative; box-sizing: border-box; border-radius: var(--gw-radius-pill); background: var(--gw-switch-track-off);
+  transition: background-color var(--gw-switch-duration) var(--gw-switch-easing);
+}
+.root[data-size='md'] .track { width: var(--gw-switch-w-md); height: var(--gw-switch-h-md); }
+.root[data-size='sm'] .track { width: var(--gw-switch-w-sm); height: var(--gw-switch-h-sm); }
+.root[data-size='sm'][data-desc] .track { margin-top: calc((var(--gw-switch-label-lh-sm) - var(--gw-switch-h-sm)) / 2); }
+.root[data-on] .track { background: var(--gw-switch-track-on); }
+@media (hover: hover) { /* raw-ok: media query, pointer devices only */
+  .root:hover:not(:disabled):not([data-saving]) .track { background: var(--gw-switch-track-off-hover); }
+  .root[data-on]:hover:not(:disabled):not([data-saving]) .track { background: var(--gw-switch-track-on-hover); }
+}
+.root[data-force='hover'] .track { background: var(--gw-switch-track-off-hover); }
+.root[data-force='hover'][data-on] .track { background: var(--gw-switch-track-on-hover); }
+.root:focus-visible .track, .root[data-force='focus'] .track { box-shadow: var(--gw-switch-ring); }
+.root:disabled .track { background: var(--gw-switch-track-disabled); }
+.root:disabled[data-on] .track { background: var(--gw-switch-track-on-disabled); }
+
+.thumb {
+  position: absolute; top: var(--gw-switch-inset); left: var(--gw-switch-inset); border-radius: var(--gw-radius-pill); background: var(--gw-switch-thumb); box-shadow: var(--gw-switch-thumb-shadow);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform var(--gw-switch-duration) var(--gw-switch-easing);
+}
+.root[data-size='md'] .thumb { width: var(--gw-switch-thumb-md); height: var(--gw-switch-thumb-md); }
+.root[data-size='sm'] .thumb { width: var(--gw-switch-thumb-sm); height: var(--gw-switch-thumb-sm); }
+.root[data-size='md'][data-on] .thumb { transform: translateX(calc(var(--gw-switch-w-md) - var(--gw-switch-thumb-md) - 2 * var(--gw-switch-inset))); }
+.root[data-size='sm'][data-on] .thumb { transform: translateX(calc(var(--gw-switch-w-sm) - var(--gw-switch-thumb-sm) - 2 * var(--gw-switch-inset))); }
+
+.spin {
+  box-sizing: border-box; width: 70%; height: 70%; border-radius: var(--gw-radius-pill); /* raw-ok: spinner fills most of the thumb */
+  border: var(--gw-textfield-border-width) solid var(--gw-switch-track-on-disabled); border-top-color: var(--gw-switch-track-on);
+  animation: swspin 800ms linear infinite; /* raw-ok: spinner turn time */
+}
+@keyframes swspin { to { transform: rotate(360deg); } } /* raw-ok: one full turn */
+@media (prefers-reduced-motion: reduce) { /* raw-ok: reduced-motion override, the thumb jumps */
+  .track, .thumb { transition: none; }
+  .spin { animation-duration: 3s; } /* raw-ok: slower spinner under reduced motion */
+}

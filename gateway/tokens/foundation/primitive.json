@@ -880,6 +880,270 @@
     "black-10": {
       "$value": "rgba(0, 0, 0, 0.1)",
       "$description": "Black at a tenth of full strength: a faint outline on photos. Avatar PDF."
+    },
+    "slate-alpha": {
+      "900": {
+        "$value": "rgba(15, 23, 42, 0.06)",
+        "$ramp": "slate-alpha",
+        "$scale": "900",
+        "$description": "Assessment cover PDF: the darkest slate at a faint strength, the banner outline that survives forced colours."
+      }
+    },
+    "cover-violet": {
+      "50": {
+        "$value": "#F6F0FE",
+        "$ramp": "cover-violet",
+        "$scale": "50",
+        "$description": "Assessment cover PDF: violet base gradient, first stop. Illustration only."
+      },
+      "100": {
+        "$value": "#EBDEFD",
+        "$ramp": "cover-violet",
+        "$scale": "100",
+        "$description": "Assessment cover PDF: violet base gradient, second stop. Illustration only."
+      },
+      "200": {
+        "$value": "#E3D3FB",
+        "$ramp": "cover-violet",
+        "$scale": "200",
+        "$description": "Assessment cover PDF: violet base gradient, last stop. Illustration only."
+      },
+      "500": {
+        "$value": "#9771E0",
+        "$ramp": "cover-violet",
+        "$scale": "500",
+        "$description": "Assessment cover PDF: violet accent, for the shapes. Illustration only."
+      },
+      "800": {
+        "$value": "#5530A8",
+        "$ramp": "cover-violet",
+        "$scale": "800",
+        "$description": "Assessment cover PDF: violet ink, for text and icons on the white tile. Illustration only."
+      }
+    },
+    "cover-indigo": {
+      "50": {
+        "$value": "#E6EAFE",
+        "$ramp": "cover-indigo",
+        "$scale": "50",
+        "$description": "Assessment cover PDF: indigo base gradient, first stop. Illustration only."
+      },
+      "100": {
+        "$value": "#C8D1FD",
+        "$ramp": "cover-indigo",
+        "$scale": "100",
+        "$description": "Assessment cover PDF: indigo base gradient, second stop. Illustration only."
+      },
+      "200": {
+        "$value": "#BBC5FB",
+        "$ramp": "cover-indigo",
+        "$scale": "200",
+        "$description": "Assessment cover PDF: indigo base gradient, last stop. Illustration only."
+      },
+      "500": {
+        "$value": "#5165D9",
+        "$ramp": "cover-indigo",
+        "$scale": "500",
+        "$description": "Assessment cover PDF: indigo accent, for the shapes. Illustration only."
+      },
+      "800": {
+        "$value": "#28348F",
+        "$ramp": "cover-indigo",
+        "$scale": "800",
+        "$description": "Assessment cover PDF: indigo ink, for text and icons on the white tile. Illustration only."
+      }
+    },
+    "cover-blue": {
+      "50": {
+        "$value": "#ECF5FE",
+        "$ramp": "cover-blue",
+        "$scale": "50",
+        "$description": "Assessment cover PDF: blue base gradient, first stop. Illustration only."
+      },
+      "100": {
+        "$value": "#D5E8FD",
+        "$ramp": "cover-blue",
+        "$scale": "100",
+        "$description": "Assessment cover PDF: blue base gradient, second stop. Illustration only."
+      },
+      "200": {
+        "$value": "#C7E0FD",
+        "$ramp": "cover-blue",
+        "$scale": "200",
+        "$description": "Assessment cover PDF: blue base gradient, last stop. Illustration only."
+      },
+      "500": {
+        "$value": "#5293EB",
+        "$ramp": "cover-blue",
+        "$scale": "500",
+        "$description": "Assessment cover PDF: blue accent, for the shapes. Illustration only."
+      },
+      "800": {
+        "$value": "#1B4C9C",
+        "$ramp": "cover-blue",
+        "$scale": "800",
+        "$description": "Assessment cover PDF: blue ink, for text and icons on the white tile. Illustration only."
+      }
+    },
+    "cover-teal": {
+      "50": {
+        "$value": "#E9FAFC",
+        "$ramp": "cover-teal",
+        "$scale": "50",
+        "$description": "Assessment cover PDF: teal base gradient, first stop. Illustration only."
+      },
+      "100": {
+        "$value": "#CFF5F8",
+        "$ramp": "cover-teal",
+        "$scale": "100",
+        "$description": "Assessment cover PDF: teal base gradient, second stop. Illustration only."
+      },
+      "200": {
+        "$value": "#BCEEF4",
+        "$ramp": "cover-teal",
+        "$scale": "200",
+        "$description": "Assessment cover PDF: teal base gradient, last stop. Illustration only."
+      },
+      "500": {
+        "$value": "#28A8C1",
+        "$ramp": "cover-teal",
+        "$scale": "500",
+        "$description": "Assessment cover PDF: teal accent, for the shapes. Illustration only."
+      },
+      "800": {
+        "$value": "#0C5F70",
+        "$ramp": "cover-teal",
+        "$scale": "800",
+        "$description": "Assessment cover PDF: teal ink, for text and icons on the white tile. Illustration only."
+      }
+    },
+    "cover-green": {
+      "50": {
+        "$value": "#F2FBF6",
+        "$ramp": "cover-green",
+        "$scale": "50",
+        "$description": "Assessment cover PDF: green base gradient, first stop. Illustration only."
+      },
+      "100": {
+        "$value": "#E3F7EA",
+        "$ramp": "cover-green",
+        "$scale": "100",
+        "$description": "Assessment cover PDF: green base gradient, second stop. Illustration only."
+      },
+      "200": {
+        "$value": "#D2F1E2",
+        "$ramp": "cover-green",
+        "$scale": "200",
+        "$description": "Assessment cover PDF: green base gradient, last stop. Illustration only."
+      },
+      "500": {
+        "$value": "#4BB398",
+        "$ramp": "cover-green",
+        "$scale": "500",
+        "$description": "Assessment cover PDF: green accent, for the shapes. Illustration only."
+      },
+      "800": {
+        "$value": "#11654A",
+        "$ramp": "cover-green",
+        "$scale": "800",
+        "$description": "Assessment cover PDF: green ink, for text and icons on the white tile. Illustration only."
+      }
+    },
+    "cover-yellow": {
+      "50": {
+        "$value": "#FFFAE9",
+        "$ramp": "cover-yellow",
+        "$scale": "50",
+        "$description": "Assessment cover PDF: yellow base gradient, first stop. Illustration only."
+      },
+      "100": {
+        "$value": "#FEF3CF",
+        "$ramp": "cover-yellow",
+        "$scale": "100",
+        "$description": "Assessment cover PDF: yellow base gradient, second stop. Illustration only."
+      },
+      "200": {
+        "$value": "#FEEDBD",
+        "$ramp": "cover-yellow",
+        "$scale": "200",
+        "$description": "Assessment cover PDF: yellow base gradient, last stop. Illustration only."
+      },
+      "500": {
+        "$value": "#E4A931",
+        "$ramp": "cover-yellow",
+        "$scale": "500",
+        "$description": "Assessment cover PDF: yellow accent, for the shapes. Illustration only."
+      },
+      "800": {
+        "$value": "#744E00",
+        "$ramp": "cover-yellow",
+        "$scale": "800",
+        "$description": "Assessment cover PDF: yellow ink, for text and icons on the white tile. Illustration only."
+      }
+    },
+    "cover-orange": {
+      "50": {
+        "$value": "#FEF3EB",
+        "$ramp": "cover-orange",
+        "$scale": "50",
+        "$description": "Assessment cover PDF: orange base gradient, first stop. Illustration only."
+      },
+      "100": {
+        "$value": "#FDE5D3",
+        "$ramp": "cover-orange",
+        "$scale": "100",
+        "$description": "Assessment cover PDF: orange base gradient, second stop. Illustration only."
+      },
+      "200": {
+        "$value": "#FDDCC5",
+        "$ramp": "cover-orange",
+        "$scale": "200",
+        "$description": "Assessment cover PDF: orange base gradient, last stop. Illustration only."
+      },
+      "500": {
+        "$value": "#EA8A4F",
+        "$ramp": "cover-orange",
+        "$scale": "500",
+        "$description": "Assessment cover PDF: orange accent, for the shapes. Illustration only."
+      },
+      "800": {
+        "$value": "#94400F",
+        "$ramp": "cover-orange",
+        "$scale": "800",
+        "$description": "Assessment cover PDF: orange ink, for text and icons on the white tile. Illustration only."
+      }
+    },
+    "cover-pink": {
+      "50": {
+        "$value": "#FEEFF7",
+        "$ramp": "cover-pink",
+        "$scale": "50",
+        "$description": "Assessment cover PDF: pink base gradient, first stop. Illustration only."
+      },
+      "100": {
+        "$value": "#FDDBEE",
+        "$ramp": "cover-pink",
+        "$scale": "100",
+        "$description": "Assessment cover PDF: pink base gradient, second stop. Illustration only."
+      },
+      "200": {
+        "$value": "#FCD0E6",
+        "$ramp": "cover-pink",
+        "$scale": "200",
+        "$description": "Assessment cover PDF: pink base gradient, last stop. Illustration only."
+      },
+      "500": {
+        "$value": "#E7719F",
+        "$ramp": "cover-pink",
+        "$scale": "500",
+        "$description": "Assessment cover PDF: pink accent, for the shapes. Illustration only."
+      },
+      "800": {
+        "$value": "#9C1F55",
+        "$ramp": "cover-pink",
+        "$scale": "800",
+        "$description": "Assessment cover PDF: pink ink, for text and icons on the white tile. Illustration only."
+      }
     }
   },
   "font-family": {
@@ -890,6 +1154,10 @@
     "mono": {
       "$value": "'JetBrains Mono', ui-monospace, monospace",
       "$description": "Typography PDF: allowed in code questions and token names only."
+    },
+    "serif": {
+      "$value": "Georgia, 'Times New Roman', serif",
+      "$description": "Rich-text editor PDF: maths chip. The PDF says serif italic and names no family."
     }
   },
   "font-weight": {
@@ -904,6 +1172,10 @@
     "bold": {
       "$value": 700,
       "$description": "Typography style guide v1.1: three weights only."
+    },
+    "extrabold": {
+      "$value": 800,
+      "$description": "Assessment cover PDF: banner title. The typography guide has three weights; the PDF asks for extra bold on this one title."
     }
   },
   "font-size": {
@@ -1100,6 +1372,10 @@
     "3-5": {
       "$value": "14px",
       "$description": "Text field PDF: medium field side padding. Four pixel base with a half step."
+    },
+    "7": {
+      "$value": "28px",
+      "$description": "Assessment cover PDF: banner padding, top and bottom."
     }
   },
   "radius": {
@@ -1256,6 +1532,42 @@
     "168": {
       "$value": "168px",
       "$description": "File drop zone PDF: Large drop zone minimum height."
+    },
+    "30": {
+      "$value": "30px",
+      "$description": "Assessment cover PDF: banner icon."
+    },
+    "72": {
+      "$value": "72px",
+      "$description": "Assessment cover PDF: banner icon tile."
+    },
+    "140": {
+      "$value": "140px",
+      "$description": "Rich-text editor PDF: content minimum height."
+    },
+    "400": {
+      "$value": "400px",
+      "$description": "Rich-text editor PDF: content maximum height."
+    },
+    "34": {
+      "$value": "34px",
+      "$description": "Number field PDF: small step button."
+    },
+    "42": {
+      "$value": "42px",
+      "$description": "Number field PDF: medium step button."
+    },
+    "50": {
+      "$value": "50px",
+      "$description": "Number field PDF: large step button."
+    },
+    "84": {
+      "$value": "84px",
+      "$description": "Textarea PDF: textarea start height, three lines."
+    },
+    "184": {
+      "$value": "184px",
+      "$description": "Textarea PDF: textarea grown height, eight lines."
     }
   },
   "breakpoint": {
