@@ -1568,6 +1568,14 @@
     "184": {
       "$value": "184px",
       "$description": "Textarea PDF: textarea grown height, eight lines."
+    },
+    "240": {
+      "$value": "240px",
+      "$description": "Code editor PDF: editor height at its smallest."
+    },
+    "480": {
+      "$value": "480px",
+      "$description": "Code editor PDF: editor height before it scrolls inside."
     }
   },
   "breakpoint": {

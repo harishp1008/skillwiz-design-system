@@ -5208,5 +5208,243 @@
       "$value": "{space.switch-gap}",
       "$description": "Switch PDF: space between the On / Off text and the track. The PDF gives no value."
     }
+  },
+  "code": {
+    "border": {
+      "$value": "{color.border.default}",
+      "$description": "Code editor PDF: frame at rest."
+    },
+    "border-focus": {
+      "$value": "{color.border.brand}",
+      "$description": "Code editor PDF: frame on focus."
+    },
+    "ring": {
+      "$value": "{shadow.focus-soft}",
+      "$description": "Code editor PDF: focus ring."
+    },
+    "radius": {
+      "$value": "{radius.field}",
+      "$description": "Code editor PDF: frame corner."
+    },
+    "header-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Code editor PDF: header fill."
+    },
+    "status-bg": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Code editor PDF: status bar fill."
+    },
+    "header-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Code editor PDF: line under the header and over the status bar."
+    },
+    "header-h-author": {
+      "$value": "{size.code-header-author}",
+      "$description": "Code editor PDF: header height, author."
+    },
+    "header-h-student": {
+      "$value": "{size.code-header-student}",
+      "$description": "Code editor PDF: header height, student."
+    },
+    "status-h": {
+      "$value": "{size.code-status}",
+      "$description": "Code editor PDF: status bar height."
+    },
+    "gutter-w": {
+      "$value": "{size.code-gutter}",
+      "$description": "Code editor PDF: line number column."
+    },
+    "height-min": {
+      "$value": "{size.code-height-min}",
+      "$description": "Code editor PDF: least height."
+    },
+    "height-max": {
+      "$value": "{size.code-height-max}",
+      "$description": "Code editor PDF: greatest height."
+    },
+    "font": {
+      "$value": "{font.family.code}",
+      "$description": "Code editor PDF: font family."
+    },
+    "pad": {
+      "$value": "{space.code-pad}",
+      "$description": "Code editor PDF: padding."
+    },
+    "gap": {
+      "$value": "{space.code-gap}",
+      "$description": "Code editor PDF: small gap."
+    },
+    "tab-gap": {
+      "$value": "{space.code-tab-gap}",
+      "$description": "Code editor PDF: gap between tabs."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Code editor PDF: code fill."
+    },
+    "bg-readonly": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Code editor PDF: read-only and disabled fill."
+    },
+    "text": {
+      "$value": "{color.text.primary}",
+      "$description": "Code editor PDF: plain code."
+    },
+    "text-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Code editor PDF: code in a disabled editor."
+    },
+    "line-active": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Code editor PDF: current line."
+    },
+    "selection": {
+      "$value": "{color.bg.brand-wash-strong}",
+      "$description": "Code editor PDF: selected text."
+    },
+    "match": {
+      "$value": "{color.border.brand}",
+      "$description": "Code editor PDF: outline of the matching bracket."
+    },
+    "gutter-fg": {
+      "$value": "{color.text.muted}",
+      "$description": "Code editor PDF: line numbers."
+    },
+    "gutter-fg-active": {
+      "$value": "{color.text.primary}",
+      "$description": "Code editor PDF: current line number."
+    },
+    "error-bg": {
+      "$value": "{color.status.error.wash}",
+      "$description": "Code editor PDF: line with an error."
+    },
+    "error-fg": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Code editor PDF: error marker and wavy underline."
+    },
+    "error-text": {
+      "$value": "{color.status.error.text}",
+      "$description": "Code editor PDF: error message."
+    },
+    "syntax-keyword": {
+      "$value": "{color.syntax.keyword}",
+      "$description": "Code editor PDF: keyword."
+    },
+    "syntax-function": {
+      "$value": "{color.syntax.function}",
+      "$description": "Code editor PDF: function."
+    },
+    "syntax-string": {
+      "$value": "{color.syntax.string}",
+      "$description": "Code editor PDF: string."
+    },
+    "syntax-number": {
+      "$value": "{color.syntax.number}",
+      "$description": "Code editor PDF: number."
+    },
+    "syntax-comment": {
+      "$value": "{color.syntax.comment}",
+      "$description": "Code editor PDF: comment."
+    },
+    "dot": {
+      "$value": "{size.code-dot}",
+      "$description": "Code editor PDF: status dot size."
+    },
+    "dot-pass": {
+      "$value": "{color.status.success.fill-step}",
+      "$description": "Code editor PDF: dot: passes."
+    },
+    "dot-fail": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Code editor PDF: dot: fails."
+    },
+    "dot-none": {
+      "$value": "{color.border.default}",
+      "$description": "Code editor PDF: dot: not written."
+    },
+    "tab-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Code editor PDF: inactive tab."
+    },
+    "tab-fg-active": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Code editor PDF: active tab."
+    },
+    "tab-line": {
+      "$value": "{color.action.primary}",
+      "$description": "Code editor PDF: active tab underline."
+    },
+    "tab-line-w": {
+      "$value": "{size.code-tab-line}",
+      "$description": "Code editor PDF: underline thickness."
+    },
+    "action-fg": {
+      "$value": "{color.text.brand}",
+      "$description": "Code editor PDF: Copy from and Run code hint."
+    },
+    "status-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Code editor PDF: status bar text."
+    },
+    "body-size": {
+      "$value": "{type.code.body.size}",
+      "$description": "Code editor PDF: code size."
+    },
+    "keyword-size": {
+      "$value": "{type.code.keyword.size}",
+      "$description": "Code editor PDF: keyword size."
+    },
+    "tab-size": {
+      "$value": "{type.code.tab.size}",
+      "$description": "Code editor PDF: tab size."
+    },
+    "tab-active-size": {
+      "$value": "{type.code.tab-active.size}",
+      "$description": "Code editor PDF: active tab size."
+    },
+    "body-line-height": {
+      "$value": "{type.code.body.line-height}",
+      "$description": "Code editor PDF: code line-height."
+    },
+    "keyword-line-height": {
+      "$value": "{type.code.keyword.line-height}",
+      "$description": "Code editor PDF: keyword line-height."
+    },
+    "tab-line-height": {
+      "$value": "{type.code.tab.line-height}",
+      "$description": "Code editor PDF: tab line-height."
+    },
+    "tab-active-line-height": {
+      "$value": "{type.code.tab-active.line-height}",
+      "$description": "Code editor PDF: active tab line-height."
+    },
+    "body-weight": {
+      "$value": "{type.code.body.weight}",
+      "$description": "Code editor PDF: code weight."
+    },
+    "keyword-weight": {
+      "$value": "{type.code.keyword.weight}",
+      "$description": "Code editor PDF: keyword weight."
+    },
+    "tab-weight": {
+      "$value": "{type.code.tab.weight}",
+      "$description": "Code editor PDF: tab weight."
+    },
+    "tab-active-weight": {
+      "$value": "{type.code.tab-active.weight}",
+      "$description": "Code editor PDF: active tab weight."
+    },
+    "status-size": {
+      "$value": "{type.code.status.size}",
+      "$description": "Code editor PDF: status size."
+    },
+    "status-line-height": {
+      "$value": "{type.code.status.line-height}",
+      "$description": "Code editor PDF: status line-height."
+    },
+    "status-weight": {
+      "$value": "{type.code.status.weight}",
+      "$description": "Code editor PDF: status weight."
+    }
   }
 }

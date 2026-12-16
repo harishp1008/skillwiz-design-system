@@ -85,6 +85,10 @@
       "violet-wash": {
         "$value": "{color.violet.50}",
         "$description": "Rich-text editor PDF: tool button on and maths chip fill."
+      },
+      "brand-wash-strong": {
+        "$value": "{color.violet.100}",
+        "$description": "Code editor PDF: selected text in the code area."
       }
     },
     "text": {
@@ -867,6 +871,28 @@
           "$value": "{color.cover-pink.800}",
           "$description": "Assessment cover PDF: pink ink, for text and icons on the white tile."
         }
+      }
+    },
+    "syntax": {
+      "keyword": {
+        "$value": "{color.violet.800}",
+        "$description": "Code editor PDF: keywords."
+      },
+      "function": {
+        "$value": "{color.blue.700}",
+        "$description": "Code editor PDF: function names. The PDF proposes it as the one colour outside the palette."
+      },
+      "string": {
+        "$value": "{color.green.700}",
+        "$description": "Code editor PDF: strings."
+      },
+      "number": {
+        "$value": "{color.amber.700}",
+        "$description": "Code editor PDF: numbers."
+      },
+      "comment": {
+        "$value": "{color.slate.500}",
+        "$description": "Code editor PDF: comments."
       }
     }
   },
@@ -1946,6 +1972,78 @@
           "$description": "Switch PDF: description."
         }
       }
+    },
+    "code": {
+      "body": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Code editor PDF: code and line numbers."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Code editor PDF: code and line numbers."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Code editor PDF: code and line numbers."
+        }
+      },
+      "keyword": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Code editor PDF: keywords."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Code editor PDF: keywords."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Code editor PDF: keywords."
+        }
+      },
+      "tab": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Code editor PDF: language tab."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Code editor PDF: language tab."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Code editor PDF: language tab."
+        }
+      },
+      "tab-active": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Code editor PDF: active language tab."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Code editor PDF: active language tab."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Code editor PDF: active language tab."
+        }
+      },
+      "status": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Code editor PDF: status bar text."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Code editor PDF: status bar text."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Code editor PDF: status bar text."
+        }
+      }
     }
   },
   "space": {
@@ -2172,6 +2270,18 @@
     "switch-gap": {
       "$value": "{space.3}",
       "$description": "Switch PDF: space between the text and the switch. The PDF gives no value; matches the row spacing."
+    },
+    "code-pad": {
+      "$value": "{space.3}",
+      "$description": "Code editor PDF: padding around code, header and status text."
+    },
+    "code-gap": {
+      "$value": "{space.2}",
+      "$description": "Code editor PDF: gap between small parts in the header and status bar."
+    },
+    "code-tab-gap": {
+      "$value": "{space.6}",
+      "$description": "Code editor PDF: space between language tabs. The PDF gives no value."
     }
   },
   "radius": {
@@ -2662,6 +2772,38 @@
     "switch-row-min": {
       "$value": "{size.44}",
       "$description": "Switch PDF: least height of a medium settings row, the click target."
+    },
+    "code-height-min": {
+      "$value": "{size.240}",
+      "$description": "Code editor PDF: least height of the code area."
+    },
+    "code-height-max": {
+      "$value": "{size.480}",
+      "$description": "Code editor PDF: height at which the code area scrolls inside."
+    },
+    "code-header-author": {
+      "$value": "{size.40}",
+      "$description": "Code editor PDF: header height, author variant."
+    },
+    "code-header-student": {
+      "$value": "{size.48}",
+      "$description": "Code editor PDF: header height, student variant."
+    },
+    "code-status": {
+      "$value": "{size.28}",
+      "$description": "Code editor PDF: status bar height."
+    },
+    "code-gutter": {
+      "$value": "{size.44}",
+      "$description": "Code editor PDF: line number column width."
+    },
+    "code-dot": {
+      "$value": "{size.8}",
+      "$description": "Code editor PDF: language status dot. The PDF gives no size."
+    },
+    "code-tab-line": {
+      "$value": "{size.2}",
+      "$description": "Code editor PDF: active tab underline."
     }
   },
   "layout": {
