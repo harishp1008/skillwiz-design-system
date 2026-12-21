@@ -166,6 +166,8 @@ const meaning: Record<IconName, string> = {
   minus: 'Minimise',
   plus: 'Add, or increase',
   play: 'Run',
+  'undo-2': 'Undo',
+  'triangle-alert': 'Warning',
   'panel-right': 'Side panel',
   'circle-a': 'Accessibility',
   'message-square': 'Chat',

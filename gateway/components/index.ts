@@ -14,3 +14,4 @@ export * from './RichTextEditor';
 export * from './NumberField';
 export * from './Textarea';
 export * from './Switch';
+export * from './Toast';

@@ -5446,5 +5446,225 @@
       "$value": "{type.code.status.weight}",
       "$description": "Code editor PDF: status weight."
     }
+  },
+  "toast": {
+    "w": {
+      "$value": "{size.toast-w}",
+      "$description": "Toast PDF: width."
+    },
+    "min": {
+      "$value": "{size.toast-min}",
+      "$description": "Toast PDF: least width."
+    },
+    "max": {
+      "$value": "{size.toast-max}",
+      "$description": "Toast PDF: greatest width."
+    },
+    "min-h": {
+      "$value": "{size.toast-min-h}",
+      "$description": "Toast PDF: least height."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Toast PDF: surface."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Toast PDF: border."
+    },
+    "radius": {
+      "$value": "{radius.toast}",
+      "$description": "Toast PDF: corner."
+    },
+    "shadow": {
+      "$value": "{shadow.3}",
+      "$description": "Toast PDF: elevation."
+    },
+    "pad": {
+      "$value": "{space.toast-pad}",
+      "$description": "Toast PDF: padding."
+    },
+    "pad-start": {
+      "$value": "{space.toast-pad-start}",
+      "$description": "Toast PDF: padding at the start."
+    },
+    "gap": {
+      "$value": "{space.toast-gap}",
+      "$description": "Toast PDF: gap."
+    },
+    "icon": {
+      "$value": "{size.toast-icon}",
+      "$description": "Toast PDF: tone icon circle."
+    },
+    "icon-glyph": {
+      "$value": "{size.icon.md}",
+      "$description": "Toast PDF: tone icon glyph."
+    },
+    "control": {
+      "$value": "{size.toast-control}",
+      "$description": "Toast PDF: action and dismiss height."
+    },
+    "hit": {
+      "$value": "{size.target.min}",
+      "$description": "Toast PDF: hit area."
+    },
+    "title-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Toast PDF: message colour."
+    },
+    "title-size": {
+      "$value": "{type.toast.title.size}",
+      "$description": "Toast PDF: message."
+    },
+    "title-line-height": {
+      "$value": "{type.toast.title.line-height}",
+      "$description": "Toast PDF: message."
+    },
+    "title-weight": {
+      "$value": "{type.toast.title.weight}",
+      "$description": "Toast PDF: message."
+    },
+    "detail-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Toast PDF: detail colour."
+    },
+    "detail-size": {
+      "$value": "{type.toast.detail.size}",
+      "$description": "Toast PDF: detail."
+    },
+    "detail-line-height": {
+      "$value": "{type.toast.detail.line-height}",
+      "$description": "Toast PDF: detail."
+    },
+    "detail-weight": {
+      "$value": "{type.toast.detail.weight}",
+      "$description": "Toast PDF: detail."
+    },
+    "action-fg": {
+      "$value": "{color.text.brand}",
+      "$description": "Toast PDF: action colour."
+    },
+    "action-size": {
+      "$value": "{type.toast.action.size}",
+      "$description": "Toast PDF: action."
+    },
+    "action-line-height": {
+      "$value": "{type.toast.action.line-height}",
+      "$description": "Toast PDF: action."
+    },
+    "action-weight": {
+      "$value": "{type.toast.action.weight}",
+      "$description": "Toast PDF: action."
+    },
+    "reward-size": {
+      "$value": "{type.toast.reward.size}",
+      "$description": "Toast PDF: reward gain."
+    },
+    "reward-line-height": {
+      "$value": "{type.toast.reward.line-height}",
+      "$description": "Toast PDF: reward gain."
+    },
+    "reward-weight": {
+      "$value": "{type.toast.reward.weight}",
+      "$description": "Toast PDF: reward gain."
+    },
+    "dismiss-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Toast PDF: dismiss icon."
+    },
+    "dismiss-hover": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Toast PDF: dismiss hover fill."
+    },
+    "ring": {
+      "$value": "{shadow.focus-strong}",
+      "$description": "Toast PDF: focus ring."
+    },
+    "timer": {
+      "$value": "{color.action.primary}",
+      "$description": "Toast PDF: timer bar."
+    },
+    "timer-h": {
+      "$value": "{size.toast-timer}",
+      "$description": "Toast PDF: timer bar thickness."
+    },
+    "success-bg": {
+      "$value": "{color.status.success.wash-strong}",
+      "$description": "Toast PDF: success tint."
+    },
+    "success-fg": {
+      "$value": "{color.status.success.text}",
+      "$description": "Toast PDF: success icon."
+    },
+    "info-bg": {
+      "$value": "{color.bg.brand-wash}",
+      "$description": "Toast PDF: info tint."
+    },
+    "info-fg": {
+      "$value": "{color.text.on-brand-wash}",
+      "$description": "Toast PDF: info icon."
+    },
+    "warning-bg": {
+      "$value": "{color.status.warning.wash-strong}",
+      "$description": "Toast PDF: warning tint."
+    },
+    "warning-fg": {
+      "$value": "{color.status.warning.text}",
+      "$description": "Toast PDF: warning icon."
+    },
+    "error-bg": {
+      "$value": "{color.status.error.wash-strong}",
+      "$description": "Toast PDF: error tint."
+    },
+    "error-fg": {
+      "$value": "{color.status.error.text}",
+      "$description": "Toast PDF: error icon."
+    },
+    "duration": {
+      "$value": "{motion.duration.toast}",
+      "$description": "Toast PDF: time a message stays."
+    },
+    "duration-with-action": {
+      "$value": "{motion.duration.toast-action}",
+      "$description": "Toast PDF: time with an action."
+    },
+    "enter": {
+      "$value": "{motion.duration.base}",
+      "$description": "Toast PDF: enter time."
+    },
+    "exit": {
+      "$value": "{motion.duration.quick}",
+      "$description": "Toast PDF: exit time."
+    },
+    "ease-enter": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Toast PDF: enter easing."
+    },
+    "ease-exit": {
+      "$value": "{motion.easing.exit}",
+      "$description": "Toast PDF: exit easing."
+    },
+    "offset": {
+      "$value": "{space.toast-offset}",
+      "$description": "Toast PDF: distance from the page area edges."
+    },
+    "stack-gap": {
+      "$value": "{space.toast-stack-gap}",
+      "$description": "Toast PDF: gap between stacked toasts."
+    },
+    "edge-mobile": {
+      "$value": "{space.toast-edge-mobile}",
+      "$description": "Toast PDF: side margin on a narrow screen."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Toast PDF: one pixel border. Not on a Gateway token, kept as a documented value.",
+      "$source": "documented"
+    },
+    "rise": {
+      "$value": "12px",
+      "$description": "Toast PDF: how far it rises on enter. Not on a Gateway token, kept as a documented value.",
+      "$source": "documented"
+    }
   }
 }

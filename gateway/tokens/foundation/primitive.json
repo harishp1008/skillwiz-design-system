@@ -1576,6 +1576,18 @@
     "480": {
       "$value": "480px",
       "$description": "Code editor PDF: editor height before it scrolls inside."
+    },
+    "3": {
+      "$value": "3px",
+      "$description": "Toast PDF: size."
+    },
+    "320": {
+      "$value": "320px",
+      "$description": "Toast PDF: size."
+    },
+    "440": {
+      "$value": "440px",
+      "$description": "Toast PDF: size."
     }
   },
   "breakpoint": {
@@ -1634,6 +1646,14 @@
     "2000": {
       "$value": "2000ms",
       "$description": "Status pill PDF: ambient breathing motion."
+    },
+    "5000": {
+      "$value": "5000ms",
+      "$description": "Toast PDF: time a message stays."
+    },
+    "8000": {
+      "$value": "8000ms",
+      "$description": "Toast PDF: time a message with an action stays."
     }
   },
   "easing": {
@@ -1698,6 +1718,10 @@
     "ring-red-soft": {
       "$value": "0 0 0 4px rgb(254 202 202)",
       "$description": "Text field PDF: the red ring while a field in error is being fixed. The PDF draws it without a value, so it mirrors the soft focus ring in the error ramp."
+    },
+    "float-deep": {
+      "$value": "0 1px 2px rgb(15 23 42 / 0.06), 0 16px 36px -12px rgb(15 23 42 / 0.22)",
+      "$description": "Toast PDF: floating card shadow, the third elevation step."
     }
   }
 }

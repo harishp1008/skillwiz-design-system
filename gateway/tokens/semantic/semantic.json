@@ -312,6 +312,10 @@
         "fill-step": {
           "$value": "{color.green.600}",
           "$description": "Stepper PDF: done marker fill and the connector behind the learner. Strong enough for a white check."
+        },
+        "wash-strong": {
+          "$value": "{color.green.100}",
+          "$description": "Toast PDF: tone icon tint."
         }
       },
       "warning": {
@@ -334,6 +338,10 @@
         "border": {
           "$value": "{color.amber.200}",
           "$description": "warning status outline."
+        },
+        "wash-strong": {
+          "$value": "{color.amber.100}",
+          "$description": "Toast PDF: tone icon tint."
         }
       },
       "error": {
@@ -356,6 +364,10 @@
         "border": {
           "$value": "{color.red.200}",
           "$description": "error status outline."
+        },
+        "wash-strong": {
+          "$value": "{color.red.100}",
+          "$description": "Toast PDF: tone icon tint."
         }
       },
       "info": {
@@ -2044,6 +2056,64 @@
           "$description": "Code editor PDF: status bar text."
         }
       }
+    },
+    "toast": {
+      "title": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Toast PDF: message."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Toast PDF: message."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Toast PDF: message."
+        }
+      },
+      "detail": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Toast PDF: detail line."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Toast PDF: detail line."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Toast PDF: detail line."
+        }
+      },
+      "action": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Toast PDF: action."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Toast PDF: action."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Toast PDF: action."
+        }
+      },
+      "reward": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Toast PDF: reward gain."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Toast PDF: reward gain."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Toast PDF: reward gain."
+        }
+      }
     }
   },
   "space": {
@@ -2282,6 +2352,30 @@
     "code-tab-gap": {
       "$value": "{space.6}",
       "$description": "Code editor PDF: space between language tabs. The PDF gives no value."
+    },
+    "toast-pad": {
+      "$value": "{space.3}",
+      "$description": "Toast PDF: padding top, bottom and end."
+    },
+    "toast-pad-start": {
+      "$value": "{space.3-5}",
+      "$description": "Toast PDF: padding at the start."
+    },
+    "toast-gap": {
+      "$value": "{space.3}",
+      "$description": "Toast PDF: gap between parts."
+    },
+    "toast-stack-gap": {
+      "$value": "{space.2}",
+      "$description": "Toast PDF: gap between stacked toasts."
+    },
+    "toast-offset": {
+      "$value": "{space.6}",
+      "$description": "Toast PDF: distance from the page area edges."
+    },
+    "toast-edge-mobile": {
+      "$value": "{space.4}",
+      "$description": "Toast PDF: side margin on a narrow screen."
     }
   },
   "radius": {
@@ -2404,6 +2498,10 @@
     "marks-chip": {
       "$value": "{radius.pill}",
       "$description": "Number field PDF: marks chip corner."
+    },
+    "toast": {
+      "$value": "{radius.lg}",
+      "$description": "Toast PDF: card corner."
     }
   },
   "size": {
@@ -2804,6 +2902,34 @@
     "code-tab-line": {
       "$value": "{size.2}",
       "$description": "Code editor PDF: active tab underline."
+    },
+    "toast-w": {
+      "$value": "{size.400}",
+      "$description": "Toast PDF: width."
+    },
+    "toast-min": {
+      "$value": "{size.320}",
+      "$description": "Toast PDF: least width."
+    },
+    "toast-max": {
+      "$value": "{size.440}",
+      "$description": "Toast PDF: greatest width."
+    },
+    "toast-icon": {
+      "$value": "{size.32}",
+      "$description": "Toast PDF: tone icon circle."
+    },
+    "toast-control": {
+      "$value": "{size.32}",
+      "$description": "Toast PDF: action and dismiss height."
+    },
+    "toast-min-h": {
+      "$value": "{size.56}",
+      "$description": "Toast PDF: least height."
+    },
+    "toast-timer": {
+      "$value": "{size.3}",
+      "$description": "Toast PDF: timer bar thickness."
     }
   },
   "layout": {
@@ -2927,6 +3053,14 @@
       "ambient": {
         "$value": "{duration.2000}",
         "$description": "Status pill PDF: ambient breathing, only without reduced motion. New."
+      },
+      "toast": {
+        "$value": "{duration.5000}",
+        "$description": "Toast PDF: time a message stays."
+      },
+      "toast-action": {
+        "$value": "{duration.8000}",
+        "$description": "Toast PDF: time a message with an action stays."
       }
     },
     "easing": {
@@ -2992,6 +3126,10 @@
     "focus-error": {
       "$value": "{shadow.ring-red-soft}",
       "$description": "Text field PDF: red ring while fixing an error."
+    },
+    "3": {
+      "$value": "{shadow.float-deep}",
+      "$description": "Toast PDF: floating card shadow."
     }
   }
 }
