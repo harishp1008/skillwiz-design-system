@@ -1,0 +1,93 @@
+/* File drop zone and file row. Every visual value comes from a --gw-dropzone-* or --gw-filerow-* token. */
+.root {
+  box-sizing: border-box; position: relative; display: flex; flex-direction: column; width: 100%;
+  background: var(--gw-dropzone-bg); border: var(--gw-dropzone-border-width) dashed var(--gw-dropzone-border);
+  font-family: var(--gw-font-family-base);
+}
+.root[data-size='lg'] { min-height: var(--gw-dropzone-h-lg); border-radius: var(--gw-dropzone-radius-lg); }
+.root[data-size='sm'] { height: var(--gw-dropzone-h-sm); border-radius: var(--gw-dropzone-radius-sm); }
+
+.input { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); } /* raw-ok: visually hidden file input, kept in the accessibility tree */
+
+.hit {
+  flex: 1; display: flex; align-items: center; justify-content: center; margin: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; border-radius: inherit;
+}
+.hit:focus-visible { outline: none; }
+.hit:disabled { cursor: not-allowed; }
+.root[data-size='lg'] .hit { flex-direction: column; gap: var(--gw-dropzone-gap); padding: var(--gw-dropzone-pad-lg); text-align: center; }
+.root[data-size='lg'] .text { align-items: center; }
+.root[data-size='sm'] .hit { flex-direction: row; justify-content: flex-start; gap: var(--gw-dropzone-gap-sm); padding: 0 var(--gw-dropzone-pad-sm); text-align: left; }
+.root[data-size='sm'] .text { align-items: flex-start; }
+
+.icon {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: var(--gw-dropzone-icon-bg); color: var(--gw-dropzone-icon-fg);
+}
+.root[data-size='lg'] .icon { width: var(--gw-dropzone-icon-size-lg); height: var(--gw-dropzone-icon-size-lg); }
+.root[data-size='sm'] .icon { width: var(--gw-dropzone-icon-size-sm); height: var(--gw-dropzone-icon-size-sm); }
+.root[data-size='lg'] .icon svg { width: var(--gw-dropzone-glyph-lg); height: var(--gw-dropzone-glyph-lg); }
+.root[data-size='sm'] .icon svg { width: var(--gw-dropzone-glyph-sm); height: var(--gw-dropzone-glyph-sm); }
+
+.text { display: flex; flex-direction: column; min-width: 0; }
+.title { font-size: var(--gw-dropzone-title-font-size); line-height: var(--gw-dropzone-title-line-height); font-weight: var(--gw-dropzone-title-weight); color: var(--gw-dropzone-title); }
+.limits, .templates { font-size: var(--gw-dropzone-limits-font-size); line-height: var(--gw-dropzone-limits-line-height); font-weight: var(--gw-dropzone-limits-weight); color: var(--gw-dropzone-limits); }
+.templates { margin: 0; padding: 0 var(--gw-dropzone-pad-lg) var(--gw-dropzone-pad-lg); text-align: center; }
+.root[data-size='lg'] .hit:has(+ .templates) { padding-bottom: 0; }
+.root[data-size='lg'] .hit:has(+ .templates) + .templates { padding-top: var(--gw-dropzone-gap); }
+.link, .tlink { color: var(--gw-dropzone-link); text-decoration: underline; }
+.tlink { text-underline-offset: 2px; } /* raw-ok: underline gap, optical */
+
+/* Hover: pointer devices only. */
+@media (hover: hover) { /* raw-ok: media query, pointer devices only as the spec says */
+  .root[data-state='idle']:hover { border-color: var(--gw-dropzone-border-active); background: var(--gw-dropzone-bg-active); }
+  .root[data-state='idle']:hover .icon { background: var(--gw-dropzone-icon-bg-hover); }
+}
+.root[data-state='hover'] { border-color: var(--gw-dropzone-border-active); background: var(--gw-dropzone-bg-active); }
+.root[data-state='hover'] .icon { background: var(--gw-dropzone-icon-bg-hover); }
+
+.root:has(.hit:focus-visible), .root[data-state='focus'] { border-style: solid; border-color: var(--gw-dropzone-border-active); box-shadow: var(--gw-dropzone-focus); }
+
+.root[data-state='drag'] { border-style: solid; border-color: var(--gw-dropzone-border-active); background: var(--gw-dropzone-bg-active); }
+.root[data-state='drag'] .icon { background: var(--gw-dropzone-icon-bg-active); color: var(--gw-dropzone-icon-fg-active); }
+
+.root[data-state='reject'] { border-style: solid; border-color: var(--gw-dropzone-border-danger); background: var(--gw-dropzone-bg-danger); }
+.root[data-state='reject'] .icon { background: var(--gw-dropzone-icon-bg-danger); color: var(--gw-dropzone-icon-fg-danger); }
+.root[data-state='reject'] .title, .root[data-state='reject'] .limits { color: var(--gw-dropzone-text-danger); }
+
+.root[data-state='disabled'] { border-color: var(--gw-dropzone-border-disabled); }
+.root[data-state='disabled'] .icon { background: var(--gw-dropzone-icon-bg-disabled); color: var(--gw-dropzone-text-disabled); }
+.root[data-state='disabled'] .title, .root[data-state='disabled'] .limits, .root[data-state='disabled'] .link { color: var(--gw-dropzone-text-disabled); }
+
+/* File row */
+.row {
+  box-sizing: border-box; display: flex; align-items: center; gap: var(--gw-filerow-gap); width: 100%;
+  padding: var(--gw-filerow-pad-y) var(--gw-filerow-pad-x); background: var(--gw-filerow-bg);
+  border: 1px solid var(--gw-filerow-border); /* raw-ok: one pixel outline */
+  border-radius: var(--gw-filerow-radius); font-family: var(--gw-font-family-base);
+}
+.row[data-status='error'] { border-color: var(--gw-filerow-border-error); }
+.badge {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: var(--gw-filerow-badge-size); height: var(--gw-filerow-badge-size);
+  border-radius: var(--gw-filerow-badge-radius); font-size: var(--gw-filerow-badge-font-size); line-height: var(--gw-filerow-badge-font-line-height); font-weight: var(--gw-filerow-badge-font-weight);
+  background: var(--gw-filerow-zip-bg); color: var(--gw-filerow-zip-fg);
+}
+.badge[data-kind='xlsx'] { background: var(--gw-filerow-xlsx-bg); color: var(--gw-filerow-xlsx-fg); }
+.badge[data-kind='docx'] { background: var(--gw-filerow-docx-bg); color: var(--gw-filerow-docx-fg); }
+.badge[data-kind='mp3'] { background: var(--gw-filerow-mp3-bg); color: var(--gw-filerow-mp3-fg); }
+.body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--gw-filerow-name-font-size); line-height: var(--gw-filerow-name-line-height); font-weight: var(--gw-filerow-name-weight); color: var(--gw-filerow-name); }
+.meta { display: flex; white-space: nowrap; align-items: center; gap: var(--gw-filerow-icon-gap); font-size: var(--gw-filerow-meta-font-size); line-height: var(--gw-filerow-meta-line-height); font-weight: var(--gw-filerow-meta-weight); color: var(--gw-filerow-meta); }
+.meta[data-status='done'] { color: var(--gw-filerow-done); }
+.meta[data-status='error'] { color: var(--gw-filerow-error); }
+.metaIcon { display: inline-flex; }
+.metaIcon svg { width: var(--gw-filerow-meta-line-height); height: var(--gw-filerow-meta-line-height); }
+.bar { display: block; width: 100%; height: var(--gw-filerow-progress-h); margin-top: var(--gw-filerow-gap); border-radius: var(--gw-filerow-progress-h); background: var(--gw-filerow-progress-track); overflow: hidden; }
+.fill { display: block; height: 100%; border-radius: var(--gw-filerow-progress-h); background: var(--gw-filerow-progress-fill); }
+.actions { flex: none; display: flex; align-items: center; gap: var(--gw-filerow-gap); }
+.act { display: inline-flex; align-items: center; gap: var(--gw-filerow-icon-gap); margin: 0; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--gw-filerow-name-font-size); line-height: var(--gw-filerow-name-line-height); font-weight: var(--gw-filerow-name-weight); color: var(--gw-filerow-action); }
+.act.quiet { color: var(--gw-filerow-action-quiet); font-weight: var(--gw-filerow-meta-weight); }
+.act svg { width: var(--gw-filerow-icon-size); height: var(--gw-filerow-icon-size); }
+.check { display: inline-flex; color: var(--gw-filerow-done); }
+.check svg, .remove svg { width: var(--gw-filerow-icon-size); height: var(--gw-filerow-icon-size); }
+.remove { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--gw-filerow-action-quiet); }
+.act:focus-visible, .remove:focus-visible { outline: none; box-shadow: var(--gw-dropzone-focus); border-radius: var(--gw-filerow-badge-radius); }

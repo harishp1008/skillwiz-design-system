@@ -93,9 +93,30 @@ export function registerSystemSwitcher(systems: SwitcherSystem[]) {
       for (const btn of document.querySelectorAll<HTMLButtonElement>('#storybook-explorer-tree [data-nodetype="root"] [data-action="collapse-root"][aria-expanded="false"]')) btn.click();
     };
 
+    /* First-level categories (Foundations, Components, Patterns, Domain…) open by default, once each,
+       so a developer sees every component without clicking. A category the user closes stays closed. */
+    const opened = new Set<string>();
+    const openFirstLevel = () => {
+      for (const row of document.querySelectorAll<HTMLElement>('#storybook-explorer-tree [data-nodetype="group"][data-item-id]')) {
+        const id = row.dataset.itemId ?? '';
+        const btn = row.querySelector<HTMLElement>('button[aria-expanded]');
+        if (!btn) continue;
+        if (!systems.some((s) => new RegExp(`^${s.idPrefix}[^-]+$`).test(id)) || opened.has(id)) continue;
+        opened.add(id);
+        if (btn.getAttribute('aria-expanded') === 'false') btn.click();
+      }
+    };
+    /* Search by component name, in whichever system is selected. */
+    const labelSearch = () => {
+      const input = document.getElementById('storybook-explorer-searchfield') as HTMLInputElement | null;
+      if (input && input.placeholder !== 'Search components…') input.placeholder = 'Search components…';
+    };
+
     /* The sidebar re-renders often; keep the switch mounted above the search field. */
     const mount = () => {
       hideRootHeadings();
+      openFirstLevel();
+      labelSearch();
       if (document.getElementById(ROOT_ID)) return;
       const search = document.getElementById('storybook-explorer-searchfield');
       const anchor = search?.closest('form') ?? search?.parentElement?.parentElement;

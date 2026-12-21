@@ -1,0 +1,39 @@
+/* Textarea. Shares Text field's tokens; the extras come from --gw-textarea-*. */
+.root { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--gw-textfield-gap); width: 100%; font-family: var(--gw-font-family-base); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* raw-ok: visually hidden pattern */
+
+.label { font-size: var(--gw-textfield-label-font-size); line-height: var(--gw-textfield-label-line-height); font-weight: var(--gw-textfield-label-weight); color: var(--gw-textfield-label); }
+.optional { font-weight: var(--gw-font-weight-regular); }
+.root[data-disabled] .label { color: var(--gw-textfield-label-disabled); }
+
+.area {
+  box-sizing: border-box; display: block; width: 100%; margin: 0; resize: none; overflow-y: auto; outline: 0;
+  min-height: var(--gw-textarea-rows-min); max-height: var(--gw-textarea-rows-max);
+  padding: var(--gw-textarea-pad-y) var(--gw-textarea-pad-x);
+  font-family: inherit; font-size: var(--gw-textfield-font-size-md); line-height: var(--gw-textfield-line-height-md); font-weight: var(--gw-textfield-weight-md);
+  color: var(--gw-textarea-text); background: var(--gw-textfield-bg);
+  border: var(--gw-textfield-border-width) solid var(--gw-textfield-border); border-radius: var(--gw-textfield-radius);
+  scrollbar-color: var(--gw-textarea-scroll) transparent;
+}
+.area[data-rows] { min-height: calc(var(--ta-rows) * var(--gw-textfield-line-height-md) + 2 * var(--gw-textarea-pad-y) + 2 * var(--gw-textfield-border-width)); }
+.area[data-max-rows] { max-height: calc(var(--ta-max-rows) * var(--gw-textfield-line-height-md) + 2 * var(--gw-textarea-pad-y) + 2 * var(--gw-textfield-border-width)); }
+.area::placeholder { color: var(--gw-textfield-placeholder); opacity: 1; }
+@media (hover: hover) { /* raw-ok: media query, pointer devices only */
+  .area:hover:not([data-error]):not(:disabled) { border-color: var(--gw-textfield-border-hover); }
+}
+.area[data-force='hover'] { border-color: var(--gw-textfield-border-hover); }
+.area:focus, .area[data-force='focus'] { border-color: var(--gw-textfield-border-focus); box-shadow: var(--gw-textfield-ring); }
+.area[data-error] { border-color: var(--gw-textfield-border-error); }
+.area[data-error]:focus, .area[data-error][data-force='focus'] { box-shadow: var(--gw-textfield-ring-error); }
+.area:disabled { background: var(--gw-textfield-bg-disabled); color: var(--gw-textfield-text-disabled); cursor: default; }
+.area:disabled::placeholder { color: var(--gw-textfield-text-disabled); }
+.area:read-only:not(:disabled) { background: var(--gw-textfield-bg-readonly); }
+
+.foot { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--gw-textfield-inner-gap); }
+.help, .count { margin: 0; font-size: var(--gw-textfield-helper-font-size); line-height: var(--gw-textfield-helper-line-height); font-weight: var(--gw-textfield-helper-weight); color: var(--gw-textfield-helper); }
+.help { flex: 1; min-width: 0; display: flex; align-items: flex-start; gap: var(--gw-textfield-inner-gap); }
+.help[data-error] { color: var(--gw-textfield-error); }
+.errIcon { flex: none; display: inline-flex; padding-top: 2px; } /* raw-ok: optical nudge to centre a 12px icon on a 16px line */
+.errIcon svg { width: var(--gw-textfield-helper-line-height); height: var(--gw-textfield-helper-line-height); }
+.count { flex: none; margin-inline-start: auto; font-variant-numeric: tabular-nums; color: var(--gw-textarea-counter); }
+.count[data-over] { color: var(--gw-textarea-counter-over); }

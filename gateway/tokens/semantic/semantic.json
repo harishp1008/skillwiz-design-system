@@ -77,6 +77,18 @@
       "subtle-2": {
         "$value": "{color.slate.50}",
         "$description": "Disclosure PDF: lighter quiet fill, panel and hover."
+      },
+      "progress-track": {
+        "$value": "{color.slate.200}",
+        "$description": "File drop zone PDF: the empty part of an upload bar."
+      },
+      "violet-wash": {
+        "$value": "{color.violet.50}",
+        "$description": "Rich-text editor PDF: tool button on and maths chip fill."
+      },
+      "brand-wash-strong": {
+        "$value": "{color.violet.100}",
+        "$description": "Code editor PDF: selected text in the code area."
       }
     },
     "text": {
@@ -115,6 +127,14 @@
       "on-brand-subtle": {
         "$value": "{color.violet.800}",
         "$description": "Stepper PDF: text on the brand subtle fill. The PDF calls it text brand, which Gateway already uses for another value."
+      },
+      "link": {
+        "$value": "{color.purple.500}",
+        "$description": "File drop zone PDF: the browse link, a purple link on a light fill."
+      },
+      "on-cover": {
+        "$value": "{color.slate.700}",
+        "$description": "Assessment cover PDF: meta, labels and breadcrumb text on a cover or banner."
       }
     },
     "border": {
@@ -149,6 +169,14 @@
       "strong": {
         "$value": "{color.slate.400}",
         "$description": "Select PDF: border on hover."
+      },
+      "cover": {
+        "$value": "{color.slate-alpha.900}",
+        "$description": "Assessment cover PDF: banner outline, so it keeps an edge when backgrounds are removed."
+      },
+      "brand-subtle": {
+        "$value": "{color.violet.200}",
+        "$description": "Switch PDF: track of a disabled switch that is on."
       }
     },
     "action": {
@@ -284,6 +312,10 @@
         "fill-step": {
           "$value": "{color.green.600}",
           "$description": "Stepper PDF: done marker fill and the connector behind the learner. Strong enough for a white check."
+        },
+        "wash-strong": {
+          "$value": "{color.green.100}",
+          "$description": "Toast PDF: tone icon tint."
         }
       },
       "warning": {
@@ -306,6 +338,10 @@
         "border": {
           "$value": "{color.amber.200}",
           "$description": "warning status outline."
+        },
+        "wash-strong": {
+          "$value": "{color.amber.100}",
+          "$description": "Toast PDF: tone icon tint."
         }
       },
       "error": {
@@ -328,6 +364,10 @@
         "border": {
           "$value": "{color.red.200}",
           "$description": "error status outline."
+        },
+        "wash-strong": {
+          "$value": "{color.red.100}",
+          "$description": "Toast PDF: tone icon tint."
         }
       },
       "info": {
@@ -656,6 +696,216 @@
           "$description": "Status pill PDF: Closed tone, indicator. The PDF gives no separate colour, so it follows the label."
         }
       }
+    },
+    "filetype": {
+      "docx-bg": {
+        "$value": "{color.blue.50}",
+        "$description": "File drop zone PDF: document type badge fill. Blue sits outside the usual palette; the PDF keeps it as an exception."
+      },
+      "docx-fg": {
+        "$value": "{color.blue.700}",
+        "$description": "File drop zone PDF: document type badge text."
+      }
+    },
+    "cover": {
+      "violet": {
+        "base-start": {
+          "$value": "{color.cover-violet.50}",
+          "$description": "Assessment cover PDF: violet base gradient, first stop."
+        },
+        "base-mid": {
+          "$value": "{color.cover-violet.100}",
+          "$description": "Assessment cover PDF: violet base gradient, second stop."
+        },
+        "base-end": {
+          "$value": "{color.cover-violet.200}",
+          "$description": "Assessment cover PDF: violet base gradient, last stop."
+        },
+        "accent": {
+          "$value": "{color.cover-violet.500}",
+          "$description": "Assessment cover PDF: violet accent, for the shapes."
+        },
+        "ink": {
+          "$value": "{color.cover-violet.800}",
+          "$description": "Assessment cover PDF: violet ink, for text and icons on the white tile."
+        }
+      },
+      "indigo": {
+        "base-start": {
+          "$value": "{color.cover-indigo.50}",
+          "$description": "Assessment cover PDF: indigo base gradient, first stop."
+        },
+        "base-mid": {
+          "$value": "{color.cover-indigo.100}",
+          "$description": "Assessment cover PDF: indigo base gradient, second stop."
+        },
+        "base-end": {
+          "$value": "{color.cover-indigo.200}",
+          "$description": "Assessment cover PDF: indigo base gradient, last stop."
+        },
+        "accent": {
+          "$value": "{color.cover-indigo.500}",
+          "$description": "Assessment cover PDF: indigo accent, for the shapes."
+        },
+        "ink": {
+          "$value": "{color.cover-indigo.800}",
+          "$description": "Assessment cover PDF: indigo ink, for text and icons on the white tile."
+        }
+      },
+      "blue": {
+        "base-start": {
+          "$value": "{color.cover-blue.50}",
+          "$description": "Assessment cover PDF: blue base gradient, first stop."
+        },
+        "base-mid": {
+          "$value": "{color.cover-blue.100}",
+          "$description": "Assessment cover PDF: blue base gradient, second stop."
+        },
+        "base-end": {
+          "$value": "{color.cover-blue.200}",
+          "$description": "Assessment cover PDF: blue base gradient, last stop."
+        },
+        "accent": {
+          "$value": "{color.cover-blue.500}",
+          "$description": "Assessment cover PDF: blue accent, for the shapes."
+        },
+        "ink": {
+          "$value": "{color.cover-blue.800}",
+          "$description": "Assessment cover PDF: blue ink, for text and icons on the white tile."
+        }
+      },
+      "teal": {
+        "base-start": {
+          "$value": "{color.cover-teal.50}",
+          "$description": "Assessment cover PDF: teal base gradient, first stop."
+        },
+        "base-mid": {
+          "$value": "{color.cover-teal.100}",
+          "$description": "Assessment cover PDF: teal base gradient, second stop."
+        },
+        "base-end": {
+          "$value": "{color.cover-teal.200}",
+          "$description": "Assessment cover PDF: teal base gradient, last stop."
+        },
+        "accent": {
+          "$value": "{color.cover-teal.500}",
+          "$description": "Assessment cover PDF: teal accent, for the shapes."
+        },
+        "ink": {
+          "$value": "{color.cover-teal.800}",
+          "$description": "Assessment cover PDF: teal ink, for text and icons on the white tile."
+        }
+      },
+      "green": {
+        "base-start": {
+          "$value": "{color.cover-green.50}",
+          "$description": "Assessment cover PDF: green base gradient, first stop."
+        },
+        "base-mid": {
+          "$value": "{color.cover-green.100}",
+          "$description": "Assessment cover PDF: green base gradient, second stop."
+        },
+        "base-end": {
+          "$value": "{color.cover-green.200}",
+          "$description": "Assessment cover PDF: green base gradient, last stop."
+        },
+        "accent": {
+          "$value": "{color.cover-green.500}",
+          "$description": "Assessment cover PDF: green accent, for the shapes."
+        },
+        "ink": {
+          "$value": "{color.cover-green.800}",
+          "$description": "Assessment cover PDF: green ink, for text and icons on the white tile."
+        }
+      },
+      "yellow": {
+        "base-start": {
+          "$value": "{color.cover-yellow.50}",
+          "$description": "Assessment cover PDF: yellow base gradient, first stop."
+        },
+        "base-mid": {
+          "$value": "{color.cover-yellow.100}",
+          "$description": "Assessment cover PDF: yellow base gradient, second stop."
+        },
+        "base-end": {
+          "$value": "{color.cover-yellow.200}",
+          "$description": "Assessment cover PDF: yellow base gradient, last stop."
+        },
+        "accent": {
+          "$value": "{color.cover-yellow.500}",
+          "$description": "Assessment cover PDF: yellow accent, for the shapes."
+        },
+        "ink": {
+          "$value": "{color.cover-yellow.800}",
+          "$description": "Assessment cover PDF: yellow ink, for text and icons on the white tile."
+        }
+      },
+      "orange": {
+        "base-start": {
+          "$value": "{color.cover-orange.50}",
+          "$description": "Assessment cover PDF: orange base gradient, first stop."
+        },
+        "base-mid": {
+          "$value": "{color.cover-orange.100}",
+          "$description": "Assessment cover PDF: orange base gradient, second stop."
+        },
+        "base-end": {
+          "$value": "{color.cover-orange.200}",
+          "$description": "Assessment cover PDF: orange base gradient, last stop."
+        },
+        "accent": {
+          "$value": "{color.cover-orange.500}",
+          "$description": "Assessment cover PDF: orange accent, for the shapes."
+        },
+        "ink": {
+          "$value": "{color.cover-orange.800}",
+          "$description": "Assessment cover PDF: orange ink, for text and icons on the white tile."
+        }
+      },
+      "pink": {
+        "base-start": {
+          "$value": "{color.cover-pink.50}",
+          "$description": "Assessment cover PDF: pink base gradient, first stop."
+        },
+        "base-mid": {
+          "$value": "{color.cover-pink.100}",
+          "$description": "Assessment cover PDF: pink base gradient, second stop."
+        },
+        "base-end": {
+          "$value": "{color.cover-pink.200}",
+          "$description": "Assessment cover PDF: pink base gradient, last stop."
+        },
+        "accent": {
+          "$value": "{color.cover-pink.500}",
+          "$description": "Assessment cover PDF: pink accent, for the shapes."
+        },
+        "ink": {
+          "$value": "{color.cover-pink.800}",
+          "$description": "Assessment cover PDF: pink ink, for text and icons on the white tile."
+        }
+      }
+    },
+    "syntax": {
+      "keyword": {
+        "$value": "{color.violet.800}",
+        "$description": "Code editor PDF: keywords."
+      },
+      "function": {
+        "$value": "{color.blue.700}",
+        "$description": "Code editor PDF: function names. The PDF proposes it as the one colour outside the palette."
+      },
+      "string": {
+        "$value": "{color.green.700}",
+        "$description": "Code editor PDF: strings."
+      },
+      "number": {
+        "$value": "{color.amber.700}",
+        "$description": "Code editor PDF: numbers."
+      },
+      "comment": {
+        "$value": "{color.slate.500}",
+        "$description": "Code editor PDF: comments."
+      }
     }
   },
   "font": {
@@ -667,6 +917,10 @@
       "code": {
         "$value": "{font-family.mono}",
         "$description": "Code questions and token names only."
+      },
+      "math": {
+        "$value": "{font-family.serif}",
+        "$description": "Rich-text editor PDF: maths chip font."
       }
     }
   },
@@ -1476,6 +1730,390 @@
           "$description": "Status pill PDF: label weight, lg."
         }
       }
+    },
+    "field": {
+      "sm": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Text field PDF: input text, sm."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Text field PDF: input line height, sm."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Text field PDF: input weight, sm."
+        }
+      },
+      "md": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Text field PDF: input text, md."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Text field PDF: input line height, md."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Text field PDF: input weight, md."
+        }
+      },
+      "lg": {
+        "size": {
+          "$value": "{font-size.16}",
+          "$description": "Text field PDF: input text, lg."
+        },
+        "line-height": {
+          "$value": "{line-height.24}",
+          "$description": "Text field PDF: input line height, lg."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Text field PDF: input weight, lg."
+        }
+      },
+      "label": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Text field PDF: label size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Text field PDF: label line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Text field PDF: label weight."
+        }
+      },
+      "helper": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Text field PDF: helper, error and counter size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Text field PDF: helper line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Text field PDF: helper weight."
+        }
+      }
+    },
+    "dropzone": {
+      "title": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "File drop zone PDF: zone title and file name, size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "File drop zone PDF: zone title and file name, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "File drop zone PDF: zone title and file name, weight."
+        }
+      },
+      "limits": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "File drop zone PDF: limits, template links and file size and status, size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "File drop zone PDF: limits, template links and file size and status, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "File drop zone PDF: limits, template links and file size and status, weight."
+        }
+      },
+      "badge": {
+        "size": {
+          "$value": "{font-size.11}",
+          "$description": "File drop zone PDF: file type badge text, size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "File drop zone PDF: file type badge text, line height."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "File drop zone PDF: file type badge text, weight."
+        }
+      }
+    },
+    "cover": {
+      "title": {
+        "size": {
+          "$value": "{font-size.16}",
+          "$description": "Assessment cover PDF: card title under the cover, size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Assessment cover PDF: card title line height."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Assessment cover PDF: card title weight."
+        }
+      },
+      "banner-title": {
+        "size": {
+          "$value": "{font-size.32}",
+          "$description": "Assessment cover PDF: banner title, size."
+        },
+        "line-height": {
+          "$value": "{line-height.40}",
+          "$description": "Assessment cover PDF: banner title line height."
+        },
+        "weight": {
+          "$value": "{font-weight.extrabold}",
+          "$description": "Assessment cover PDF: banner title weight."
+        }
+      }
+    },
+    "rte": {
+      "text": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Rich-text editor PDF: text size."
+        },
+        "line-height": {
+          "$value": "{line-height.22}",
+          "$description": "Rich-text editor PDF: text line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Rich-text editor PDF: text weight."
+        }
+      },
+      "math": {
+        "size": {
+          "$value": "{font-size.15}",
+          "$description": "Rich-text editor PDF: math size."
+        },
+        "line-height": {
+          "$value": "{line-height.22}",
+          "$description": "Rich-text editor PDF: math line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Rich-text editor PDF: math weight."
+        }
+      },
+      "code": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Rich-text editor PDF: code size."
+        },
+        "line-height": {
+          "$value": "{line-height.22}",
+          "$description": "Rich-text editor PDF: code line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Rich-text editor PDF: code weight."
+        }
+      },
+      "table": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Rich-text editor PDF: table size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Rich-text editor PDF: table line height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Rich-text editor PDF: table weight."
+        }
+      },
+      "strong": {
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Rich-text editor PDF: bold text inside content."
+        }
+      }
+    },
+    "switch": {
+      "label-md": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Switch PDF: label, medium."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Switch PDF: label, medium."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Switch PDF: label, medium."
+        }
+      },
+      "label-sm": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Switch PDF: label, small."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Switch PDF: label, small."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Switch PDF: label, small."
+        }
+      },
+      "desc": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Switch PDF: description."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Switch PDF: description."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Switch PDF: description."
+        }
+      }
+    },
+    "code": {
+      "body": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Code editor PDF: code and line numbers."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Code editor PDF: code and line numbers."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Code editor PDF: code and line numbers."
+        }
+      },
+      "keyword": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Code editor PDF: keywords."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Code editor PDF: keywords."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Code editor PDF: keywords."
+        }
+      },
+      "tab": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Code editor PDF: language tab."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Code editor PDF: language tab."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Code editor PDF: language tab."
+        }
+      },
+      "tab-active": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Code editor PDF: active language tab."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Code editor PDF: active language tab."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Code editor PDF: active language tab."
+        }
+      },
+      "status": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Code editor PDF: status bar text."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Code editor PDF: status bar text."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Code editor PDF: status bar text."
+        }
+      }
+    },
+    "toast": {
+      "title": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Toast PDF: message."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Toast PDF: message."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Toast PDF: message."
+        }
+      },
+      "detail": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Toast PDF: detail line."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Toast PDF: detail line."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Toast PDF: detail line."
+        }
+      },
+      "action": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Toast PDF: action."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Toast PDF: action."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Toast PDF: action."
+        }
+      },
+      "reward": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Toast PDF: reward gain."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Toast PDF: reward gain."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Toast PDF: reward gain."
+        }
+      }
     }
   },
   "space": {
@@ -1602,6 +2240,142 @@
     "status-pill-px-lg": {
       "$value": "{space.3}",
       "$description": "Status pill PDF: pill side padding, lg."
+    },
+    "field-px-sm": {
+      "$value": "{space.3}",
+      "$description": "Text field PDF: field side padding, sm."
+    },
+    "field-px-md": {
+      "$value": "{space.3-5}",
+      "$description": "Text field PDF: field side padding, md."
+    },
+    "field-px-lg": {
+      "$value": "{space.4}",
+      "$description": "Text field PDF: field side padding, lg."
+    },
+    "form-gap": {
+      "$value": "{space.4}",
+      "$description": "Text field PDF: gap between fields in a form."
+    },
+    "dropzone-pad": {
+      "$value": "{space.6}",
+      "$description": "File drop zone PDF: padding around the content of a large zone."
+    },
+    "banner-pad-y": {
+      "$value": "{space.7}",
+      "$description": "Assessment cover PDF: banner padding, top and bottom."
+    },
+    "banner-pad-x": {
+      "$value": "{space.8}",
+      "$description": "Assessment cover PDF: banner padding, sides."
+    },
+    "banner-tile-gap": {
+      "$value": "{space.6}",
+      "$description": "Assessment cover PDF: icon tile to the text."
+    },
+    "cover-tag-inset": {
+      "$value": "{space.3}",
+      "$description": "Assessment cover PDF: type tag inset from the cover corner."
+    },
+    "rte-pad-y": {
+      "$value": "{space.3-5}",
+      "$description": "Rich-text editor PDF: content padding, top and bottom."
+    },
+    "rte-pad-x": {
+      "$value": "{space.4}",
+      "$description": "Rich-text editor PDF: content padding, sides."
+    },
+    "rte-pad-y-compact": {
+      "$value": "{space.2-5}",
+      "$description": "Rich-text editor PDF: compact content padding, top and bottom."
+    },
+    "rte-pad-x-compact": {
+      "$value": "{space.3}",
+      "$description": "Rich-text editor PDF: compact content padding, sides."
+    },
+    "rte-tool-gap": {
+      "$value": "{space.0-5}",
+      "$description": "Rich-text editor PDF: between tool buttons."
+    },
+    "rte-toolbar-pad": {
+      "$value": "{space.1-5}",
+      "$description": "Rich-text editor PDF: toolbar padding around the buttons. The PDF gives no value."
+    },
+    "rte-divider-mx": {
+      "$value": "{space.1-5}",
+      "$description": "Rich-text editor PDF: either side of a group divider. The PDF gives no value."
+    },
+    "rte-list-indent": {
+      "$value": "{space.5}",
+      "$description": "Rich-text editor PDF: list indent."
+    },
+    "rte-list-gap": {
+      "$value": "{space.1}",
+      "$description": "Rich-text editor PDF: between list items."
+    },
+    "rte-list-block": {
+      "$value": "{space.2}",
+      "$description": "Rich-text editor PDF: above and below a list."
+    },
+    "rte-chip-px": {
+      "$value": "{space.1}",
+      "$description": "Rich-text editor PDF: maths chip side padding. The PDF gives no value."
+    },
+    "marks-chip-px": {
+      "$value": "{space.2}",
+      "$description": "Number field PDF: marks chip side padding. The PDF gives no value."
+    },
+    "textarea-pad-y": {
+      "$value": "{space.3}",
+      "$description": "Textarea PDF: top and bottom padding."
+    },
+    "textarea-pad-x": {
+      "$value": "{space.3-5}",
+      "$description": "Textarea PDF: side padding."
+    },
+    "switch-inset": {
+      "$value": "{space.0-5}",
+      "$description": "Switch PDF: thumb inset from the track edge."
+    },
+    "switch-gap": {
+      "$value": "{space.3}",
+      "$description": "Switch PDF: space between the text and the switch. The PDF gives no value; matches the row spacing."
+    },
+    "code-pad": {
+      "$value": "{space.3}",
+      "$description": "Code editor PDF: padding around code, header and status text."
+    },
+    "code-gap": {
+      "$value": "{space.2}",
+      "$description": "Code editor PDF: gap between small parts in the header and status bar."
+    },
+    "code-tab-gap": {
+      "$value": "{space.6}",
+      "$description": "Code editor PDF: space between language tabs. The PDF gives no value."
+    },
+    "toast-pad": {
+      "$value": "{space.3}",
+      "$description": "Toast PDF: padding top, bottom and end."
+    },
+    "toast-pad-start": {
+      "$value": "{space.3-5}",
+      "$description": "Toast PDF: padding at the start."
+    },
+    "toast-gap": {
+      "$value": "{space.3}",
+      "$description": "Toast PDF: gap between parts."
+    },
+    "toast-stack-gap": {
+      "$value": "{space.2}",
+      "$description": "Toast PDF: gap between stacked toasts."
+    },
+    "toast-offset": {
+      "$value": "{space.6}",
+      "$description": "Toast PDF: distance from the page area edges."
+    },
+    "toast-edge-mobile": {
+      "$value": "{space.4}",
+      "$description": "Toast PDF: side margin on a narrow screen."
     }
   },
   "radius": {
@@ -1692,6 +2466,42 @@
     "chatbox-editor": {
       "$value": "{radius.12}",
       "$description": "Chat box prompt editor, the read box and the text box."
+    },
+    "field": {
+      "$value": "{radius.12}",
+      "$description": "Text field PDF: field container radius."
+    },
+    "dropzone": {
+      "$value": "{radius.16}",
+      "$description": "File drop zone PDF: large zone corner."
+    },
+    "file-badge": {
+      "$value": "{radius.md}",
+      "$description": "File drop zone PDF: file type badge corner."
+    },
+    "cover": {
+      "$value": "{radius.16}",
+      "$description": "Assessment cover PDF: cover and banner corner."
+    },
+    "cover-tile": {
+      "$value": "{radius.xl}",
+      "$description": "Assessment cover PDF: white subject icon tile corner."
+    },
+    "tool": {
+      "$value": "{radius.8}",
+      "$description": "Rich-text editor PDF: tool button, image and table corner."
+    },
+    "code": {
+      "$value": "{radius.sm}",
+      "$description": "Rich-text editor PDF: inline code corner."
+    },
+    "marks-chip": {
+      "$value": "{radius.pill}",
+      "$description": "Number field PDF: marks chip corner."
+    },
+    "toast": {
+      "$value": "{radius.lg}",
+      "$description": "Toast PDF: card corner."
     }
   },
   "size": {
@@ -1892,6 +2702,234 @@
     "status-pill-icon-lg": {
       "$value": "{size.14}",
       "$description": "Status pill PDF: icon indicator, lg."
+    },
+    "field-sm": {
+      "$value": "{size.36}",
+      "$description": "Text field PDF: field height, sm."
+    },
+    "field-md": {
+      "$value": "{size.44}",
+      "$description": "Text field PDF: field height, md."
+    },
+    "field-lg": {
+      "$value": "{size.52}",
+      "$description": "Text field PDF: field height, lg."
+    },
+    "field-icon-sm": {
+      "$value": "{size.14}",
+      "$description": "Text field PDF: leading and trailing icon, sm."
+    },
+    "field-icon-md": {
+      "$value": "{size.16}",
+      "$description": "Text field PDF: leading and trailing icon, md."
+    },
+    "field-icon-lg": {
+      "$value": "{size.18}",
+      "$description": "Text field PDF: leading and trailing icon, lg."
+    },
+    "field-action": {
+      "$value": "{size.28}",
+      "$description": "Text field PDF: tappable trailing action, Clear and Show password."
+    },
+    "dropzone-l": {
+      "$value": "{size.168}",
+      "$description": "File drop zone PDF: large zone minimum height."
+    },
+    "dropzone-s": {
+      "$value": "{size.64}",
+      "$description": "File drop zone PDF: inline zone height."
+    },
+    "dropzone-icon": {
+      "$value": "{size.44}",
+      "$description": "File drop zone PDF: icon circle, large zone."
+    },
+    "dropzone-icon-s": {
+      "$value": "{size.32}",
+      "$description": "File drop zone PDF: icon circle, inline zone."
+    },
+    "dropzone-glyph": {
+      "$value": "{size.20}",
+      "$description": "File drop zone PDF: upload icon, large zone."
+    },
+    "dropzone-glyph-s": {
+      "$value": "{size.16}",
+      "$description": "File drop zone PDF: upload icon, inline zone."
+    },
+    "file-badge": {
+      "$value": "{size.40}",
+      "$description": "File drop zone PDF: file type badge."
+    },
+    "file-progress": {
+      "$value": "{size.4}",
+      "$description": "File drop zone PDF: upload bar thickness."
+    },
+    "file-icon": {
+      "$value": "{size.16}",
+      "$description": "File drop zone PDF: status and action icons in a file row."
+    },
+    "cover-tile": {
+      "$value": "{size.64}",
+      "$description": "Assessment cover PDF: subject icon tile on a card cover."
+    },
+    "cover-icon": {
+      "$value": "{size.28}",
+      "$description": "Assessment cover PDF: subject icon on a card cover."
+    },
+    "banner-tile": {
+      "$value": "{size.72}",
+      "$description": "Assessment cover PDF: subject icon tile on a banner."
+    },
+    "banner-icon": {
+      "$value": "{size.30}",
+      "$description": "Assessment cover PDF: subject icon on a banner."
+    },
+    "rte-min": {
+      "$value": "{size.140}",
+      "$description": "Rich-text editor PDF: content minimum height, full."
+    },
+    "rte-min-compact": {
+      "$value": "{size.64}",
+      "$description": "Rich-text editor PDF: content minimum height, compact."
+    },
+    "rte-max": {
+      "$value": "{size.400}",
+      "$description": "Rich-text editor PDF: content maximum height; it scrolls inside after this."
+    },
+    "rte-toolbar": {
+      "$value": "{size.44}",
+      "$description": "Rich-text editor PDF: toolbar height, full."
+    },
+    "rte-toolbar-compact": {
+      "$value": "{size.36}",
+      "$description": "Rich-text editor PDF: toolbar height, compact."
+    },
+    "rte-tool": {
+      "$value": "{size.32}",
+      "$description": "Rich-text editor PDF: tool button, full."
+    },
+    "rte-tool-compact": {
+      "$value": "{size.28}",
+      "$description": "Rich-text editor PDF: tool button, compact."
+    },
+    "rte-tool-icon": {
+      "$value": "{size.18}",
+      "$description": "Rich-text editor PDF: tool icon."
+    },
+    "rte-divider": {
+      "$value": "{size.20}",
+      "$description": "Rich-text editor PDF: group divider height."
+    },
+    "number-step-sm": {
+      "$value": "{size.34}",
+      "$description": "Number field PDF: step button, small."
+    },
+    "number-step-md": {
+      "$value": "{size.42}",
+      "$description": "Number field PDF: step button, medium."
+    },
+    "number-step-lg": {
+      "$value": "{size.50}",
+      "$description": "Number field PDF: step button, large."
+    },
+    "marks-chip": {
+      "$value": "{size.32}",
+      "$description": "Number field PDF: marks chip height."
+    },
+    "textarea-min": {
+      "$value": "{size.84}",
+      "$description": "Textarea PDF: height at three lines."
+    },
+    "textarea-max": {
+      "$value": "{size.184}",
+      "$description": "Textarea PDF: height at eight lines, then it scrolls."
+    },
+    "switch-w-md": {
+      "$value": "{size.36}",
+      "$description": "Switch PDF: track width, medium."
+    },
+    "switch-h-md": {
+      "$value": "{size.20}",
+      "$description": "Switch PDF: track height, medium."
+    },
+    "switch-w-sm": {
+      "$value": "{size.28}",
+      "$description": "Switch PDF: track width, small."
+    },
+    "switch-h-sm": {
+      "$value": "{size.16}",
+      "$description": "Switch PDF: track height, small."
+    },
+    "switch-thumb-md": {
+      "$value": "{size.16}",
+      "$description": "Switch PDF: thumb, medium."
+    },
+    "switch-thumb-sm": {
+      "$value": "{size.12}",
+      "$description": "Switch PDF: thumb, small."
+    },
+    "switch-row-min": {
+      "$value": "{size.44}",
+      "$description": "Switch PDF: least height of a medium settings row, the click target."
+    },
+    "code-height-min": {
+      "$value": "{size.240}",
+      "$description": "Code editor PDF: least height of the code area."
+    },
+    "code-height-max": {
+      "$value": "{size.480}",
+      "$description": "Code editor PDF: height at which the code area scrolls inside."
+    },
+    "code-header-author": {
+      "$value": "{size.40}",
+      "$description": "Code editor PDF: header height, author variant."
+    },
+    "code-header-student": {
+      "$value": "{size.48}",
+      "$description": "Code editor PDF: header height, student variant."
+    },
+    "code-status": {
+      "$value": "{size.28}",
+      "$description": "Code editor PDF: status bar height."
+    },
+    "code-gutter": {
+      "$value": "{size.44}",
+      "$description": "Code editor PDF: line number column width."
+    },
+    "code-dot": {
+      "$value": "{size.8}",
+      "$description": "Code editor PDF: language status dot. The PDF gives no size."
+    },
+    "code-tab-line": {
+      "$value": "{size.2}",
+      "$description": "Code editor PDF: active tab underline."
+    },
+    "toast-w": {
+      "$value": "{size.400}",
+      "$description": "Toast PDF: width."
+    },
+    "toast-min": {
+      "$value": "{size.320}",
+      "$description": "Toast PDF: least width."
+    },
+    "toast-max": {
+      "$value": "{size.440}",
+      "$description": "Toast PDF: greatest width."
+    },
+    "toast-icon": {
+      "$value": "{size.32}",
+      "$description": "Toast PDF: tone icon circle."
+    },
+    "toast-control": {
+      "$value": "{size.32}",
+      "$description": "Toast PDF: action and dismiss height."
+    },
+    "toast-min-h": {
+      "$value": "{size.56}",
+      "$description": "Toast PDF: least height."
+    },
+    "toast-timer": {
+      "$value": "{size.3}",
+      "$description": "Toast PDF: timer bar thickness."
     }
   },
   "layout": {
@@ -2015,6 +3053,14 @@
       "ambient": {
         "$value": "{duration.2000}",
         "$description": "Status pill PDF: ambient breathing, only without reduced motion. New."
+      },
+      "toast": {
+        "$value": "{duration.5000}",
+        "$description": "Toast PDF: time a message stays."
+      },
+      "toast-action": {
+        "$value": "{duration.8000}",
+        "$description": "Toast PDF: time a message with an action stays."
       }
     },
     "easing": {
@@ -2076,6 +3122,14 @@
     "focus-tint": {
       "$value": "{shadow.ring-violet-tint}",
       "$description": "Stepper PDF: halo on the current step. Marked new there."
+    },
+    "focus-error": {
+      "$value": "{shadow.ring-red-soft}",
+      "$description": "Text field PDF: red ring while fixing an error."
+    },
+    "3": {
+      "$value": "{shadow.float-deep}",
+      "$description": "Toast PDF: floating card shadow."
     }
   }
 }
