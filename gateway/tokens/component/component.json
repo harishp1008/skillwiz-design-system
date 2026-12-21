@@ -5666,5 +5666,186 @@
       "$description": "Toast PDF: how far it rises on enter. Not on a Gateway token, kept as a documented value.",
       "$source": "documented"
     }
+  },
+  "chip": {
+    "h-md": {
+      "$value": "{size.chip-h-md}",
+      "$description": "Filter chips PDF: height M."
+    },
+    "h-sm": {
+      "$value": "{size.chip-h-sm}",
+      "$description": "Filter chips PDF: height S."
+    },
+    "radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Filter chips PDF: full radius."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Filter chips PDF: off fill."
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$description": "Filter chips PDF: off border."
+    },
+    "bg-hover": {
+      "$value": "{color.bg.subtle-2}",
+      "$description": "Filter chips PDF: off hover fill."
+    },
+    "border-hover": {
+      "$value": "{color.border.field}",
+      "$description": "Filter chips PDF: off hover border."
+    },
+    "bg-selected": {
+      "$value": "{color.bg.violet-wash}",
+      "$description": "Filter chips PDF: on fill."
+    },
+    "bg-selected-hover": {
+      "$value": "{color.bg.brand-subtle}",
+      "$description": "Filter chips PDF: on hover fill."
+    },
+    "border-selected": {
+      "$value": "{color.border.brand}",
+      "$description": "Filter chips PDF: on border."
+    },
+    "focus-ring": {
+      "$value": "{shadow.focus-strong}",
+      "$description": "Filter chips PDF: focus ring, a white gap then a purple ring."
+    },
+    "label": {
+      "$value": "{color.text.primary}",
+      "$description": "Filter chips PDF: label off."
+    },
+    "label-selected": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Filter chips PDF: label on."
+    },
+    "tick": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Filter chips PDF: tick."
+    },
+    "count-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Filter chips PDF: count fill off."
+    },
+    "count-bg-selected": {
+      "$value": "{color.bg.surface}",
+      "$description": "Filter chips PDF: count fill on."
+    },
+    "count-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Filter chips PDF: count text off."
+    },
+    "count-fg-selected": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Filter chips PDF: count text on."
+    },
+    "bg-disabled": {
+      "$value": "{color.bg.subtle-2}",
+      "$description": "Filter chips PDF: disabled fill."
+    },
+    "label-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Filter chips PDF: disabled label."
+    },
+    "clear": {
+      "$value": "{color.text.link}",
+      "$description": "Filter chips PDF: Clear button text."
+    },
+    "gap": {
+      "$value": "{space.chip-gap}",
+      "$description": "Filter chips PDF: gap between chips."
+    },
+    "inner": {
+      "$value": "{space.chip-inner}",
+      "$description": "Filter chips PDF: gap inside a chip."
+    },
+    "px-md": {
+      "$value": "{space.chip-px-md}",
+      "$description": "Filter chips PDF: side padding M."
+    },
+    "px-sm": {
+      "$value": "{space.chip-px-sm}",
+      "$description": "Filter chips PDF: side padding S."
+    },
+    "count-px": {
+      "$value": "{space.chip-count-px}",
+      "$description": "Filter chips PDF: count pill side padding."
+    },
+    "count-md": {
+      "$value": "{size.chip-count-md}",
+      "$description": "Filter chips PDF: count pill height M."
+    },
+    "count-sm": {
+      "$value": "{size.chip-count-sm}",
+      "$description": "Filter chips PDF: count pill height S."
+    },
+    "tick-size": {
+      "$value": "{size.chip-tick}",
+      "$description": "Filter chips PDF: tick size."
+    },
+    "fade": {
+      "$value": "{space.chip-fade}",
+      "$description": "Filter chips PDF: edge fade width."
+    },
+    "hit": {
+      "$value": "{size.target.min}",
+      "$description": "Filter chips PDF: touch hit area."
+    },
+    "motion": {
+      "$value": "{motion.duration.quick}",
+      "$description": "Filter chips PDF: fill and border change."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Filter chips PDF: easing."
+    },
+    "label-md-size": {
+      "$value": "{type.chip.label-md.size}",
+      "$description": "Filter chips PDF: label-md size."
+    },
+    "label-md-line-height": {
+      "$value": "{type.chip.label-md.line-height}",
+      "$description": "Filter chips PDF: label-md line-height."
+    },
+    "label-md-weight": {
+      "$value": "{type.chip.label-md.weight}",
+      "$description": "Filter chips PDF: label-md weight."
+    },
+    "label-sm-size": {
+      "$value": "{type.chip.label-sm.size}",
+      "$description": "Filter chips PDF: label-sm size."
+    },
+    "label-sm-line-height": {
+      "$value": "{type.chip.label-sm.line-height}",
+      "$description": "Filter chips PDF: label-sm line-height."
+    },
+    "label-sm-weight": {
+      "$value": "{type.chip.label-sm.weight}",
+      "$description": "Filter chips PDF: label-sm weight."
+    },
+    "count-type-size": {
+      "$value": "{type.chip.count.size}",
+      "$description": "Filter chips PDF: count-type size."
+    },
+    "count-type-line-height": {
+      "$value": "{type.chip.count.line-height}",
+      "$description": "Filter chips PDF: count-type line-height."
+    },
+    "count-type-weight": {
+      "$value": "{type.chip.count.weight}",
+      "$description": "Filter chips PDF: count-type weight."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Filter chips PDF: the hairline border of a chip."
+    },
+    "tick-scale": {
+      "$value": "0.6",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Filter chips PDF: the tick scales in; the start size is not given."
+    }
   }
 }

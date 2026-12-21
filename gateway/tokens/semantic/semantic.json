@@ -2114,6 +2114,50 @@
           "$description": "Toast PDF: reward gain."
         }
       }
+    },
+    "chip": {
+      "label-md": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Filter chips PDF: label M."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Filter chips PDF: label M."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Filter chips PDF: label M."
+        }
+      },
+      "label-sm": {
+        "size": {
+          "$value": "{font-size.13}",
+          "$description": "Filter chips PDF: label S."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Filter chips PDF: label S."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Filter chips PDF: label S."
+        }
+      },
+      "count": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Filter chips PDF: count."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Filter chips PDF: count."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Filter chips PDF: count."
+        }
+      }
     }
   },
   "space": {
@@ -2376,6 +2420,30 @@
     "toast-edge-mobile": {
       "$value": "{space.4}",
       "$description": "Toast PDF: side margin on a narrow screen."
+    },
+    "chip-px-md": {
+      "$value": "{space.3-5}",
+      "$description": "Filter chips PDF: side padding M."
+    },
+    "chip-px-sm": {
+      "$value": "{space.2-5}",
+      "$description": "Filter chips PDF: side padding S."
+    },
+    "chip-gap": {
+      "$value": "{space.2}",
+      "$description": "Filter chips PDF: gap between chips."
+    },
+    "chip-inner": {
+      "$value": "{space.1-5}",
+      "$description": "Filter chips PDF: gap inside a chip between tick, label and count."
+    },
+    "chip-count-px": {
+      "$value": "{space.1-5}",
+      "$description": "Filter chips PDF: side padding of the count pill."
+    },
+    "chip-fade": {
+      "$value": "{space.6}",
+      "$description": "Filter chips PDF: fade at the edge of a scrolling row."
     }
   },
   "radius": {
@@ -2930,6 +2998,26 @@
     "toast-timer": {
       "$value": "{size.3}",
       "$description": "Toast PDF: timer bar thickness."
+    },
+    "chip-h-md": {
+      "$value": "{size.36}",
+      "$description": "Filter chips PDF: height M."
+    },
+    "chip-h-sm": {
+      "$value": "{size.28}",
+      "$description": "Filter chips PDF: height S."
+    },
+    "chip-count-md": {
+      "$value": "{size.20}",
+      "$description": "Filter chips PDF: count pill height M."
+    },
+    "chip-count-sm": {
+      "$value": "{size.16}",
+      "$description": "Filter chips PDF: count pill height S."
+    },
+    "chip-tick": {
+      "$value": "{size.14}",
+      "$description": "Filter chips PDF: tick."
     }
   },
   "layout": {
