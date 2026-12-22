@@ -22,7 +22,7 @@ cellAlign('number'); // 'right'`}
         { prop: 'tone', type: 'StatusTone', notes: 'Status and level: the fixed tone of the pill.' },
         { prop: 'tags, people', type: 'array', notes: 'Two tags, three avatars, then “+N”.' },
         { prop: 'options, min, max', type: 'array, number', notes: 'Select options and the range of number inputs.' },
-        { prop: 'onCellChange', type: '(value) => void', notes: 'Editable cells save on their own.' },
+        { prop: 'onCellChange', type: '(value) => unknown', notes: 'Editable cells save on their own. Return a promise to show Saving… and the error state.' },
         { prop: 'onAction, icons, expanded', type: 'function, array, boolean', notes: 'Action cells. At most two icon buttons.' },
         { prop: 'state, error, onRetry', type: "'read' | 'hover' | 'editing' | 'saving' | 'saved' | 'error'", notes: 'Edit on click. Saving also applies to any cell while a row updates.' },
       ]}

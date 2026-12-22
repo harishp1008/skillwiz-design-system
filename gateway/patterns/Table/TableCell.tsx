@@ -52,7 +52,8 @@ export interface TableCellProps {
   /** Error reason shown under an editable cell. */
   error?: string;
   onRetry?: () => void;
-  onCellChange?: (value: string | number | boolean) => void;
+  /** Return a promise to show Saving… and, if it rejects, the error state with Retry. */
+  onCellChange?: (value: string | number | boolean) => unknown;
   onAction?: () => void;
   /** Icon buttons: at most two. */
   icons?: CellIconAction[];
@@ -71,6 +72,9 @@ export function truncateMiddle(name: string, max = 28) {
   return `${name.slice(0, max - tail.length - 1)}…${tail}`;
 }
 
+const isPromise = (r: unknown): r is Promise<unknown> => typeof (r as Promise<unknown> | undefined)?.then === 'function';
+const reason = (e: unknown) => (e instanceof Error && e.message ? e.message : 'Not saved');
+
 const Empty = () => <span className={s.empty}>—</span>;
 
 function EditOnClick({ value, max, min, label, state: forced, error, onRetry, onCellChange }: TableCellProps) {
@@ -78,6 +82,7 @@ function EditOnClick({ value, max, min, label, state: forced, error, onRetry, on
   const [draft, setDraft] = useState(String(value ?? ''));
   const [shown, setShown] = useState(String(value ?? ''));
   const state = forced ?? inner;
+  const [failed, setFailed] = useState<string>();
   const ref = useRef<HTMLInputElement>(null);
   const id = useId();
   const unit = max !== undefined ? ` / ${max}` : '';
@@ -91,9 +96,12 @@ function EditOnClick({ value, max, min, label, state: forced, error, onRetry, on
   const bad = (t: string) => t !== '' && max !== undefined && (Number(t) > max || Number(t) < (min ?? 0));
   const save = () => {
     if (bad(draft)) { setInner('error'); return; }
-    setShown(draft);
-    onCellChange?.(Number(draft));
-    setInner('saved');
+    setFailed(undefined);
+    const done = () => { setShown(draft); setInner('saved'); };
+    const result = onCellChange?.(Number(draft));
+    if (!isPromise(result)) { done(); return; }
+    setInner('saving');
+    result.then(done, (e) => { setFailed(reason(e)); setInner('error'); });
   };
   const keys = (e: KeyboardEvent) => {
     if (e.key === 'Enter') { e.preventDefault(); save(); }
@@ -110,7 +118,7 @@ function EditOnClick({ value, max, min, label, state: forced, error, onRetry, on
           onBlur={() => { if (inner === 'editing') save(); }}
         />
         {state === 'error' ? (
-          <span id={id} className={s.error}>{error ?? `Max ${max}`} · <button type="button" className={s.retry} onClick={() => (onRetry ? onRetry() : save())}>Retry</button></span>
+          <span id={id} className={s.error}>{error ?? failed ?? `Max ${max}`} · <button type="button" className={s.retry} onClick={() => (onRetry ? onRetry() : save())}>Retry</button></span>
         ) : null}
       </span>
     );
@@ -132,16 +140,48 @@ function EditOnClick({ value, max, min, label, state: forced, error, onRetry, on
   );
 }
 
+const toDate = (v: string) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? undefined : d; };
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Not a dropdown: a calendar icon, and it opens the date picker. */
+function DateField({ value, label, invalid, onPick }: { value: string; label?: string; invalid?: boolean; onPick: (v: string) => void }) {
+  const picker = useRef<HTMLInputElement>(null);
+  const date = toDate(value);
+  const shown = date ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(date) : value;
+  return (
+    <span className={s.pick}>
+      <button type="button" className={`${s.control} ${s.date}`} aria-label={label ? `${label}: ${shown}` : undefined} aria-haspopup="dialog" aria-invalid={invalid || undefined} data-cell-control onClick={() => picker.current?.showPicker()}>
+        {shown}<Icon name="calendar" size="sm" />
+      </button>
+      <input ref={picker} type="date" className={s.picker} tabIndex={-1} aria-hidden="true" value={date ? `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}` : ''} onChange={(e) => { if (e.target.value) onPick(`${e.target.value}T00:00`); }} />
+    </span>
+  );
+}
+
 /** What goes inside one cell of a Data table. */
 export function TableCell(props: TableCellProps) {
   const { type, value, meta, label, media = 'person', avatarTone = 'violet', tone, tags = [], people = [], href, options = [], min, max, state, onCellChange, onAction, icons = [], expanded } = props;
   const [own, setOwn] = useState(value);
   useEffect(() => { setOwn(value); }, [value]);
-  const set = (v: string | number | boolean) => { setOwn(v); onCellChange?.(v); };
+  const [save, setSave] = useState<{ status: 'saving' | 'error'; why?: string }>();
+  const set = (v: string | number | boolean) => {
+    setOwn(v);
+    setSave(undefined);
+    const result = onCellChange?.(v);
+    if (!isPromise(result)) return;
+    setSave({ status: 'saving' });
+    result.then(() => setSave(undefined), (e) => setSave({ status: 'error', why: reason(e) }));
+  };
+  const failed = (control: ReactNode) => (save?.status === 'error' ? (
+    <span className={s.editWrap}>
+      {control}
+      <span className={s.error} role="status">{save.why} · <button type="button" className={s.retry} onClick={() => set(own as string)}>Retry</button></span>
+    </span>
+  ) : control);
   const text = format(value);
   const name = label ?? text;
 
-  if (state === 'saving' && type !== 'edit-on-click') return <span className={s.saving}>Saving…</span>;
+  if ((state === 'saving' || save?.status === 'saving') && type !== 'edit-on-click') return <span className={s.saving}>Saving…</span>;
 
   switch (type) {
     case 'identity':
@@ -223,26 +263,27 @@ export function TableCell(props: TableCellProps) {
     case 'number-input': {
       const n = type === 'number-input';
       const out = n && max !== undefined && (Number(own) > max || Number(own) < (min ?? 0));
-      return (
+      return failed(
         <input
           className={`${s.control} ${n ? s.numberW : s.fieldW}`} aria-label={label} inputMode={n ? 'numeric' : undefined} data-cell-control
-          aria-invalid={out || undefined} title={out ? `Use ${min ?? 0} to ${max}` : undefined}
+          aria-invalid={out || save?.status === 'error' || undefined} title={out ? `Use ${min ?? 0} to ${max}` : undefined}
           value={String(own ?? '')} onChange={(e) => setOwn(e.target.value)}
           onBlur={() => { if (own !== value && !out) set(n ? Number(own) : String(own)); }}
           onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') setOwn(value); }}
-        />
+        />,
       );
     }
     case 'select':
-    case 'date-input':
-      return (
+      return failed(
         <span className={s.pick}>
-          <select className={`${s.control} ${s.select}`} aria-label={label} data-cell-control value={String(own ?? '')} onChange={(e) => set(e.target.value)}>
+          <select className={`${s.control} ${s.select}`} aria-label={label} aria-invalid={save?.status === 'error' || undefined} data-cell-control value={String(own ?? '')} onChange={(e) => set(e.target.value)}>
             {(options.length ? options : [String(value ?? '')]).map((o) => <option key={o}>{o}</option>)}
           </select>
           <Icon name="chevron-down" size="sm" className={s.chevron} />
-        </span>
+        </span>,
       );
+    case 'date-input':
+      return failed(<DateField value={String(own ?? '')} label={label} invalid={save?.status === 'error'} onPick={set} />);
     case 'switch':
       return <Switch label={<span className={s.srOnly}>{label}</span>} checked={Boolean(own)} onChange={set} className={s.switch} />;
     case 'checkbox':

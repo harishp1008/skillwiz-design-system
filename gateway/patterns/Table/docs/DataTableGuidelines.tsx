@@ -1,33 +1,41 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Button } from '../../../components/Button';
 import { Checkbox } from '../../../components/Checkbox';
 import { Icon } from '../../../components/Icon';
 import { Select } from '../../../components/Select';
 import { Tabs } from '../../../components/Tabs';
-import { BulkActionBar, DataTable, type DataTableColumn, type DataTableProps, type DataTableRow } from '../DataTable';
-import { TableCell } from '../TableCell';
-import { Card, Code, Hero, New, Rules, Section, Tokens, type TokenGroup } from './docKit';
+import { BulkActionBar, DataTable, type DataTableProps, type HeadCellType, type RowCellType, type RowType } from '../DataTable';
+import { TableCell, type TableCellProps } from '../TableCell';
+import { Card, Code, Hero, New, Props, Rules, Section, Tokens, type PropRow, type TokenGroup } from './docKit';
 import { DataTableSpec } from './DataTableSpec';
 import s from './TableDocs.module.css';
 
 /* The Data table page, written from the PDF: same sections, numbers, wording and order. */
 
 /* ---------- Placement hub data ---------- */
-const driveCols: DataTableColumn[] = [
-  { key: 'company', label: 'Company · role', type: 'identity', sortable: true },
-  { key: 'deadline', label: 'Deadline', type: 'datetime', sortable: true, width: 150 },
-  { key: 'eligible', label: 'Eligible', type: 'number', width: 80 },
-  { key: 'registered', label: 'Registered', type: 'number', width: 96 },
-  { key: 'stage', label: 'Stage now', type: 'two-line', width: 150 },
-  { key: 'match', label: 'Avg match', type: 'metric', sortable: true, width: 100 },
-  { key: 'status', label: 'Status', type: 'status', width: 100 },
+const col = (key: string, content: string, cellType: HeadCellType['cellType'], rest: Partial<HeadCellType> = {}): HeadCellType => ({ key, content, cellType, ...rest });
+const row = (key: string, cells: RowCellType[], rest: Partial<RowType> = {}): RowType => ({ key, cells, ...rest });
+/** A cell that needs more than plain text: the TableCell for the column’s type. */
+const cell = (p: TableCellProps, sort?: string | number): RowCellType => ({ key: sort, content: <TableCell {...p} /> });
+const text = (content: string | number): RowCellType => ({ content });
+
+const driveCols: HeadCellType[] = [
+  col('company', 'Company · role', 'identity', { isSortable: true }),
+  col('deadline', 'Deadline', 'datetime', { isSortable: true, width: 15 }),
+  col('eligible', 'Eligible', 'number', { width: 8 }),
+  col('registered', 'Registered', 'number', { width: 9 }),
+  col('stage', 'Stage now', 'two-line', { width: 15 }),
+  col('match', 'Avg match', 'metric', { isSortable: true, width: 10 }),
+  col('status', 'Status', 'status', { width: 10 }),
 ];
-const drive = (id: string, name: string, role: string, dl: string, dlMeta: string | undefined, sortDate: number, el: number, reg: number, stage: string, stageMeta: string, match: string): DataTableRow => ({
-  id, name, cells: {
-    company: { value: name, meta: role, media: 'company' }, deadline: { value: dl, meta: dlMeta, sortValue: sortDate }, eligible: el, registered: reg,
-    stage: { value: stage, meta: stageMeta }, match, status: { value: 'Live', tone: 'brand' },
-  },
-});
+const drive = (id: string, name: string, role: string, dl: string, dlMeta: string | undefined, order: number, el: number, reg: number, stage: string, stageMeta: string, match: string): RowType => row(id, [
+  cell({ type: 'identity', value: name, meta: role, media: 'company' }, name),
+  cell({ type: 'datetime', value: dl, meta: dlMeta }, order),
+  text(el), text(reg),
+  cell({ type: 'two-line', value: stage, meta: stageMeta }),
+  text(match),
+  cell({ type: 'status', value: 'Live', tone: 'brand' }),
+]);
 const drives = [
   drive('k', 'Kestrel Systems', 'Backend Developer · Startup', 'Closes in 4 days', '26 Dec', 1, 214, 96, 'Registration', 'until 26 Dec', '74%'),
   drive('z', 'Zentrix Technologies', 'Graduate Engineer Trainee · Consultancy', '18 Dec', undefined, 2, 402, 188, 'Round 2 · Coding', '64 in round', '82%'),
@@ -51,23 +59,25 @@ const Toolbar = ({ all }: { all?: boolean }) => (
   </>
 );
 const Drives = ({ all }: { all?: boolean }) => (
-  <DataTable caption="Live drives" columns={driveCols} rows={all ? drives : drives.slice(0, 2)} defaultSort={{ key: 'deadline', direction: 'ascending' }} toolbar={<Toolbar all={all} />} total={4} figure={{ shown: 4 }} forceRow={all ? undefined : { id: 'z', state: 'hover' }} />
+  <DataTable label="Live drives" head={{ cells: driveCols }} rows={all ? drives : drives.slice(0, 2)} defaultSortKey="deadline" toolbar={<Toolbar all={all} />} totalRows={4} figure={{ shown: 4 }} forceRow={all ? undefined : { id: 'z', state: 'hover' }} />
 );
 
 /* ---------- Small student tables ---------- */
-const basic: DataTableColumn[] = [
-  { key: 'student', label: 'Student', type: 'identity' },
-  { key: 'score', label: 'Score', type: 'fraction', width: 90 },
-  { key: 'result', label: 'Result', type: 'status', width: 110 },
-];
-const changeCol: DataTableColumn = { key: 'act', label: '', type: 'action', width: 90 };
-const cleared = { value: 'Cleared', tone: 'success' as const };
-const person = (name: string, score: string, meta?: string): DataTableRow => ({ id: name, name, cells: { student: { value: name, meta }, score, result: cleared, act: 'Change' } });
-const Mini = (p: Partial<DataTableProps> & { rows: DataTableRow[] }) => <DataTable caption="Round results" columns={basic} {...p} />;
-const one = [person('Priya R.', '82 / 100')];
+const basic: HeadCellType[] = [col('student', 'Student', 'identity'), col('score', 'Score', 'fraction', { width: 15 }), col('result', 'Result', 'status', { width: 18 })];
+const changeCol = col('act', 'Actions', 'action', { width: 15, isIconOnlyHeader: true });
+const student = (name: string, meta?: string) => cell({ type: 'identity', value: name, meta });
+const cleared = () => cell({ type: 'status', value: 'Cleared', tone: 'success' });
+const person = (name: string, score: string, meta?: string, change?: boolean): RowType => row(name, [student(name, meta), text(score), cleared(), ...(change ? [text('Change')] : [])]);
+const Mini = ({ columns = basic, ...p }: Partial<DataTableProps> & { columns?: HeadCellType[]; rows: RowType[] }) => <DataTable label="Round results" head={{ cells: columns }} {...p} />;
+const one = [person('Priya R.', '82 / 100', undefined, true)];
 const withChange = [...basic, changeCol];
 
 /* ---------- 01 ---------- */
+/** Pin, its position in the figure, the direction of its line and the line’s length, as the PDF draws them. */
+const leaders: [number, number, number, 'right' | 'left' | 'down' | 'up', number][] = [
+  [1, 32, 80, 'right', 59], [2, 32, 137, 'right', 59], [5, 32, 187, 'right', 76], [4, 32, 251, 'right', 59], [8, 32, 309, 'right', 59],
+  [3, 506, 20, 'down', 99], [6, 734, 362, 'up', 93], [7, 1181, 187, 'left', 110],
+];
 const parts: [string, string][] = [
   ['Toolbar', 'Underline tabs with counts on the left; search, up to 3 filter menus and Export on the right. Optional.'],
   ['Header row', 'Slate 100 fill, 10 radius, 10 / 16 padding. Labels 12/16 medium, slate 600, sentence case.'],
@@ -88,35 +98,37 @@ const Head = ({ label, dir, sortable = true }: { label: string; dir?: 'up' | 'do
 const Msg = ({ title, body, action }: { title: string; body: string; action: string }) => (
   <div className={s.msg}><b>{title}</b><span>{body}</span><button type="button" className={s.link}>{action}</button></div>
 );
-const Skeleton = () => <DataTable caption="Loading results" columns={basic} rows={[]} state="loading" />;
+const Skeleton = () => <DataTable label="Loading results" head={{ cells: basic }} rows={[]} isLoading />;
 
 /* ---------- 07 ---------- */
-const candCols: DataTableColumn[] = [
-  { key: 'student', label: 'Student', type: 'identity' },
-  { key: 'avail', label: 'Availability', type: 'two-line', width: 120 },
-  { key: 'rules', label: 'Rules', type: 'boolean', width: 150 },
-  { key: 'match', label: 'Match', type: 'metric', sortable: true, width: 80 },
-  { key: 'gap', label: 'Biggest gap', type: 'warning', width: 210 },
-  { key: 'act', label: '', type: 'action', width: 80 },
+const candCols: HeadCellType[] = [
+  col('student', 'Student', 'identity'),
+  col('avail', 'Availability', 'two-line', { width: 12 }),
+  col('rules', 'Rules', 'boolean', { width: 15 }),
+  col('match', 'Match', 'metric', { isSortable: true, width: 9 }),
+  col('gap', 'Biggest gap', 'warning', { width: 22 }),
+  col('act', 'Actions', 'action', { width: 9, isIconOnlyHeader: true }),
 ];
-const cand = (name: string, meta: string, avail: string, availMeta: string | undefined, rules: DataTableRow['cells'][string], match: string, gap: string): DataTableRow => ({
-  id: name, name, cells: { student: { value: name, meta }, avail: { value: avail, meta: availMeta }, rules, match, gap, act: 'Shortlist' },
-});
+const cand = (name: string, meta: string, avail: string, availMeta: string | undefined, rules: TableCellProps, match: string, gap: string): RowType => row(name, [
+  student(name, meta), cell({ type: 'two-line', value: avail, meta: availMeta }), cell(rules), text(match), text(gap), text('Shortlist'),
+]);
+const passed: TableCellProps = { type: 'boolean', value: 'Passed' };
 const cands = [
-  cand('Priya R.', 'CSE · 7.8', 'Available', undefined, { value: 'Passed' }, '86%', 'Aptitude · Not assessed'),
-  cand('Karthik M.', 'IT · 8.1', 'Placed', 'Zentrix', { value: 'Passed' }, '81%', 'DSA · Partial'),
+  cand('Priya R.', 'CSE · 7.8', 'Available', undefined, passed, '86%', 'Aptitude · Not assessed'),
+  cand('Karthik M.', 'IT · 8.1', 'Placed', 'Zentrix', passed, '81%', 'DSA · Partial'),
   cand('Rohit S.', 'IT · 6.9', 'Available', undefined, { type: 'warning', value: 'Exception · CGPA' }, '77%', 'Aptitude · Not assessed'),
 ];
-const resultCols: DataTableColumn[] = [
-  { key: 'student', label: 'Student', type: 'identity' },
-  { key: 'score', label: 'Score', type: 'fraction', sortable: true, width: 100 },
-  { key: 'result', label: 'Result', type: 'status', width: 150 },
-  { key: 'on', label: 'Rejected on', type: 'text', width: 210 },
-  { key: 'act', label: '', type: 'action', width: 130 },
+const resultCols: HeadCellType[] = [
+  col('student', 'Student', 'identity'),
+  col('score', 'Score', 'fraction', { isSortable: true, width: 10 }),
+  col('result', 'Result', 'status', { width: 15 }),
+  col('on', 'Rejected on', 'text', { width: 22 }),
+  col('act', 'Actions', 'action', { width: 14, isIconOnlyHeader: true }),
 ];
-const res = (name: string, score: string | null, result: string, tone: 'success' | 'danger' | 'progress', on: string | null, act: string): DataTableRow => ({
-  id: name, name, cells: { student: { value: name, meta: 'CSE' }, score: { value: score, sortValue: score ? parseFloat(score) : -1 }, result: { value: result, tone }, on, act },
-});
+const res = (name: string, score: string | null, result: string, tone: 'success' | 'danger' | 'progress', why: string | null, act: string): RowType => row(name, [
+  student(name, 'CSE'), { key: score ? parseFloat(score) : -1, content: <TableCell type="fraction" value={score} /> },
+  cell({ type: 'status', value: result, tone }), cell({ type: 'text', value: why }), text(act),
+]);
 const results = [
   res('Priya R.', '82 / 100', 'Cleared', 'success', null, 'Change'),
   res('Sneha V.', '41 / 100', 'Rejected', 'danger', 'Data structures · trees', 'Change'),
@@ -131,14 +143,14 @@ const Usage = ({ ok, note, children }: { ok: boolean; note: ReactNode; children:
     <p className={s.foot}><b className={ok ? s.okText : s.noText}>{ok ? 'Do.' : 'Don’t.'}</b> {note}</p>
   </div>
 );
-const numCols = (ok: boolean): DataTableColumn[] => [
-  { key: 'd', label: 'Drive', type: 'text' },
-  { key: 'e', label: 'Eligible', type: ok ? 'number' : 'metric', align: ok ? 'right' : 'left', width: 100 },
-  { key: 'm', label: 'Avg match', type: 'metric', align: ok ? 'right' : 'left', width: 100 },
+const numCols = (ok: boolean): HeadCellType[] => [
+  col('d', 'Drive', 'text'),
+  col('e', 'Eligible', ok ? 'number' : 'metric', { align: ok ? 'end' : 'start', width: 25 }),
+  col('m', 'Avg match', 'metric', { align: ok ? 'end' : 'start', width: 25 }),
 ];
-const numRows: DataTableRow[] = ([['Kestrel', 214, '74%'], ['Zentrix', 1402, '82%'], ['Northwind', 56, '58%']] as const).map(([d, e, m]) => ({ id: d, name: d, cells: { d, e, m } }));
-const resultRows = (plain: boolean): DataTableRow[] => ([['Priya R.', 'Cleared', 'success'], ['Sneha V.', 'Rejected', 'danger'], ['Divya N.', 'Result pending', 'progress']] as const).map(([n, r, tone]) => ({ id: n, name: n, cells: { n, r: plain ? { type: 'text' as const, value: r } : { value: r, tone } } }));
-const resultMini: DataTableColumn[] = [{ key: 'n', label: 'Student', type: 'text' }, { key: 'r', label: 'Result', type: 'status', width: 140 }];
+const numRows: RowType[] = ([['Kestrel', 214, '74%'], ['Zentrix', 1402, '82%'], ['Northwind', 56, '58%']] as const).map(([name, e, m]) => row(name, [text(name), text(e), text(m)]));
+const resultRows = (asText: boolean): RowType[] => ([['Priya R.', 'Cleared', 'success'], ['Sneha V.', 'Rejected', 'danger'], ['Divya N.', 'Result pending', 'progress']] as const).map(([n, r, tone]) => row(n, [text(n), asText ? text(r) : cell({ type: 'status', value: r, tone })]));
+const resultMini: HeadCellType[] = [col('n', 'Student', 'text'), col('r', 'Result', 'status', { width: 35 })];
 const Actions = ({ buttons }: { buttons?: boolean }) => (
   <div className={s.actMini}>
     <span className={s.actHead}>Student</span>
@@ -184,6 +196,34 @@ const tokens: TokenGroup[] = [
   ] },
 ];
 
+const properties: PropRow[] = [
+  ["caption", "ReactNode", "—", "Heading for the table, read by screen readers. Hide it visually if the page title already says it."],
+  ["label", "string", "—", "Accessible name when there’s no caption."],
+  ["head", "HeadType", "—", "Header cells; each one makes a column. See HeadCellType on Table cell (52)."],
+  ["rows", "RowType[]", "—", "Body rows. Each cell’s key must be unique within its column."],
+  ["*spacing", "'compact' | 'default' | 'comfortable'", "'default'", "Row height 48 / 64 / 72."],
+  ["sortKey", "string", "—", "Column key to sort by (controlled). Matches a head cell key."],
+  ["sortOrder", "'ASC' | 'DESC'", "—", "Sort direction (controlled)."],
+  ["defaultSortKey", "string", "—", "Starting sort column (uncontrolled). Drives: deadline; candidates: match."],
+  ["defaultSortOrder", "'ASC' | 'DESC'", "'ASC'", "Starting direction (uncontrolled)."],
+  ["onSort", "({ key, sortOrder }) => void", "—", "Fires when a header is sorted."],
+  ["*isSelectable", "boolean", "false", "Adds the checkbox column and the bulk action bar."],
+  ["*selectedRowKeys", "string[]", "[]", "Selected rows (controlled)."],
+  ["*onSelect", "(keys: string[]) => void", "—", "Fires when selection changes, including select all."],
+  ["isLoading", "boolean", "false", "Shows skeleton rows (Gateway) instead of Atlaskit’s spinner overlay."],
+  ["loadingLabel", "string", "'Loading table'", "Accessible name for the loading state."],
+  ["emptyView", "ReactElement", "—", "Shown when there are no rows: first use or no results."],
+  ["*errorView", "ReactElement", "—", "Shown when loading fails, with Try again."],
+  ["rowsPerPage", "number", "25", "Rows per load."],
+  ["totalRows", "number", "—", "Total for “Showing X of Y”."],
+  ["*onLoadMore", "() => void", "—", "Fires on “Load 25 more”. Gateway uses load more, not page numbers; page and onSetPage are not used."],
+  ["isRankable", "boolean", "false", "Drag rows to reorder (rounds, questions). Turns sorting off."],
+  ["onRankEnd", "({ sourceIndex, sourceKey, destination }) => void", "—", "Fires when a dragged row is dropped."],
+  ["highlightedRowIndex", "number | number[]", "—", "Brief attention highlight (row just added). Not selection, not focus."],
+  ["isFixedSize", "boolean", "false", "Keeps column widths fixed as data changes (live drive tables)."],
+  ["testId", "string", "—", "Prefix for data-testid on table, head, rows and cells."],
+];
+
 export function DataTableGuidelines() {
   return (
     <div className={s.page}>
@@ -192,6 +232,7 @@ export function DataTableGuidelines() {
       <Section n="01" title="Anatomy" lead="Eight parts. The toolbar and footer are optional; header, rows and cells are not.">
         <div className={`${s.anatomy} ${s.dots}`}>
           <div className={s.tcard}><Drives /></div>
+          {leaders.map(([n, x, y, side, length]) => <span key={n} className={s.leader} data-side={side} style={{ left: x, top: y, '--len': `${length}px` } as CSSProperties} aria-hidden="true">{n}</span>)}
           <ol className={s.pins}>{parts.map(([t], i) => <li key={t}><span>{i + 1}</span>{t}</li>)}</ol>
         </div>
         <ol className={s.legend4}>
@@ -201,12 +242,12 @@ export function DataTableGuidelines() {
 
       <Section n="02" title="Density" lead="Three row heights, matching the earlier Table row rule (48 / 64 / 72). Pick one per table; never mix inside a table.">
         <div className={s.cols3}>
-          {([['sm', 'Compact · 48', 'One-line cells only. Long admin lists (question bank, upload check).', undefined, undefined],
-            ['md', 'Default · 64', 'Identity or two-line cells. The default for every Placement hub table.', 'CSE', 'IT'],
-            ['lg', 'Comfortable · 72', 'Rows with tags or two lines in several cells.', 'CSE · 7.8', 'IT · 8.1']] as const).map(([d, name, note, a, b]) => (
+          {([['compact', 'Compact · 48', 'One-line cells only. Long admin lists (question bank, upload check).', undefined, undefined],
+            ['default', 'Default · 64', 'Identity or two-line cells. The default for every Placement hub table.', 'CSE', 'IT'],
+            ['comfortable', 'Comfortable · 72', 'Rows with tags or two lines in several cells.', 'CSE · 7.8', 'IT · 8.1']] as const).map(([d, name, note, a, b]) => (
             <div key={d}>
               <h3 className={s.h3}>{name}</h3>
-              <Mini density={d} rows={[person('Priya R.', '82 / 100', a), person('Karthik M.', '74 / 100', b)]} />
+              <Mini spacing={d} rows={[person('Priya R.', '82 / 100', a), person('Karthik M.', '74 / 100', b)]} />
               <p className={s.note2}>{note}</p>
             </div>
           ))}
@@ -217,7 +258,7 @@ export function DataTableGuidelines() {
         <div className={s.cards2}>
           <Card name="Default" note="Transparent on the page or card."><Mini columns={withChange} rows={one} /></Card>
           <Card name="Hover" note="Slate 50, pointer devices only. Whole row clickable when it opens a detail."><Mini columns={withChange} rows={one} forceRow={{ id: 'Priya R.', state: 'hover' }} /></Card>
-          <Card name="Selected" note="Violet 50 wash, 3px purple 500 inset bar, checkbox on."><Mini columns={withChange} rows={one} selectable selected={['Priya R.']} figure={{ header: 'none' }} /></Card>
+          <Card name="Selected" note="Violet 50 wash, 3px purple 500 inset bar, checkbox on."><Mini columns={withChange} rows={one} isSelectable selectedRowKeys={['Priya R.']} figure={{ header: 'none' }} /></Card>
           <Card name="Focused" note="2px purple 500 ring inside the row when the row itself is the focus target."><Mini columns={withChange} rows={one} forceRow={{ id: 'Priya R.', state: 'focus' }} /></Card>
         </div>
       </Section>
@@ -253,7 +294,7 @@ export function DataTableGuidelines() {
           <Card name="No results" note="Filters or search left nothing. Name what’s applied, offer Clear."><Msg title="No students match" body="Nobody in Passed has “Aptitude” as a gap." action="Clear filters" /></Card>
           <Card name="Error" note="Keeps loaded rows if it was Load more that failed."><Msg title="Couldn’t load candidates" body="Check your connection and try again." action="Try again" /></Card>
           <Card name="Loading more" note="Footer text changes; new rows append below, scroll stays put."><span className={s.more}>Loading 25 more…</span></Card>
-          <Card name="Row updating" note="After an inline action (Change result). Row stays; the cell shows the state."><Mini rows={[{ id: 's', name: 'Sneha V.', cells: { student: 'Sneha V.', score: '41 / 100', result: { state: 'saving' } } }]} /></Card>
+          <Card name="Row updating" note="After an inline action (Change result). Row stays; the cell shows the state."><Mini rows={[row('s', [text('Sneha V.'), text('41 / 100'), cell({ type: 'status', state: 'saving' })])]} /></Card>
         </div>
       </Section>
 
@@ -265,22 +306,22 @@ export function DataTableGuidelines() {
         </div>
         <div className={s.ctx}>
           <h3 className={s.h3}>Drive · Eligible candidates (P04)</h3>
-          <div className={s.tcard}><DataTable caption="Eligible candidates" columns={candCols} rows={cands} selectable selected={['Rohit S.']} defaultSort={{ key: 'match', direction: 'descending' }} total={214} figure={{ shown: 25 }} /></div>
+          <div className={s.tcard}><DataTable label="Eligible candidates" head={{ cells: candCols }} rows={cands} isSelectable selectedRowKeys={['Rohit S.']} defaultSortKey="match" defaultSortOrder="DESC" totalRows={214} figure={{ shown: 25 }} /></div>
           <p className={s.note2}>Selection column, Match as the key metric, one text action. The top “2 selected” strip becomes the bottom bulk bar.</p>
         </div>
         <div className={s.ctx}>
           <h3 className={s.h3}>Round results (P05)</h3>
-          <div className={s.tcard}><DataTable caption="Round results" columns={resultCols} rows={results} defaultSort={{ key: 'score', direction: 'descending' }} total={61} figure={{ shown: 5 }} /></div>
+          <div className={s.tcard}><DataTable label="Round results" head={{ cells: resultCols }} rows={results} defaultSortKey="score" defaultSortOrder="DESC" totalRows={61} figure={{ shown: 5 }} /></div>
           <p className={s.note2}>Result becomes a pill; Score right-aligned; empty score “—” in slate 500.</p>
         </div>
       </Section>
 
       <Section n="08" title="Usage guidelines" lead="Three do/don’t pairs.">
         <div className={s.usage}>
-          <Usage ok note="Numbers right-aligned with tabular figures, so 56, 214 and 1,402 line up by place value."><DataTable caption="Drives" density="sm" columns={numCols(true)} rows={numRows} /></Usage>
-          <Usage ok={false} note="Left-aligned and all bold: nothing lines up and nothing stands out. (Eligible and Registered on the Placements home board.)"><DataTable caption="Drives" density="sm" columns={numCols(false)} rows={numRows} /></Usage>
-          <Usage ok note="Result as a status pill: the tone answers before the word is read."><DataTable caption="Results" density="sm" columns={resultMini} rows={resultRows(false)} /></Usage>
-          <Usage ok={false} note="Result as plain text: every row looks the same until you read it."><DataTable caption="Results" density="sm" columns={resultMini} rows={resultRows(true)} /></Usage>
+          <Usage ok note="Numbers right-aligned with tabular figures, so 56, 214 and 1,402 line up by place value."><DataTable label="Drives" spacing="compact" head={{ cells: numCols(true) }} rows={numRows} /></Usage>
+          <Usage ok={false} note="Left-aligned and all bold: nothing lines up and nothing stands out. (Eligible and Registered on the Placements home board.)"><DataTable label="Drives" spacing="compact" head={{ cells: numCols(false) }} rows={numRows} /></Usage>
+          <Usage ok note="Result as a status pill: the tone answers before the word is read."><DataTable label="Results" spacing="compact" head={{ cells: resultMini }} rows={resultRows(false)} /></Usage>
+          <Usage ok={false} note="Result as plain text: every row looks the same until you read it."><DataTable label="Results" spacing="compact" head={{ cells: resultMini }} rows={resultRows(true)} /></Usage>
           <Usage ok note="One text action per row plus ⋯ for the rest."><Actions /></Usage>
           <Usage ok={false} note="A row of outlined buttons repeated in every row: the actions outweigh the data."><Actions buttons /></Usage>
         </div>
@@ -296,10 +337,14 @@ export function DataTableGuidelines() {
 
       <Section n="11" title="Tokens" lead="Component → semantic → primitive.">
         <Tokens groups={tokens} />
-        <p className={s.foot}>Story IDs when built: <Code>gateway-components-data-table--guidelines</Code>, <Code>--playground</Code>. Props: <Code>columns</Code> (<Code>key, label, type, align, sortable, width</Code>), <Code>rows</Code>, <Code>density</Code> (sm · md · lg), <Code>sort</Code>, <Code>onSortChange</Code>, <Code>selectable</Code>, <Code>selected</Code>, <Code>onSelectionChange</Code>, <Code>state</Code> (ready · loading · empty · no-results · error), <Code>total</Code>, <Code>onLoadMore</Code>, <Code>caption</Code>. Inventory row A-T22. Cell tokens and props are on Table cell (52).</p>
+        <p className={s.foot}>Story IDs when built: <Code>gateway-components-data-table--guidelines</Code>, <Code>--playground</Code>. Inventory row A-T22. Props below.</p>
       </Section>
 
-      <Section n="12" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><DataTableSpec /></Section>
+      <Section n="12" title="Properties" lead="Named after Atlassian’s Dynamic table (head, rows, sortKey, sortOrder, isLoading, emptyView…) so engineers who know Atlaskit read it at once. Props marked GATEWAY are ours, named in the same style: is- for booleans, on- for handlers, default- for uncontrolled starting values.">
+        <Props rows={properties} />
+      </Section>
+
+      <Section n="13" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><DataTableSpec /></Section>
     </div>
   );
 }

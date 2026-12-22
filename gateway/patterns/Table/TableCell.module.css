@@ -36,6 +36,8 @@
 .numberW { width: var(--gw-table-number-w); font-variant-numeric: tabular-nums; }
 .pick { position: relative; display: inline-flex; align-items: center; width: var(--gw-table-pick-w); }
 .select { width: 100%; appearance: none; cursor: pointer; }
+.date { display: inline-flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--gw-table-cell-gap); cursor: pointer; }
+.picker { position: absolute; inset: auto 0 0 0; width: 100%; height: 0; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .chevron { position: absolute; inset-inline-end: var(--gw-table-input-px); pointer-events: none; color: var(--gw-table-cell-fg); }
 .switch.switch { width: auto; min-height: 0; padding: 0; gap: 0; }
 .check { --gw-cbx-size: var(--gw-table-checkbox); }

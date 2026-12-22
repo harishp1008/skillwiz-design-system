@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { DataTable, type TableDensity, type TableState } from './DataTable';
+import { DataTable, type TableSpacing } from './DataTable';
+import { TableCell } from './TableCell';
 import { DataTableGuidelines } from './docs/DataTableGuidelines';
 
-type Args = { density: TableDensity; selectable: boolean; state: TableState };
+type Args = { spacing: TableSpacing; isSelectable: boolean; state: 'ready' | 'loading' | 'empty' | 'no-results' | 'error' };
 
 const meta = {
   title: 'Gateway/Patterns/Table/Data table',
@@ -18,35 +19,37 @@ export const Guidelines: Story = {
   render: () => <DataTableGuidelines />,
 };
 
-const messages = {
-  empty: { title: 'No drives yet', body: 'Upload a JD to create your first drive.', actionLabel: 'Upload JD' },
-  'no-results': { title: 'No students match', body: 'Nobody in Passed has “Aptitude” as a gap.', actionLabel: 'Clear filters' },
-  error: { title: 'Couldn’t load candidates', body: 'Check your connection and try again.', actionLabel: 'Try again' },
+const view = (title: string, body: string, action: string) => <><b>{title}</b><span>{body}</span><button type="button">{action}</button></>;
+const views = {
+  empty: view('No drives yet', 'Upload a JD to create your first drive.', 'Upload JD'),
+  'no-results': view('No students match', 'Nobody in Passed has “Aptitude” as a gap.', 'Clear filters'),
+  error: view('Couldn’t load candidates', 'Check your connection and try again.', 'Try again'),
 };
 
 export const Playground: Story = {
-  args: { density: 'md', selectable: true, state: 'ready' },
+  args: { spacing: 'default', isSelectable: true, state: 'ready' },
   argTypes: {
-    density: { control: 'inline-radio', options: ['sm', 'md', 'lg'] },
-    selectable: { control: 'boolean' },
+    spacing: { control: 'inline-radio', options: ['compact', 'default', 'comfortable'] },
+    isSelectable: { control: 'boolean' },
     state: { control: 'select', options: ['ready', 'loading', 'empty', 'no-results', 'error'] },
   },
-  render: ({ density, selectable, state }) => (
+  render: ({ spacing, isSelectable, state }) => (
     <div style={{ width: 720 }}>
       <DataTable
-        caption="Round results" density={density} selectable={selectable} state={state}
-        message={state === 'empty' || state === 'no-results' || state === 'error' ? messages[state] : undefined}
-        columns={[
-          { key: 'student', label: 'Student', type: 'identity', sortable: true },
-          { key: 'score', label: 'Score', type: 'fraction', sortable: true, width: 100 },
-          { key: 'result', label: 'Result', type: 'status', width: 150 },
-          { key: 'act', label: '', type: 'action', width: 90 },
-        ]}
-        rows={state === 'ready' ? [
-          { id: 'p', name: 'Priya R.', cells: { student: { value: 'Priya R.' }, score: '82 / 100', result: { value: 'Cleared', tone: 'success' }, act: 'Change' } },
-          { id: 's', name: 'Sneha V.', cells: { student: { value: 'Sneha V.' }, score: '41 / 100', result: { value: 'Rejected', tone: 'danger' }, act: 'Change' } },
-        ] : []}
-        total={61}
+        label="Round results" spacing={spacing} isSelectable={isSelectable}
+        isLoading={state === 'loading'}
+        emptyView={state === 'empty' || state === 'no-results' ? views[state] : undefined}
+        errorView={state === 'error' ? views.error : undefined}
+        head={{ cells: [
+          { key: 'student', content: 'Student', cellType: 'identity', isSortable: true },
+          { key: 'score', content: 'Score', cellType: 'fraction', isSortable: true, width: 15 },
+          { key: 'result', content: 'Result', cellType: 'status', width: 20 },
+          { key: 'act', content: 'Actions', cellType: 'action', width: 14, isIconOnlyHeader: true },
+        ] }}
+        rows={state === 'ready' ? ([['p', 'Priya R.', '82 / 100', 'Cleared', 'success'], ['s', 'Sneha V.', '41 / 100', 'Rejected', 'danger']] as const).map(([key, name, score, result, tone]) => ({
+          key, cells: [{ content: <TableCell type="identity" value={name} /> }, { content: score }, { content: <TableCell type="status" value={result} tone={tone} /> }, { content: 'Change' }],
+        })) : []}
+        totalRows={61}
         bulkActions={[{ label: () => 'Remove' }, { label: () => 'Assign prep' }, { label: (n) => `Shortlist ${n}` }]}
       />
     </div>

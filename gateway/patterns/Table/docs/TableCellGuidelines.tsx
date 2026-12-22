@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { TableCell, type TableCellProps } from '../TableCell';
-import { Card, Code, Hero, New, Rules, Section, Tokens, type TokenGroup } from './docKit';
+import { Card, Code, Hero, New, Props, Rules, Section, Tokens, type PropRow, type TokenGroup } from './docKit';
 import { TableCellSpec } from './TableCellSpec';
 import s from './TableDocs.module.css';
 
@@ -34,7 +34,7 @@ const inputs: Row[] = [
   ['Text field', <C type="text-input" value="Data structures" label="Topic" />, 'Left', 'Inline rename or note. 32 tall inside 48+ rows. Saves on Enter or blur; Esc cancels.'],
   ['Number field', <C type="number-input" value={82} max={100} label="Score" />, 'Right', 'Marks, score entry. Right-aligned value; min and max from the column; error border plus tooltip when out of range.'],
   ['Select', <C type="select" value="Cleared" options={['Cleared', 'Rejected', 'Result pending']} label="Result" />, 'Left', 'Result, round, branch. Same options for every row; the menu opens over the table.'],
-  ['Date field', <C type="date-input" value="26 Dec 2026" label="Deadline" />, 'Left', 'Deadline per row. Opens the date picker; shows the date in the student’s format.'],
+  ['Date field', <C type="date-input" value="26 Dec 2026" label="Deadline" />, 'Left', 'Deadline per row. Not a dropdown: a calendar icon instead of a chevron, and it opens the date picker. Shows the date in the student’s format. Select is the only dropdown cell.'],
   ['Switch', <C type="switch" value label="Published" />, 'Left', 'Instant on/off with no save step (Published, Notify). Label is the column header.'],
   ['Checkbox', <C type="checkbox" value label="Select Priya R." />, 'Left', 'Row selection only, always the first column. Not for yes/no data; use Switch or Boolean.'],
   ['Edit on click', <C type="edit-on-click" value={74} max={100} state="hover" label="Score" />, 'Right', 'Read mode by default, pencil on hover; click turns it into the matching field. Use when edits are rare.'],
@@ -114,7 +114,37 @@ const tokens: TokenGroup[] = [{ rows: [
   ['Input control', '--table-input-h · -radius', '--control-h-sm · --radius-sm', '32 · 8', '32'],
   ['Input border', '--table-input-border', '--color-border-field', '--slate-300', '#CBD5E1', 'slate-300'],
 ] }];
-const TYPES = ['identity', 'text', 'two-line', 'preview', 'number', 'metric', 'fraction', 'progress', 'datetime', 'duration', 'status', 'level', 'boolean', 'tags', 'warning', 'people', 'file', 'id', 'text-input', 'number-input', 'select', 'date-input', 'switch', 'edit-on-click', 'action', 'button', 'icons', 'menu', 'expand', 'drag'];
+
+const headCellProps: PropRow[] = [
+  ["key", "string", "—", "Column id. Used by sortKey and to match body cells."],
+  ["content", "ReactNode | string", "—", "Header label. Plain text only; no links or buttons in headers."],
+  ["*cellType", "'identity' | 'text' | 'two-line' | 'preview' | 'number' | 'metric' | 'fraction' | 'progress' | 'datetime' | 'duration' | 'status' | 'level' | 'boolean' | 'tags' | 'warning' | 'people' | 'file' | 'id' | 'text-input' | 'number-input' | 'select' | 'date-input' | 'switch' | 'edit-on-click' | 'action' | 'button' | 'icons' | 'menu' | 'expand' | 'drag'", "'text'", "Cell type for the whole column. Sets alignment, truncation and the editor."],
+  ["*align", "'start' | 'end'", "from cellType", "Override only if the type’s default is wrong for this column."],
+  ["isSortable", "boolean", "false", "Shows the sort control."],
+  ["width", "number", "—", "Column width as a percentage of the table."],
+  ["shouldTruncate", "boolean", "true for text", "Ellipsis when the cell is too narrow; full value in a tooltip."],
+  ["isIconOnlyHeader", "boolean", "false", "For icon or action columns with no label; sort button shows on hover."],
+  ["ascendingSortTooltip", "string", "'Sort ascending'", "Accessible tooltip for the ascending button."],
+  ["descendingSortTooltip", "string", "'Sort descending'", "Accessible tooltip for the descending button."],
+];
+const rowProps: PropRow[] = [
+  ["key", "string", "—", "Row id; also the value in selectedRowKeys."],
+  ["cells", "RowCellType[]", "—", "One per head cell, same order."],
+  ["onClick", "MouseEventHandler", "—", "Opens the row’s detail. The identity cell is the link."],
+  ["onKeyPress", "KeyboardEventHandler", "—", "Keyboard twin of onClick."],
+  ["isHighlighted", "boolean", "false", "Attention highlight only (row just added). Not selection."],
+  ["*isSelected", "boolean", "false", "Selected state: violet 50 wash, 3px bar, checkbox on."],
+  ["*isDisabled", "boolean", "false", "Row can’t be selected or edited (already placed). Slate 500 text, reason in a tooltip."],
+  ["testId", "string", "—", "data-testid hook."],
+];
+const rowCellProps: PropRow[] = [
+  ["key", "string | number", "—", "Sort value for this cell (timestamp for dates, number for scores), not the shown text."],
+  ["content", "ReactNode | string", "—", "What the cell shows, built from the column’s cellType."],
+  ["colSpan", "number", "1", "Spans columns (an expanded detail row)."],
+  ["*isEditable", "boolean", "false", "Turns an input cellType on for this row only (e.g. Record result for pending rows)."],
+  ["*onChange", "(value) => void", "—", "Fires on save from an input cell; return a promise to show Saving… and the error state."],
+  ["testId", "string", "—", "data-testid hook."],
+];
 
 export function TableCellGuidelines() {
   return (
@@ -156,10 +186,19 @@ export function TableCellGuidelines() {
 
       <Section n="07" title="Tokens" lead="Component → semantic → primitive.">
         <Tokens groups={tokens} />
-        <p className={s.foot}>Props on each column: <Code>type</Code> ({TYPES.join(' · ')}), <Code>align</Code>, <Code>editable</Code>, <Code>onCellChange</Code>. Story ID: <Code>gateway-components-table-cell--guidelines</Code>. Inventory row A-P31.</p>
+        <p className={s.foot}>Story ID: <Code>gateway-components-table-cell--guidelines</Code>. Inventory row A-P31. Props below.</p>
       </Section>
 
-      <Section n="08" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><TableCellSpec /></Section>
+      <Section n="08" title="Properties" lead="Named after Atlassian’s Dynamic table types: HeadCellType for header cells, RowType for rows, RowCellType for body cells. GATEWAY marks our additions, in the same naming style.">
+        <h3 className={s.h3}>HeadCellType</h3>
+        <Props rows={headCellProps} />
+        <h3 className={s.h3}>RowType</h3>
+        <Props rows={rowProps} />
+        <h3 className={s.h3}>RowCellType</h3>
+        <Props rows={rowCellProps} />
+      </Section>
+
+      <Section n="09" title="Spec for code" lead="Machine-readable version of this page. Engineers and code assistants read this first: where the source is, copy-paste code, and every prop."><TableCellSpec /></Section>
     </div>
   );
 }

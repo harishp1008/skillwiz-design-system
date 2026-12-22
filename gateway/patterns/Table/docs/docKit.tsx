@@ -70,3 +70,25 @@ export function Tokens({ groups }: { groups: TokenGroup[] }) {
     </div>
   );
 }
+
+/** Prop, type, default, description. A leading * on the prop marks a GATEWAY addition. */
+export type PropRow = [string, string, string, string];
+export function Props({ rows }: { rows: PropRow[] }) {
+  return (
+    <div className={`${s.tableWrap} ${s.plain}`}>
+      <table className={`${s.table} ${s.props}`}>
+        <thead><tr>{['Prop', 'Type', 'Default', 'Description'].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+        <tbody>
+          {rows.map(([prop, type, def, note]) => (
+            <tr key={prop}>
+              <td><Code>{prop.replace('*', '')}</Code>{prop.startsWith('*') ? <b className={s.gateway}>GATEWAY</b> : null}</td>
+              <td><Code>{type}</Code></td>
+              <td>{def}</td>
+              <td>{note}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

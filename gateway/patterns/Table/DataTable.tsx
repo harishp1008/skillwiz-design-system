@@ -1,58 +1,80 @@
-import { useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { isValidElement, useId, useEffect, useMemo, useState, type CSSProperties, type KeyboardEventHandler, type MouseEventHandler, type ReactElement, type ReactNode } from 'react';
 import { Checkbox } from '../../components/Checkbox';
 import { Icon } from '../../components/Icon';
-import { TableCell, cellAlign, type CellAlign, type CellType, type TableCellProps } from './TableCell';
+import { TableCell, cellAlign, type CellType } from './TableCell';
 import s from './DataTable.module.css';
 
-export type TableDensity = 'sm' | 'md' | 'lg';
-export type TableState = 'ready' | 'loading' | 'empty' | 'no-results' | 'error';
-export type SortDirection = 'ascending' | 'descending';
-export interface TableSort { key: string; direction: SortDirection }
+export type TableSpacing = 'compact' | 'default' | 'comfortable';
+export type SortOrder = 'ASC' | 'DESC';
 
-export interface DataTableColumn {
+export interface HeadCellType {
   key: string;
-  label: string;
-  type: CellType;
-  align?: CellAlign;
-  sortable?: boolean;
-  width?: string | number;
-  editable?: boolean;
+  content: ReactNode | string;
+  cellType?: CellType;
+  align?: 'start' | 'end';
+  isSortable?: boolean;
+  /** Percentage of the table. */
+  width?: number;
+  shouldTruncate?: boolean;
+  isIconOnlyHeader?: boolean;
+  ascendingSortTooltip?: string;
+  descendingSortTooltip?: string;
+}
+export interface HeadType { cells: HeadCellType[] }
+
+export interface RowCellType {
+  /** Sort value, not the shown text. */
+  key?: string | number;
+  content: ReactNode | string;
+  colSpan?: number;
+  isEditable?: boolean;
+  onChange?: (value: string | number | boolean) => unknown;
+  testId?: string;
 }
 
-/** One record. Each column key holds that cell’s props (without the type), or a plain value. */
-export type DataTableCell = Omit<TableCellProps, 'type'> & { type?: CellType; sortValue?: string | number };
-export interface DataTableRow {
-  id: string;
-  /** The row’s name: the identity cell, and the label of its controls (“Select Priya R.”). */
-  name: string;
-  cells: Record<string, DataTableCell | string | number | boolean | null>;
+export interface RowType {
+  key: string;
+  cells: RowCellType[];
+  onClick?: MouseEventHandler;
+  onKeyPress?: KeyboardEventHandler;
+  isHighlighted?: boolean;
+  isSelected?: boolean;
+  isDisabled?: boolean;
+  testId?: string;
 }
 
-export interface TableMessage { title: string; body: string; actionLabel?: string; onAction?: () => void }
+export interface RankEnd { sourceIndex: number; sourceKey: string; destination?: { index: number; beforeKey?: string; afterKey?: string } }
 
 export interface DataTableProps {
-  columns: DataTableColumn[];
-  rows: DataTableRow[];
-  /** Row height: 48, 64 (default) or 72. Pick one per table. */
-  density?: TableDensity;
-  sort?: TableSort;
-  defaultSort?: TableSort;
-  onSortChange?: (sort: TableSort) => void;
-  selectable?: boolean;
-  selected?: string[];
-  onSelectionChange?: (ids: string[]) => void;
-  state?: TableState;
-  total?: number;
+  caption?: ReactNode;
+  label?: string;
+  head: HeadType;
+  rows: RowType[];
+  spacing?: TableSpacing;
+  sortKey?: string;
+  sortOrder?: SortOrder;
+  defaultSortKey?: string;
+  defaultSortOrder?: SortOrder;
+  onSort?: (sort: { key: string; sortOrder: SortOrder }) => void;
+  isSelectable?: boolean;
+  selectedRowKeys?: string[];
+  onSelect?: (keys: string[]) => void;
+  isLoading?: boolean;
+  loadingLabel?: string;
+  emptyView?: ReactElement;
+  errorView?: ReactElement;
+  rowsPerPage?: number;
+  totalRows?: number;
   onLoadMore?: () => void;
-  loadingMore?: boolean;
-  /** Read by screen readers; visually hidden. */
-  caption: string;
-  /** Tabs on the left; search, filters and Export on the right. */
+  isRankable?: boolean;
+  onRankEnd?: (result: RankEnd) => void;
+  highlightedRowIndex?: number | number[];
+  isFixedSize?: boolean;
+  testId?: string;
+  /** Composition slot (not a prop in the PDF): tabs, search, filters and Export. */
   toolbar?: ReactNode;
-  message?: TableMessage;
-  /** Up to three actions for the bulk bar, the main one last. */
-  bulkActions?: { label: (count: number) => string; onClick?: (ids: string[]) => void }[];
-  onCellChange?: (rowId: string, key: string, value: string | number | boolean) => void;
+  /** Composition slot (not a prop in the PDF): up to three bulk actions, the main one last. */
+  bulkActions?: { label: (count: number) => string; onClick?: (keys: string[]) => void }[];
   /** Documentation only: hold hover or focus on a row. */
   forceRow?: { id: string; state: 'hover' | 'focus' };
   /** Documentation only: draw the bulk bar in place instead of fixed to the bottom. */
@@ -64,10 +86,13 @@ export interface DataTableProps {
 
 const NUMERIC: CellType[] = ['number', 'metric', 'fraction', 'progress', 'edit-on-click', 'number-input'];
 const UNSORTABLE: CellType[] = ['status', 'tags', 'action', 'button', 'icons', 'menu', 'expand', 'drag'];
-const firstDirection = (type: CellType): SortDirection => (NUMERIC.includes(type) ? 'descending' : 'ascending');
+const INPUTS: CellType[] = ['text-input', 'number-input', 'select', 'date-input', 'switch', 'checkbox', 'edit-on-click'];
+const firstOrder = (type: CellType): SortOrder => (NUMERIC.includes(type) ? 'DESC' : 'ASC');
 
-const asCell = (c: DataTableRow['cells'][string] | undefined): DataTableCell => (c !== null && typeof c === 'object' ? c : { value: c ?? null });
-const sortKey = (c: DataTableCell) => c.sortValue ?? (typeof c.value === 'number' ? c.value : parseFloat(String(c.value)) || String(c.value ?? ''));
+const plain = (c: unknown): c is string | number | boolean => ['string', 'number', 'boolean'].includes(typeof c);
+/** The text of a cell: the content itself, or the value of the TableCell it holds. */
+const textOf = (c: ReactNode): string => (plain(c) ? String(c) : isValidElement<{ value?: unknown }>(c) && c.props.value != null ? String(c.props.value) : '');
+const sortValue = (c?: RowCellType) => c?.key ?? (typeof c?.content === 'number' ? c.content : parseFloat(textOf(c?.content)) || textOf(c?.content));
 
 export interface BulkActionBarProps {
   count: number;
@@ -92,83 +117,115 @@ export function BulkActionBar({ count, total, onClear, onSelectAll, actions = []
   );
 }
 
-function SortGlyph({ direction }: { direction?: SortDirection }) {
-  return <Icon name={direction === 'ascending' ? 'chevron-up' : direction === 'descending' ? 'chevron-down' : 'chevrons-up-down'} size="sm" className={direction ? undefined : s.idle} />;
+function SortGlyph({ order }: { order?: SortOrder }) {
+  return <Icon name={order === 'ASC' ? 'chevron-up' : order === 'DESC' ? 'chevron-down' : 'chevrons-up-down'} size="sm" className={order ? undefined : s.idle} />;
 }
 
 /** Rows of records people scan, compare and act on. A real table: one header row, one record per row. */
 export function DataTable({
-  columns, rows, density = 'md', sort: sortProp, defaultSort, onSortChange, selectable, selected: selectedProp, onSelectionChange,
-  state = 'ready', total, onLoadMore, loadingMore, caption, toolbar, message, bulkActions, onCellChange, forceRow, inlineBulkBar, figure, className,
+  caption, label, head, rows, spacing = 'default', sortKey, sortOrder, defaultSortKey, defaultSortOrder = 'ASC', onSort,
+  isSelectable, selectedRowKeys, onSelect, isLoading, loadingLabel = 'Loading table', emptyView, errorView, rowsPerPage = 25, totalRows, onLoadMore,
+  isRankable, onRankEnd, highlightedRowIndex, isFixedSize, testId, toolbar, bulkActions, forceRow, inlineBulkBar, figure, className,
 }: DataTableProps) {
   const uid = useId();
-  const [innerSort, setInnerSort] = useState(defaultSort);
-  const sort = sortProp ?? innerSort;
-  const [innerSel, setInnerSel] = useState<string[]>([]);
-  const selected = selectedProp ?? innerSel;
+  const columns = head.cells;
+  const typeOf = (c: HeadCellType): CellType => c.cellType ?? 'text';
+  const alignOf = (c: HeadCellType) => (c.align ? (c.align === 'end' ? 'right' : 'left') : cellAlign(typeOf(c)));
+  const nameOf = (r: RowType) => textOf(r.cells[Math.max(0, columns.findIndex((c) => typeOf(c) === 'identity'))]?.content) || r.key;
+  const test = (part: string) => (testId ? `${testId}--${part}` : undefined);
+
+  const [innerSort, setInnerSort] = useState(defaultSortKey ? { key: defaultSortKey, sortOrder: defaultSortOrder } : undefined);
+  const sort = isRankable ? undefined : sortKey ? { key: sortKey, sortOrder: sortOrder ?? 'ASC' } : innerSort;
+  const [innerSel, setInnerSel] = useState<string[]>(() => rows.filter((r) => r.isSelected).map((r) => r.key));
+  const selected = selectedRowKeys ?? innerSel;
   const [skeleton, setSkeleton] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [announce, setAnnounce] = useState('');
+  const [held, setHeld] = useState<{ from: number; to: number }>();
 
+  const loadingMore = Boolean(isLoading) && rows.length > 0;
   useEffect(() => {
-    if (state !== 'loading') { setSkeleton(false); return; }
+    if (!isLoading) { setSkeleton(false); return; }
     const t = window.setTimeout(() => setSkeleton(true), 300);
     return () => window.clearTimeout(t);
-  }, [state]);
+  }, [isLoading]);
 
-  const setSelected = (ids: string[]) => { if (selectedProp === undefined) setInnerSel(ids); onSelectionChange?.(ids); };
+  const setSelected = (keys: string[]) => { if (selectedRowKeys === undefined) setInnerSel(keys); onSelect?.(keys); };
 
+  const sortAt = columns.findIndex((c) => c.key === sort?.key);
   const sorted = useMemo(() => {
-    const col = columns.find((c) => c.key === sort?.key);
-    if (!sort || !col) return rows;
-    const dir = sort.direction === 'ascending' ? 1 : -1;
+    if (!sort || sortAt < 0) return rows;
+    const dir = sort.sortOrder === 'ASC' ? 1 : -1;
     return [...rows].sort((a, b) => {
-      const x = sortKey(asCell(a.cells[col.key]));
-      const y = sortKey(asCell(b.cells[col.key]));
+      const x = sortValue(a.cells[sortAt]);
+      const y = sortValue(b.cells[sortAt]);
       const d = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y));
-      return d * dir || a.name.localeCompare(b.name); // ties: identity A to Z
+      return d * dir || nameOf(a).localeCompare(nameOf(b)); // ties: identity A to Z
     });
-  }, [rows, columns, sort]);
+  }, [rows, columns, sortAt, sort?.sortOrder]);
 
-  const toggleSort = (c: DataTableColumn) => {
-    const next: TableSort = sort?.key === c.key
-      ? { key: c.key, direction: sort.direction === 'ascending' ? 'descending' : 'ascending' }
-      : { key: c.key, direction: firstDirection(c.type) };
-    if (sortProp === undefined) setInnerSort(next);
-    onSortChange?.(next);
-    const how = NUMERIC.includes(c.type) ? (next.direction === 'descending' ? 'highest first' : 'lowest first') : next.direction;
-    setAnnounce(`Sorted by ${c.label}, ${how}`);
+  const toggleSort = (c: HeadCellType) => {
+    const next: { key: string; sortOrder: SortOrder } = { key: c.key, sortOrder: sort?.key === c.key ? (sort.sortOrder === 'ASC' ? 'DESC' : 'ASC') : firstOrder(typeOf(c)) };
+    if (sortKey === undefined) setInnerSort(next);
+    onSort?.(next);
+    const how = NUMERIC.includes(typeOf(c)) ? (next.sortOrder === 'DESC' ? 'highest first' : 'lowest first') : next.sortOrder === 'ASC' ? 'ascending' : 'descending';
+    setAnnounce(`Sorted by ${textOf(c.content) || c.key}, ${how}`);
   };
 
-  const ids = rows.map((r) => r.id);
+  const rank = (from: number, to: number) => {
+    if (from === to || !sorted[from]) return;
+    const rest = sorted.filter((_, i) => i !== from);
+    onRankEnd?.({ sourceIndex: from, sourceKey: sorted[from].key, destination: { index: to, beforeKey: rest[to - 1]?.key, afterKey: rest[to]?.key } });
+  };
+
+  const ids = rows.filter((r) => !r.isDisabled).map((r) => r.key);
   const on = selected.filter((id) => ids.includes(id));
   const all = ids.length > 0 && on.length === ids.length;
-  const span = columns.length + (selectable ? 1 : 0);
-  const showRows = state === 'ready' || (state === 'error' && rows.length > 0);
-  const footer = showRows && total !== undefined;
+  const span = columns.length + (isSelectable ? 1 : 0);
+  const showRows = rows.length > 0 || (!isLoading && !errorView && !emptyView);
+  const view = errorView ?? (!isLoading && rows.length === 0 ? emptyView : undefined);
+  const footer = rows.length > 0 && totalRows !== undefined;
+  const shown = figure?.shown ?? rows.length;
+  const highlighted = ([] as number[]).concat(highlightedRowIndex ?? []);
+
+  const renderCell = (c: HeadCellType, cell: RowCellType | undefined, r: RowType) => {
+    const type = typeOf(c);
+    const content = cell?.content;
+    let out: ReactNode = content;
+    if (content == null || plain(content)) {
+      const input = INPUTS.includes(type);
+      const editable = input && cell?.isEditable && !r.isDisabled;
+      const as: CellType = input && !editable ? (type === 'switch' || type === 'checkbox' ? 'boolean' : type === 'number-input' || type === 'edit-on-click' ? 'number' : 'text') : type;
+      out = <TableCell type={as} value={content ?? null} label={as === 'identity' ? undefined : as === 'drag' ? `Reorder ${nameOf(r)}` : as === 'menu' ? `More actions for ${nameOf(r)}` : as === 'expand' ? `Show details for ${nameOf(r)}` : as === 'action' || as === 'button' ? `${String(content ?? '')} ${nameOf(r)}` : `${textOf(c.content) || String(content ?? '')} for ${nameOf(r)}`} onCellChange={cell?.onChange} />;
+    }
+    return type === 'identity' && r.onClick ? <button type="button" className={s.rowLink} onClick={(e) => { e.stopPropagation(); r.onClick?.(e); }}>{out}</button> : out;
+  };
 
   return (
     <div className={`${s.root} ${className ?? ''}`}>
       {toolbar ? <div className={s.toolbar}>{toolbar}</div> : null}
       <div className={s.scroll} onScroll={(e) => setScrolled(e.currentTarget.scrollLeft > 0)} data-scrolled={scrolled || undefined}>
-        <table className={s.table} data-density={density} aria-busy={state === 'loading' || undefined}>
-          <caption className={s.srOnly}>{caption}</caption>
-          <thead>
+        <table className={s.table} data-density={spacing} data-fixed={isFixedSize || undefined} aria-label={caption ? undefined : label} aria-busy={isLoading || undefined} data-testid={test('table')}>
+          {caption ? <caption className={s.caption}>{caption}</caption> : null}
+          <thead data-testid={test('head')}>
             <tr>
-              {selectable ? (
+              {isSelectable ? (
                 <th scope="col" className={s.pickCol}>
                   <Checkbox className={s.check} density="dense" aria-label={`Select all ${ids.length} shown`} checked={figure?.header ? false : all} indeterminate={!figure?.header && !all && on.length > 0} onChange={() => setSelected(all ? [] : ids)} />
                 </th>
               ) : null}
               {columns.map((c) => {
-                const align = c.align ?? cellAlign(c.type);
-                const sortable = c.sortable && !UNSORTABLE.includes(c.type);
-                const dir = sort?.key === c.key ? sort.direction : undefined;
+                const sortable = c.isSortable && !isRankable && !UNSORTABLE.includes(typeOf(c));
+                const order = sort?.key === c.key ? sort.sortOrder : undefined;
+                const next = order ? (order === 'ASC' ? 'DESC' : 'ASC') : firstOrder(typeOf(c));
+                const text = c.isIconOnlyHeader ? <span className={s.srOnly}>{c.content}</span> : c.content;
                 return (
-                  <th key={c.key} scope="col" data-align={align} data-sorted={dir ? '' : undefined} aria-sort={dir} style={c.width !== undefined ? ({ width: c.width } as CSSProperties) : undefined}>
+                  <th key={c.key} scope="col" data-align={alignOf(c)} data-sorted={order ? '' : undefined} data-icon-only={c.isIconOnlyHeader || undefined} aria-sort={order ? (order === 'ASC' ? 'ascending' : 'descending') : undefined} style={c.width !== undefined ? ({ width: `${c.width}%` } as CSSProperties) : undefined}>
                     {sortable ? (
-                      <button type="button" className={s.sort} onClick={() => toggleSort(c)}>{c.label}<SortGlyph direction={dir} /></button>
-                    ) : ['action', 'button', 'icons', 'menu', 'expand', 'drag'].includes(c.type) && !c.label ? <span className={s.srOnly}>Actions</span> : c.label}
+                      <button type="button" className={s.sort} title={next === 'ASC' ? (c.ascendingSortTooltip ?? 'Sort ascending') : (c.descendingSortTooltip ?? 'Sort descending')} onClick={() => toggleSort(c)}>
+                        {text}<SortGlyph order={order} />
+                      </button>
+                    ) : text}
                   </th>
                 );
               })}
@@ -176,37 +233,62 @@ export function DataTable({
           </thead>
           <tbody
             onKeyDown={(e) => {
-              // Enter saves and moves down a row, like a sheet.
               const el = e.target as HTMLElement;
+              const tr = el.closest('tr') as HTMLTableRowElement | null;
+              // Reorder from the drag handle: Space picks up and drops, arrows move.
+              if (isRankable && el.getAttribute('aria-label')?.startsWith('Reorder') && tr) {
+                const i = tr.sectionRowIndex;
+                if (e.key === ' ') {
+                  e.preventDefault();
+                  if (held) { rank(held.from, held.to); setHeld(undefined); setAnnounce(`Dropped at ${held.to + 1}`); } else { setHeld({ from: i, to: i }); setAnnounce(`Picked up row ${i + 1}`); }
+                } else if (held && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+                  e.preventDefault();
+                  const to = Math.max(0, Math.min(sorted.length - 1, held.to + (e.key === 'ArrowUp' ? -1 : 1)));
+                  setHeld({ ...held, to }); setAnnounce(`Move to ${to + 1} of ${sorted.length}`);
+                } else if (held && e.key === 'Escape') { setHeld(undefined); setAnnounce('Move cancelled'); }
+                return;
+              }
+              // Enter saves and moves down a row, like a sheet.
               if (e.key !== 'Enter' || el.tagName !== 'INPUT' || !el.hasAttribute('data-cell-control')) return;
               const cell = el.closest('td, th') as HTMLTableCellElement | null;
-              const next = cell?.parentElement?.nextElementSibling as HTMLTableRowElement | null;
-              const target = next?.cells[cell!.cellIndex]?.querySelector<HTMLElement>('[data-cell-control]');
+              const target = (tr?.nextElementSibling as HTMLTableRowElement | null)?.cells[cell!.cellIndex]?.querySelector<HTMLElement>('[data-cell-control]');
               if (target) window.setTimeout(() => target.focus(), 0);
             }}
           >
-            {state === 'loading' && skeleton ? [0, 1, 2].map((i) => (
+            {isLoading && !rows.length && skeleton ? [0, 1, 2].map((i) => (
               <tr key={i} aria-hidden="true">
                 {Array.from({ length: span }, (_, j) => <td key={j}><i className={s.bone} data-long={j === 0 ? '' : undefined} /></td>)}
               </tr>
             )) : null}
-            {showRows ? sorted.map((r) => {
-              const sel = on.includes(r.id);
+            {showRows ? sorted.map((r, ri) => {
+              const sel = on.includes(r.key) || Boolean(r.isSelected);
+              let col = 0;
               return (
-                <tr key={r.id} data-selected={sel || undefined} data-force={forceRow?.id === r.id ? forceRow.state : undefined}>
-                  {selectable ? (
+                <tr
+                  key={r.key} data-selected={sel || undefined} data-disabled={r.isDisabled || undefined} data-clickable={r.onClick ? '' : undefined}
+                  data-highlight={r.isHighlighted || highlighted.includes(ri) || undefined} data-target={held?.to === ri || undefined}
+                  data-force={forceRow?.id === r.key ? forceRow.state : undefined} data-testid={r.testId ?? test(`row-${r.key}`)}
+                  onClick={r.onClick ? (e) => { if (!(e.target as HTMLElement).closest('button, a, input, select, label')) r.onClick?.(e); } : undefined}
+                  onKeyPress={r.onKeyPress}
+                  draggable={isRankable || undefined}
+                  onDragStart={isRankable ? (e) => e.dataTransfer.setData('text/plain', String(ri)) : undefined}
+                  onDragOver={isRankable ? (e) => e.preventDefault() : undefined}
+                  onDrop={isRankable ? (e) => { e.preventDefault(); rank(Number(e.dataTransfer.getData('text/plain')), ri); } : undefined}
+                >
+                  {isSelectable ? (
                     <td className={s.pickCol}>
-                      <Checkbox className={s.check} density="dense" aria-label={`Select ${r.name}`} checked={sel} onChange={(v) => setSelected(v ? [...on, r.id] : on.filter((x) => x !== r.id))} />
+                      <Checkbox className={s.check} density="dense" aria-label={`Select ${nameOf(r)}`} checked={sel} disabled={r.isDisabled} onChange={(v) => setSelected(v ? [...on, r.key] : on.filter((x) => x !== r.key))} />
                     </td>
                   ) : null}
-                  {columns.map((c, i) => {
-                    const cell = asCell(r.cells[c.key]);
-                    const type = cell.type ?? c.type;
-                    const content = <TableCell label={type === 'identity' ? undefined : `${c.label || String(cell.value)} for ${r.name}`} {...cell} type={type} onCellChange={(v) => onCellChange?.(r.id, c.key, v)} />;
-                    const align = c.align ?? cellAlign(c.type);
-                    return c.type === 'identity' && i === 0
-                      ? <th key={c.key} scope="row" data-align={align}>{content}</th>
-                      : <td key={c.key} data-align={align}>{content}</td>;
+                  {r.cells.map((cell, i) => {
+                    const c = columns[col];
+                    if (!c) return null;
+                    col += cell.colSpan ?? 1;
+                    const props = { key: c.key, colSpan: cell.colSpan, 'data-align': alignOf(c), 'data-wrap': c.shouldTruncate === false || undefined, 'data-testid': cell.testId ?? test(`cell-${r.key}-${c.key}`) };
+                    const { key, ...rest } = props;
+                    return typeOf(c) === 'identity' && i === 0
+                      ? <th key={key} scope="row" {...rest}>{renderCell(c, cell, r)}</th>
+                      : <td key={key} {...rest}>{renderCell(c, cell, r)}</td>;
                   })}
                 </tr>
               );
@@ -214,23 +296,18 @@ export function DataTable({
           </tbody>
         </table>
       </div>
-      {!showRows && state !== 'loading' && message ? (
-        <div className={s.message} role="status" id={`${uid}-msg`}>
-          <p className={s.msgTitle}>{message.title}</p>
-          <p className={s.msgBody}>{message.body}</p>
-          {message.actionLabel ? <button type="button" className={s.link} onClick={message.onAction}>{message.actionLabel}</button> : null}
-        </div>
-      ) : null}
+      {isLoading && !rows.length ? <span className={s.srOnly} role="status">{loadingLabel}</span> : null}
+      {view ? <div className={s.message} role="status" id={`${uid}-msg`}>{view}</div> : null}
       {footer ? (
         <div className={s.footer}>
-          <span>{loadingMore ? 'Loading 25 more…' : `Showing ${figure?.shown ?? rows.length} of ${new Intl.NumberFormat('en-US').format(total)}`}</span>
-          {total > (figure?.shown ?? rows.length) && !loadingMore ? <button type="button" className={s.link} onClick={onLoadMore}>Load 25 more</button> : null}
+          <span>{loadingMore ? `Loading ${rowsPerPage} more…` : `Showing ${shown} of ${new Intl.NumberFormat('en-US').format(totalRows)}`}</span>
+          {totalRows > shown && !loadingMore ? <button type="button" className={s.link} onClick={onLoadMore}>Load {rowsPerPage} more</button> : null}
         </div>
       ) : null}
-      {selectable && on.length > 0 && bulkActions ? (
+      {isSelectable && on.length > 0 && bulkActions ? (
         <BulkActionBar
           count={on.length} inline={inlineBulkBar} onClear={() => setSelected([])}
-          total={total} onSelectAll={all && total !== undefined && total > ids.length ? () => setSelected(ids) : undefined}
+          total={totalRows} onSelectAll={all && totalRows !== undefined && totalRows > ids.length ? () => setSelected(ids) : undefined}
           actions={bulkActions.map((a) => ({ label: a.label(on.length), onClick: () => a.onClick?.(on) }))}
         />
       ) : null}

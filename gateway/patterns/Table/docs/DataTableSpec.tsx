@@ -5,30 +5,32 @@ export function DataTableSpec() {
     <SpecForCode
       sourceLabel="Data table source"
       sourcePath="gateway/patterns/Table"
-      code={`import { DataTable } from '@/patterns/Table';
+      code={`import { DataTable, TableCell } from '@/patterns/Table';
 
 <DataTable
-  caption="Round results"
-  columns={[
-    { key: 'student', label: 'Student', type: 'identity', sortable: true },
-    { key: 'score', label: 'Score', type: 'fraction', sortable: true },
-    { key: 'result', label: 'Result', type: 'status' },
-  ]}
-  rows={[{ id: '1', name: 'Priya R.', cells: { student: { value: 'Priya R.', meta: 'CSE' }, score: '82 / 100', result: { value: 'Cleared', tone: 'success' } } }]}
-  defaultSort={{ key: 'score', direction: 'descending' }}
-  total={61}
+  label="Round results"
+  head={{ cells: [
+    { key: 'student', content: 'Student', cellType: 'identity', isSortable: true },
+    { key: 'score', content: 'Score', cellType: 'fraction', isSortable: true },
+    { key: 'result', content: 'Result', cellType: 'status' },
+  ] }}
+  rows={[{ key: '1', cells: [
+    { content: <TableCell type="identity" value="Priya R." meta="CSE" /> },
+    { key: 82, content: '82 / 100' },
+    { content: <TableCell type="status" value="Cleared" tone="success" /> },
+  ] }]}
+  defaultSortKey="score"
+  defaultSortOrder="DESC"
+  totalRows={61}
   onLoadMore={loadMore}
 />`}
       props={[
-        { prop: 'columns', type: '{ key, label, type, align?, sortable?, width?, editable? }[]', notes: 'The first identity column is the row header. Status, tags and actions are never sortable.' },
-        { prop: 'rows', type: '{ id, name, cells }[]', notes: 'name labels the row’s controls. Each cell takes a value or TableCell props.' },
-        { prop: 'density', type: "'sm' | 'md' | 'lg'", notes: '48, 64 (default) or 72.' },
-        { prop: 'sort, defaultSort, onSortChange', type: '{ key, direction }', notes: 'One column at a time. Ties break by row name A to Z. Keep sort and tab in the URL.' },
-        { prop: 'selectable, selected, onSelectionChange', type: 'boolean, string[]', notes: 'Adds the checkbox column. Pass bulkActions for the bulk bar.' },
-        { prop: 'state, message', type: "'ready' | 'loading' | 'empty' | 'no-results' | 'error'", notes: 'The header stays in every state. message carries the title, body and one action.' },
-        { prop: 'total, onLoadMore, loadingMore', type: 'number, function, boolean', notes: 'Footer: “Showing N of total” and “Load 25 more”.' },
-        { prop: 'caption', type: 'string', notes: 'Required. Visually hidden.' },
-        { prop: 'toolbar, bulkActions, onCellChange', type: 'ReactNode, array, function', notes: 'Tabs, search, filters and Export; up to three bulk actions; inline saves.' },
+        { prop: 'head, rows', type: 'HeadType, RowType[]', notes: 'content is plain text, or a TableCell for the column’s type when the cell needs more. Full list in Properties.' },
+        { prop: 'sortKey, sortOrder, onSort', type: "string, 'ASC' | 'DESC'", notes: 'Keep sort and tab in the URL.' },
+        { prop: 'isSelectable, selectedRowKeys, onSelect', type: 'boolean, string[]', notes: 'Checkbox column and bulk bar.' },
+        { prop: 'isRankable, onRankEnd', type: 'boolean, function', notes: 'The caller reorders rows.' },
+        { prop: 'toolbar', type: 'ReactNode', notes: 'Composition slot for tabs, search, filters and Export. Not in the Properties list.' },
+        { prop: 'bulkActions', type: '{ label, onClick }[]', notes: 'Composition slot for up to three bulk actions. Not in the Properties list.' },
       ]}
     />
   );
