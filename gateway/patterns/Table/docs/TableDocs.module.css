@@ -128,3 +128,4 @@
 .leader[data-side='down']::after { top: 100%; left: 50%; width: 1px; height: var(--len); }
 .leader[data-side='up']::after { bottom: 100%; left: 50%; width: 1px; height: var(--len); }
 .anatomy .pins { margin-top: 36px; }
+.ctx .tcard { max-width: none; }

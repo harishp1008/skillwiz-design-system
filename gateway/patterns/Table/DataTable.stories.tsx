@@ -3,7 +3,7 @@ import { DataTable, type TableSpacing } from './DataTable';
 import { TableCell } from './TableCell';
 import { DataTableGuidelines } from './docs/DataTableGuidelines';
 
-type Args = { spacing: TableSpacing; isSelectable: boolean; state: 'ready' | 'loading' | 'empty' | 'no-results' | 'error' };
+type Args = { spacing: TableSpacing; isSelectable: boolean; state: 'ready' | 'loading' | 'no-results' | 'error' };
 
 const meta = {
   title: 'Gateway/Patterns/Table/Data table',
@@ -21,7 +21,6 @@ export const Guidelines: Story = {
 
 const view = (title: string, body: string, action: string) => <><b>{title}</b><span>{body}</span><button type="button">{action}</button></>;
 const views = {
-  empty: view('No drives yet', 'Upload a JD to create your first drive.', 'Upload JD'),
   'no-results': view('No students match', 'Nobody in Passed has “Aptitude” as a gap.', 'Clear filters'),
   error: view('Couldn’t load candidates', 'Check your connection and try again.', 'Try again'),
 };
@@ -31,14 +30,14 @@ export const Playground: Story = {
   argTypes: {
     spacing: { control: 'inline-radio', options: ['compact', 'default', 'comfortable'] },
     isSelectable: { control: 'boolean' },
-    state: { control: 'select', options: ['ready', 'loading', 'empty', 'no-results', 'error'] },
+    state: { control: 'select', options: ['ready', 'loading', 'no-results', 'error'] },
   },
   render: ({ spacing, isSelectable, state }) => (
     <div style={{ width: 720 }}>
       <DataTable
         label="Round results" spacing={spacing} isSelectable={isSelectable}
         isLoading={state === 'loading'}
-        emptyView={state === 'empty' || state === 'no-results' ? views[state] : undefined}
+        emptyView={state === 'no-results' ? views[state] : undefined}
         errorView={state === 'error' ? views.error : undefined}
         head={{ cells: [
           { key: 'student', content: 'Student', cellType: 'identity', isSortable: true },

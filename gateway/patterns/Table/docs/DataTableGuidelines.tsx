@@ -290,7 +290,6 @@ export function DataTableGuidelines() {
       <Section n="06" title="Table states" lead="Keep the header in every state so the columns don’t jump when data arrives.">
         <div className={s.cards3}>
           <Card name="Loading" note="Skeleton rows after 300ms, as many as fit (max 8). No spinner."><Skeleton /></Card>
-          <Card name="Empty · nothing yet" note="The first-use message with one action."><Msg title="No drives yet" body="Upload a JD to create your first drive." action="Upload JD" /></Card>
           <Card name="No results" note="Filters or search left nothing. Name what’s applied, offer Clear."><Msg title="No students match" body="Nobody in Passed has “Aptitude” as a gap." action="Clear filters" /></Card>
           <Card name="Error" note="Keeps loaded rows if it was Load more that failed."><Msg title="Couldn’t load candidates" body="Check your connection and try again." action="Try again" /></Card>
           <Card name="Loading more" note="Footer text changes; new rows append below, scroll stays put."><span className={s.more}>Loading 25 more…</span></Card>
