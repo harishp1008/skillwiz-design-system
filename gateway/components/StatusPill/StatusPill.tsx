@@ -11,6 +11,8 @@ export interface StatusPillProps {
   label: string;
   /** Small 20 (dense rows, table cells), medium 24 (default: cards, list rows), large 28 (page headers, legends). */
   size?: StatusPillSize;
+  /** Off only inside tables, where the Table cell page draws the pill with its word alone. */
+  indicator?: boolean;
   className?: string;
 }
 
@@ -34,10 +36,10 @@ function Indicator({ tone }: { tone: StatusTone }) {
 }
 
 /** A status: seven tones, any label. A span, not a button: pills don’t do anything. */
-export function StatusPill({ tone, label, size = 'md', className }: StatusPillProps) {
+export function StatusPill({ tone, label, size = 'md', indicator = true, className }: StatusPillProps) {
   return (
     <span className={`${s.pill} ${className ?? ''}`} data-tone={tone} data-size={size}>
-      <Indicator tone={tone} />
+      {indicator ? <Indicator tone={tone} /> : null}
       {label}
     </span>
   );

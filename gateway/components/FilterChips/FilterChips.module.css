@@ -1,0 +1,72 @@
+.row { display: block; min-width: 0; }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gw-chip-gap); }
+
+.chip {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: var(--gw-chip-inner);
+  box-sizing: border-box; height: var(--gw-chip-h-md); padding: 0 var(--gw-chip-px-md); margin: 0;
+  border: var(--gw-chip-border-width) solid var(--gw-chip-border); border-radius: var(--gw-chip-radius);
+  background: var(--gw-chip-bg); color: var(--gw-chip-label);
+  font: inherit; font-size: var(--gw-chip-label-md-size); line-height: var(--gw-chip-label-md-line-height); font-weight: var(--gw-chip-label-md-weight);
+  white-space: nowrap; cursor: pointer; outline: none;
+  transition: background-color var(--gw-chip-motion) var(--gw-chip-easing), border-color var(--gw-chip-motion) var(--gw-chip-easing);
+}
+.chip[data-size='sm'] { height: var(--gw-chip-h-sm); padding: 0 var(--gw-chip-px-sm); font-size: var(--gw-chip-label-sm-size); line-height: var(--gw-chip-label-sm-line-height); font-weight: var(--gw-chip-label-sm-weight); }
+
+.label { display: inline-block; }
+.count {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-width: var(--gw-chip-count-md); height: var(--gw-chip-count-md); padding: 0 var(--gw-chip-count-px); border-radius: var(--gw-chip-radius);
+  background: var(--gw-chip-count-bg); color: var(--gw-chip-count-fg);
+  font-size: var(--gw-chip-count-type-size); line-height: var(--gw-chip-count-type-line-height); font-weight: var(--gw-chip-count-type-weight);
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--gw-chip-motion) var(--gw-chip-easing);
+}
+.chip[data-size='sm'] .count { min-width: var(--gw-chip-count-sm); height: var(--gw-chip-count-sm); }
+
+.tick { flex: none; width: var(--gw-chip-tick-size); height: var(--gw-chip-tick-size); color: var(--gw-chip-tick); animation: tickIn var(--gw-chip-motion) var(--gw-chip-easing) both; }
+.tick svg { width: 100%; height: 100%; }
+@keyframes tickIn { from { opacity: 0; transform: scale(var(--gw-chip-tick-scale)); } to { opacity: 1; transform: scale(1); } }
+
+/* On */
+.chip[data-on] { background: var(--gw-chip-bg-selected); border-color: var(--gw-chip-border-selected); color: var(--gw-chip-label-selected); }
+.chip[data-on] .count { background: var(--gw-chip-count-bg-selected); color: var(--gw-chip-count-fg-selected); }
+
+/* Hover: pointer devices only. On touch the chip goes straight to on. */
+@media (hover: hover) {
+  .chip:not(:disabled):hover { background: var(--gw-chip-bg-hover); border-color: var(--gw-chip-border-hover); }
+  .chip[data-on]:not(:disabled):hover { background: var(--gw-chip-bg-selected-hover); border-color: var(--gw-chip-border-selected); }
+}
+.chip[data-force='hover'] { background: var(--gw-chip-bg-hover); border-color: var(--gw-chip-border-hover); }
+.chip[data-on][data-force='hover'] { background: var(--gw-chip-bg-selected-hover); border-color: var(--gw-chip-border-selected); }
+
+/* Focus */
+.chip:focus-visible, .chip[data-force='focus'] { box-shadow: var(--gw-chip-focus-ring); }
+
+/* Disabled: only while the list loads the first time. */
+.chip:disabled { background: var(--gw-chip-bg-disabled); color: var(--gw-chip-label-disabled); cursor: default; }
+.chip:disabled .count { color: var(--gw-chip-label-disabled); }
+
+/* Touch: the hit area extends to 44. Small chips are pointer-only. */
+@media (pointer: coarse) {
+  .chip[data-size='md']::after { content: ''; position: absolute; inset-inline: 0; top: calc((var(--gw-chip-h-md) - var(--gw-chip-hit)) / 2); bottom: calc((var(--gw-chip-h-md) - var(--gw-chip-hit)) / 2); }
+}
+
+.clear {
+  flex: none; display: inline-flex; align-items: center; height: var(--gw-chip-h-md); padding: 0 var(--gw-chip-inner); margin: 0; border: 0; background: none; cursor: pointer; outline: none;
+  color: var(--gw-chip-clear); font: inherit; font-size: var(--gw-chip-label-md-size); line-height: var(--gw-chip-label-md-line-height); font-weight: var(--gw-chip-label-md-weight);
+  border-radius: var(--gw-chip-radius);
+}
+.clear[data-size='sm'] { height: var(--gw-chip-h-sm); font-size: var(--gw-chip-label-sm-size); line-height: var(--gw-chip-label-sm-line-height); }
+.clear:focus-visible { box-shadow: var(--gw-chip-focus-ring); }
+
+/* Under 768 the row scrolls sideways with a fade at the edge. */
+@media (max-width: 767px) { /* raw-ok: the 768 breakpoint from the PDF */
+  .row { overflow: hidden; }
+  .group { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--gw-chip-fade)), transparent); mask-image: linear-gradient(to right, #000 calc(100% - var(--gw-chip-fade)), transparent); } /* raw-ok: mask colours are alpha only */
+  .group::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip, .count { transition: none; }
+  .tick { animation: none; }
+}

@@ -1,0 +1,76 @@
+/* Data table. Everything comes from --gw-table-* tokens. */
+.root { min-width: 0; font-family: var(--gw-table-font); color: var(--gw-table-cell-fg); }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gw-table-col-gap); margin-bottom: var(--gw-table-col-gap); border-bottom: var(--gw-table-border-width) solid var(--gw-table-row-border); }
+.toolbar > :last-child { padding-bottom: var(--gw-table-cell-gap); }
+/* One line under the whole toolbar: the tabs hand their divider to it and sit on top. */
+.toolbar > :first-child { align-self: flex-end; margin-bottom: calc(-1 * var(--gw-table-border-width)); --gw-tabs-divider: transparent; }
+.scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.table th, .table td { box-sizing: border-box; padding: 0 calc(var(--gw-table-col-gap) / 2); text-align: left; vertical-align: middle; }
+.table tr > :first-child { padding-left: var(--gw-table-cell-px); }
+.table tr > :last-child { padding-right: var(--gw-table-cell-px); }
+.table [data-align='right'] { text-align: right; }
+.table thead th { padding-top: var(--gw-table-header-py); padding-bottom: var(--gw-table-header-py); background: var(--gw-table-header-bg); color: var(--gw-table-header-fg); font-size: var(--gw-table-header-size); line-height: var(--gw-table-header-lh); font-weight: var(--gw-table-header-weight); white-space: nowrap; }
+.table thead th:first-child { border-radius: var(--gw-table-header-radius) 0 0 var(--gw-table-header-radius); }
+.table thead th:last-child { border-radius: 0 var(--gw-table-header-radius) var(--gw-table-header-radius) 0; }
+.table thead th[data-sorted] { color: var(--gw-table-header-fg-sorted); }
+.sort { display: inline-flex; align-items: center; gap: var(--gw-table-cell-gap-sm); padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.sort svg { width: var(--gw-table-header-lh); height: var(--gw-table-header-lh); }
+.idle { color: var(--gw-table-sort-idle); }
+.sort:focus-visible, .link:focus-visible, .bulk button:focus-visible { outline: none; box-shadow: var(--gw-table-focus-ring); }
+
+.table tbody th, .table tbody td { height: var(--gw-table-row-h-md); border-bottom: var(--gw-table-border-width) solid var(--gw-table-row-border); font-weight: inherit; }
+.table[data-density='compact'] tbody th, .table[data-density='compact'] tbody td { height: var(--gw-table-row-h-sm); }
+.table[data-density='comfortable'] tbody th, .table[data-density='comfortable'] tbody td { height: var(--gw-table-row-h-lg); }
+.table tbody th[data-align] { max-width: 0; min-width: var(--gw-table-progress-w); }
+.pickCol { width: var(--gw-table-icon-hit); }
+.check { --gw-cbx-size: var(--gw-table-checkbox); }
+.table thead .check { --gw-cbx-hit-dense: var(--gw-table-header-lh); --gw-cbx-hit-min: var(--gw-table-header-lh); }
+
+@media (hover: hover) { .table tbody tr:hover > * { background: var(--gw-table-row-bg-hover); } }
+.table tbody tr[data-force='hover'] > * { background: var(--gw-table-row-bg-hover); }
+.table tbody tr[data-selected] > * { background: var(--gw-table-row-bg-selected); }
+.table tbody tr[data-selected] > :first-child { box-shadow: inset var(--gw-table-row-bar-width) 0 0 var(--gw-table-row-bar); }
+.table tbody tr:focus-visible, .table tbody tr[data-force='focus'] { outline: var(--gw-table-row-focus-width) solid var(--gw-table-row-focus); outline-offset: calc(-1 * var(--gw-table-row-focus-width)); border-radius: var(--gw-table-row-radius); }
+
+.caption { padding-bottom: var(--gw-table-col-gap); text-align: start; font-size: var(--gw-table-body-size); line-height: var(--gw-table-body-lh); font-weight: var(--gw-table-metric-weight); }
+.table[data-fixed] { table-layout: fixed; }
+.table [data-wrap] * { white-space: normal; }
+.table thead th[data-icon-only] .sort { opacity: 0; }
+.table thead th[data-icon-only]:hover .sort, .table thead th[data-icon-only] .sort:focus-visible { opacity: 1; }
+.table tbody tr[data-clickable] { cursor: pointer; }
+.rowLink { max-width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: start; cursor: pointer; }
+.rowLink:focus-visible { outline: none; box-shadow: var(--gw-table-focus-ring); }
+.table tbody tr[data-disabled] * { color: var(--gw-table-cell-empty); }
+.table tbody tr[data-highlight] > * { animation: attention 2s ease-out; } /* raw-ok: PDF gives no highlight duration */
+.table tbody tr[data-target] > * { border-bottom-color: var(--gw-table-row-bar); }
+@keyframes attention { from { background: var(--gw-table-row-bg-hover); } }
+@media (prefers-reduced-motion: reduce) { .table tbody tr[data-highlight] > * { animation: none; background: var(--gw-table-row-bg-hover); } }
+
+.bone { display: block; width: 60%; height: var(--gw-table-skeleton-h); border-radius: var(--gw-table-progress-radius); background: var(--gw-table-skeleton); }
+.bone[data-long] { width: var(--gw-table-progress-w); }
+
+.message { display: flex; flex-direction: column; align-items: center; gap: var(--gw-table-cell-gap); padding: var(--gw-table-bulk-offset); text-align: center; }
+.message b { font-size: var(--gw-table-body-size); line-height: var(--gw-table-body-lh); font-weight: var(--gw-table-metric-weight); }
+.message span { font-size: var(--gw-table-body-size); line-height: var(--gw-table-body-lh); color: var(--gw-table-cell-meta); }
+.message button { padding: 0; border: 0; background: none; font-family: var(--gw-table-font); font-size: var(--gw-table-body-size); line-height: var(--gw-table-body-lh); font-weight: var(--gw-table-action-weight); color: var(--gw-table-cell-action); cursor: pointer; }
+.message button:focus-visible { outline: none; box-shadow: var(--gw-table-focus-ring); }
+.link { padding: 0; border: 0; background: none; font-family: var(--gw-table-font); font-size: var(--gw-table-body-size); line-height: var(--gw-table-body-lh); font-weight: var(--gw-table-action-weight); color: var(--gw-table-cell-action); cursor: pointer; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: var(--gw-table-col-gap); padding: var(--gw-table-col-gap) var(--gw-table-cell-px) 0; font-size: var(--gw-table-body-size); line-height: var(--gw-table-body-lh); color: var(--gw-table-cell-meta); }
+
+.bulk { position: fixed; left: 50%; bottom: var(--gw-table-bulk-offset); z-index: 10; transform: translateX(-50%); display: flex; align-items: center; gap: var(--gw-table-bulk-gap); padding: var(--gw-table-bulk-pad) var(--gw-table-bulk-pad) var(--gw-table-bulk-pad) var(--gw-table-cell-px); border-radius: var(--gw-table-bulk-radius); background: var(--gw-table-bulk-bg); box-shadow: var(--gw-table-bulk-shadow); color: var(--gw-table-bulk-fg); white-space: nowrap; animation: rise var(--gw-table-motion) var(--gw-table-easing); }
+.bulk[data-inline] { position: static; transform: none; animation: none; }
+.bulkCount { font-size: var(--gw-table-body-size); line-height: var(--gw-table-body-lh); font-weight: var(--gw-table-metric-weight); }
+.bulk button { padding: var(--gw-table-cell-gap-sm) var(--gw-table-cell-gap); border: 0; border-radius: var(--gw-table-bulk-radius); background: none; font-family: var(--gw-table-font); font-size: var(--gw-table-body-size); line-height: var(--gw-table-body-lh); font-weight: var(--gw-table-action-weight); color: var(--gw-table-bulk-fg); cursor: pointer; }
+.bulk .bulkClear { color: var(--gw-table-bulk-link); padding-inline: 0; }
+.bulkActions { display: inline-flex; align-items: center; gap: var(--gw-table-cell-gap); margin-inline-start: var(--gw-table-bulk-offset); }
+.bulk .bulkMain { padding-inline: var(--gw-table-cell-px); background: var(--gw-table-bulk-action-bg); color: var(--gw-table-bulk-action-fg); }
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* raw-ok: visually hidden pattern */
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 100%); } }
+
+/* Under 1024 the table scrolls sideways; the identity column stays put, with a shadow edge once scrolled. */
+@media (max-width: 1023px) { /* raw-ok: breakpoint lg, CSS can't use a custom property here */
+  .table tbody th[scope='row'] { position: sticky; left: 0; z-index: 1; background: var(--gw-table-input-bg); }
+  .scroll[data-scrolled] .table tbody th[scope='row'] { box-shadow: var(--gw-table-bulk-shadow); }
+}
+@media (prefers-reduced-motion: reduce) { .bulk { animation: none; } }

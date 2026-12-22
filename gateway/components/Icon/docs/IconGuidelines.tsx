@@ -98,6 +98,8 @@ const meaning: Record<IconName, string> = {
   'circle-alert': 'An error or warning message',
   search: 'Search a list',
   x: 'Clear a value or close',
+  download: 'Export or download a file',
+  'chevrons-up-down': 'A column that can be sorted',
   eye: 'Show a hidden value, like a password',
   'eye-off': 'Hide a shown value',
   mail: 'An email address or message',
