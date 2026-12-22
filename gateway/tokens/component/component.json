@@ -5847,5 +5847,368 @@
       "$status": "provisional",
       "$description": "Filter chips PDF: the tick scales in; the start size is not given."
     }
+  },
+  "table": {
+    "header-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Table PDFs: header bg."
+    },
+    "header-radius": {
+      "$value": "{radius.table-header}",
+      "$description": "Table PDFs: header radius."
+    },
+    "header-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Table PDFs: header fg."
+    },
+    "header-fg-sorted": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Table PDFs: header fg sorted."
+    },
+    "header-py": {
+      "$value": "{space.table-header-py}",
+      "$description": "Table PDFs: header py."
+    },
+    "sort-idle": {
+      "$value": "{color.text.placeholder}",
+      "$description": "Table PDFs: sort idle."
+    },
+    "row-h-sm": {
+      "$value": "{size.table-row-sm}",
+      "$description": "Table PDFs: row h sm."
+    },
+    "row-h-md": {
+      "$value": "{size.table-row-md}",
+      "$description": "Table PDFs: row h md."
+    },
+    "row-h-lg": {
+      "$value": "{size.table-row-lg}",
+      "$description": "Table PDFs: row h lg."
+    },
+    "row-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Table PDFs: row border."
+    },
+    "row-bg-hover": {
+      "$value": "{color.bg.subtle-2}",
+      "$description": "Table PDFs: row bg hover."
+    },
+    "row-bg-selected": {
+      "$value": "{color.bg.brand-wash-light}",
+      "$description": "Table PDFs: row bg selected."
+    },
+    "row-bar": {
+      "$value": "{color.action.primary}",
+      "$description": "Table PDFs: row bar."
+    },
+    "row-bar-width": {
+      "$value": "{size.table-row-bar}",
+      "$description": "Table PDFs: row bar width."
+    },
+    "row-focus": {
+      "$value": "{color.action.primary}",
+      "$description": "Table PDFs: row focus."
+    },
+    "row-focus-width": {
+      "$value": "{size.focus-ring.width}",
+      "$description": "Table PDFs: row focus width."
+    },
+    "row-radius": {
+      "$value": "{radius.table-header}",
+      "$description": "Table PDFs: row radius."
+    },
+    "cell-px": {
+      "$value": "{space.card-gap}",
+      "$description": "Table PDFs: cell px."
+    },
+    "col-gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Table PDFs: col gap."
+    },
+    "cell-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Table PDFs: cell fg."
+    },
+    "cell-meta": {
+      "$value": "{color.text.secondary}",
+      "$description": "Table PDFs: cell meta."
+    },
+    "cell-metric": {
+      "$value": "{color.text.primary}",
+      "$description": "Table PDFs: cell metric."
+    },
+    "cell-empty": {
+      "$value": "{color.text.muted}",
+      "$description": "Table PDFs: cell empty."
+    },
+    "cell-warning": {
+      "$value": "{color.status.warning.text}",
+      "$description": "Table PDFs: cell warning."
+    },
+    "cell-action": {
+      "$value": "{color.text.link}",
+      "$description": "Table PDFs: cell action."
+    },
+    "cell-success": {
+      "$value": "{color.status.success.text}",
+      "$description": "Table PDFs: cell success."
+    },
+    "cell-danger": {
+      "$value": "{color.status.error.text}",
+      "$description": "Table PDFs: cell danger."
+    },
+    "cell-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Table PDFs: cell gap."
+    },
+    "cell-gap-sm": {
+      "$value": "{space.segment}",
+      "$description": "Table PDFs: cell gap sm."
+    },
+    "cell-gap-lg": {
+      "$value": "{space.row-gap}",
+      "$description": "Table PDFs: cell gap lg."
+    },
+    "input-h": {
+      "$value": "{size.control.xs}",
+      "$description": "Table PDFs: input h."
+    },
+    "input-radius": {
+      "$value": "{radius.table-input}",
+      "$description": "Table PDFs: input radius."
+    },
+    "input-border": {
+      "$value": "{color.border.default}",
+      "$description": "Table PDFs: input border."
+    },
+    "input-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Table PDFs: input bg."
+    },
+    "input-px": {
+      "$value": "{space.status-pill-px-md}",
+      "$description": "Table PDFs: input px."
+    },
+    "input-border-error": {
+      "$value": "{color.status.error.fill}",
+      "$description": "Table PDFs: input border error."
+    },
+    "field-w": {
+      "$value": "{size.table-field-w}",
+      "$description": "Table PDFs: field w."
+    },
+    "pick-w": {
+      "$value": "{size.table-pick-w}",
+      "$description": "Table PDFs: pick w."
+    },
+    "number-w": {
+      "$value": "{size.table-number-w}",
+      "$description": "Table PDFs: number w."
+    },
+    "checkbox": {
+      "$value": "{size.table-checkbox}",
+      "$description": "Table PDFs: checkbox."
+    },
+    "avatar": {
+      "$value": "{size.table-avatar}",
+      "$description": "Table PDFs: avatar."
+    },
+    "logo-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Table PDFs: logo bg."
+    },
+    "logo-radius": {
+      "$value": "{radius.icon-tile}",
+      "$description": "Table PDFs: logo radius."
+    },
+    "tag-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Table PDFs: tag bg."
+    },
+    "tag-fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Table PDFs: tag fg."
+    },
+    "tag-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Table PDFs: tag radius."
+    },
+    "progress-w": {
+      "$value": "{size.table-progress-w}",
+      "$description": "Table PDFs: progress w."
+    },
+    "progress-h": {
+      "$value": "{size.table-progress-h}",
+      "$description": "Table PDFs: progress h."
+    },
+    "progress-track": {
+      "$value": "{color.bg.brand-subtle}",
+      "$description": "Table PDFs: progress track."
+    },
+    "progress-fill": {
+      "$value": "{color.action.primary}",
+      "$description": "Table PDFs: progress fill."
+    },
+    "progress-radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Table PDFs: progress radius."
+    },
+    "preview-w": {
+      "$value": "{size.table-preview-w}",
+      "$description": "Table PDFs: preview w."
+    },
+    "icon-btn": {
+      "$value": "{size.control.xs}",
+      "$description": "Table PDFs: icon btn."
+    },
+    "icon-hit": {
+      "$value": "{size.control.md}",
+      "$description": "Table PDFs: icon hit."
+    },
+    "focus-ring": {
+      "$value": "{shadow.focus-strong}",
+      "$description": "Table PDFs: focus ring."
+    },
+    "skeleton": {
+      "$value": "{color.bg.pressed}",
+      "$description": "Table PDFs: skeleton."
+    },
+    "skeleton-h": {
+      "$value": "{size.table-progress-h}",
+      "$description": "Table PDFs: skeleton h."
+    },
+    "bulk-bg": {
+      "$value": "{color.bg.inverse}",
+      "$description": "Table PDFs: bulk bg."
+    },
+    "bulk-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Table PDFs: bulk fg."
+    },
+    "bulk-link": {
+      "$value": "{color.text.on-inverse-brand}",
+      "$description": "Table PDFs: bulk link."
+    },
+    "bulk-action-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Table PDFs: bulk action bg."
+    },
+    "bulk-action-fg": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Table PDFs: bulk action fg."
+    },
+    "bulk-radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Table PDFs: bulk radius."
+    },
+    "bulk-shadow": {
+      "$value": "{shadow.popover}",
+      "$description": "Table PDFs: bulk shadow."
+    },
+    "bulk-offset": {
+      "$value": "{space.section-gap}",
+      "$description": "Table PDFs: bulk offset."
+    },
+    "bulk-pad": {
+      "$value": "{space.row-gap}",
+      "$description": "Table PDFs: bulk pad."
+    },
+    "bulk-gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Table PDFs: bulk gap."
+    },
+    "motion": {
+      "$value": "{motion.duration.quick}",
+      "$description": "Table PDFs: motion."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Table PDFs: easing."
+    },
+    "header-size": {
+      "$value": "{type.table.header.size}",
+      "$description": "Table PDFs: header size."
+    },
+    "header-lh": {
+      "$value": "{type.table.header.line-height}",
+      "$description": "Table PDFs: header lh."
+    },
+    "header-weight": {
+      "$value": "{type.table.header.weight}",
+      "$description": "Table PDFs: header weight."
+    },
+    "body-size": {
+      "$value": "{type.table.body.size}",
+      "$description": "Table PDFs: body size."
+    },
+    "body-lh": {
+      "$value": "{type.table.body.line-height}",
+      "$description": "Table PDFs: body lh."
+    },
+    "body-weight": {
+      "$value": "{type.table.body.weight}",
+      "$description": "Table PDFs: body weight."
+    },
+    "name-size": {
+      "$value": "{type.table.name.size}",
+      "$description": "Table PDFs: name size."
+    },
+    "name-lh": {
+      "$value": "{type.table.name.line-height}",
+      "$description": "Table PDFs: name lh."
+    },
+    "name-weight": {
+      "$value": "{type.table.name.weight}",
+      "$description": "Table PDFs: name weight."
+    },
+    "meta-size": {
+      "$value": "{type.table.meta.size}",
+      "$description": "Table PDFs: meta size."
+    },
+    "meta-lh": {
+      "$value": "{type.table.meta.line-height}",
+      "$description": "Table PDFs: meta lh."
+    },
+    "meta-weight": {
+      "$value": "{type.table.meta.weight}",
+      "$description": "Table PDFs: meta weight."
+    },
+    "metric-size": {
+      "$value": "{type.table.metric.size}",
+      "$description": "Table PDFs: metric size."
+    },
+    "metric-lh": {
+      "$value": "{type.table.metric.line-height}",
+      "$description": "Table PDFs: metric lh."
+    },
+    "metric-weight": {
+      "$value": "{type.table.metric.weight}",
+      "$description": "Table PDFs: metric weight."
+    },
+    "action-size": {
+      "$value": "{type.table.action.size}",
+      "$description": "Table PDFs: action size."
+    },
+    "action-lh": {
+      "$value": "{type.table.action.line-height}",
+      "$description": "Table PDFs: action lh."
+    },
+    "action-weight": {
+      "$value": "{type.table.action.weight}",
+      "$description": "Table PDFs: action weight."
+    },
+    "code-font": {
+      "$value": "{font.family.code}",
+      "$description": "Table PDFs: code font."
+    },
+    "font": {
+      "$value": "{font.family.base}",
+      "$description": "Table PDFs: font."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Table PDFs: hairline row and control border."
+    }
   }
 }

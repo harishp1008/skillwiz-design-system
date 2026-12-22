@@ -135,6 +135,10 @@
       "on-cover": {
         "$value": "{color.slate.700}",
         "$description": "Assessment cover PDF: meta, labels and breadcrumb text on a cover or banner."
+      },
+      "on-inverse-brand": {
+        "$value": "{color.violet.200}",
+        "$description": "Data table PDF: link on the dark bulk bar."
       }
     },
     "border": {
@@ -2158,6 +2162,92 @@
           "$description": "Filter chips PDF: count."
         }
       }
+    },
+    "table": {
+      "header": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Table PDFs: header text size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Table PDFs: header text line-height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Table PDFs: header text weight."
+        }
+      },
+      "body": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Table PDFs: body text size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Table PDFs: body text line-height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Table PDFs: body text weight."
+        }
+      },
+      "name": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Table PDFs: name text size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Table PDFs: name text line-height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Table PDFs: name text weight."
+        }
+      },
+      "meta": {
+        "size": {
+          "$value": "{font-size.12}",
+          "$description": "Table PDFs: meta text size."
+        },
+        "line-height": {
+          "$value": "{line-height.16}",
+          "$description": "Table PDFs: meta text line-height."
+        },
+        "weight": {
+          "$value": "{font-weight.regular}",
+          "$description": "Table PDFs: meta text weight."
+        }
+      },
+      "metric": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Table PDFs: metric text size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Table PDFs: metric text line-height."
+        },
+        "weight": {
+          "$value": "{font-weight.bold}",
+          "$description": "Table PDFs: metric text weight."
+        }
+      },
+      "action": {
+        "size": {
+          "$value": "{font-size.14}",
+          "$description": "Table PDFs: action text size."
+        },
+        "line-height": {
+          "$value": "{line-height.20}",
+          "$description": "Table PDFs: action text line-height."
+        },
+        "weight": {
+          "$value": "{font-weight.medium}",
+          "$description": "Table PDFs: action text weight."
+        }
+      }
     }
   },
   "space": {
@@ -2444,6 +2534,10 @@
     "chip-fade": {
       "$value": "{space.6}",
       "$description": "Filter chips PDF: fade at the edge of a scrolling row."
+    },
+    "table-header-py": {
+      "$value": "{space.2-5}",
+      "$description": "Data table PDF: header row vertical padding."
     }
   },
   "radius": {
@@ -2570,6 +2664,14 @@
     "toast": {
       "$value": "{radius.lg}",
       "$description": "Toast PDF: card corner."
+    },
+    "table-input": {
+      "$value": "{radius.8}",
+      "$description": "Table cell PDF: input control corner."
+    },
+    "table-header": {
+      "$value": "{radius.md}",
+      "$description": "Data table PDF: header row and focused row corner."
     }
   },
   "size": {
@@ -3018,6 +3120,54 @@
     "chip-tick": {
       "$value": "{size.14}",
       "$description": "Filter chips PDF: tick."
+    },
+    "table-row-sm": {
+      "$value": "{size.48}",
+      "$description": "Data table PDF: compact row."
+    },
+    "table-row-md": {
+      "$value": "{size.64}",
+      "$description": "Data table PDF: default row."
+    },
+    "table-row-lg": {
+      "$value": "{size.72}",
+      "$description": "Data table PDF: comfortable row."
+    },
+    "table-row-bar": {
+      "$value": "{size.3}",
+      "$description": "Data table PDF: selected row bar."
+    },
+    "table-checkbox": {
+      "$value": "{size.18}",
+      "$description": "Table cell PDF: visible checkbox inside a table."
+    },
+    "table-avatar": {
+      "$value": "{size.36}",
+      "$description": "Table cell PDF: identity avatar and logo square."
+    },
+    "table-progress-w": {
+      "$value": "{size.100}",
+      "$description": "Table cell PDF: widest progress bar."
+    },
+    "table-progress-h": {
+      "$value": "{size.6}",
+      "$description": "Table cell PDF: progress bar thickness."
+    },
+    "table-field-w": {
+      "$value": "{size.168}",
+      "$description": "Table cell PDF: text control width."
+    },
+    "table-pick-w": {
+      "$value": "{size.140}",
+      "$description": "Table cell PDF: select and date control width."
+    },
+    "table-number-w": {
+      "$value": "{size.72}",
+      "$description": "Table cell PDF: number control width."
+    },
+    "table-preview-w": {
+      "$value": "{size.264}",
+      "$description": "Table cell PDF: rich preview width."
     }
   },
   "layout": {

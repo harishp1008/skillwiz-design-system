@@ -1588,6 +1588,14 @@
     "440": {
       "$value": "440px",
       "$description": "Toast PDF: size."
+    },
+    "100": {
+      "$value": "100px",
+      "$description": "Table progress bar, from the Table cell PDF."
+    },
+    "264": {
+      "$value": "264px",
+      "$description": "Table rich preview, from the Table cell PDF."
     }
   },
   "breakpoint": {
