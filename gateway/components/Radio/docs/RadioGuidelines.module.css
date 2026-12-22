@@ -688,7 +688,7 @@
 .figRadio { position: absolute; left: 180px; top: 110px; }
 .figRadio > div { zoom: 4; }
 .line { position: absolute; width: 1px; background: var(--gw-color-violet-500); }
-.cnum { position: absolute; display: grid; place-items: center; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--gw-color-violet-600); color: #fff; font-size: 11px; font-weight: 700; line-height: 1; }
+.cnum { position: absolute; display: grid; place-items: center; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--gw-color-violet-500); color: #fff; font-size: 11px; font-weight: 700; line-height: 1; }
 .cap { position: absolute; transform: translateX(-50%); text-align: center; white-space: nowrap; font-family: var(--gw-font-family-code); font-size: 11px; line-height: 20px; color: var(--gw-color-violet-800); }
 .capRed { color: var(--gw-color-red-600); }
 .capLeft { transform: none; }

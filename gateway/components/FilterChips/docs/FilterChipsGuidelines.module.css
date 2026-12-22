@@ -336,7 +336,7 @@
 .aZoom { position: absolute; left: 80px; top: 24px; width: 376px; zoom: 2; } /* zoom scales the offsets too: 160 and 48 on the page */
 .aLeader { position: absolute; height: 0; border-top: 1px solid var(--gw-color-violet-800); }
 .aDot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--gw-color-violet-800); }
-.aPin { position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gw-color-violet-800); color: var(--gw-color-text-inverse); font-size: 11px; font-weight: 700; }
+.aPin { position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gw-color-violet-500); color: var(--gw-color-text-inverse); font-size: 11px; font-weight: 700; }
 .aLabel { position: absolute; color: var(--gw-color-violet-800); font-family: var(--gw-font-family-code); font-size: 11px; line-height: 16px; white-space: nowrap; }
 .aRedV { position: absolute; width: 6px; border: 1px solid var(--gw-color-red-600); border-right: 0; }
 .aRedH { position: absolute; height: 6px; border: 1px solid var(--gw-color-red-600); border-top: 0; }
