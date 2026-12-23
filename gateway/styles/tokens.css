@@ -255,9 +255,7 @@
   --gw-shadow-deep-slate: 0 24px 56px -20px rgb(15 23 42 / 0.35);
   --gw-shadow-float-deep: 0 1px 2px rgb(15 23 42 / 0.06), 0 16px 36px -12px rgb(15 23 42 / 0.22);
   --gw-shadow-float-slate: 0 10px 30px rgb(15 23 42 / 0.14);
-  --gw-shadow-lift-red: 0 6px 14px rgb(127 29 29 / 0.42);
   --gw-shadow-lift-violet: 0 6px 14px rgb(42 26 137 / 0.46);
-  --gw-shadow-rest-red: 0 4px 10px rgb(127 29 29 / 0.38);
   --gw-shadow-ring-lilac: 0 0 0 4px rgb(196 174 255);
   --gw-shadow-ring-red-soft: 0 0 0 4px rgb(254 202 202);
   --gw-shadow-ring-violet-gap: 0 0 0 2px rgb(255 255 255), 0 0 0 4px rgb(91 71 255);
@@ -611,9 +609,7 @@
   --gw-shadow-4: var(--gw-shadow-deep-slate);
   --gw-shadow-action-hover: var(--gw-shadow-lift-violet);
   --gw-shadow-action-pressed: var(--gw-shadow-sink-black);
-  --gw-shadow-danger-hover: var(--gw-shadow-lift-red);
   --gw-shadow-danger-pressed: var(--gw-shadow-sink-red);
-  --gw-shadow-danger-rest: var(--gw-shadow-rest-red);
   --gw-shadow-focus-error: var(--gw-shadow-ring-red-soft);
   --gw-shadow-focus-nav: var(--gw-shadow-ring-violet-gap-wide);
   --gw-shadow-focus-soft: var(--gw-shadow-ring-lilac);
@@ -1181,8 +1177,6 @@
   --gw-btn-destructive-bg-start: var(--gw-color-action-destructive-start);
   --gw-btn-destructive-fg: var(--gw-color-text-inverse);
   --gw-btn-destructive-focus: var(--gw-shadow-focus-strong);
-  --gw-btn-destructive-shadow: var(--gw-shadow-danger-rest);
-  --gw-btn-destructive-shadow-hover: var(--gw-shadow-danger-hover);
   --gw-btn-destructive-shadow-pressed: var(--gw-shadow-danger-pressed);
   --gw-btn-disabled-bg: var(--gw-color-bg-disabled);
   --gw-btn-disabled-border: var(--gw-color-bg-disabled);

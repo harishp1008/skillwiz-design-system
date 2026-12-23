@@ -240,7 +240,7 @@ const ROWS: { group: string; rows: Row[] }[] = [
     { prop: 'Fill · hover', c: '--btn-destructive-bg-hover-start / -end', sem: [['--action-destructive-hover-start', true], ['--action-destructive-hover-end', true]], prim: [['--red-550', true], ['--red-650', true]], value: [sw('color.red.550'), sw('color.red.650')] },
     { prop: 'Fill · pressed', c: '--btn-destructive-bg-pressed-start / -end', sem: [['--action-destructive-pressed-start', true], ['--action-destructive-pressed-end', true]], prim: [['--red-700'], ['--red-800']], value: [sw('color.red.700'), sw('color.red.800')] },
     { prop: 'Label', c: '--btn-destructive-fg', sem: [['--text-inverse']], prim: [['--slate-0']], value: [sw('color.slate.0')] },
-    { prop: 'Shadow · rest / hover / pressed', c: '--btn-destructive-shadow(-hover/-pressed)', sem: [['--shadow-danger-rest / -hover / -pressed → shadow-color-danger', true]], prim: [['--red-900']], value: [{ text: `${hx('color.red.900')} @ 38 / 42 / 28%`, hex: hx('color.red.900') }] },
+    { prop: 'Shadow · pressed (inset)', c: '--btn-destructive-shadow-pressed', sem: [['--shadow-danger-pressed → shadow-color-danger', true]], prim: [['--red-900']], value: [{ text: `${hx('color.red.900')} @ 28%`, hex: hx('color.red.900') }] },
     { prop: 'Focus ring', c: '--btn-destructive-focus', sem: [['--focus-shadow-strong', true]], prim: [['--violet-500', true]], value: [sw('color.violet.500', '#5B47FF 4px + white 2px')] },
   ] },
   { group: 'Link', rows: [
@@ -420,7 +420,7 @@ export function ButtonGuidelines() {
         <div className={s.cards3}>
           <div className={s.note}>
             <h3>Hover lifts, pressed sinks</h3>
-            <p>Primary and Destructive move the label up 1px and add a drop shadow on hover; pressed moves it down 1px with an inset shadow. Padding shifts by 1px so the height never changes.</p>
+            <p>Primary and Destructive move the label up 1px on hover, and Primary also adds a drop shadow; pressed moves it down 1px with an inset shadow. Padding shifts by 1px so the height never changes.</p>
           </div>
           <div className={s.note}>
             <h3>Focus is a ring, not a colour</h3>

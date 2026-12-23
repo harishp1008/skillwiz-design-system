@@ -1711,14 +1711,6 @@
       "$value": "0 1px 2px rgb(15 23 42 / 0.06)",
       "$description": "Secondary button resting shadow."
     },
-    "rest-red": {
-      "$value": "0 4px 10px rgb(127 29 29 / 0.38)",
-      "$description": "Destructive button resting shadow. Geometry measured from the PDF render."
-    },
-    "lift-red": {
-      "$value": "0 6px 14px rgb(127 29 29 / 0.42)",
-      "$description": "Destructive button hover shadow. Geometry measured from the PDF render."
-    },
     "sink-red": {
       "$value": "inset 0 2px 4px rgb(127 29 29 / 0.28)",
       "$description": "Destructive button pressed inset shadow. Geometry measured from the PDF render."

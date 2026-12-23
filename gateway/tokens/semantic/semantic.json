@@ -3353,14 +3353,6 @@
       "$value": "{shadow.soft-slate}",
       "$description": "Resting elevation of a secondary button."
     },
-    "danger-rest": {
-      "$value": "{shadow.rest-red}",
-      "$description": "Resting elevation of a destructive button."
-    },
-    "danger-hover": {
-      "$value": "{shadow.lift-red}",
-      "$description": "Elevation of a destructive button under the pointer."
-    },
     "danger-pressed": {
       "$value": "{shadow.sink-red}",
       "$description": "Inset shadow of a destructive button while pressed."

@@ -142,14 +142,6 @@
         "$value": "{color.text.inverse}",
         "$description": "Destructive button. Label colour."
       },
-      "shadow": {
-        "$value": "{shadow.danger-rest}",
-        "$description": "Destructive button. Resting shadow."
-      },
-      "shadow-hover": {
-        "$value": "{shadow.danger-hover}",
-        "$description": "Destructive button. Shadow under the pointer."
-      },
       "shadow-pressed": {
         "$value": "{shadow.danger-pressed}",
         "$description": "Destructive button. Inset shadow while pressed."
