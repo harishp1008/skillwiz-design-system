@@ -89,6 +89,10 @@
       "brand-wash-strong": {
         "$value": "{color.violet.100}",
         "$description": "Code editor PDF: selected text in the code area."
+      },
+      "scrim": {
+        "$value": "{color.slate-scrim.900}",
+        "$description": "Scrim behind a dialog."
       }
     },
     "text": {
@@ -2538,6 +2542,14 @@
     "table-header-py": {
       "$value": "{space.2-5}",
       "$description": "Data table PDF: header row vertical padding."
+    },
+    "modal-top": {
+      "$value": "{space.24}",
+      "$description": "Distance of a medium dialog from the top."
+    },
+    "modal-stack-gap": {
+      "$value": "{space.2-5}",
+      "$description": "Gap between stacked dialog actions on small screens."
     }
   },
   "radius": {
@@ -3168,6 +3180,18 @@
     "table-preview-w": {
       "$value": "{size.264}",
       "$description": "Table cell PDF: rich preview width."
+    },
+    "modal-sm": {
+      "$value": "{size.420}",
+      "$description": "Small dialog width."
+    },
+    "modal-md": {
+      "$value": "{size.560}",
+      "$description": "Medium dialog width."
+    },
+    "modal-full": {
+      "$value": "{size.1360}",
+      "$description": "Greatest full dialog width."
     }
   },
   "layout": {
@@ -3368,6 +3392,10 @@
     "3": {
       "$value": "{shadow.float-deep}",
       "$description": "Toast PDF: floating card shadow."
+    },
+    "4": {
+      "$value": "{shadow.deep-slate}",
+      "$description": "Modals and side sheets."
     }
   }
 }

@@ -1,0 +1,69 @@
+/* Every visual value comes from a --gw-modal-* token. */
+.dialog { box-sizing: border-box; width: min(var(--gw-modal-w-md), 100% - var(--gw-modal-p) - var(--gw-modal-p)); max-width: none; max-height: calc(100% - var(--gw-modal-p) - var(--gw-modal-p)); margin: auto; padding: 0; overflow: visible; border: 0; border-radius: var(--gw-modal-radius); background: transparent; color: inherit; animation: enter var(--gw-modal-duration-in) var(--gw-modal-easing-in); }
+.dialog[open] { display: flex; flex-direction: column; }
+.dialog[data-width='small'], .dialog[data-asking] { width: min(var(--gw-modal-w-sm), 100% - var(--gw-modal-p) - var(--gw-modal-p)); }
+.dialog[data-width='medium']:not([data-asking]), .dialog[data-width='large']:not([data-asking]) { margin-top: var(--gw-modal-top); max-height: calc(100% - var(--gw-modal-top) - var(--gw-modal-p)); }
+.dialog[data-width='large']:not([data-asking]) { width: min(var(--gw-modal-w-lg), 100% - var(--gw-modal-p) - var(--gw-modal-p)); }
+.dialog[data-width='full']:not([data-asking]) { width: min(var(--gw-modal-w-full), 100% - var(--gw-modal-p) - var(--gw-modal-p)); height: calc(100% - var(--gw-modal-p) - var(--gw-modal-p)); }
+.dialog::backdrop { background: var(--gw-modal-scrim); animation: fade var(--gw-modal-duration-in) var(--gw-modal-easing-in); }
+.dialog[data-closing] { animation: leave var(--gw-modal-duration-out) var(--gw-modal-easing-out) forwards; }
+.dialog[data-closing]::backdrop { animation: leave var(--gw-modal-duration-out) var(--gw-modal-easing-out) forwards; }
+.swap { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.swap[hidden] { display: none; }
+.swap > .surface { flex: 1; }
+
+.surface { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--gw-modal-p); width: 100%; max-width: var(--gw-modal-w-md); min-height: 0; padding: var(--gw-modal-p); border-radius: var(--gw-modal-radius); background: var(--gw-modal-bg); box-shadow: var(--gw-modal-shadow); text-align: start; }
+.surface[data-width='small'] { max-width: var(--gw-modal-w-sm); }
+.surface[data-width='large'] { max-width: var(--gw-modal-w-lg); }
+.surface[data-width='full'] { max-width: var(--gw-modal-w-full); }
+.header { display: flex; align-items: flex-start; gap: var(--gw-modal-gap); flex: none; }
+.headText { flex: 1; min-width: 0; }
+.title { display: -webkit-box; margin: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; color: var(--gw-modal-title); font-size: var(--gw-modal-title-size); line-height: var(--gw-modal-title-lh); font-weight: var(--gw-modal-title-weight); letter-spacing: var(--gw-modal-title-tracking); }
+.title:focus { outline: none; }
+.desc { margin: var(--gw-space-label-field) 0 0; color: var(--gw-modal-desc); font-size: var(--gw-modal-desc-size); line-height: var(--gw-modal-desc-lh); }
+.close { position: relative; flex: none; margin-top: calc(-1 * var(--gw-space-label-field)); }
+.close > button[data-variant] { color: var(--gw-modal-desc); }
+.close > button::after { content: ''; position: absolute; inset: 50% auto auto 50%; width: var(--gw-modal-close-hit); height: var(--gw-modal-close-hit); transform: translate(-50%, -50%); }
+.body { display: flex; flex-direction: column; gap: var(--gw-modal-gap); min-height: 0; flex: 0 1 auto; overflow-y: auto; color: var(--gw-modal-title); font-size: var(--gw-modal-desc-size); line-height: var(--gw-modal-desc-lh); }
+.body > * { flex: none; }
+.body[data-more] { border-bottom: var(--gw-modal-line-w) solid var(--gw-modal-divider); }
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gw-modal-cta-gap); flex: none; }
+.footNote { color: var(--gw-modal-desc); font-size: var(--gw-modal-desc-size); line-height: var(--gw-modal-desc-lh); }
+.actions, .answers { display: flex; justify-content: flex-end; gap: var(--gw-modal-cta-gap); margin-inline-start: auto; }
+.answers { flex-wrap: wrap; }
+
+/* Full preview: ruled header and footer around the slot. */
+.surface[data-width='full'] { height: 100%; gap: 0; padding: 0; overflow: hidden; }
+.surface[data-width='full'] > .header, .surface[data-width='full'] > .footer { padding: var(--gw-modal-p); }
+.surface[data-width='full'] > .header { border-bottom: var(--gw-modal-line-w) solid var(--gw-modal-divider); }
+.surface[data-width='full'] > .footer { border-top: var(--gw-modal-line-w) solid var(--gw-modal-divider); }
+.surface[data-width='full'] > .body { flex: 1; padding: var(--gw-modal-p); background: var(--gw-modal-preview-bg); }
+
+/* Confirmation */
+.ask { display: flex; gap: var(--gw-modal-icon-gap); }
+.tile { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--gw-modal-icon-tile); height: var(--gw-modal-icon-tile); border-radius: var(--gw-modal-icon-radius); background: var(--gw-modal-icon-warning-bg); color: var(--gw-modal-icon-warning); }
+.tile[data-appearance='danger'] { background: var(--gw-modal-icon-danger-bg); color: var(--gw-modal-icon-danger); }
+
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* raw-ok: visually hidden pattern */
+
+@keyframes enter { from { opacity: 0; transform: scale(var(--gw-modal-scale-from)); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes leave { to { opacity: 0; } }
+
+/* Under 768: a bottom sheet. */
+@media (max-width: 767px) { /* raw-ok: breakpoint md, CSS can't use a custom property here */
+  .dialog[data-width]:not([data-width='full']), .dialog[data-width][data-asking] { width: 100%; max-height: calc(100% - var(--gw-modal-p)); margin: auto 0 0; }
+  .dialog .surface { max-width: none; border-radius: var(--gw-modal-radius) var(--gw-modal-radius) 0 0; }
+  .dialog .actions { width: 100%; flex-wrap: wrap-reverse; }
+  .dialog .actions > * { flex: 1 1 0; }
+  .dialog .answers { flex-direction: column-reverse; width: 100%; gap: var(--gw-modal-stack-gap); }
+}
+/* Under 480: dialogs with text fields fill the screen. Confirmations never do. */
+@media (max-width: 479px) { /* raw-ok: breakpoint sm, CSS can't use a custom property here */
+  .dialog[data-width]:not([data-asking]):has(textarea, input:not([type='radio'], [type='checkbox'])) { height: 100%; max-height: 100%; margin: 0; }
+  .dialog:not([data-asking]):has(textarea, input:not([type='radio'], [type='checkbox'])) .surface { flex: 1; border-radius: 0; }
+  .dialog:not([data-asking]):has(textarea, input:not([type='radio'], [type='checkbox'])) .footer { margin-top: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog { animation-name: fade; }
+}

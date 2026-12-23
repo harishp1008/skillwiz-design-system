@@ -6210,5 +6210,158 @@
       "$source": "documented",
       "$description": "Table PDFs: hairline row and control border."
     }
+  },
+  "modal": {
+    "w-sm": {
+      "$value": "{size.modal-sm}",
+      "$description": "Dialog PDF: small width."
+    },
+    "w-md": {
+      "$value": "{size.modal-md}",
+      "$description": "Dialog PDF: medium width."
+    },
+    "w-lg": {
+      "$value": "720px",
+      "$source": "documented",
+      "$description": "Dialog PDF: large width, from the sizes table. The PDF names no token for it yet."
+    },
+    "w-full": {
+      "$value": "{size.modal-full}",
+      "$description": "Dialog PDF: greatest full width."
+    },
+    "radius": {
+      "$value": "{radius.modal}",
+      "$description": "Dialog PDF: corner."
+    },
+    "shadow": {
+      "$value": "{shadow.4}",
+      "$description": "Dialog PDF: elevation."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Dialog PDF: panel fill."
+    },
+    "p": {
+      "$value": "{space.section-gap}",
+      "$description": "Dialog PDF: padding on every side, and the full margin."
+    },
+    "gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Dialog PDF: gap between slot items."
+    },
+    "scrim": {
+      "$value": "{color.bg.scrim}",
+      "$description": "Dialog PDF: scrim colour."
+    },
+    "top": {
+      "$value": "{space.modal-top}",
+      "$description": "Dialog PDF: medium and large sit this far from the top."
+    },
+    "title": {
+      "$value": "{color.text.primary}",
+      "$description": "Dialog PDF: heading colour."
+    },
+    "title-size": {
+      "$value": "{type.heading.h3.size}",
+      "$description": "Dialog PDF: heading size."
+    },
+    "title-lh": {
+      "$value": "{type.heading.h3.line-height}",
+      "$description": "Dialog PDF: heading line height."
+    },
+    "title-weight": {
+      "$value": "{type.heading.h3.weight}",
+      "$description": "Dialog PDF: heading weight."
+    },
+    "title-tracking": {
+      "$value": "{type.heading.h3.letter-spacing}",
+      "$description": "Dialog PDF: heading letter spacing."
+    },
+    "desc": {
+      "$value": "{color.text.secondary}",
+      "$description": "Dialog PDF: description colour."
+    },
+    "desc-size": {
+      "$value": "{type.body.md.size}",
+      "$description": "Dialog PDF: description size."
+    },
+    "desc-lh": {
+      "$value": "{type.body.md.line-height}",
+      "$description": "Dialog PDF: description line height."
+    },
+    "cta-gap": {
+      "$value": "{space.row-gap}",
+      "$description": "Dialog PDF: gap between the actions."
+    },
+    "stack-gap": {
+      "$value": "{space.modal-stack-gap}",
+      "$description": "Confirmation dialog PDF: gap between stacked actions."
+    },
+    "divider": {
+      "$value": "{color.border.subtle}",
+      "$description": "Dialog PDF: line above the actions while more content is below."
+    },
+    "preview-bg": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Dialog PDF: slot fill of the full preview."
+    },
+    "close-hit": {
+      "$value": "{size.target.min}",
+      "$description": "Dialog PDF: hit area of the close button."
+    },
+    "icon-tile": {
+      "$value": "{size.control.md}",
+      "$description": "Confirmation dialog PDF: icon tile."
+    },
+    "icon-radius": {
+      "$value": "{radius.icon-tile}",
+      "$description": "Confirmation dialog PDF: icon tile corner."
+    },
+    "icon-gap": {
+      "$value": "{space.inset-md}",
+      "$description": "Confirmation dialog PDF: gap between the icon and the text."
+    },
+    "icon-warning": {
+      "$value": "{color.status.warning.text}",
+      "$description": "Confirmation dialog PDF: warning icon."
+    },
+    "icon-warning-bg": {
+      "$value": "{color.status.warning.wash}",
+      "$description": "Confirmation dialog PDF: warning icon tile fill."
+    },
+    "icon-danger": {
+      "$value": "{color.status.error.text}",
+      "$description": "Confirmation dialog PDF: danger icon."
+    },
+    "icon-danger-bg": {
+      "$value": "{color.status.error.wash}",
+      "$description": "Confirmation dialog PDF: danger icon tile fill."
+    },
+    "duration-in": {
+      "$value": "{motion.duration.slow}",
+      "$description": "Dialog PDF: entry time."
+    },
+    "duration-out": {
+      "$value": "{motion.duration.base}",
+      "$description": "Dialog PDF: exit time."
+    },
+    "easing-in": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Dialog PDF: entry easing."
+    },
+    "easing-out": {
+      "$value": "{motion.easing.exit}",
+      "$description": "Dialog PDF: exit easing."
+    },
+    "scale-from": {
+      "$value": "0.98",
+      "$source": "documented",
+      "$description": "Dialog PDF: the panel grows from this scale."
+    },
+    "line-w": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Dialog PDF: line above the actions."
+    }
   }
 }

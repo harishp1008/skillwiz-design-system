@@ -152,6 +152,7 @@
   --gw-color-red-800: #991B1B;
   --gw-color-red-900: #7F1D1D;
   --gw-color-slate-alpha-900: rgba(15, 23, 42, 0.06);
+  --gw-color-slate-scrim-900: rgba(15, 23, 42, 0.48);
   --gw-color-slate-0: #FFFFFF;
   --gw-color-slate-50: #F8FAFC;
   --gw-color-slate-100: #F1F5F9;
@@ -251,6 +252,7 @@
   --gw-radius-sm: 6px;
   --gw-radius-xl: 20px;
   --gw-radius-xs: 4px;
+  --gw-shadow-deep-slate: 0 24px 56px -20px rgb(15 23 42 / 0.35);
   --gw-shadow-float-deep: 0 1px 2px rgb(15 23 42 / 0.06), 0 16px 36px -12px rgb(15 23 42 / 0.22);
   --gw-shadow-float-slate: 0 10px 30px rgb(15 23 42 / 0.14);
   --gw-shadow-lift-red: 0 6px 14px rgb(127 29 29 / 0.42);
@@ -304,10 +306,12 @@
   --gw-size-264: 264px;
   --gw-size-320: 320px;
   --gw-size-400: 400px;
+  --gw-size-420: 420px;
   --gw-size-440: 440px;
   --gw-size-480: 480px;
   --gw-size-560: 560px;
   --gw-size-1280: 1280px;
+  --gw-size-1360: 1360px;
   --gw-space-0-5: 2px;
   --gw-space-1: 4px;
   --gw-space-1-5: 6px;
@@ -324,6 +328,7 @@
   --gw-space-12: 48px;
   --gw-space-16: 64px;
   --gw-space-20: 80px;
+  --gw-space-24: 96px;
 
   /* semantic */
   --gw-color-action-brand-fg: var(--gw-color-violet-500);
@@ -382,6 +387,7 @@
   --gw-color-bg-nav-active-hover: var(--gw-color-violet-150);
   --gw-color-bg-pressed: var(--gw-color-slate-200);
   --gw-color-bg-progress-track: var(--gw-color-slate-200);
+  --gw-color-bg-scrim: var(--gw-color-slate-scrim-900);
   --gw-color-bg-subtle: var(--gw-color-slate-100);
   --gw-color-bg-subtle-2: var(--gw-color-slate-50);
   --gw-color-bg-surface: var(--gw-color-slate-0);
@@ -602,6 +608,7 @@
   --gw-radius-tool: var(--gw-radius-8);
   --gw-shadow-1: var(--gw-shadow-soft-slate);
   --gw-shadow-3: var(--gw-shadow-float-deep);
+  --gw-shadow-4: var(--gw-shadow-deep-slate);
   --gw-shadow-action-hover: var(--gw-shadow-lift-violet);
   --gw-shadow-action-pressed: var(--gw-shadow-sink-black);
   --gw-shadow-danger-hover: var(--gw-shadow-lift-red);
@@ -674,6 +681,9 @@
   --gw-size-icon-lg: var(--gw-size-18);
   --gw-size-icon-md: var(--gw-size-16);
   --gw-size-marks-chip: var(--gw-size-32);
+  --gw-size-modal-full: var(--gw-size-1360);
+  --gw-size-modal-md: var(--gw-size-560);
+  --gw-size-modal-sm: var(--gw-size-420);
   --gw-size-nav-icon: var(--gw-size-22);
   --gw-size-number-step-lg: var(--gw-size-50);
   --gw-size-number-step-md: var(--gw-size-42);
@@ -771,6 +781,8 @@
   --gw-space-inset-xs: var(--gw-space-1-5);
   --gw-space-label-field: var(--gw-space-1-5);
   --gw-space-marks-chip-px: var(--gw-space-2);
+  --gw-space-modal-stack-gap: var(--gw-space-2-5);
+  --gw-space-modal-top: var(--gw-space-24);
   --gw-space-page-gutter: var(--gw-space-8);
   --gw-space-page-top: var(--gw-space-16);
   --gw-space-row-gap: var(--gw-space-3);
@@ -1686,6 +1698,43 @@
   --gw-locationpop-row-pad-x: 12px;
   --gw-locationpop-row-pad-y: 8px;
   --gw-locationpop-row-radius: var(--gw-radius-menu-item);
+  --gw-modal-bg: var(--gw-color-bg-surface);
+  --gw-modal-close-hit: var(--gw-size-target-min);
+  --gw-modal-cta-gap: var(--gw-space-row-gap);
+  --gw-modal-desc: var(--gw-color-text-secondary);
+  --gw-modal-desc-lh: var(--gw-type-body-md-line-height);
+  --gw-modal-desc-size: var(--gw-type-body-md-size);
+  --gw-modal-divider: var(--gw-color-border-subtle);
+  --gw-modal-duration-in: var(--gw-motion-duration-slow);
+  --gw-modal-duration-out: var(--gw-motion-duration-base);
+  --gw-modal-easing-in: var(--gw-motion-easing-enter);
+  --gw-modal-easing-out: var(--gw-motion-easing-exit);
+  --gw-modal-gap: var(--gw-space-card-gap);
+  --gw-modal-icon-danger: var(--gw-color-status-error-text);
+  --gw-modal-icon-danger-bg: var(--gw-color-status-error-wash);
+  --gw-modal-icon-gap: var(--gw-space-inset-md);
+  --gw-modal-icon-radius: var(--gw-radius-icon-tile);
+  --gw-modal-icon-tile: var(--gw-size-control-md);
+  --gw-modal-icon-warning: var(--gw-color-status-warning-text);
+  --gw-modal-icon-warning-bg: var(--gw-color-status-warning-wash);
+  --gw-modal-line-w: 1px;
+  --gw-modal-p: var(--gw-space-section-gap);
+  --gw-modal-preview-bg: var(--gw-color-bg-canvas);
+  --gw-modal-radius: var(--gw-radius-modal);
+  --gw-modal-scale-from: 0.98;
+  --gw-modal-scrim: var(--gw-color-bg-scrim);
+  --gw-modal-shadow: var(--gw-shadow-4);
+  --gw-modal-stack-gap: var(--gw-space-modal-stack-gap);
+  --gw-modal-title: var(--gw-color-text-primary);
+  --gw-modal-title-lh: var(--gw-type-heading-h3-line-height);
+  --gw-modal-title-size: var(--gw-type-heading-h3-size);
+  --gw-modal-title-tracking: var(--gw-type-heading-h3-letter-spacing);
+  --gw-modal-title-weight: var(--gw-type-heading-h3-weight);
+  --gw-modal-top: var(--gw-space-modal-top);
+  --gw-modal-w-full: var(--gw-size-modal-full);
+  --gw-modal-w-lg: 720px;
+  --gw-modal-w-md: var(--gw-size-modal-md);
+  --gw-modal-w-sm: var(--gw-size-modal-sm);
   --gw-numberfield-marks-chip-bg: var(--gw-color-bg-violet-wash);
   --gw-numberfield-marks-chip-fg: var(--gw-color-text-on-brand-subtle);
   --gw-numberfield-marks-chip-h: var(--gw-size-marks-chip);
