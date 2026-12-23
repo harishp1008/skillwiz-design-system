@@ -40,7 +40,7 @@ interface ButtonBaseProps
 }
 
 export interface ButtonTextProps extends ButtonBaseProps {
-  /** Verb + object, sentence case, one to three words. */
+  /** A plain verb, sentence case: one word where possible, two at most. No counts or destinations. */
   label: string;
   iconOnly?: false;
   ariaLabel?: undefined;

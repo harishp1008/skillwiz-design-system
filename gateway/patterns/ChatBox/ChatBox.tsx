@@ -190,7 +190,7 @@ export interface PromptEditorProps {
   /** First open, before the AI draft is ready. */
   loading?: boolean;
   loadingLabel?: string;
-  /** The draft failed. Write my own replaces Set up goal. */
+  /** The draft failed. Write replaces Set up. */
   failed?: boolean;
   failedTitle?: string;
   failedText?: ReactNode;
@@ -200,7 +200,7 @@ export interface PromptEditorProps {
   editing?: boolean;
   defaultEditing?: boolean;
   onEditingChange?: (editing: boolean) => void;
-  /** What Set up goal does next, in quiet text. */
+  /** What Set up does next, in quiet text. */
   note?: string;
   onSetUp?: () => void;
   onDone?: () => void;
@@ -236,7 +236,7 @@ export function PromptEditor(props: PromptEditorProps) {
 
   const rootRef = useRef<HTMLDivElement>(null);
   const reset = (
-    <Button variant="link" size="sm" label="Reset to AI version" onClick={() => { onReset?.(); }} />
+    <Button variant="link" size="sm" label="Reset" onClick={() => { onReset?.(); }} />
   );
 
   let core: ReactNode;
@@ -285,7 +285,7 @@ export function PromptEditor(props: PromptEditorProps) {
         <div className={s.edHeader}>
           <div>
             <p className={s.edTitle}>{title}</p>
-            {edited ? <p className={s.edNote}>Edited by you · <button type="button" className={s.retry} onClick={onReset}>Reset to AI version</button></p> : null}
+            {edited ? <p className={s.edNote}>Edited by you · <button type="button" className={s.retry} onClick={onReset}>Reset</button></p> : null}
           </div>
           <Button variant="link" size="sm" label={editing ? 'Done' : 'Edit prompt'} onClick={() => { if (editing) onDone?.(); setEditing(!editing); }} />
         </div>
@@ -293,11 +293,11 @@ export function PromptEditor(props: PromptEditorProps) {
       {core}
       <div className={s.edActions}>
         {failed ? (
-          <Button variant="secondary" size="sm" label="Write my own" onClick={onWriteOwn} />
+          <Button variant="secondary" size="sm" label="Write" onClick={onWriteOwn} />
         ) : (
           <>
-            <Button variant="primary" size="sm" label="Set up goal" icon={<Icon name="arrow-right" size="md" />} iconPosition="trailing" disabledReason={canSetUp ? null : loading ? 'The draft is not ready yet' : 'Add a prompt first'} onClick={onSetUp} />
-            {canSetUp ? <Button variant="tertiary" size="sm" label="I’ve done this" onClick={onDone} /> : null}
+            <Button variant="primary" size="sm" label="Set up" icon={<Icon name="arrow-right" size="md" />} iconPosition="trailing" disabledReason={canSetUp ? null : loading ? 'The draft is not ready yet' : 'Add a prompt first'} onClick={onSetUp} />
+            {canSetUp ? <Button variant="tertiary" size="sm" label="Mark done" onClick={onDone} /> : null}
             {!title && (edited || empty) && !editing ? reset : null}
           </>
         )}

@@ -10,7 +10,7 @@ const meta = {
   title: 'Gateway/Components/Button',
   parameters: { spec: { source: 'specs/gateway/button.pdf', version: null } },
   component: Button,
-  args: { label: 'Add to bank', variant: 'primary', size: 'md' },
+  args: { label: 'Add', variant: 'primary', size: 'md' },
   argTypes: {
     icon: { control: false },
     onClick: { control: false },
@@ -51,7 +51,7 @@ type PlaygroundArgs = {
 export const Playground: StoryObj<PlaygroundArgs> = {
   parameters: { layout: 'centered' }, // addon panel visible, component centred
   args: {
-    label: 'Add to bank',
+    label: 'Add',
     variant: 'primary',
     size: 'md',
     icon: 'plus',

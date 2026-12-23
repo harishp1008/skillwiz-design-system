@@ -179,7 +179,7 @@ export function ChatBoxGuidelines() {
           <Variant title="Context composer" boards="Board 14 · Phase detail Genie rail" body="A composer that tells Genie what it’s about. The chip shows the scope; the student can remove it to ask about anything.">
             <Box size="m" context={CONTEXT} onRemoveContext={noop} hint="" />
           </Variant>
-          <Variant title="Prompt editor" boards="Placements · Step 1 goal prompt" body="Text Genie wrote for the student to read, edit and hand on (“Set up goal” → Goals › New goal). Read by default; becomes a box on Edit. The core is only the text; a header (title, note, Edit prompt) is optional and added when the screen needs it, as in the Placement hub.">
+          <Variant title="Prompt editor" boards="Placements · Step 1 goal prompt" body="Text Genie wrote for the student to read, edit and hand on (“Set up” → Goals › New goal). Read by default; becomes a box on Edit. The core is only the text; a header (title, note, Edit prompt) is optional and added when the screen needs it, as in the Placement hub.">
             <div className={s.readOnly}><p>{QA}</p></div>
           </Variant>
         </div>
@@ -221,24 +221,24 @@ export function ChatBoxGuidelines() {
         </div>
       </Section>
 
-      <Section n="05" title="Prompt editor states" lead="From the Placement hub step 1 board. The editor always hands the text on exactly as shown, so every state says what Set up goal will use.">
+      <Section n="05" title="Prompt editor states" lead="From the Placement hub step 1 board. The editor always hands the text on exactly as shown, so every state says what Set up will use.">
         <div className={s.cards3}>
-          <Ed id="1a" title="Writing" body="First open, before the AI draft is ready. Skeleton lines and what Genie is reading. Set up goal is off.">
+          <Ed id="1a" title="Writing" body="First open, before the AI draft is ready. Skeleton lines and what Genie is reading. Set up is off.">
             <PromptEditor value="" loading />
           </Ed>
-          <Ed id="1b" title="Ready (default)" body="Read mode, just the text. Clicking it starts editing; Set up goal uses it as it is.">
+          <Ed id="1b" title="Ready (default)" body="Read mode, just the text. Clicking it starts editing; Set up uses it as it is.">
             <PromptEditor value={QA} aiValue={QA} />
           </Ed>
           <Ed id="1c" title="Editing" body="The text becomes a box (purple border, violet 100 halo). Clicking outside ends editing.">
             <PromptEditor value={QA_PLUS} aiValue={QA} editing />
           </Ed>
-          <Ed id="1d" title="Edited by you" body="Back to read mode, with Reset to AI version beside the actions.">
+          <Ed id="1d" title="Edited by you" body="Back to read mode, with Reset beside the actions.">
             <PromptEditor value={QA_PLUS} aiValue={QA} editing={false} note="" />
           </Ed>
-          <Ed id="1e" title="Empty" body="The student cleared it. Red border and a message; Set up goal is off until there’s text.">
+          <Ed id="1e" title="Empty" body="The student cleared it. Red border and a message; Set up is off until there’s text.">
             <PromptEditor value="" aiValue={QA} editing={false} />
           </Ed>
-          <Ed id="1f" title="Couldn’t write" body="The draft failed. Try again sits in the message; Write my own replaces Set up goal.">
+          <Ed id="1f" title="Couldn’t write" body="The draft failed. Try again sits in the message; Write replaces Set up.">
             <PromptEditor value="" failed />
           </Ed>
         </div>

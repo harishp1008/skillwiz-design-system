@@ -275,7 +275,7 @@ export function TextFieldGuidelines() {
                 <F label="Duration" defaultValue="25" suffix="min" />
                 <F label="Pass mark" defaultValue="40" suffix="%" />
               </div>
-              <div className={s.btns}><Button variant="secondary" size="sm" label="Cancel" /><Button variant="primary" size="sm" label="Continue to questions" /></div>
+              <div className={s.btns}><Button variant="secondary" size="sm" label="Cancel" /><Button variant="primary" size="sm" label="Continue" /></div>
             </div>
           </Ctx>
           <Ctx title="Accepted answers · Q05" body="S fields stacked, label once above the group, Marks prefix.">

@@ -36,7 +36,7 @@ const applies = 'Applies to the 5 selected questions';
 const Label = ({ children }: { children: ReactNode }) => <span className={s.label}>{children}</span>;
 const Chip = ({ children, x }: { children: ReactNode; x?: boolean }) => <span className={s.chip}>{children}{x ? <Icon name="x" size="sm" /> : null}</span>;
 const FormFields = () => (
-  <Panel width="medium" title="Add tags" description={applies} note="Repeats are skipped" actions={two('Cancel', 'Add 3 tags to 5 questions')}>
+  <Panel width="medium" title="Add tags" description={applies} note="Repeats are skipped" actions={two('Cancel', 'Add')}>
     <div>
       <Label>Tags</Label>
       <div className={s.chips}><Chip x>TCS NQT</Chip><Chip x>Infosys</Chip><Chip x>Hard set</Chip><span className={s.placeholder}>Add another…</span></div>
@@ -68,7 +68,7 @@ const Choices = () => (
   </Panel>
 );
 const CheckList = () => (
-  <Panel width="medium" title="8 questions found" description="number-series-set-3.xlsx · Number Series" note={<a className={s.textLink} href="#report" onClick={(e) => e.preventDefault()}>Download error report</a>} actions={two('Back', 'Add 5 questions')}>
+  <Panel width="medium" title="8 questions found" description="number-series-set-3.xlsx · Number Series" note={<a className={s.textLink} href="#report" onClick={(e) => e.preventDefault()}>Download error report</a>} actions={two('Back', 'Add')}>
     <div className={s.stats}>{[['5', 'Ready to add'], ['1', 'Looks like a duplicate'], ['2', 'Need a fix']].map(([n, label]) => <div key={label} className={s.stat}><b>{n}</b>{label}</div>)}</div>
     <div className={s.rows}>
       {[['Row 4', 'No correct answer marked', 'Fix'], ['Row 7', 'Difficulty is empty', 'Fix'], ['Row 2', 'Same as Q-0019 already in the bank', 'Compare']].map(([row, why, act]) => <div key={row}><span>{row}</span><span>{why}</span><a href="#row" onClick={(e) => e.preventDefault()}>{act}</a></div>)}
@@ -88,7 +88,7 @@ const Result = () => (
     </ModalBody>
     <ModalFooter>
       <Button variant="secondary" label="Review answers" />
-      <Button variant="primary" label="Next: Least privilege" icon={<Icon name="arrow-right" size="sm" />} iconPosition="trailing" />
+      <Button variant="primary" label="Next" icon={<Icon name="arrow-right" size="sm" />} iconPosition="trailing" />
     </ModalFooter>
   </ModalSurface>
 );
@@ -204,7 +204,7 @@ export function DialogGuidelines() {
 
       <Section n="02" title="What goes in the slot" lead="Six examples from our screens, scaled down to fit. Heading, description and CTAs don’t move; only the slot changes.">
         <div className={s.three}>
-          <Figure name="Form fields" note="Up to about five fields. The main CTA says exactly what will happen."><Shade size="tall" at={0.7}><FormFields /></Shade></Figure>
+          <Figure name="Form fields" note="Up to about five fields. The heading and description say what will happen; the CTA stays short."><Shade size="tall" at={0.7}><FormFields /></Shade></Figure>
           <Figure name="Instructions as text" note="A numbered list when order matters, short paragraphs when it doesn’t. Text from board 18c, where it’s a page."><Shade size="tall" at={0.7}><Instructions /></Shade></Figure>
           <Figure name="Choices" note="Two or three radio cards, with the likely one picked. Fits Small."><Shade size="tall" at={0.75}><Choices /></Shade></Figure>
           <Figure name="A list to check" note="Upload’s third step. When a task has steps, the slot, heading and CTAs change; the panel stays open."><Shade size="tall" at={0.7}><CheckList /></Shade></Figure>
@@ -274,7 +274,7 @@ export function DialogGuidelines() {
 
       <Section n="08" title="Usage guidelines" lead="Three pairs: do on top, don’t below.">
         <div className={s.three}>
-          <Use ok note="The main CTA says what will happen, with the numbers."><Panel title="Add tags" description={applies} actions={two('Cancel', 'Add 3 tags to 5 questions')}><Slot /></Panel></Use>
+          <Use ok note="The main CTA is one short verb. The description carries the numbers."><Panel title="Add tags" description={applies} actions={two('Cancel', 'Add')}><Slot /></Panel></Use>
           <Use ok note="One or two CTAs, always at the bottom."><Panel title="Create assessment" description="From 12 selected questions · 18 marks" actions={two('Cancel', 'Continue')}><Slot /></Panel></Use>
           <Use ok note="Good news goes in a snackbar."><div className={s.snack}><span>Tags added to 5 questions</span><b>Undo</b></div></Use>
           <Use note="“OK” makes people read back up to find out what they’re agreeing to."><Panel title="Add tags" actions={two('Cancel', 'OK')}><Slot /></Panel></Use>

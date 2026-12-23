@@ -9,7 +9,7 @@ import { Icon } from '../../../components/Icon';
 import { ModalSurface } from '../ModalDialog';
 import c from '../Dialog.module.css';
 
-const leave = { title: 'Leave this test?', description: 'If you exit now, you’ll have to start this test again, beginning with the system check.', confirmText: 'Exit test', cancelText: 'Stay on this test' };
+const leave = { title: 'Leave this test?', description: 'If you exit now, you’ll have to start this test again, beginning with the system check.', confirmText: 'Exit test', cancelText: 'Stay' };
 const del = { appearance: 'danger' as const, title: 'Delete this draft?', description: 'Number Series · 3 questions, 1 incomplete. You can’t get it back.', confirmText: 'Delete draft' };
 const discard = { title: 'Discard your changes?', description: 'The 3 tags you picked won’t be added.', confirmText: 'Discard', cancelText: 'Keep editing' };
 const explain = { title: 'Save without an explanation?', description: 'Students won’t see why 112 is right.', confirmText: 'Save anyway', cancelText: 'Add explanation' };
@@ -66,7 +66,7 @@ const properties: PropRow[] = [
   ['description', 'string', 'required', 'What will happen.'],
   ['appearance', "'warning' | 'danger'", "'warning'", 'Sets the icon, and which answer is the main CTA. Danger makes it red.'],
   ['confirmText', 'string', 'required', 'Goes ahead: “Exit test”, “Delete draft”.'],
-  ['cancelText', 'string', "'Cancel'", 'The safe answer: “Stay on this test”.'],
+  ['cancelText', 'string', "'Cancel'", 'The safe answer: “Stay”.'],
   ['onConfirm', '(event) => void', '—', 'Runs the action. Close it when it’s done.'],
   ['onCancel', '(event) => void', '—', 'Safe answer or Esc.'],
   ['isLoading', 'boolean', 'false', 'Locks both answers and shows the spinner.'],
@@ -172,14 +172,14 @@ export function ConfirmationDialogGuidelines() {
           <Use ok note="Say what the person loses."><Ask {...leave} /></Use>
           <Use note="“Are you sure?” with Yes and No makes people read twice to learn what they’re agreeing to."><Ask title="Are you sure?" description="This action cannot be undone." confirmText="No" cancelText="Yes" /></Use>
           <Use note="Three answers: people can’t tell which one leaves things as they were."><Wrong title={explain.title} description={explain.description} actions={[<Button key="c" variant="secondary" label="Cancel" />, <Button key="s" variant="secondary" label="Save anyway" />, <Button key="a" variant="primary" label="Add explanation" />]} /></Use>
-          <Use note="Repeating the question in the description, and using red for leaving."><Wrong title="Leave this test?" description="You are about to leave this test." actions={[<Button key="e" variant="destructive" label="Exit test" />, <Button key="s" variant="primary" label="Stay on this test" />]} /></Use>
+          <Use note="Repeating the question in the description, and using red for leaving."><Wrong title="Leave this test?" description="You are about to leave this test." actions={[<Button key="e" variant="destructive" label="Exit test" />, <Button key="s" variant="primary" label="Stay" />]} /></Use>
         </div>
       </Section>
 
       <Section n="09" title="Accessibility" lead="Keyboard and screen reader.">
         <Rules head={['Topic', 'Rule']} rows={[
           ['Role', <><Code>role="alertdialog"</Code> with <Code>aria-modal="true"</Code>. The question is linked with <Code>aria-labelledby</Code>, the description with <Code>aria-describedby</Code>, so both are read on opening.</>],
-          ['First focus', 'The safe answer: “Stay on this test”, “Keep editing”, “Cancel”.'],
+          ['First focus', 'The safe answer: “Stay”, “Keep editing”, “Cancel”.'],
           ['While open', 'Tab moves between the two answers only. The page behind is inert.'],
           ['On close', 'Focus goes back to what opened it. After a delete, to the next row or the page title.'],
           ['Not colour alone', 'The icon and the CTA label carry the meaning; amber and red only add to it. The icon is hidden from screen readers.'],

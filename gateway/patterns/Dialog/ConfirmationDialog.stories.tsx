@@ -21,7 +21,7 @@ export const Guidelines: Story = {
 };
 
 const copy = {
-  warning: { title: 'Leave this test?', description: 'If you exit now, you’ll have to start this test again, beginning with the system check.', confirmText: 'Exit test', cancelText: 'Stay on this test' },
+  warning: { title: 'Leave this test?', description: 'If you exit now, you’ll have to start this test again, beginning with the system check.', confirmText: 'Exit test', cancelText: 'Stay' },
   danger: { title: 'Delete this draft?', description: 'Number Series · 3 questions, 1 incomplete. You can’t get it back.', confirmText: 'Delete draft', cancelText: 'Cancel' },
 };
 

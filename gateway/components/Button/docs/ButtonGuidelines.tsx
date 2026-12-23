@@ -44,7 +44,7 @@ function Table({ head, rows, cls }: { head: string[]; rows: ReactNode[][]; cls?:
 const legend: [string, ReactNode][] = [
   ['Container', <>Pill, radius <Code>999px</Code>. Height 36 / 40 / 48 by size. Hugs the label; min width 64px. Never a fixed width except full-width in narrow panels.</>],
   ['Leading icon', <>Optional, hidden by default. 16px (18px on Large), 2px stroke, <Code>currentColor</Code>. Names the object: plus, upload, trash.</>],
-  ['Label', <>Inter 600, sentence case, one line. 12/15 · 14/17 · 16/20 by size. Never wraps; truncates only in a fixed-width slot with a tooltip.</>],
+  ['Label', <>One word where possible, two at most. Inter 600, sentence case, one line. 12/15 · 14/17 · 16/20 by size. Never wraps; truncates only in a fixed-width slot with a tooltip.</>],
   ['Trailing icon', <>Optional, hidden by default. Says what happens next: chevron opens a menu, arrow goes to a page.</>],
   ['Focus ring', <>4px ring outside the container, drawn with box-shadow so nothing shifts. Shown on <Code>:focus-visible</Code> only.</>],
   ['Spinner', <>Loading only. Same size as the icon slot, 1.33px stroke, colour follows the label. Spinner takes the leading slot; width doesn&apos;t change.</>],
@@ -71,7 +71,7 @@ function Anatomy() {
             </span>
           ))}
           <div className={s.zoom}>
-            <B variant="primary" size="lg" label="Add to bank" icon={icons.plus} trailingIcon={icons.chevronDown} forceState="focus" />
+            <B variant="primary" size="lg" label="Add" icon={icons.plus} trailingIcon={icons.chevronDown} forceState="focus" />
           </div>
           <span className={s.dim} style={{ left: '-26px', top: '0', height: '100%' }}>
             <i />
@@ -113,17 +113,17 @@ function Anatomy() {
 
 /* ---------- 02 Variants ---------- */
 const variants: { name: string; v: ButtonProps; desc: string; ex: string; tag: string }[] = [
-  { name: 'Primary', v: { variant: 'primary', label: 'Add to bank', icon: icons.plus }, desc: 'The one action that moves the user forward in this region.', ex: 'Add to bank · Save question · Upload · Create assessment', tag: 'Max 1 per region' },
+  { name: 'Primary', v: { variant: 'primary', label: 'Add', icon: icons.plus }, desc: 'The one action that moves the user forward in this region.', ex: 'Add · Save · Upload · Continue · Next', tag: 'Max 1 per region' },
   { name: 'Secondary', v: { variant: 'secondary', label: 'Save draft' }, desc: 'Alternatives and Cancel. The default when unsure.', ex: 'Cancel · Save draft · Preview · Download template', tag: 'Unlimited' },
-  { name: 'Tertiary', v: { variant: 'tertiary', label: 'Add blank', icon: icons.plus }, desc: 'Low-emphasis adds inside a form or card. No container until hover.', ex: '+ Add blank · + Add option · + Add test case · Create variant', tag: 'Inside forms' },
-  { name: 'Destructive', v: { variant: 'destructive', label: 'Delete question', icon: icons.trash }, desc: "Removes data that can't be restored. Lives in the confirm dialog.", ex: 'Delete question · Delete 12 questions · Discard draft', tag: 'Confirm step only' },
-  { name: 'Link', v: { variant: 'link', label: 'View all', icon: icons.arrowRight, iconPosition: 'trailing' }, desc: 'Navigation inside text, card footers and empty states. No padding.', ex: 'Clear all · View all → · Undo · Download sample file', tag: 'Navigation only' },
+  { name: 'Tertiary', v: { variant: 'tertiary', label: 'Add blank', icon: icons.plus }, desc: 'Low-emphasis adds inside a form or card. No container until hover.', ex: '+ Add blank · + Add option · + Add case · Create', tag: 'Inside forms' },
+  { name: 'Destructive', v: { variant: 'destructive', label: 'Delete', icon: icons.trash }, desc: "Removes data that can't be restored. Lives in the confirm dialog.", ex: 'Delete · Delete draft · Discard', tag: 'Confirm step only' },
+  { name: 'Link', v: { variant: 'link', label: 'View all', icon: icons.arrowRight, iconPosition: 'trailing' }, desc: 'Navigation inside text, card footers and empty states. No padding.', ex: 'Clear all · View all → · Undo · Download', tag: 'Navigation only' },
 ];
 
 /* ---------- 03 States ---------- */
 const stateCols = ['Default', 'Hover', 'Pressed', 'Focus', 'Disabled', 'Loading'] as const;
 const stateRows: { name: string; token: string; v: ButtonProps['variant']; label: string }[] = [
-  { name: 'Primary', token: '--btn-primary-*', v: 'primary', label: 'Add to bank' },
+  { name: 'Primary', token: '--btn-primary-*', v: 'primary', label: 'Add' },
   { name: 'Secondary', token: '--btn-secondary-*', v: 'secondary', label: 'Save draft' },
   { name: 'Tertiary', token: '--btn-tertiary-*', v: 'tertiary', label: 'Add blank' },
   { name: 'Destructive', token: '--btn-destructive-*', v: 'destructive', label: 'Delete' },
@@ -136,7 +136,7 @@ const stateProps = (c: (typeof stateCols)[number]): Partial<ButtonTextProps> =>
 const useCases: string[][] = [
   ['Add or create something', 'Leading', 'plus', '+ Add questions · + Add blank · + Add option'],
   ['Act on a file', 'Leading', 'upload / download', 'Upload questions · Download template'],
-  ['Remove', 'Leading', 'trash', 'Delete question (dialog confirm only)'],
+  ['Remove', 'Leading', 'trash', 'Delete (dialog confirm only)'],
   ['Open a menu', 'Trailing', 'chevron-down', 'Sort: Newest ▾ · More ▾'],
   ['Go to another page', 'Trailing', 'arrow-right', 'View all → · Open assessment →'],
   ['Maximize a preview', 'Icon only', 'maximize', 'Student preview ⤢ (aria-label “Open full preview”)'],
@@ -183,11 +183,11 @@ const Option = ({ label }: { label: string }) => (
 
 /* ---------- 08 Placement ---------- */
 const placement: [string, string][] = [
-  ['One primary per region', 'A page header, card, dialog or panel gets at most one Primary. The Add questions page has one: Add to bank.'],
+  ['One primary per region', 'A page header, card, dialog or panel gets at most one Primary. The Add questions page has one: Add.'],
   ['Least → most important', 'In a row the Primary sits last (rightmost). Cancel and Back come first.'],
   ['Dialogs right, forms left', 'Dialog and drawer footers align right. Inline form actions align with the fields’ left edge.'],
   ['Spacing', '8px between buttons in a row, 16px between groups. 24px from the last field to the form’s actions.'],
-  ['Destructive takes two steps', 'A row’s Delete opens a confirm; the Destructive button inside names the outcome and the count.'],
+  ['Destructive takes two steps', 'A row’s Delete opens a confirm; the Destructive button inside names the outcome. The count goes in the heading, not the label.'],
   ['Repeated actions stay quiet', 'Row actions in the question list are icon-only or Tertiary. The Primary lives in the page header.'],
 ];
 
@@ -438,8 +438,8 @@ export function ButtonGuidelines() {
           head={['Size', 'Preview', 'Height', 'Padding', 'Label', 'Icon', 'Gap', 'Use for']}
           cls={s.sizesTable}
           rows={[
-            [<b key="s">Small</b>, <div key="p" className={s.inline}><B variant="primary" size="sm" label="Add to bank" icon={icons.plus} /><B size="sm" label="Cancel" /></div>, '36', '9 · 16', '12/15 · 600', '16', '6', 'Table rows, sticky list header, bulk bar, filter row'],
-            [<span key="m"><b>Medium</b> (default)</span>, <div key="p" className={s.inline}><B variant="primary" size="md" label="Add to bank" icon={icons.plus} /><B size="md" label="Cancel" /></div>, '40', '10 · 20', '14/17 · 600', '16', '8', 'Everywhere by default: page header, dialogs, forms'],
+            [<b key="s">Small</b>, <div key="p" className={s.inline}><B variant="primary" size="sm" label="Add" icon={icons.plus} /><B size="sm" label="Cancel" /></div>, '36', '9 · 16', '12/15 · 600', '16', '6', 'Table rows, sticky list header, bulk bar, filter row'],
+            [<span key="m"><b>Medium</b> (default)</span>, <div key="p" className={s.inline}><B variant="primary" size="md" label="Add" icon={icons.plus} /><B size="md" label="Cancel" /></div>, '40', '10 · 20', '14/17 · 600', '16', '8', 'Everywhere by default: page header, dialogs, forms'],
             [<b key="l">Large</b>, <div key="p" className={s.inline}><B variant="primary" size="lg" label="Submit test" /><B size="lg" label="Back" /></div>, '48', '14 · 24', '16/20 · 600', '18', '8', 'Student test screens, touch, one hero action'],
           ]}
         />
@@ -480,7 +480,7 @@ export function ButtonGuidelines() {
         <Table head={['Use case', 'Slot', 'Icon', 'Question Bank example']} rows={useCases} />
         <div className={s.cards3}>
           <div className={s.vcard}>
-            <div className={s.pairRow}><B size="sm" label="Cancel" /><B size="sm" variant="primary" label="Add 12 to assessment" /></div>
+            <div className={s.pairRow}><B size="sm" label="Cancel" /><B size="sm" variant="primary" label="Add" /></div>
             <h3>Button pair</h3>
             <p>8px apart. Primary last. Used in the sticky list header after selecting rows.</p>
           </div>
@@ -490,14 +490,14 @@ export function ButtonGuidelines() {
             <p>Only in narrow panels, mobile and single-action forms.</p>
           </div>
           <div className={s.vcard}>
-            <div className={s.pairRow}><B variant="primary" label="Uploading 3 of 12…" loading /></div>
+            <div className={s.pairRow}><B variant="primary" label="Uploading…" loading /></div>
             <h3>Progress label</h3>
             <p>Loading label says what&apos;s happening; <Code>aria-busy=&quot;true&quot;</Code>.</p>
           </div>
         </div>
       </Section>
 
-      <Section n="07" title="Usage guidelines" lead="Five do/don’t pairs, each from a Question Bank screen.">
+      <Section n="07" title="Usage guidelines" lead="Six do/don’t pairs, mostly from Question Bank screens.">
         <div className={s.pairs}>
           <Pair
             good={<Bar a={{ variant: 'secondary', label: 'Upload', icon: icons.upload }} b={{ variant: 'primary', label: 'Add questions', icon: icons.plus }} />}
@@ -506,7 +506,7 @@ export function ButtonGuidelines() {
             badNote="Two primaries compete; nobody knows which comes first."
           />
           <Pair
-            good={<Dialog><B size="sm" label="Cancel" /><B size="sm" variant="destructive" label="Delete 12 questions" /></Dialog>}
+            good={<Dialog><B size="sm" label="Cancel" /><B size="sm" variant="destructive" label="Delete" /></Dialog>}
             bad={<Dialog><B size="sm" variant="destructive" label="Yes" /><B size="sm" label="No" /></Dialog>}
             goodNote="Dialog footers right-align: Cancel first, the outcome last, named."
             badNote="“Yes / No” hide what happens, and danger shouldn’t lead."
@@ -520,12 +520,18 @@ export function ButtonGuidelines() {
           <Pair
             good={<div className={s.inline}><B variant="primary" label="Download results" /><B label="Save draft" /></div>}
             bad={<div className={s.inline}><B variant="primary" label="SUBMIT" /><B label="Click here" /></div>}
-            goodNote="Verb + object, sentence case, 1–3 words."
+            goodNote="A plain verb, sentence case, one or two words."
             badNote="ALL CAPS, vague labels, or a generic “OK”."
           />
           <Pair
-            good={<div className={s.tipWrap}><span className={s.tip}>Add a correct answer to save this question.</span><B variant="primary" label="Add to bank" disabledReason="Add a correct answer to save this question." /></div>}
-            bad={<div className={s.tipWrap}><B variant="primary" label="Add to bank" disabled /></div>}
+            good={<div className={s.inline}><B variant="primary" label="Continue" /><B variant="primary" label="Add" /></div>}
+            bad={<div className={s.inline}><B variant="primary" label="Continue to next step" /><B variant="primary" label="Add 3 items to list" /></div>}
+            goodNote="Keep the call to action short and direct: Continue, Next, Proceed, Add."
+            badNote="Counts, objects and destinations in the label. Put them in the heading or description."
+          />
+          <Pair
+            good={<div className={s.tipWrap}><span className={s.tip}>Add a correct answer to save this question.</span><B variant="primary" label="Add" disabledReason="Add a correct answer to save this question." /></div>}
+            bad={<div className={s.tipWrap}><B variant="primary" label="Add" disabled /></div>}
             goodNote="Disabled? A tooltip on hover and focus says why. Use aria-disabled so it stays focusable."
             badNote="A silent disabled button with no reason."
           />
