@@ -2550,6 +2550,14 @@
     "modal-stack-gap": {
       "$value": "{space.2-5}",
       "$description": "Gap between stacked dialog actions on small screens."
+    },
+    "badge-px": {
+      "$value": "{space.1-5}",
+      "$description": "Count badge side padding."
+    },
+    "badge-px-corner": {
+      "$value": "{space.1}",
+      "$description": "Count badge side padding on a corner."
     }
   },
   "radius": {
@@ -3192,6 +3200,14 @@
     "modal-full": {
       "$value": "{size.1360}",
       "$description": "Greatest full dialog width."
+    },
+    "count-badge": {
+      "$value": "{size.20}",
+      "$description": "Count badge height and least width."
+    },
+    "count-badge-corner": {
+      "$value": "{size.18}",
+      "$description": "Count badge height on the corner of an icon button."
     }
   },
   "layout": {

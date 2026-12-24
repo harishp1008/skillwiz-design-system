@@ -6355,5 +6355,122 @@
       "$source": "documented",
       "$description": "Dialog PDF: line above the actions."
     }
+  },
+  "count-badge": {
+    "size": {
+      "$value": "{size.count-badge}",
+      "$description": "Count badge PDF: height and least width."
+    },
+    "size-corner": {
+      "$value": "{size.count-badge-corner}",
+      "$description": "Count badge PDF: corner height and least width."
+    },
+    "px": {
+      "$value": "{space.badge-px}",
+      "$description": "Count badge PDF: side padding."
+    },
+    "px-corner": {
+      "$value": "{space.badge-px-corner}",
+      "$description": "Count badge PDF: corner side padding."
+    },
+    "radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Count badge PDF: pill radius."
+    },
+    "text-size": {
+      "$value": "{type.tab.count.size}",
+      "$description": "Count badge PDF: number size."
+    },
+    "text-lh": {
+      "$value": "{type.tab.count.line-height}",
+      "$description": "Count badge PDF: number line height."
+    },
+    "text-weight": {
+      "$value": "{type.tab.count.weight}",
+      "$description": "Count badge PDF: number weight."
+    },
+    "ring": {
+      "$value": "{color.bg.surface}",
+      "$description": "Count badge PDF: ring around the corner pill."
+    },
+    "ring-w": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Count badge PDF: ring width."
+    },
+    "corner-x": {
+      "$value": "26px",
+      "$source": "documented",
+      "$description": "Count badge PDF: pill start from the left edge of the button."
+    },
+    "corner-y": {
+      "$value": "6px",
+      "$source": "documented",
+      "$description": "Count badge PDF: pill rise above the top of the button."
+    },
+    "duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Count badge PDF: fade in and out."
+    },
+    "brand-bg": {
+      "$value": "{color.action.primary}",
+      "$description": "Count badge PDF: new, fill."
+    },
+    "brand-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Count badge PDF: new, number."
+    },
+    "neutral-bg": {
+      "$value": "{color.status.neutral.wash}",
+      "$description": "Count badge PDF: total, fill."
+    },
+    "neutral-fg": {
+      "$value": "{color.status.neutral.text}",
+      "$description": "Count badge PDF: total, number."
+    },
+    "selected-bg": {
+      "$value": "{color.bg.brand-wash}",
+      "$description": "Count badge PDF: selected, fill."
+    },
+    "selected-fg": {
+      "$value": "{color.text.on-brand-wash}",
+      "$description": "Count badge PDF: selected, number."
+    },
+    "on-violet-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Count badge PDF: selected on violet, fill."
+    },
+    "on-violet-fg": {
+      "$value": "{color.text.on-brand-wash}",
+      "$description": "Count badge PDF: selected on violet, number."
+    },
+    "warning-bg": {
+      "$value": "{color.status.warning.wash}",
+      "$description": "Count badge PDF: warning fill."
+    },
+    "warning-fg": {
+      "$value": "{color.status.warning.text}",
+      "$description": "Count badge PDF: warning number."
+    },
+    "danger-bg": {
+      "$value": "{color.status.error.wash}",
+      "$description": "Count badge PDF: danger fill."
+    },
+    "danger-fg": {
+      "$value": "{color.status.error.text}",
+      "$description": "Count badge PDF: danger number."
+    },
+    "info-bg": {
+      "$value": "{color.status.info.wash}",
+      "$description": "Count badge PDF: information fill."
+    },
+    "info-fg": {
+      "$value": "{color.status.info.text}",
+      "$description": "Count badge PDF: information number."
+    },
+    "disabled-fg": {
+      "$value": "{color.text.disabled}",
+      "$description": "Count badge PDF: disabled number."
+    }
   }
 }
