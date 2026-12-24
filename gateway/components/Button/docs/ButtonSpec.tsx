@@ -16,7 +16,7 @@ export function ButtonSpec() {
   {
     "prop": "label",
     "type": "string",
-    "notes": "Verb + object, sentence case, one to three words. Not used with iconOnly."
+    "notes": "A plain verb, sentence case: one word where possible, two at most. No counts or destinations. Not used with iconOnly."
   },
   {
     "prop": "variant",

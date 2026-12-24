@@ -1144,6 +1144,14 @@
         "$scale": "800",
         "$description": "Assessment cover PDF: pink ink, for text and icons on the white tile. Illustration only."
       }
+    },
+    "slate-scrim": {
+      "900": {
+        "$value": "rgba(15, 23, 42, 0.48)",
+        "$ramp": "slate-scrim",
+        "$scale": "900",
+        "$description": "Dialog PDF: scrim over the page. New."
+      }
     }
   },
   "font-family": {
@@ -1376,6 +1384,10 @@
     "7": {
       "$value": "28px",
       "$description": "Assessment cover PDF: banner padding, top and bottom."
+    },
+    "24": {
+      "$value": "96px",
+      "$description": "Dialog PDF: distance of a dialog from the top. New."
     }
   },
   "radius": {
@@ -1596,6 +1608,14 @@
     "264": {
       "$value": "264px",
       "$description": "Table rich preview, from the Table cell PDF."
+    },
+    "420": {
+      "$value": "420px",
+      "$description": "Dialog PDF: small width. New."
+    },
+    "1360": {
+      "$value": "1360px",
+      "$description": "Dialog PDF: greatest width of the full dialog. New."
     }
   },
   "breakpoint": {
@@ -1691,14 +1711,6 @@
       "$value": "0 1px 2px rgb(15 23 42 / 0.06)",
       "$description": "Secondary button resting shadow."
     },
-    "rest-red": {
-      "$value": "0 4px 10px rgb(127 29 29 / 0.38)",
-      "$description": "Destructive button resting shadow. Geometry measured from the PDF render."
-    },
-    "lift-red": {
-      "$value": "0 6px 14px rgb(127 29 29 / 0.42)",
-      "$description": "Destructive button hover shadow. Geometry measured from the PDF render."
-    },
     "sink-red": {
       "$value": "inset 0 2px 4px rgb(127 29 29 / 0.28)",
       "$description": "Destructive button pressed inset shadow. Geometry measured from the PDF render."
@@ -1730,6 +1742,10 @@
     "float-deep": {
       "$value": "0 1px 2px rgb(15 23 42 / 0.06), 0 16px 36px -12px rgb(15 23 42 / 0.22)",
       "$description": "Toast PDF: floating card shadow, the third elevation step."
+    },
+    "deep-slate": {
+      "$value": "0 24px 56px -20px rgb(15 23 42 / 0.35)",
+      "$description": "Dialog PDF: modal elevation. New."
     }
   }
 }

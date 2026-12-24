@@ -1,0 +1,14 @@
+.root { display: inline-flex; flex: none; box-sizing: border-box; align-items: center; justify-content: center; min-width: var(--gw-count-badge-size); min-height: var(--gw-count-badge-size); padding: 0 var(--gw-count-badge-px); border-radius: var(--gw-count-badge-radius); background: var(--gw-count-badge-neutral-bg); color: var(--gw-count-badge-neutral-fg); font-size: var(--gw-count-badge-text-size); line-height: var(--gw-count-badge-text-lh); font-weight: var(--gw-count-badge-text-weight); font-variant-numeric: tabular-nums; letter-spacing: normal; white-space: nowrap; animation: fadeIn var(--gw-count-badge-duration) ease-out; }
+.root[data-appearance='brand'] { background: var(--gw-count-badge-brand-bg); color: var(--gw-count-badge-brand-fg); }
+.root[data-appearance='warning'] { background: var(--gw-count-badge-warning-bg); color: var(--gw-count-badge-warning-fg); }
+.root[data-appearance='danger'] { background: var(--gw-count-badge-danger-bg); color: var(--gw-count-badge-danger-fg); }
+.root[data-appearance='information'] { background: var(--gw-count-badge-info-bg); color: var(--gw-count-badge-info-fg); }
+.root[data-selected] { background: var(--gw-count-badge-selected-bg); color: var(--gw-count-badge-selected-fg); }
+/* A filter chip that is on is already violet, so its count turns white. */
+[aria-pressed='true'] .root[data-selected] { background: var(--gw-count-badge-on-violet-bg); color: var(--gw-count-badge-on-violet-fg); }
+.root[data-disabled] { color: var(--gw-count-badge-disabled-fg); }
+/* Starts at a fixed point and grows to the right, away from the icon. */
+.root[data-placement='corner'] { position: absolute; top: calc(-1 * var(--gw-count-badge-corner-y) - var(--gw-iconbtn-border-width)); left: calc(var(--gw-count-badge-corner-x) - var(--gw-iconbtn-border-width)); min-width: var(--gw-count-badge-size-corner); min-height: var(--gw-count-badge-size-corner); padding: 0 var(--gw-count-badge-px-corner); box-shadow: 0 0 0 var(--gw-count-badge-ring-w) var(--gw-count-badge-ring); }
+.root[data-leaving] { animation: fadeOut var(--gw-count-badge-duration) ease-in forwards; }
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }

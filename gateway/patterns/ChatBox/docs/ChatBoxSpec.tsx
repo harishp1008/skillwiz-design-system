@@ -76,7 +76,7 @@ export function ChatBoxSpec() {
   {
     "prop": "PromptEditor loading, failed",
     "type": "boolean",
-    "notes": "First open before the draft is ready; the draft failed (Write my own replaces Set up goal)."
+    "notes": "First open before the draft is ready; the draft failed (Write replaces Set up)."
   },
   {
     "prop": "PromptEditor title",
@@ -91,12 +91,12 @@ export function ChatBoxSpec() {
   {
     "prop": "PromptEditor onSetUp, onDone, onReset, onTryAgain, onWriteOwn",
     "type": "() => void",
-    "notes": "Actions. Set up goal is off until there is text."
+    "notes": "Actions. Set up is off until there is text."
   },
   {
     "prop": "PromptEditor note",
     "type": "string",
-    "notes": "What Set up goal does next. Default “Opens Goals › New goal”."
+    "notes": "What Set up does next. Default “Opens Goals › New goal”."
   }
 ]}
     />

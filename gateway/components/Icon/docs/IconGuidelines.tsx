@@ -258,8 +258,8 @@ export function IconGuidelines() {
 
       <Section n="04" title="Icon set" lead="All icons in the set today. Names are the Lucide names. Every file below is built from the same source as the code, so downloads always match what is in the repository.">
         <div className={s.downloads}>
-          <Button variant="primary" label={`Download all (${iconNames.length} SVGs, .zip)`} icon={btnIcons.download} onClick={downloadZip} />
-          <Button variant="secondary" label="Download sprite sheet (.svg)" icon={btnIcons.download} onClick={downloadSprite} />
+          <Button variant="primary" label="Download all" icon={btnIcons.download} onClick={downloadZip} />
+          <Button variant="secondary" label="Download sprite" icon={btnIcons.download} onClick={downloadSprite} />
         </div>
         <div className={s.gallery}>
           {iconNames.map((n) => (

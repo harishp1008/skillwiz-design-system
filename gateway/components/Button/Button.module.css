@@ -105,8 +105,8 @@
   --_fg: var(--gw-btn-destructive-fg);
   --_fg-pressed: var(--gw-btn-destructive-fg);
   --_bd: transparent;
-  --_shadow: var(--gw-btn-destructive-shadow);
-  --_shadow-hover: var(--gw-btn-destructive-shadow-hover);
+  --_shadow: none;
+  --_shadow-hover: none;
   --_shadow-pressed: var(--gw-btn-destructive-shadow-pressed);
   --_focus: var(--gw-btn-destructive-focus);
 }

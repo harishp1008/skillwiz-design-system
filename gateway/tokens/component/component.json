@@ -142,14 +142,6 @@
         "$value": "{color.text.inverse}",
         "$description": "Destructive button. Label colour."
       },
-      "shadow": {
-        "$value": "{shadow.danger-rest}",
-        "$description": "Destructive button. Resting shadow."
-      },
-      "shadow-hover": {
-        "$value": "{shadow.danger-hover}",
-        "$description": "Destructive button. Shadow under the pointer."
-      },
       "shadow-pressed": {
         "$value": "{shadow.danger-pressed}",
         "$description": "Destructive button. Inset shadow while pressed."
@@ -6209,6 +6201,448 @@
       "$value": "1px",
       "$source": "documented",
       "$description": "Table PDFs: hairline row and control border."
+    }
+  },
+  "modal": {
+    "w-sm": {
+      "$value": "{size.modal-sm}",
+      "$description": "Dialog PDF: small width."
+    },
+    "w-md": {
+      "$value": "{size.modal-md}",
+      "$description": "Dialog PDF: medium width."
+    },
+    "w-lg": {
+      "$value": "720px",
+      "$source": "documented",
+      "$description": "Dialog PDF: large width, from the sizes table. The PDF names no token for it yet."
+    },
+    "w-full": {
+      "$value": "{size.modal-full}",
+      "$description": "Dialog PDF: greatest full width."
+    },
+    "radius": {
+      "$value": "{radius.modal}",
+      "$description": "Dialog PDF: corner."
+    },
+    "shadow": {
+      "$value": "{shadow.4}",
+      "$description": "Dialog PDF: elevation."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Dialog PDF: panel fill."
+    },
+    "p": {
+      "$value": "{space.section-gap}",
+      "$description": "Dialog PDF: padding on every side, and the full margin."
+    },
+    "gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Dialog PDF: gap between slot items."
+    },
+    "scrim": {
+      "$value": "{color.bg.scrim}",
+      "$description": "Dialog PDF: scrim colour."
+    },
+    "top": {
+      "$value": "{space.modal-top}",
+      "$description": "Dialog PDF: medium and large sit this far from the top."
+    },
+    "title": {
+      "$value": "{color.text.primary}",
+      "$description": "Dialog PDF: heading colour."
+    },
+    "title-size": {
+      "$value": "{type.heading.h3.size}",
+      "$description": "Dialog PDF: heading size."
+    },
+    "title-lh": {
+      "$value": "{type.heading.h3.line-height}",
+      "$description": "Dialog PDF: heading line height."
+    },
+    "title-weight": {
+      "$value": "{type.heading.h3.weight}",
+      "$description": "Dialog PDF: heading weight."
+    },
+    "title-tracking": {
+      "$value": "{type.heading.h3.letter-spacing}",
+      "$description": "Dialog PDF: heading letter spacing."
+    },
+    "desc": {
+      "$value": "{color.text.secondary}",
+      "$description": "Dialog PDF: description colour."
+    },
+    "desc-size": {
+      "$value": "{type.body.md.size}",
+      "$description": "Dialog PDF: description size."
+    },
+    "desc-lh": {
+      "$value": "{type.body.md.line-height}",
+      "$description": "Dialog PDF: description line height."
+    },
+    "cta-gap": {
+      "$value": "{space.row-gap}",
+      "$description": "Dialog PDF: gap between the actions."
+    },
+    "stack-gap": {
+      "$value": "{space.modal-stack-gap}",
+      "$description": "Confirmation dialog PDF: gap between stacked actions."
+    },
+    "divider": {
+      "$value": "{color.border.subtle}",
+      "$description": "Dialog PDF: line above the actions while more content is below."
+    },
+    "preview-bg": {
+      "$value": "{color.bg.canvas}",
+      "$description": "Dialog PDF: slot fill of the full preview."
+    },
+    "close-hit": {
+      "$value": "{size.target.min}",
+      "$description": "Dialog PDF: hit area of the close button."
+    },
+    "icon-tile": {
+      "$value": "{size.control.md}",
+      "$description": "Confirmation dialog PDF: icon tile."
+    },
+    "icon-radius": {
+      "$value": "{radius.icon-tile}",
+      "$description": "Confirmation dialog PDF: icon tile corner."
+    },
+    "icon-gap": {
+      "$value": "{space.inset-md}",
+      "$description": "Confirmation dialog PDF: gap between the icon and the text."
+    },
+    "icon-warning": {
+      "$value": "{color.status.warning.text}",
+      "$description": "Confirmation dialog PDF: warning icon."
+    },
+    "icon-warning-bg": {
+      "$value": "{color.status.warning.wash}",
+      "$description": "Confirmation dialog PDF: warning icon tile fill."
+    },
+    "icon-danger": {
+      "$value": "{color.status.error.text}",
+      "$description": "Confirmation dialog PDF: danger icon."
+    },
+    "icon-danger-bg": {
+      "$value": "{color.status.error.wash}",
+      "$description": "Confirmation dialog PDF: danger icon tile fill."
+    },
+    "duration-in": {
+      "$value": "{motion.duration.slow}",
+      "$description": "Dialog PDF: entry time."
+    },
+    "duration-out": {
+      "$value": "{motion.duration.base}",
+      "$description": "Dialog PDF: exit time."
+    },
+    "easing-in": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Dialog PDF: entry easing."
+    },
+    "easing-out": {
+      "$value": "{motion.easing.exit}",
+      "$description": "Dialog PDF: exit easing."
+    },
+    "scale-from": {
+      "$value": "0.98",
+      "$source": "documented",
+      "$description": "Dialog PDF: the panel grows from this scale."
+    },
+    "line-w": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Dialog PDF: line above the actions."
+    }
+  },
+  "count-badge": {
+    "size": {
+      "$value": "{size.count-badge}",
+      "$description": "Count badge PDF: height and least width."
+    },
+    "size-corner": {
+      "$value": "{size.count-badge-corner}",
+      "$description": "Count badge PDF: corner height and least width."
+    },
+    "px": {
+      "$value": "{space.badge-px}",
+      "$description": "Count badge PDF: side padding."
+    },
+    "px-corner": {
+      "$value": "{space.badge-px-corner}",
+      "$description": "Count badge PDF: corner side padding."
+    },
+    "radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Count badge PDF: pill radius."
+    },
+    "text-size": {
+      "$value": "{type.tab.count.size}",
+      "$description": "Count badge PDF: number size."
+    },
+    "text-lh": {
+      "$value": "{type.tab.count.line-height}",
+      "$description": "Count badge PDF: number line height."
+    },
+    "text-weight": {
+      "$value": "{type.tab.count.weight}",
+      "$description": "Count badge PDF: number weight."
+    },
+    "ring": {
+      "$value": "{color.bg.surface}",
+      "$description": "Count badge PDF: ring around the corner pill."
+    },
+    "ring-w": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Count badge PDF: ring width."
+    },
+    "corner-x": {
+      "$value": "26px",
+      "$source": "documented",
+      "$description": "Count badge PDF: pill start from the left edge of the button."
+    },
+    "corner-y": {
+      "$value": "6px",
+      "$source": "documented",
+      "$description": "Count badge PDF: pill rise above the top of the button."
+    },
+    "duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Count badge PDF: fade in and out."
+    },
+    "brand-bg": {
+      "$value": "{color.action.primary}",
+      "$description": "Count badge PDF: new, fill."
+    },
+    "brand-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Count badge PDF: new, number."
+    },
+    "neutral-bg": {
+      "$value": "{color.status.neutral.wash}",
+      "$description": "Count badge PDF: total, fill."
+    },
+    "neutral-fg": {
+      "$value": "{color.status.neutral.text}",
+      "$description": "Count badge PDF: total, number."
+    },
+    "selected-bg": {
+      "$value": "{color.bg.brand-wash}",
+      "$description": "Count badge PDF: selected, fill."
+    },
+    "selected-fg": {
+      "$value": "{color.text.on-brand-wash}",
+      "$description": "Count badge PDF: selected, number."
+    },
+    "on-violet-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Count badge PDF: selected on violet, fill."
+    },
+    "on-violet-fg": {
+      "$value": "{color.text.on-brand-wash}",
+      "$description": "Count badge PDF: selected on violet, number."
+    },
+    "warning-bg": {
+      "$value": "{color.status.warning.wash}",
+      "$description": "Count badge PDF: warning fill."
+    },
+    "warning-fg": {
+      "$value": "{color.status.warning.text}",
+      "$description": "Count badge PDF: warning number."
+    },
+    "danger-bg": {
+      "$value": "{color.status.error.wash}",
+      "$description": "Count badge PDF: danger fill."
+    },
+    "danger-fg": {
+      "$value": "{color.status.error.text}",
+      "$description": "Count badge PDF: danger number."
+    },
+    "info-bg": {
+      "$value": "{color.status.info.wash}",
+      "$description": "Count badge PDF: information fill."
+    },
+    "info-fg": {
+      "$value": "{color.status.info.text}",
+      "$description": "Count badge PDF: information number."
+    },
+    "disabled-fg": {
+      "$value": "{color.text.disabled}",
+      "$description": "Count badge PDF: disabled number."
+    }
+  },
+  "alert": {
+    "radius": {
+      "$value": "{radius.alert}",
+      "$description": "Alert banner PDF: corner radius."
+    },
+    "border-w": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Alert banner PDF: border width."
+    },
+    "py": {
+      "$value": "{space.inset-sm}",
+      "$description": "Alert banner PDF: block padding."
+    },
+    "px": {
+      "$value": "{space.inset-md}",
+      "$description": "Alert banner PDF: side padding."
+    },
+    "gap": {
+      "$value": "{space.inset-sm}",
+      "$description": "Alert banner PDF: gap between parts."
+    },
+    "text-gap": {
+      "$value": "{space.hairline}",
+      "$description": "Alert banner PDF: gap under the title."
+    },
+    "title": {
+      "$value": "{color.text.primary}",
+      "$description": "Alert banner PDF: title colour."
+    },
+    "title-size": {
+      "$value": "{type.disclosure.value.size}",
+      "$description": "Alert banner PDF: title size."
+    },
+    "title-lh": {
+      "$value": "{type.disclosure.value.line-height}",
+      "$description": "Alert banner PDF: title line height."
+    },
+    "title-weight": {
+      "$value": "{type.disclosure.value.weight}",
+      "$description": "Alert banner PDF: title weight."
+    },
+    "text": {
+      "$value": "{color.text.secondary}",
+      "$description": "Alert banner PDF: text colour."
+    },
+    "text-size": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Alert banner PDF: text under the title."
+    },
+    "text-lh": {
+      "$value": "{type.body.sm.line-height}",
+      "$description": "Alert banner PDF: text line height."
+    },
+    "text-weight": {
+      "$value": "{type.body.sm.weight}",
+      "$description": "Alert banner PDF: text weight."
+    },
+    "run-size": {
+      "$value": "{type.table.body.size}",
+      "$description": "Alert banner PDF: text running after the title."
+    },
+    "link-weight": {
+      "$value": "{type.table.action.weight}",
+      "$description": "Alert banner PDF: link weight."
+    },
+    "icon-size": {
+      "$value": "{size.icon-set.md}",
+      "$description": "Alert banner PDF: icon and spinner size."
+    },
+    "close-size": {
+      "$value": "{size.control.xs}",
+      "$description": "Alert banner PDF: close button."
+    },
+    "close-hit": {
+      "$value": "{size.target.min}",
+      "$description": "Alert banner PDF: close hit area."
+    },
+    "dot-size": {
+      "$value": "{size.status-pill-dot-lg}",
+      "$description": "Alert banner PDF: live dot."
+    },
+    "dot": {
+      "$value": "{color.status.success.text}",
+      "$description": "Alert banner PDF: live dot colour."
+    },
+    "dot-ring": {
+      "$value": "{color.status.success.wash-strong}",
+      "$description": "Alert banner PDF: ring round the live dot."
+    },
+    "spinner": {
+      "$value": "{color.text.secondary}",
+      "$description": "Alert banner PDF: spinner colour."
+    },
+    "spinner-stroke": {
+      "$value": "{size.icon-set.stroke}",
+      "$description": "Alert banner PDF: spinner stroke."
+    },
+    "spinner-speed": {
+      "$value": "800ms",
+      "$source": "documented",
+      "$description": "Alert banner PDF: one turn, as the Button spinner."
+    },
+    "duration-in": {
+      "$value": "{motion.duration.base}",
+      "$description": "Alert banner PDF: fade in."
+    },
+    "duration-out": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Alert banner PDF: fade out."
+    },
+    "information-bg": {
+      "$value": "{color.status.info.wash}",
+      "$description": "Alert banner PDF: information fill."
+    },
+    "information-border": {
+      "$value": "{color.status.info.border}",
+      "$description": "Alert banner PDF: information border."
+    },
+    "information-icon": {
+      "$value": "{color.status.info.text}",
+      "$description": "Alert banner PDF: information icon."
+    },
+    "warning-bg": {
+      "$value": "{color.status.warning.wash}",
+      "$description": "Alert banner PDF: warning fill."
+    },
+    "warning-border": {
+      "$value": "{color.status.warning.border}",
+      "$description": "Alert banner PDF: warning border."
+    },
+    "warning-icon": {
+      "$value": "{color.status.warning.text}",
+      "$description": "Alert banner PDF: warning icon."
+    },
+    "error-bg": {
+      "$value": "{color.status.error.wash}",
+      "$description": "Alert banner PDF: error fill."
+    },
+    "error-border": {
+      "$value": "{color.status.error.border}",
+      "$description": "Alert banner PDF: error border."
+    },
+    "error-icon": {
+      "$value": "{color.status.error.text}",
+      "$description": "Alert banner PDF: error icon."
+    },
+    "success-bg": {
+      "$value": "{color.status.success.wash}",
+      "$description": "Alert banner PDF: success fill."
+    },
+    "success-border": {
+      "$value": "{color.status.success.border}",
+      "$description": "Alert banner PDF: success border."
+    },
+    "success-icon": {
+      "$value": "{color.status.success.text}",
+      "$description": "Alert banner PDF: success icon."
+    },
+    "neutral-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Alert banner PDF: neutral fill."
+    },
+    "neutral-border": {
+      "$value": "{color.border.default}",
+      "$description": "Alert banner PDF: neutral border."
+    },
+    "neutral-icon": {
+      "$value": "{color.status.success.text}",
+      "$description": "Alert banner PDF: neutral icon."
     }
   }
 }

@@ -89,6 +89,10 @@
       "brand-wash-strong": {
         "$value": "{color.violet.100}",
         "$description": "Code editor PDF: selected text in the code area."
+      },
+      "scrim": {
+        "$value": "{color.slate-scrim.900}",
+        "$description": "Scrim behind a dialog."
       }
     },
     "text": {
@@ -2538,6 +2542,22 @@
     "table-header-py": {
       "$value": "{space.2-5}",
       "$description": "Data table PDF: header row vertical padding."
+    },
+    "modal-top": {
+      "$value": "{space.24}",
+      "$description": "Distance of a medium dialog from the top."
+    },
+    "modal-stack-gap": {
+      "$value": "{space.2-5}",
+      "$description": "Gap between stacked dialog actions on small screens."
+    },
+    "badge-px": {
+      "$value": "{space.1-5}",
+      "$description": "Count badge side padding."
+    },
+    "badge-px-corner": {
+      "$value": "{space.1}",
+      "$description": "Count badge side padding on a corner."
     }
   },
   "radius": {
@@ -3168,6 +3188,26 @@
     "table-preview-w": {
       "$value": "{size.264}",
       "$description": "Table cell PDF: rich preview width."
+    },
+    "modal-sm": {
+      "$value": "{size.420}",
+      "$description": "Small dialog width."
+    },
+    "modal-md": {
+      "$value": "{size.560}",
+      "$description": "Medium dialog width."
+    },
+    "modal-full": {
+      "$value": "{size.1360}",
+      "$description": "Greatest full dialog width."
+    },
+    "count-badge": {
+      "$value": "{size.20}",
+      "$description": "Count badge height and least width."
+    },
+    "count-badge-corner": {
+      "$value": "{size.18}",
+      "$description": "Count badge height on the corner of an icon button."
     }
   },
   "layout": {
@@ -3329,14 +3369,6 @@
       "$value": "{shadow.soft-slate}",
       "$description": "Resting elevation of a secondary button."
     },
-    "danger-rest": {
-      "$value": "{shadow.rest-red}",
-      "$description": "Resting elevation of a destructive button."
-    },
-    "danger-hover": {
-      "$value": "{shadow.lift-red}",
-      "$description": "Elevation of a destructive button under the pointer."
-    },
     "danger-pressed": {
       "$value": "{shadow.sink-red}",
       "$description": "Inset shadow of a destructive button while pressed."
@@ -3368,6 +3400,10 @@
     "3": {
       "$value": "{shadow.float-deep}",
       "$description": "Toast PDF: floating card shadow."
+    },
+    "4": {
+      "$value": "{shadow.deep-slate}",
+      "$description": "Modals and side sheets."
     }
   }
 }
