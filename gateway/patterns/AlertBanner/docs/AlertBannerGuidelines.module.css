@@ -1,0 +1,25 @@
+/* Documentation chrome for the Alert banner page, on top of the shared page chrome. */
+.anatomy { overflow-x: auto; border-radius: 16px; }
+.board { position: relative; width: 1366px; height: 260px; margin: 0 auto; }
+.specimen { position: absolute; left: 246px; top: 96px; width: 874px; }
+.line { position: absolute; background: var(--gw-color-action-primary); }
+.dot { position: absolute; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--gw-color-action-primary); }
+.mark { position: absolute; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--gw-color-action-primary); color: var(--gw-color-text-inverse); font-size: 11px; font-weight: 700; }
+.note { position: absolute; color: var(--gw-color-violet-800); font-family: var(--gw-font-family-code); font-size: 11px; line-height: 16px; white-space: nowrap; }
+.caption { position: absolute; left: 24px; bottom: 16px; margin: 0; color: var(--gw-color-text-secondary); font-size: 12px; }
+.closeStill { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--gw-color-text-secondary); }
+.pair { display: inline-flex; align-items: center; gap: 12px; }
+.list { display: flex; flex-direction: column; gap: 20px; }
+.list p, .after { margin: 8px 0 0; color: var(--gw-color-text-secondary); font-size: 14px; line-height: 20px; }
+.list p b, .after b { color: var(--gw-color-text-primary); }
+.after { margin-top: 16px; }
+.stack { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.narrow { width: 312px; max-width: 100%; }
+.well { min-height: 220px; }
+.well > div { width: 100%; }
+.rest { font-weight: 400; }
+.sw { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 1px solid var(--gw-color-border-subtle); border-radius: 3px; vertical-align: -2px; }
+/* The don’t examples are drawn wrong on purpose. */
+.coloured { width: 100%; box-sizing: border-box; padding: 16px 30px; border: 1px solid var(--gw-color-status-success-border); border-radius: 14px; background: var(--gw-color-status-success-wash); color: var(--gw-color-status-success-text); line-height: 20px; text-align: left; }
+.mt { margin-top: 24px; }
+ol.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }

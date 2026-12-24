@@ -86,6 +86,7 @@ Every story sets `parameters.spec = { source, version }` to match its row. `npm 
 | Dialog | `specs/gateway/dialog.pdf` | 2026-12-23 | `gateway/patterns/Dialog` | `gateway-patterns-dialog-dialog--guidelines`, `--playground` | built | Atlassian Modal dialog naming on a native dialog element. Adds `discardDescription`; `large` width has a documented component token. |
 | Confirmation dialog | `specs/gateway/confirmation-dialog.pdf` | 2026-12-23 | `gateway/patterns/Dialog` | `gateway-patterns-dialog-confirmation-dialog--guidelines`, `--playground` | built | Two answers, no close button; safe answer takes first focus. |
 | Count badge | `specs/gateway/count-badge.pdf` | 2026-12-24 | `gateway/components/CountBadge` | `gateway-components-count-badge--guidelines`, `--playground` | built | Atlassian Badge naming. Selected turns white inside a pressed filter chip. Number type reuses `type.tab.count` (12/16 700). Tabs, Filter chips, side nav and top navigation still draw their own counts. |
+| Alert banner | `specs/gateway/alert-banner.pdf` | 2026-12-24 | `gateway/patterns/AlertBanner` | `gateway-patterns-alert-banner--guidelines`, `--playground` | built | Patterns by request (the PDF says Components). A `p` child goes under the title; inline content runs after it. Pass `role` when it appears after load: that also plays the entry motion. |
 
 ## Rules this map relies on
 

@@ -6472,5 +6472,177 @@
       "$value": "{color.text.disabled}",
       "$description": "Count badge PDF: disabled number."
     }
+  },
+  "alert": {
+    "radius": {
+      "$value": "{radius.alert}",
+      "$description": "Alert banner PDF: corner radius."
+    },
+    "border-w": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Alert banner PDF: border width."
+    },
+    "py": {
+      "$value": "{space.inset-sm}",
+      "$description": "Alert banner PDF: block padding."
+    },
+    "px": {
+      "$value": "{space.inset-md}",
+      "$description": "Alert banner PDF: side padding."
+    },
+    "gap": {
+      "$value": "{space.inset-sm}",
+      "$description": "Alert banner PDF: gap between parts."
+    },
+    "text-gap": {
+      "$value": "{space.hairline}",
+      "$description": "Alert banner PDF: gap under the title."
+    },
+    "title": {
+      "$value": "{color.text.primary}",
+      "$description": "Alert banner PDF: title colour."
+    },
+    "title-size": {
+      "$value": "{type.disclosure.value.size}",
+      "$description": "Alert banner PDF: title size."
+    },
+    "title-lh": {
+      "$value": "{type.disclosure.value.line-height}",
+      "$description": "Alert banner PDF: title line height."
+    },
+    "title-weight": {
+      "$value": "{type.disclosure.value.weight}",
+      "$description": "Alert banner PDF: title weight."
+    },
+    "text": {
+      "$value": "{color.text.secondary}",
+      "$description": "Alert banner PDF: text colour."
+    },
+    "text-size": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Alert banner PDF: text under the title."
+    },
+    "text-lh": {
+      "$value": "{type.body.sm.line-height}",
+      "$description": "Alert banner PDF: text line height."
+    },
+    "text-weight": {
+      "$value": "{type.body.sm.weight}",
+      "$description": "Alert banner PDF: text weight."
+    },
+    "run-size": {
+      "$value": "{type.table.body.size}",
+      "$description": "Alert banner PDF: text running after the title."
+    },
+    "link-weight": {
+      "$value": "{type.table.action.weight}",
+      "$description": "Alert banner PDF: link weight."
+    },
+    "icon-size": {
+      "$value": "{size.icon-set.md}",
+      "$description": "Alert banner PDF: icon and spinner size."
+    },
+    "close-size": {
+      "$value": "{size.control.xs}",
+      "$description": "Alert banner PDF: close button."
+    },
+    "close-hit": {
+      "$value": "{size.target.min}",
+      "$description": "Alert banner PDF: close hit area."
+    },
+    "dot-size": {
+      "$value": "{size.status-pill-dot-lg}",
+      "$description": "Alert banner PDF: live dot."
+    },
+    "dot": {
+      "$value": "{color.status.success.text}",
+      "$description": "Alert banner PDF: live dot colour."
+    },
+    "dot-ring": {
+      "$value": "{color.status.success.wash-strong}",
+      "$description": "Alert banner PDF: ring round the live dot."
+    },
+    "spinner": {
+      "$value": "{color.text.secondary}",
+      "$description": "Alert banner PDF: spinner colour."
+    },
+    "spinner-stroke": {
+      "$value": "{size.icon-set.stroke}",
+      "$description": "Alert banner PDF: spinner stroke."
+    },
+    "spinner-speed": {
+      "$value": "800ms",
+      "$source": "documented",
+      "$description": "Alert banner PDF: one turn, as the Button spinner."
+    },
+    "duration-in": {
+      "$value": "{motion.duration.base}",
+      "$description": "Alert banner PDF: fade in."
+    },
+    "duration-out": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Alert banner PDF: fade out."
+    },
+    "information-bg": {
+      "$value": "{color.status.info.wash}",
+      "$description": "Alert banner PDF: information fill."
+    },
+    "information-border": {
+      "$value": "{color.status.info.border}",
+      "$description": "Alert banner PDF: information border."
+    },
+    "information-icon": {
+      "$value": "{color.status.info.text}",
+      "$description": "Alert banner PDF: information icon."
+    },
+    "warning-bg": {
+      "$value": "{color.status.warning.wash}",
+      "$description": "Alert banner PDF: warning fill."
+    },
+    "warning-border": {
+      "$value": "{color.status.warning.border}",
+      "$description": "Alert banner PDF: warning border."
+    },
+    "warning-icon": {
+      "$value": "{color.status.warning.text}",
+      "$description": "Alert banner PDF: warning icon."
+    },
+    "error-bg": {
+      "$value": "{color.status.error.wash}",
+      "$description": "Alert banner PDF: error fill."
+    },
+    "error-border": {
+      "$value": "{color.status.error.border}",
+      "$description": "Alert banner PDF: error border."
+    },
+    "error-icon": {
+      "$value": "{color.status.error.text}",
+      "$description": "Alert banner PDF: error icon."
+    },
+    "success-bg": {
+      "$value": "{color.status.success.wash}",
+      "$description": "Alert banner PDF: success fill."
+    },
+    "success-border": {
+      "$value": "{color.status.success.border}",
+      "$description": "Alert banner PDF: success border."
+    },
+    "success-icon": {
+      "$value": "{color.status.success.text}",
+      "$description": "Alert banner PDF: success icon."
+    },
+    "neutral-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Alert banner PDF: neutral fill."
+    },
+    "neutral-border": {
+      "$value": "{color.border.default}",
+      "$description": "Alert banner PDF: neutral border."
+    },
+    "neutral-icon": {
+      "$value": "{color.status.success.text}",
+      "$description": "Alert banner PDF: neutral icon."
+    }
   }
 }
