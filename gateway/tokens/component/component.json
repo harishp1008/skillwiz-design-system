@@ -6644,5 +6644,394 @@
       "$value": "{color.status.success.text}",
       "$description": "Alert banner PDF: neutral icon."
     }
+  },
+  "hero": {
+    "$description": "Hero card.",
+    "radius": {
+      "$value": "{radius.feature-card}",
+      "$description": "Card corners."
+    },
+    "pill": {
+      "$value": "{radius.rounded}",
+      "$description": "Rings, bars and segments."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Card border and dividers."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Card border and dividers.",
+      "$source": "documented"
+    },
+    "surface": {
+      "$value": "{color.bg.surface}",
+      "$description": "White areas."
+    },
+    "p": {
+      "$value": "{space.section-gap}",
+      "$description": "Card padding."
+    },
+    "p-phone": {
+      "$value": "{space.card-padding}",
+      "$description": "Card padding on a phone."
+    },
+    "gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Gap between blocks."
+    },
+    "bg-start": {
+      "$value": "{color.bg.brand-deep-start}",
+      "$description": "Purple area, gradient top."
+    },
+    "bg-end": {
+      "$value": "{color.bg.brand-deep-end}",
+      "$description": "Purple area, gradient bottom."
+    },
+    "title": {
+      "$value": "{color.text.inverse}",
+      "$description": "Title colour."
+    },
+    "text": {
+      "$value": "{color.text.on-deep-2}",
+      "$description": "Text on the purple area."
+    },
+    "fg": {
+      "$value": "{color.text.primary}",
+      "$description": "Figures and names on white."
+    },
+    "label-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Labels on white."
+    },
+    "today-min-h": {
+      "$value": "296px",
+      "$description": "Purple area height, so states do not jump.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "head-h": {
+      "$value": "42px",
+      "$description": "Today line row, the streak chip height.",
+      "$source": "documented"
+    },
+    "today-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Today line size."
+    },
+    "today-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Today line weight."
+    },
+    "today-line-height": {
+      "$value": "{type.hero.line-height}",
+      "$description": "Today line line height."
+    },
+    "title-size": {
+      "$value": "{type.display.sm.size}",
+      "$description": "Title size."
+    },
+    "title-line-height": {
+      "$value": "{type.display.sm.line-height}",
+      "$description": "Title line height."
+    },
+    "title-weight": {
+      "$value": "{type.display.sm.weight}",
+      "$description": "Title weight."
+    },
+    "title-letter-spacing": {
+      "$value": "{type.display.sm.letter-spacing}",
+      "$description": "Title tracking."
+    },
+    "title-phone-size": {
+      "$value": "{type.heading.h1.size}",
+      "$description": "Title size on a phone."
+    },
+    "title-phone-line-height": {
+      "$value": "{type.heading.h1.line-height}",
+      "$description": "Title line height on a phone."
+    },
+    "title-offset": {
+      "$value": "20px",
+      "$description": "Head row to title.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "description-offset": {
+      "$value": "{space.icon-label}",
+      "$description": "Title to reason."
+    },
+    "description-max-w": {
+      "$value": "520px",
+      "$description": "Reason measure.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "text-size": {
+      "$value": "{type.body.lg.size}",
+      "$description": "Reason size."
+    },
+    "text-line-height": {
+      "$value": "{type.body.lg.line-height}",
+      "$description": "Reason line height."
+    },
+    "text-weight": {
+      "$value": "{type.body.lg.weight}",
+      "$description": "Reason weight."
+    },
+    "actions-gap": {
+      "$value": "28px",
+      "$description": "Button to week.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "week-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Between days."
+    },
+    "day-label-gap": {
+      "$value": "6px",
+      "$description": "Day letter to ring.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "day-label-size": {
+      "$value": "{type.label.sm.size}",
+      "$description": "Day letter size."
+    },
+    "day-label-line-height": {
+      "$value": "{type.label.sm.line-height}",
+      "$description": "Day letter line height."
+    },
+    "day-label-weight": {
+      "$value": "{type.label.sm.weight}",
+      "$description": "Day letter weight."
+    },
+    "day-size": {
+      "$value": "34px",
+      "$description": "Ring for other days.",
+      "$source": "documented"
+    },
+    "day-done-size": {
+      "$value": "36px",
+      "$description": "Ring for a done day.",
+      "$source": "documented"
+    },
+    "day-today-size": {
+      "$value": "44px",
+      "$description": "Ring for today.",
+      "$source": "documented"
+    },
+    "day-ring-width": {
+      "$value": "1px",
+      "$description": "Ring stroke.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "day-today-ring-width": {
+      "$value": "2px",
+      "$description": "Today ring stroke.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "day-today-inset": {
+      "$value": "2px",
+      "$description": "Space between the today ring and its fill.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "day-done-label": {
+      "$value": "{color.streak.day-fg}",
+      "$description": "Done day letter and open ring."
+    },
+    "day-done-start": {
+      "$value": "{color.streak.chip-top}",
+      "$description": "Done day, gradient top."
+    },
+    "day-done-end": {
+      "$value": "{color.streak.chip-bottom}",
+      "$description": "Done day, gradient bottom."
+    },
+    "day-tick": {
+      "$value": "{color.streak.tick}",
+      "$description": "Tick on a done day."
+    },
+    "day-glow": {
+      "$value": "0 4px 10px rgba(255, 114, 0, 0.4)",
+      "$description": "Glow under a done day.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "day-paused-bg": {
+      "$value": "{color.bg.brand-deepest}",
+      "$description": "Paused day fill."
+    },
+    "pause-w": {
+      "$value": "6px",
+      "$description": "Pause mark width.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "pause-h": {
+      "$value": "8px",
+      "$description": "Pause mark height.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "score-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Between score lines."
+    },
+    "path-gap": {
+      "$value": "{space.segment}",
+      "$description": "Between path lines."
+    },
+    "change-gap": {
+      "$value": "{space.segment}",
+      "$description": "Arrow to change."
+    },
+    "label-size": {
+      "$value": "{type.label.sm.size}",
+      "$description": "Small label size."
+    },
+    "label-line-height": {
+      "$value": "{type.label.sm.line-height}",
+      "$description": "Small label line height."
+    },
+    "score-size": {
+      "$value": "{type.heading.h2.size}",
+      "$description": "Score size."
+    },
+    "score-line-height": {
+      "$value": "{type.heading.h2.line-height}",
+      "$description": "Score line height."
+    },
+    "score-weight": {
+      "$value": "{type.heading.h2.weight}",
+      "$description": "Score weight."
+    },
+    "change-fg": {
+      "$value": "{color.status.success.text}",
+      "$description": "Weekly change."
+    },
+    "bar-h": {
+      "$value": "8px",
+      "$description": "Score bar height.",
+      "$source": "documented"
+    },
+    "bar-fill": {
+      "$value": "{color.status.progress.fill}",
+      "$description": "Score bar fill."
+    },
+    "bar-track": {
+      "$value": "{color.bg.progress-track}",
+      "$description": "Score bar and empty segment."
+    },
+    "path-size": {
+      "$value": "{type.heading.h4.size}",
+      "$description": "Path name size."
+    },
+    "path-line-height": {
+      "$value": "{type.heading.h4.line-height}",
+      "$description": "Path name line height."
+    },
+    "path-weight": {
+      "$value": "{type.heading.h4.weight}",
+      "$description": "Path name weight."
+    },
+    "mission-h": {
+      "$value": "64px",
+      "$description": "Mission progress row, at least.",
+      "$source": "documented"
+    },
+    "mission-pad-y": {
+      "$value": "20px",
+      "$description": "Centres the toggle in the progress row.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "mission-line-phone": {
+      "$value": "{type.hero.line-height}",
+      "$description": "Summary line on a phone."
+    },
+    "segment-w": {
+      "$value": "36px",
+      "$description": "One task segment.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "segment-h": {
+      "$value": "6px",
+      "$description": "Segment height.",
+      "$source": "documented"
+    },
+    "segment-gap": {
+      "$value": "{space.segment}",
+      "$description": "Between segments."
+    },
+    "segment-done": {
+      "$value": "{color.status.success.text}",
+      "$description": "Finished task."
+    },
+    "segment-current": {
+      "$value": "{color.action.primary}",
+      "$description": "Next task."
+    },
+    "bone": {
+      "$value": "{color.bg.skeleton}",
+      "$description": "Skeleton on white."
+    },
+    "bone-deep": {
+      "$value": "{color.bg.skeleton-deep}",
+      "$description": "Skeleton on purple."
+    },
+    "bone-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Skeleton corners."
+    },
+    "bone-line-h": {
+      "$value": "12px",
+      "$description": "Skeleton text line.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "bone-title-h": {
+      "$value": "24px",
+      "$description": "Skeleton title.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "bone-chip-w": {
+      "$value": "54px",
+      "$description": "Skeleton streak chip.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "bone-button-w": {
+      "$value": "144px",
+      "$description": "Skeleton button.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "bone-button-h": {
+      "$value": "48px",
+      "$description": "Skeleton button.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "bone-week-w": {
+      "$value": "264px",
+      "$description": "Skeleton week.",
+      "$source": "observed",
+      "$status": "provisional"
+    },
+    "duration": {
+      "$value": "{motion.duration.base}",
+      "$description": "Tick appearing."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Tick appearing."
+    }
   }
 }

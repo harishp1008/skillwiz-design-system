@@ -73,10 +73,10 @@ export function LocationButton({ label, open = false, force, onToggle }: { label
 }
 
 /** The streak badge: flame mascot and count. */
-export function StreakButton({ streak, open = false, force, onToggle }: { streak: StreakChip; open?: boolean; force?: ForcedState; onToggle?: () => void }) {
+export function StreakButton({ streak, open = false, force, onToggle, ariaLabel }: { streak: StreakChip; open?: boolean; force?: ForcedState; onToggle?: () => void; ariaLabel?: string }) {
   const name = streak.count === null ? 'Streak, none yet' : `Streak, ${streak.count} ${streak.count === 1 ? 'day' : 'days'}${streak.dot ? ', today not counted' : ''}`;
   return (
-    <button type="button" className={s.streak} data-mood={streak.mood} data-none={streak.count === null || undefined} aria-label={name} aria-haspopup="dialog" aria-expanded={open} data-open={open || undefined} data-force={force} onClick={onToggle}>
+    <button type="button" className={s.streak} data-mood={streak.mood} data-none={streak.count === null || undefined} aria-label={ariaLabel ?? name} aria-haspopup="dialog" aria-expanded={open} data-open={open || undefined} data-force={force} onClick={onToggle}>
       <StreakMascot mood={streak.mood} size="chip" />
       <span className={s.streakCount}>{streak.count === null ? (streak.start ? 'Start' : null) : streak.count}</span>
       {streak.dot ? <span className={s.dot} aria-hidden="true" /> : null}

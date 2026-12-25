@@ -93,6 +93,26 @@
       "scrim": {
         "$value": "{color.slate-scrim.900}",
         "$description": "Scrim behind a dialog."
+      },
+      "brand-deep-start": {
+        "$value": "{color.purple.700}",
+        "$description": "Top of the deep brand surface."
+      },
+      "brand-deep-end": {
+        "$value": "{color.purple.800}",
+        "$description": "Bottom of the deep brand surface."
+      },
+      "brand-deepest": {
+        "$value": "{color.purple.900}",
+        "$description": "Recessed mark on the deep brand surface."
+      },
+      "skeleton-deep": {
+        "$value": "{color.purple.600}",
+        "$description": "Skeleton block on the deep brand surface."
+      },
+      "skeleton": {
+        "$value": "{color.slate.100}",
+        "$description": "Skeleton block on a white surface."
       }
     },
     "text": {
@@ -143,6 +163,10 @@
       "on-inverse-brand": {
         "$value": "{color.violet.200}",
         "$description": "Data table PDF: link on the dark bulk bar."
+      },
+      "on-deep-2": {
+        "$value": "{color.purple.200}",
+        "$description": "Secondary text on the deep brand surface."
       }
     },
     "border": {
@@ -487,6 +511,22 @@
       "accent-text": {
         "$value": "{color.amber.700}",
         "$description": "Streak status text when today is not counted, and the days to go figure."
+      },
+      "chip-top": {
+        "$value": "{color.orange.350}",
+        "$description": "Done day, gradient top."
+      },
+      "chip-bottom": {
+        "$value": "{color.orange.450}",
+        "$description": "Done day, gradient bottom."
+      },
+      "day-fg": {
+        "$value": "{color.orange.200}",
+        "$description": "Done day letter and open ring on the deep brand surface."
+      },
+      "tick": {
+        "$value": "{color.purple.900}",
+        "$description": "Tick on a done day."
       }
     },
     "avatar": {
@@ -2251,6 +2291,12 @@
           "$value": "{font-weight.medium}",
           "$description": "Table PDFs: action text weight."
         }
+      }
+    },
+    "hero": {
+      "line-height": {
+        "$value": "{line-height.20}",
+        "$description": "Hero card: today line and mission summary, line height."
       }
     }
   },
