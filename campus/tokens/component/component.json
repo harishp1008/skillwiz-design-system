@@ -150,6 +150,24 @@
       "$source": "documented",
       "$description": "Style guide Button page: time for one spinner turn."
     },
+    "spinner-delay": {
+      "$value": "300ms",
+      "$source": "observed",
+      "$description": "Wait before the spinner shows, so a fast task never flashes one. Chosen, not in the style guide.",
+      "$status": "provisional"
+    },
+    "spinner-min": {
+      "$value": "500ms",
+      "$source": "observed",
+      "$description": "Shortest time the spinner stays once it shows. Chosen, not in the style guide.",
+      "$status": "provisional"
+    },
+    "spinner-duration-reduced": {
+      "$value": "2000ms",
+      "$source": "observed",
+      "$description": "One spinner turn under reduced motion, the same as the Select. Chosen, not in the style guide.",
+      "$status": "provisional"
+    },
     "spinner-radius": {
       "$value": "{radius.pill}",
       "$description": "Spinner shape."

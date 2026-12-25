@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { val } from '../../../foundations/foundations';
 import { Button, type ButtonProps, type ButtonTextProps } from '../Button';
 import { icons } from './icons';
 import s from './ButtonGuidelines.module.css';
 import { ButtonSpec } from './ButtonSpec';
 
-/* The Button page, laid out like the PDF: numbered sections with the PDF's own numbers (05 is not in the PDF). */
+/* The Button page, laid out like the PDF: numbered sections with the PDF's own numbers (05 is not in the PDF, so Motion uses that number). */
 
 const B = (p: ButtonProps) => <Button {...p} />;
 const Code = ({ children }: { children: ReactNode }) => <code className={s.code}>{children}</code>;
@@ -47,7 +47,7 @@ const legend: [string, ReactNode][] = [
   ['Label', <>One word where possible, two at most. Inter 600, sentence case, one line. 12/15 · 14/17 · 16/20 by size. Never wraps; truncates only in a fixed-width slot with a tooltip.</>],
   ['Trailing icon', <>Optional, hidden by default. Says what happens next: chevron opens a menu, arrow goes to a page.</>],
   ['Focus ring', <>4px ring outside the container, drawn with box-shadow so nothing shifts. Shown on <Code>:focus-visible</Code> only.</>],
-  ['Spinner', <>Loading only. Same size as the icon slot, 1.33px stroke, colour follows the label. Spinner takes the leading slot; width doesn&apos;t change.</>],
+  ['Spinner', <>Loading only. Same size as the icon slot, 1.33px stroke, colour follows the label. It takes the icon&apos;s place, or the label&apos;s when there is no icon; width doesn&apos;t change.</>],
 ];
 
 function Anatomy() {
@@ -90,10 +90,10 @@ function Anatomy() {
         </div>
         <p className={s.figNote}>Shown at 2× · Large size. Purple = parts, red = spacing.</p>
         <div className={s.loadRow}>
-          <B variant="primary" size="md" label="Adding…" loading />
+          <B variant="primary" size="md" label="Add" icon={icons.plus} loading />
           <span className={s.loadLine} />
           <span className={s.pinDot}>6</span>
-          <span className={s.figNote}>Spinner takes the leading slot; width doesn&apos;t change.</span>
+          <span className={s.figNote}>Spinner takes the icon&apos;s place; width doesn&apos;t change.</span>
         </div>
       </div>
       <ol className={s.legend}>
@@ -121,7 +121,7 @@ const variants: { name: string; v: ButtonProps; desc: string; ex: string; tag: s
 ];
 
 /* ---------- 03 States ---------- */
-const stateCols = ['Default', 'Hover', 'Pressed', 'Focus', 'Disabled', 'Loading'] as const;
+const stateCols = ['Default', 'Hover', 'Pressed', 'Focus', 'Disabled', 'Loading', 'Done'] as const;
 const stateRows: { name: string; token: string; v: ButtonProps['variant']; label: string }[] = [
   { name: 'Primary', token: '--btn-primary-*', v: 'primary', label: 'Add' },
   { name: 'Secondary', token: '--btn-secondary-*', v: 'secondary', label: 'Save draft' },
@@ -130,7 +130,7 @@ const stateRows: { name: string; token: string; v: ButtonProps['variant']; label
   { name: 'Link', token: '--btn-link-*', v: 'link', label: 'View all' },
 ];
 const stateProps = (c: (typeof stateCols)[number]): Partial<ButtonTextProps> =>
-  c === 'Hover' ? { forceState: 'hover' } : c === 'Pressed' ? { forceState: 'pressed' } : c === 'Focus' ? { forceState: 'focus' } : c === 'Disabled' ? { disabled: true } : c === 'Loading' ? { loading: true } : {};
+  c === 'Hover' ? { forceState: 'hover' } : c === 'Pressed' ? { forceState: 'pressed' } : c === 'Focus' ? { forceState: 'focus' } : c === 'Disabled' ? { disabled: true } : c === 'Loading' ? { loading: true } : c === 'Done' ? { forceState: 'done' } : {};
 
 /* ---------- 06 Use cases ---------- */
 const useCases: string[][] = [
@@ -198,11 +198,72 @@ const a11y: [string, ReactNode][] = [
   ['Target size', '36px minimum on desktop (Small). Large (48) on touch and student test screens. Link gets an invisible 24px hit area.'],
   ['Contrast', 'Label ≥ 4.5:1 on its fill. White on #5B47FF is 5.6:1; #5B47FF on white is 5.6:1; white on #DC2626 is 4.8:1; slate-400 on slate-200 is decorative (disabled is exempt).'],
   ['Disabled', <><Code>aria-disabled=&quot;true&quot;</Code>, not <Code>disabled</Code>, so it stays focusable and the reason tooltip can show (linked with <Code>aria-describedby</Code>).</>],
-  ['Loading', <><Code>aria-busy=&quot;true&quot;</Code>, block double clicks, keep width, announce the result in a toast (<Code>role=&quot;status&quot;</Code>).</>],
+  ['Loading', <><Code>aria-busy=&quot;true&quot;</Code>, block double clicks, keep width, keep the same label, announce the result in a toast (<Code>role=&quot;status&quot;</Code>). The spinner and tick are <Code>aria-hidden</Code>.</>],
   ['Icon only', <><Code>aria-label</Code> matching the tooltip. Icons are <Code>aria-hidden=&quot;true&quot;</Code>.</>],
   ['Menu button', <><Code>aria-haspopup=&quot;menu&quot;</Code> + <Code>aria-expanded</Code>; ↓ opens and focuses the first item.</>],
-  ['Motion', <>Colour and shadow over 140ms standard ease. The 1px lift and spinner only under <Code>prefers-reduced-motion: no-preference</Code>.</>],
+  ['Motion', <>Colour and shadow over 140ms standard ease. The lift, the arrow nudge, the fades and the tick drawing only run under <Code>prefers-reduced-motion: no-preference</Code>. With reduced motion states change at once and the spinner turns slowly. See Motion.</>],
 ];
+
+/* ---------- 05 Motion ---------- */
+const motion: [string, ReactNode, string, string][] = [
+  ['Hover', 'Primary and Destructive lift the label 1px. On Primary, a trailing arrow also moves 2px forward. A menu chevron stays put.', '140ms · standard', '--btn-lift · --btn-nudge'],
+  ['Press', 'The label drops 1px.', '140ms · standard', '--btn-lift'],
+  ['Loading', 'The icon fades out and the spinner fades in on the same spot. With no icon, the label does.', '140ms · standard', '--btn-swap-duration · --btn-swap-scale'],
+  ['Wait', 'The spinner shows after 300ms and then stays at least 500ms. Clicks are blocked from the first moment.', '300ms · 500ms', '--btn-spinner-delay · --btn-spinner-min'],
+  ['Done', 'The tick draws from left to right, holds, then the icon or label returns.', '200ms draw · 1s in total', '--btn-tick-duration · --btn-done-hold'],
+  ['Failed', 'The label returns with no tick, no red and no shake. The error shows next to the field or in a toast.', '140ms · standard', '--btn-swap-duration'],
+];
+
+/** A live button: press it to see the whole sequence. */
+function Demo({ ms, fails, title, note, ...button }: { ms: number; fails?: boolean; title: string; note: string } & ButtonTextProps) {
+  const [task, setTask] = useState<'idle' | 'loading' | 'done'>('idle');
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const run = () => {
+    setTask('loading');
+    timer.current = window.setTimeout(() => setTask(fails ? 'idle' : 'done'), ms);
+  };
+  return (
+    <div className={s.vcard}>
+      <div className={s.pairRow}><Button {...button} loading={task === 'loading'} done={task === 'done'} onClick={run} /></div>
+      <h3>{title}</h3>
+      <p>{note}</p>
+    </div>
+  );
+}
+
+function Motion() {
+  return (
+    <>
+      <div className={s.cards5}>
+        <Demo ms={1600} title="Save" note="Press it: spinner, tick, label." variant="primary" label="Save" />
+        <Demo ms={1600} title="With an icon" note="Only the icon changes. The label stays." variant="primary" label="Upload" icon={icons.upload} />
+        <Demo ms={150} title="Fast task" note="Done before 300ms: no spinner, straight to the tick." variant="primary" label="Save" />
+        <Demo ms={1600} fails title="Failed task" note="The label comes back. No tick." variant="primary" label="Save" />
+        <div className={s.vcard}>
+          <div className={s.pairRow}><B variant="primary" label="Next" icon={icons.arrowRight} iconPosition="trailing" /></div>
+          <h3>Nudge forward</h3>
+          <p>Hover it: the arrow leans towards the next step.</p>
+        </div>
+      </div>
+      <Table head={['Moment', 'What moves', 'Time', 'Token']} rows={motion.map(([a, b, c, d]) => [<b key="a">{a}</b>, b, c, <Code key="d">{d}</Code>])} />
+      <div className={s.cards3}>
+        <div className={s.note}>
+          <h3>Why it moves this way</h3>
+          <p>Gateway is an encouraging coach: the arrow points to the next step and the tick marks real work done. Nothing bounces.</p>
+        </div>
+        <div className={s.note}>
+          <h3>Keep the same label</h3>
+          <p>Don&apos;t change “Save” to “Saving…”. A new word changes the width. The spinner says it is working.</p>
+        </div>
+        <div className={s.note}>
+          <h3>Reduced motion</h3>
+          <p>No lift, nudge, fade or drawing. The spinner turns once every 3 seconds and the tick appears at once.</p>
+        </div>
+      </div>
+    </>
+  );
+}
 
 /* ---------- 10 Tokens ---------- */
 type Tok = [name: string, isNew?: boolean];
@@ -264,6 +325,14 @@ const ROWS: { group: string; rows: Row[] }[] = [
     { prop: 'Label lg', c: '--btn-font-lg-*', sem: [['--type-label-lg']], prim: [['--weight-bold'], ['--font-size-16', true], ['--line-height-20', true]], value: [{ text: '700 · 16 / 20' }] },
     { prop: 'Icon / spinner sm·md / lg', c: '--btn-icon-sm / -md / -lg', sem: [['--icon-size-md', true], ['--icon-size-lg', true]], prim: [['--size-16', true], ['--size-18', true]], value: [{ text: '16px' }, { text: '18px' }] },
     { prop: 'Radius', c: '--btn-radius', sem: [['--radius-control', true]], prim: [['--radius-pill']], value: [{ text: '999px' }] },
+  ] },
+  { group: 'Motion', rows: [
+    { prop: 'Colour, lift, nudge', c: '--btn-duration · -easing', sem: [['--motion-duration-fast'], ['--motion-easing-standard']], prim: [['--duration-140'], ['--easing-standard']], value: [{ text: '140ms' }] },
+    { prop: 'Swap', c: '--btn-swap-duration · -scale', sem: [['--motion-duration-fast']], prim: [['--duration-140']], value: [{ text: '140ms · from 0.8' }] },
+    { prop: 'Tick draw · hold', c: '--btn-tick-duration · --btn-done-hold', sem: [['--motion-duration-base']], prim: [['--duration-200']], value: [{ text: '200ms · 1000ms' }] },
+    { prop: 'Lift · nudge', c: '--btn-lift · --btn-nudge', sem: [], prim: [], value: [{ text: '1px · 2px' }] },
+    { prop: 'Spinner wait · minimum', c: '--btn-spinner-delay · -min', sem: [], prim: [], value: [{ text: '300ms · 500ms' }] },
+    { prop: 'Spinner turn · reduced motion', c: '--btn-spinner-speed · -speed-reduced', sem: [], prim: [], value: [{ text: '800ms · 3000ms' }] },
   ] },
 ];
 
@@ -391,7 +460,7 @@ export function ButtonGuidelines() {
         </div>
       </Section>
 
-      <Section n="03" title="States" lead="Every variant ships the same six states. Shown at Medium. Hover only applies on devices that can hover.">
+      <Section n="03" title="States" lead="Every variant ships the same seven states. Shown at Medium. Hover only applies on devices that can hover.">
         <div className={s.tableWrap}>
           <table className={`${s.table} ${s.statesTable}`}>
             <thead>
@@ -428,7 +497,7 @@ export function ButtonGuidelines() {
           </div>
           <div className={s.note}>
             <h3>Disabled and loading keep width</h3>
-            <p>Disabled goes to slate-200 / slate-400 for every filled variant. Loading swaps the leading icon for a spinner and blocks clicks; the button doesn&apos;t resize.</p>
+            <p>Disabled goes to slate-200 / slate-400 for every filled variant. Loading puts a spinner where the icon is, or where the label is when there is no icon, and blocks clicks. The button doesn&apos;t resize.</p>
           </div>
         </div>
       </Section>
@@ -444,6 +513,10 @@ export function ButtonGuidelines() {
           ]}
         />
         <p className={s.small}>Change size for the context, never for emphasis. Use the variant for emphasis.</p>
+      </Section>
+
+      <Section n="05" title="Motion" lead="Playful through order and direction, never bounce. Every button works the same way.">
+        <Motion />
       </Section>
 
       <Section n="06" title="Icons, groups & special buttons" lead="Icons support the label; they don’t replace it. At most one icon per side.">
@@ -490,9 +563,9 @@ export function ButtonGuidelines() {
             <p>Only in narrow panels, mobile and single-action forms.</p>
           </div>
           <div className={s.vcard}>
-            <div className={s.pairRow}><B variant="primary" label="Uploading…" loading /></div>
-            <h3>Progress label</h3>
-            <p>Loading label says what&apos;s happening; <Code>aria-busy=&quot;true&quot;</Code>.</p>
+            <div className={s.pairRow}><B variant="primary" label="Upload" icon={icons.upload} loading /></div>
+            <h3>Loading with an icon</h3>
+            <p>The spinner replaces the icon and the label stays; <Code>aria-busy=&quot;true&quot;</Code>.</p>
           </div>
         </div>
       </Section>

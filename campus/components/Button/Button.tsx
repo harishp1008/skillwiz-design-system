@@ -1,5 +1,6 @@
-import { forwardRef, useId, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
+import { forwardRef, useCallback, useId, useRef, useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from 'react';
 import styles from './Button.module.css';
+import { useBusy } from './useBusy';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'accent' | 'ghost' | 'link' | 'danger' | 'danger-secondary';
 export type ButtonSize = 'sm' | 'md' | 'lg';
@@ -17,7 +18,7 @@ interface ButtonBaseProps
   iconPosition?: ButtonIconPosition;
   /** Toggles only. Sets aria-pressed; the label does not change, the state does. */
   pressed?: boolean | null;
-  /** Spinner replaces the icon, sets aria-busy and blocks clicks. */
+  /** Sets aria-busy and blocks clicks. The spinner takes the icon's place, or the label's when there is no icon. The width does not change. */
   loading?: boolean;
   /** Why the action is unavailable. Sets aria-disabled (never the disabled attribute), a tooltip and a description. */
   disabledReason?: string | null;
@@ -75,25 +76,48 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(props
   } = props;
 
   const reasonId = useId();
-  const unavailable = Boolean(disabledReason);
-  const blocked = unavailable || loading;
-  const hasTrailingIcon = Boolean(icon) && iconPosition === 'trailing' && !iconOnly;
-  const hasLeadingIcon = (Boolean(icon) && !hasTrailingIcon) || (loading && !hasTrailingIcon);
+  const element = useRef<HTMLElement | null>(null);
+  const setRef = useCallback(
+    (node: HTMLElement | null) => {
+      element.current = node;
+      if (typeof ref === 'function') ref(node);
+      else if (ref) ref.current = node;
+    },
+    [ref],
+  );
+  const spinning = useBusy(element, loading);
+  // The spinner mounts the first time it is needed, so ordinary buttons carry no extra element.
+  const [hasSpinner, setHasSpinner] = useState(loading);
+  if (!hasSpinner && loading) setHasSpinner(true);
 
-  const iconNode = icon ? (
-    <span className={styles.icon} aria-hidden="true">
-      {icon}
+  const busy = loading || spinning;
+  const unavailable = Boolean(disabledReason);
+  const blocked = unavailable || busy;
+  const hasTrailingIcon = Boolean(icon) && iconPosition === 'trailing' && !iconOnly;
+  const hasLeadingIcon = Boolean(icon) && !hasTrailingIcon;
+
+  const status = hasSpinner ? (
+    <span className={styles.status} aria-hidden="true">
+      <span className={styles.spinner} />
     </span>
   ) : null;
-  const spinner = <span className={styles.spinner} aria-hidden="true" />;
+  const iconNode = icon ? (
+    <span className={styles.icon} data-swap="" aria-hidden="true">
+      <span className={styles.glyph}>{icon}</span>
+      {status}
+    </span>
+  ) : null;
 
   const content = iconOnly ? (
-    loading ? spinner : iconNode
+    iconNode
   ) : (
     <>
-      {hasLeadingIcon ? (loading ? spinner : iconNode) : null}
-      <span className={styles.label}>{label}</span>
-      {hasTrailingIcon ? (loading ? spinner : iconNode) : null}
+      {hasLeadingIcon ? iconNode : null}
+      <span className={styles.label} data-swap={icon ? undefined : ''}>
+        {label}
+      </span>
+      {hasTrailingIcon ? iconNode : null}
+      {icon ? null : status}
     </>
   );
 
@@ -112,12 +136,13 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(props
     title: iconOnly ? ariaLabel : unavailable ? (disabledReason ?? undefined) : title,
     'aria-label': iconOnly ? ariaLabel : undefined,
     'aria-pressed': pressed === null ? undefined : pressed,
-    'aria-busy': loading || undefined,
+    'aria-busy': busy || undefined,
     'aria-disabled': unavailable || undefined,
     'aria-describedby': unavailable ? reasonId : rest['aria-describedby'],
     'data-variant': variant,
     'data-size': size,
     'data-icon': iconOnly ? 'only' : hasTrailingIcon ? 'trailing' : hasLeadingIcon ? 'leading' : 'none',
+    'data-spinning': spinning || undefined,
     'data-live': live || undefined,
     'data-full-width': fullWidth || undefined,
   };
@@ -130,14 +155,14 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(props
 
   if (href !== undefined) {
     return (
-      <a ref={ref as unknown as Ref<HTMLAnchorElement>} href={href} target={target} rel={rel} {...common}>
+      <a ref={setRef as unknown as Ref<HTMLAnchorElement>} href={href} target={target} rel={rel} {...common}>
         {content}
         {reason}
       </a>
     );
   }
   return (
-    <button ref={ref as unknown as Ref<HTMLButtonElement>} type={type} {...common}>
+    <button ref={setRef as unknown as Ref<HTMLButtonElement>} type={type} {...common}>
       {content}
       {reason}
     </button>

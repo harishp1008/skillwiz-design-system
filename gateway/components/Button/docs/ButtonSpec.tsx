@@ -9,7 +9,8 @@ export function ButtonSpec() {
 
 <Button variant="primary" label="Start test" />
 <Button variant="primary" label="Open live board" icon={<Icon name="arrow-right" />} iconPosition="trailing" />
-<Button variant="secondary" size="sm" label="Download results" loading={busy} />
+<Button variant="secondary" size="sm" label="Download" icon={<Icon name="download" />} loading={busy} />
+<Button variant="primary" label="Save" loading={task === 'saving'} done={task === 'saved'} onClick={save} />
 <Button iconOnly icon={<Icon name="x" />} ariaLabel="Close" variant="tertiary" />
 <Button variant="link" label="View results" href="/results" />`}
       props={[
@@ -41,7 +42,12 @@ export function ButtonSpec() {
   {
     "prop": "loading",
     "type": "boolean",
-    "notes": "Swaps the leading icon for a spinner, sets aria-busy and blocks clicks. The width does not change."
+    "notes": "Sets aria-busy and blocks clicks. The spinner takes the icon's place, or the label's when there is no icon. The width does not change."
+  },
+  {
+    "prop": "done",
+    "type": "boolean",
+    "notes": "Set to true when the task succeeds, together with loading={false}. A tick draws, holds, then the label returns by itself. Set it back to false when the next task starts. Never for a failure."
   },
   {
     "prop": "disabledReason, disabled",

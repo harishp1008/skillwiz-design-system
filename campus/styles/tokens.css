@@ -668,7 +668,10 @@
   --cmp-button-sm-icon-size: 14px;
   --cmp-button-sm-padding-icon-side: var(--cmp-space-control-padding-icon-side-sm);
   --cmp-button-sm-padding-text-side: var(--cmp-space-control-padding-sm);
+  --cmp-button-spinner-delay: 300ms;
   --cmp-button-spinner-duration: 800ms;
+  --cmp-button-spinner-duration-reduced: 2000ms;
+  --cmp-button-spinner-min: 500ms;
   --cmp-button-spinner-radius: var(--cmp-radius-pill);
   --cmp-button-spinner-width: 2px;
   --cmp-checkbox-bg: var(--cmp-color-surface-default);

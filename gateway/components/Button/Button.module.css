@@ -216,19 +216,55 @@
   width: var(--_icon);
   height: var(--_icon);
 }
-.icon > svg {
+.glyph {
   display: block;
   width: 100%;
   height: 100%;
+}
+.glyph > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.icon {
+  position: relative;
+}
+
+/* Status: the spinner and the tick sit on top of the icon or the label they replace, so the width never changes. */
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.spinner,
+.tick {
+  grid-area: 1 / 1;
+  width: var(--_icon);
+  height: var(--_icon);
+  opacity: 0;
+}
+.tick path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.root[data-phase] [data-swap].label,
+.root[data-phase] [data-swap] > .glyph {
+  opacity: 0;
+}
+.root[data-phase='busy'] .spinner,
+.root[data-phase='done'] .tick {
+  opacity: 1;
+}
+.root[data-phase='done'] .tick path {
+  stroke-dashoffset: 0;
 }
 .root[aria-expanded='true'] .icon {
   rotate: 0.5turn;
 }
 .spinner {
   box-sizing: border-box;
-  flex: none;
-  width: var(--_icon);
-  height: var(--_icon);
   border: var(--gw-btn-spinner-stroke) solid currentColor;
   border-inline-end-color: transparent;
   border-radius: 100%;
@@ -249,10 +285,46 @@
     translate: 0 var(--gw-btn-lift);
   }
   .label {
+    transition:
+      translate var(--gw-btn-transition-duration) var(--gw-btn-transition-easing),
+      opacity var(--gw-btn-swap-duration) var(--gw-btn-transition-easing);
+  }
+  .glyph,
+  .spinner,
+  .tick {
+    transition:
+      opacity var(--gw-btn-swap-duration) var(--gw-btn-transition-easing),
+      scale var(--gw-btn-swap-duration) var(--gw-btn-transition-easing);
+  }
+  .spinner,
+  .root[data-phase] [data-swap] > .glyph {
+    scale: var(--gw-btn-swap-scale);
+  }
+  .root[data-phase='busy'] .spinner {
+    scale: 1;
+    animation: spin var(--gw-btn-spinner-speed) linear infinite;
+  }
+  .root[data-phase='done'] .tick path {
+    transition: stroke-dashoffset var(--gw-btn-tick-duration) var(--gw-btn-transition-easing);
+  }
+
+  /* Nudge forward: the primary's trailing arrow leans towards the next step. A menu chevron stays put. */
+  .icon[data-slot='trailing'] {
     transition: translate var(--gw-btn-transition-duration) var(--gw-btn-transition-easing);
   }
-  .spinner {
-    animation: spin var(--gw-btn-spinner-speed) linear infinite;
+  .root[data-variant='primary'][data-force='hover']:not([aria-disabled='true']):not([aria-haspopup]) .icon[data-slot='trailing'] {
+    translate: var(--gw-btn-nudge) 0;
+  }
+  @media (hover: hover) {
+    .root[data-variant='primary']:not([aria-disabled='true']):not([aria-busy='true']):not([aria-haspopup]):hover .icon[data-slot='trailing'] {
+      translate: var(--gw-btn-nudge) 0;
+    }
+  }
+}
+/* Less motion: states change at once, and a slow turn still says that work is going on. */
+@media (prefers-reduced-motion: reduce) {
+  .root[data-phase='busy'] .spinner {
+    animation: spin var(--gw-btn-spinner-speed-reduced) linear infinite;
   }
 }
 @keyframes spin {

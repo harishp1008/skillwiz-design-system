@@ -207,7 +207,7 @@ function States() {
                   <Button
                     variant={m.variant}
                     label={m.label}
-                    icon={st === 'loading' ? undefined : m.icon}
+                    icon={m.icon}
                     loading={st === 'loading'}
                     disabledReason={st === 'disabled' ? 'Unavailable right now' : null}
                     data-force={st === 'hover' || st === 'focus' || st === 'pressed' ? st : undefined}
@@ -311,7 +311,7 @@ function IconsAndSpecials() {
         <li>At most one icon per side. Never two leading icons.</li>
         <li>16px icon (14px small, 20px large), 2px stroke, <code>currentColor</code>, so it follows the variant’s text colour and states.</li>
         <li>Gap between icon and label: 6px (4px small, 8px large). The side with an icon gets 4px less padding (12px instead of 16px) so it looks centred.</li>
-        <li>Loading: the spinner takes the leading slot; with only a trailing icon, it replaces that one. Width stays the same.</li>
+        <li>Loading: the spinner takes the icon’s place, or the label’s when there is no icon. Width stays the same.</li>
         <li>Icons are decoration: <code>aria-hidden=&quot;true&quot;</code>. The label or <code>aria-label</code> carries the meaning.</li>
         <li>Keep the same icon for the same action everywhere (Message is always the speech bubble).</li>
       </ul>
@@ -352,10 +352,10 @@ function IconsAndSpecials() {
         <div className={s.panel}>
           <div className={s.panelStage}>
             <Button variant="secondary" size="sm" label="Save as template" icon={icons.plus} />
-            <Button variant="primary" size="sm" label="Uploading…" loading />
+            <Button variant="primary" size="sm" label="Download" icon={icons.download} loading />
           </div>
           <span className={s.muted}>
-            <b className={s.strong}>Loading:</b> spinner replaces the icon, label says what’s happening, <code>aria-busy=&quot;true&quot;</code>, width doesn’t jump.
+            <b className={s.strong}>Loading:</b> spinner replaces the icon and the label stays the same, <code>aria-busy=&quot;true&quot;</code>, width doesn’t jump.
           </span>
         </div>
         <div className={`${s.panel} ${s.span2}`}>
@@ -585,7 +585,7 @@ function Spec() {
           ['iconPosition', c('leading | trailing'), c('leading'), 'trailing only for the arrow on navigation'],
           ['iconOnly', c('boolean'), c('false'), 'Requires: ariaLabel, tooltip. Icons: chevron-left, chevron-right, close, more, mute.'],
           ['pressed', c('boolean | null'), c('null'), 'toggles only → aria-pressed'],
-          ['loading', c('boolean'), c('false'), 'aria-busy=true, spinner replaces icon, width fixed, clicks blocked'],
+          ['loading', c('boolean'), c('false'), 'aria-busy=true, spinner replaces the icon (or the label when there is no icon) after a short wait, width fixed, clicks blocked'],
           ['disabledReason', c('string | null'), c('null'), 'when set → aria-disabled=true + tooltip with the reason (aria-describedby); never the disabled attribute'],
           ['fullWidth', c('boolean'), c('false'), 'only in narrow panels, mobile, single-action forms'],
           ['live', c('boolean'), c('false'), 'running Talk/broadcast: primary fill + 3px ring + timer label'],
@@ -644,7 +644,7 @@ export function ButtonGuidelines() {
       <Section n="02" title="Variants & hierarchy" intro="Choose by importance, not by looks. Start with Secondary; promote to Primary only for the single action that moves the user forward.">
         <Variants />
       </Section>
-      <Section n="03" title="States" intro="Every variant supports the same six states. Hover only applies on devices that can hover. Pressed scales to 0.96. Loading keeps the button width and swaps the icon for a spinner.">
+      <Section n="03" title="States" intro="Every variant supports the same six states. Hover only applies on devices that can hover. Pressed scales to 0.96. Loading keeps the button width and puts a spinner where the icon or the label was.">
         <States />
       </Section>
       <Section n="04" title="Sizes" intro="Medium is the default. Change size for the context, never for emphasis — use variant for emphasis.">
@@ -683,7 +683,7 @@ export function ButtonGuidelines() {
             ['Toggles', <>Mute, view switches and watchlist use <code>aria-pressed</code>; the label doesn’t change, the state does.</>],
             ['Disabled', <>Use <code>aria-disabled=&quot;true&quot;</code> (not the <code>disabled</code> attribute) so the button stays focusable. On hover and focus, show a tooltip that says why and how to fix it (e.g. “Microphone is blocked. Allow mic access in your browser to talk.”), linked with <code>aria-describedby</code>. Clicks do nothing.</>],
             ['Loading', <><code>aria-busy=&quot;true&quot;</code>, block double clicks, keep width; announce the result in a toast (<code>role=&quot;status&quot;</code>).</>],
-            ['Motion', <>Colour changes over {varName('button.pressed-duration')} with {varName('button.pressed-easing')}; press scale 0.96. Spinner and scale only under <code>prefers-reduced-motion: no-preference</code>.</>],
+            ['Motion', <>Colour changes over {varName('button.pressed-duration')} with {varName('button.pressed-easing')}; press scale 0.96. The spinner fades in after {varName('button.spinner-delay')} and stays at least {varName('button.spinner-min')}. Scale and fades only under <code>prefers-reduced-motion: no-preference</code>; with reduced motion the spinner turns slowly.</>],
           ]}
         />
       </Section>

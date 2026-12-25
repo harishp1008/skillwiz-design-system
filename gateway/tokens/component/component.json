@@ -309,6 +309,50 @@
       "$source": "documented",
       "$description": "Button PDF: spinner stroke."
     },
+    "swap-duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Icon or label fades out and the spinner or tick fades in over this time."
+    },
+    "tick-duration": {
+      "$value": "{motion.duration.base}",
+      "$description": "Time for the success tick to draw."
+    },
+    "swap-scale": {
+      "$value": "0.8",
+      "$source": "observed",
+      "$description": "The spinner grows from this scale, and the icon it replaces shrinks to it. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
+    "nudge": {
+      "$value": "2px",
+      "$source": "observed",
+      "$description": "The primary button's trailing arrow moves this far forward on hover. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
+    "spinner-delay": {
+      "$value": "300ms",
+      "$source": "observed",
+      "$description": "Wait before the spinner shows, so a fast task never flashes one. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
+    "spinner-min": {
+      "$value": "500ms",
+      "$source": "observed",
+      "$description": "Shortest time the spinner stays once it shows. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
+    "spinner-speed-reduced": {
+      "$value": "3000ms",
+      "$source": "observed",
+      "$description": "One spinner turn under reduced motion, the same as the Switch. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
+    "done-hold": {
+      "$value": "1000ms",
+      "$source": "observed",
+      "$description": "Time the success tick stays, drawing included, before the label returns. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
     "spinner-speed": {
       "$value": "800ms",
       "$source": "observed",

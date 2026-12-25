@@ -1227,6 +1227,7 @@
   --gw-btn-disabled-bg: var(--gw-color-bg-disabled);
   --gw-btn-disabled-border: var(--gw-color-bg-disabled);
   --gw-btn-disabled-fg: var(--gw-color-text-disabled);
+  --gw-btn-done-hold: 1000ms;
   --gw-btn-duration: var(--gw-motion-duration-fast);
   --gw-btn-easing: var(--gw-motion-easing-standard);
   --gw-btn-font-lg-line-height: var(--gw-type-label-lg-line-height);
@@ -1256,6 +1257,7 @@
   --gw-btn-link-focus: var(--gw-shadow-focus-strong);
   --gw-btn-link-focus-radius: var(--gw-radius-focus);
   --gw-btn-min-width: 64px;
+  --gw-btn-nudge: 2px;
   --gw-btn-primary-bg-end: var(--gw-color-action-primary-end);
   --gw-btn-primary-bg-hover-end: var(--gw-color-action-primary-hover-end);
   --gw-btn-primary-bg-hover-start: var(--gw-color-action-primary-hover-start);
@@ -1277,14 +1279,20 @@
   --gw-btn-secondary-fg: var(--gw-color-action-brand-fg);
   --gw-btn-secondary-focus: var(--gw-shadow-focus-soft);
   --gw-btn-secondary-shadow: var(--gw-shadow-1);
+  --gw-btn-spinner-delay: 300ms;
+  --gw-btn-spinner-min: 500ms;
   --gw-btn-spinner-speed: 800ms;
+  --gw-btn-spinner-speed-reduced: 3000ms;
   --gw-btn-spinner-stroke: 1.33px;
+  --gw-btn-swap-duration: var(--gw-motion-duration-fast);
+  --gw-btn-swap-scale: 0.8;
   --gw-btn-tertiary-bg: var(--gw-color-bg-clear);
   --gw-btn-tertiary-bg-hover: var(--gw-color-bg-action-subtle-hover);
   --gw-btn-tertiary-bg-pressed: var(--gw-color-bg-action-subtle-pressed);
   --gw-btn-tertiary-fg: var(--gw-color-action-brand-fg);
   --gw-btn-tertiary-fg-pressed: var(--gw-color-action-brand-fg-pressed);
   --gw-btn-tertiary-focus: var(--gw-shadow-focus-strong);
+  --gw-btn-tick-duration: var(--gw-motion-duration-base);
   --gw-card-radius: 16px;
   --gw-cbx-bg: var(--gw-color-bg-surface);
   --gw-cbx-bg-checked: var(--gw-color-action-primary);
