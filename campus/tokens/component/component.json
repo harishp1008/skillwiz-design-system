@@ -1304,6 +1304,14 @@
     "font-weight": {
       "$value": "{type.overline.weight}"
     },
+    "duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "The badge fades in and out over this time."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Easing for the fade."
+    },
     "neutral-bg": {
       "$value": "{color.surface.muted}"
     },

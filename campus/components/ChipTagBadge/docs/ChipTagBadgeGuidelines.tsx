@@ -295,7 +295,7 @@ export function ChipTagBadgeGuidelines() {
             <Badge tone="danger">1 failed</Badge>
             <Badge tone="neutral">1 custom</Badge>
           </Fig>
-          <Fig title="Count badge" caption="Round, number only. Red on an icon for unread (18px, 2px white ring); grey next to a label or tab (20px). Hidden at 0, “99+” above 99.">
+          <Fig title="Count badge" caption="Round, number only. Red on an icon for unread (18px, 2px white ring); grey next to a label or tab (20px). Hidden at 0, “99+” above 99. Fades in and out in 150ms; the number itself changes at once.">
             <CountBadge count={3} />
             <CountBadge count={120} />
             <CountBadge count={12} placement="label" tone="neutral" />
@@ -512,7 +512,7 @@ const [levels, setLevels] = useState<string[]>([]);
             ['', <code key="a">size</code>, <code key="b">md | sm</code>, <code key="c">md</code>, 'Small inside dense rows and cards'],
             ['', <code key="a">icon</code>, <code key="b">ReactNode</code>, '—', 'Decorative, aria-hidden. Warning and danger alerts add the triangle'],
             ['', <code key="a">children</code>, <code key="b">string</code>, '—', 'Sentence case, max 24 characters, number inside the words'],
-            ['CountBadge', <code key="a">count</code>, <code key="b">number</code>, '—', 'Hidden at 0, “99+” above 99'],
+            ['CountBadge', <code key="a">count</code>, <code key="b">number</code>, '—', 'Hidden at 0, “99+” above 99. Keep it mounted and pass 0, so it can fade out'],
             ['', <code key="a">tone</code>, <code key="b">danger | neutral | info</code>, <code key="c">danger</code>, 'Red on an icon, grey next to a label, blue on the top bar as drawn'],
             ['', <code key="a">placement</code>, <code key="b">icon | label</code>, <code key="c">icon</code>, 'Icon: 18px with a ring. Label: 20px'],
             ['Tag', <code key="a">size</code>, <code key="b">md | sm</code>, <code key="c">md</code>, ''],

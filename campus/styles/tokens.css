@@ -753,6 +753,8 @@
   --cmp-chip-watching-text: var(--cmp-color-status-watching-text);
   --cmp-count-badge-danger-bg: var(--cmp-color-feedback-danger-solid);
   --cmp-count-badge-danger-text: var(--cmp-color-text-on-action);
+  --cmp-count-badge-duration: var(--cmp-motion-duration-fast);
+  --cmp-count-badge-easing: var(--cmp-motion-easing-standard);
   --cmp-count-badge-font-size: var(--cmp-type-label-sm-size);
   --cmp-count-badge-font-size-icon: var(--cmp-type-overline-size);
   --cmp-count-badge-font-weight: var(--cmp-type-overline-weight);

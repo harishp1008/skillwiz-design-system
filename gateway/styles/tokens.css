@@ -1500,12 +1500,16 @@
   --gw-count-badge-danger-fg: var(--gw-color-status-error-text);
   --gw-count-badge-disabled-fg: var(--gw-color-text-disabled);
   --gw-count-badge-duration: var(--gw-motion-duration-fast);
+  --gw-count-badge-easing-in: var(--gw-motion-easing-enter);
+  --gw-count-badge-easing-out: var(--gw-motion-easing-exit);
   --gw-count-badge-info-bg: var(--gw-color-status-info-wash);
   --gw-count-badge-info-fg: var(--gw-color-status-info-text);
   --gw-count-badge-neutral-bg: var(--gw-color-status-neutral-wash);
   --gw-count-badge-neutral-fg: var(--gw-color-status-neutral-text);
   --gw-count-badge-on-violet-bg: var(--gw-color-bg-surface);
   --gw-count-badge-on-violet-fg: var(--gw-color-text-on-brand-wash);
+  --gw-count-badge-pop-rise: 4px;
+  --gw-count-badge-pop-scale: 0.8;
   --gw-count-badge-px: var(--gw-space-badge-px);
   --gw-count-badge-px-corner: var(--gw-space-badge-px-corner);
   --gw-count-badge-radius: var(--gw-radius-rounded);

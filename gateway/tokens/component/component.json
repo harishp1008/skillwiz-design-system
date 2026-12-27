@@ -6416,6 +6416,26 @@
       "$value": "{motion.duration.fast}",
       "$description": "Count badge PDF: fade in and out."
     },
+    "easing-in": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Easing when the badge appears."
+    },
+    "easing-out": {
+      "$value": "{motion.easing.exit}",
+      "$description": "Easing when the badge clears."
+    },
+    "pop-rise": {
+      "$value": "4px",
+      "$source": "observed",
+      "$description": "A new badge rises this far as it appears. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
+    "pop-scale": {
+      "$value": "0.8",
+      "$source": "observed",
+      "$description": "A new badge grows from this scale. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
     "brand-bg": {
       "$value": "{color.action.primary}",
       "$description": "Count badge PDF: new, fill."

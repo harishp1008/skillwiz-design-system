@@ -32,11 +32,18 @@ export function CountBadge({
   // The last number stays on screen while the badge fades out.
   const [last, setLast] = useState<number | null>(hidden ? null : children);
   if (!hidden && last !== children) setLast(children);
+  // Something new arrived while the page was open. A badge that loads with a number is not news, so it only fades in.
+  const [wasHidden, setWasHidden] = useState(hidden);
+  const [arrived, setArrived] = useState(false);
+  if (wasHidden !== hidden) {
+    setWasHidden(hidden);
+    if (!hidden) setArrived(true);
+  }
   if (hidden && last === null) return null;
   return (
     <span
       className={s.root} aria-hidden="true" data-testid={testId} data-appearance={appearance} data-placement={placement}
-      data-selected={isSelected || undefined} data-disabled={isDisabled || undefined} data-leaving={hidden || undefined}
+      data-selected={isSelected || undefined} data-disabled={isDisabled || undefined} data-leaving={hidden || undefined} data-arrived={arrived || undefined}
       onAnimationEnd={() => { if (hidden) setLast(null); }}
     >
       {format(hidden ? (last ?? 0) : children, limit)}
