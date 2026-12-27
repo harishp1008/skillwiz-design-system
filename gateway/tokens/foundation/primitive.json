@@ -599,6 +599,14 @@
         "$ramp": "orange",
         "$scale": "900",
         "$description": "Gateway colour system. Expressive ramp. Illustration and reward moments only."
+      },
+      "350": {
+        "$value": "#FF9B5A",
+        "$description": "Hero card PDF: top of a done day. Differs from the orange ramp."
+      },
+      "450": {
+        "$value": "#FB7C00",
+        "$description": "Hero card PDF: bottom of a done day. Differs from the orange ramp."
       }
     },
     "gold": {

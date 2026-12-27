@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ChangeEvent, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, type ChangeEvent, type InputHTMLAttributes, type ReactNode } from 'react';
 import s from './Checkbox.module.css';
 
 export type CheckboxDensity = 'default' | 'dense' | 'touch';
@@ -28,7 +28,8 @@ export function Checkbox({
   const descId = description ? `${uid}-desc` : undefined;
   const errId = error ? `${uid}-err` : undefined;
   const ref = useRef<HTMLInputElement>(null);
-  useEffect(() => {
+  // Before the first paint, so a parent that loads as mixed does not animate in.
+  useLayoutEffect(() => {
     if (ref.current) ref.current.indeterminate = indeterminate;
   }, [indeterminate, input.checked]);
 
@@ -49,7 +50,7 @@ export function Checkbox({
           />
           <span className={s.box} aria-hidden="true">
             <svg className={s.glyph} viewBox="0 0 20 20" fill="none">
-              <path className={s.check} d="M6 10 8.8 12.75 14 7.25" strokeLinecap="round" strokeLinejoin="round" />
+              <path className={s.check} pathLength="1" d="M6 10 8.8 12.75 14 7.25" strokeLinecap="round" strokeLinejoin="round" />
               <rect className={s.bar} x="5" y="9" width="10" height="2" rx="1" fill="currentColor" />
             </svg>
           </span>

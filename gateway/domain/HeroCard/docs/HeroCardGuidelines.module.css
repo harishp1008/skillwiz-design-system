@@ -1,0 +1,62 @@
+/* Docs-only styles for the Hero card page. */
+.scroll { overflow-x: auto; }
+.figure { position: relative; width: 1312px; min-height: 839px; border-radius: 20px; }
+.figCard { position: absolute; left: 188px; top: 78px; width: 938px; }
+.figNote { position: absolute; left: 24px; bottom: 16px; margin: 0; color: var(--gw-color-text-secondary); font-size: 13px; }
+.line, .lineV { position: absolute; height: 1px; background: var(--gw-color-purple-500); }
+.lineV { width: 1px; }
+.dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--gw-color-purple-700); translate: -3px -3px; }
+.pin { position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--gw-color-purple-500); color: var(--gw-color-text-inverse); font-size: 11px; font-weight: 700; translate: -50% -50%; }
+.pinOnPurple { background: var(--gw-color-bg-surface); color: var(--gw-color-purple-500); }
+.pinLabel, .chipLabel { position: absolute; color: var(--gw-color-purple-700); font-family: var(--gw-font-family-code); font-size: 11px; white-space: nowrap; translate: -12px -32px; }
+.pinLabel[data-side='right'] { translate: calc(-100% + 12px) -32px; }
+.chipLabel { left: 752px; top: 24px; translate: none; }
+.legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; margin: 0; padding: 0; list-style: none; }
+.legend li { display: flex; gap: 12px; }
+.legend h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.legend p { margin: 4px 0 0; color: var(--gw-color-text-secondary); }
+
+/* The demo Mission list */
+.tasks { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.task { box-sizing: border-box; display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 18px; border: 1px solid var(--gw-color-border-subtle); border-radius: 14px; color: var(--gw-color-text-primary); font-size: 16px; text-decoration: none; }
+.task[data-current] { border-color: var(--gw-color-action-primary); }
+.task:focus-visible { outline: none; box-shadow: var(--gw-shadow-focus-soft); }
+.circle { flex: none; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 2px solid var(--gw-color-slate-500); border-radius: 50%; }
+.task[data-current] .circle { border-color: var(--gw-color-action-primary); }
+.task[data-done] .circle { border: 0; background: var(--gw-color-status-success-text); color: var(--gw-color-text-inverse); }
+.taskName { flex: 1; min-width: 0; }
+.task[data-done] .taskName { color: var(--gw-color-text-secondary); text-decoration: line-through; }
+.taskMin { color: var(--gw-color-text-secondary); font-size: 14px; }
+
+.weekCell { display: flex; align-items: center; gap: 24px; min-height: 64px; padding: 12px 24px; border-radius: 14px; background: var(--gw-color-purple-800); color: var(--gw-color-text-inverse); }
+.weekCell p { margin: 0; color: var(--gw-color-purple-200); }
+.weekDay { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 48px; color: var(--gw-color-purple-200); font-size: 12px; }
+.weekDay[data-state='done'] { color: var(--gw-color-orange-200); }
+.weekDay[data-state^='today'] { color: var(--gw-color-text-inverse); font-weight: 700; }
+
+.widths { display: grid; grid-template-columns: 56fr 43fr 28fr; gap: 24px; align-items: start; }
+.buttonStage { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 16px; border-radius: 14px; background: var(--gw-color-purple-800); color: var(--gw-color-purple-200); }
+.well { display: flex; align-items: center; justify-content: center; min-height: 190px; padding: 20px; border-radius: 16px 16px 0 0; border-bottom: 2px solid var(--gw-color-status-error-text); }
+.well[data-ok] { border-bottom-color: var(--gw-color-status-success-text); }
+.usageNote { margin: 12px 0 0; color: var(--gw-color-text-secondary); }
+.usageNote b { color: var(--gw-color-status-error-text); }
+.usageNote b[data-ok] { color: var(--gw-color-status-success-text); }
+.mini { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 8px; width: 100%; min-height: 150px; padding: 20px; border-radius: 16px; background: linear-gradient(to bottom, var(--gw-color-purple-700), var(--gw-color-purple-800)); color: var(--gw-color-text-inverse); }
+.mini b { font-size: 20px; line-height: 28px; }
+.mini > span { color: var(--gw-color-purple-200); }
+.mini > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ghost { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border: 1px solid var(--gw-color-purple-200); border-radius: 999px; color: var(--gw-color-text-inverse); font-weight: 700; }
+.miniScore { box-sizing: border-box; width: 280px; max-width: 100%; padding: 20px; border: 1px solid var(--gw-color-border-subtle); border-radius: 16px; background: var(--gw-color-bg-surface); }
+.miniScore p { margin: 0 0 12px; color: var(--gw-color-text-secondary); }
+.miniScore b { color: var(--gw-color-text-primary); font-size: 22px; }
+.miniBar { height: 8px; border-radius: 999px; background: var(--gw-color-bg-progress-track); overflow: hidden; }
+.miniBar i { display: block; height: 100%; background: var(--gw-color-status-progress-fill); }
+.note { padding: 20px; border: 1px solid var(--gw-color-amber-150); border-radius: 14px; background: var(--gw-color-amber-25); }
+.note h3 { margin: 0 0 8px; color: var(--gw-color-amber-800); font-size: 15px; }
+.note p { margin: 0; line-height: 20px; }
+
+/* A framed card with its name and note below. */
+.frame { display: flex; flex-direction: column; min-width: 0; }
+.frameStage { display: flex; justify-content: center; padding: 24px 12px; border-radius: 16px; overflow-x: auto; }
+.frame > h3 { margin: 16px 0 6px; font-size: 15px; font-weight: 700; }
+.frame > p { margin: 0; color: var(--gw-color-text-secondary); font-size: 14px; line-height: 20px; }
