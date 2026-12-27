@@ -12,6 +12,18 @@
       "$value": "16px",
       "$source": "documented",
       "$description": "Layout PDF: cards use this radius. It is not on the radius scale; see Decisions needed."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Community card PDF: card fill."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Community card PDF: card border."
+    },
+    "p": {
+      "$value": "{space.card-padding}",
+      "$description": "Community card PDF: card padding."
     }
   },
   "btn": {
@@ -320,6 +332,10 @@
       "$source": "observed",
       "$description": "Direction of the fill gradients. The PDF gives none.",
       "$status": "provisional"
+    },
+    "ghost-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Community card PDF: quiet label and icon of a ghost button."
     }
   },
   "cbx": {
@@ -7032,6 +7048,118 @@
     "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Tick appearing."
+    }
+  },
+  "post": {
+    "liked": {
+      "$value": "{color.action.primary}",
+      "$description": "Your own like."
+    },
+    "submit-bg": {
+      "$value": "{color.action.primary}",
+      "$description": "Post button, solid fill."
+    },
+    "submit-bg-hover": {
+      "$value": "{color.action.hover}",
+      "$description": "Post button on hover."
+    },
+    "submit-bg-pressed": {
+      "$value": "{color.action.pressed}",
+      "$description": "Post button pressed."
+    },
+    "gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Between the composer parts and between cards."
+    },
+    "gap-post": {
+      "$value": "{space.row-gap}",
+      "$description": "Between the parts of a post and beside the avatar."
+    },
+    "tag-h": {
+      "$value": "24px",
+      "$source": "documented",
+      "$description": "Role tag height."
+    },
+    "tag-px": {
+      "$value": "{space.icon-label}",
+      "$description": "Role tag side padding."
+    },
+    "tag-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Role tag corner."
+    },
+    "tag-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Role tag border."
+    },
+    "photo-max-h": {
+      "$value": "300px",
+      "$source": "documented",
+      "$description": "Tallest a photo shows in a post."
+    },
+    "photo-radius": {
+      "$value": "{radius.field}",
+      "$description": "Photo corner."
+    },
+    "photo-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Behind a photo while it loads."
+    },
+    "tile-size": {
+      "$value": "{size.control.md}",
+      "$description": "Icon tile of an attachment row."
+    },
+    "tile-radius": {
+      "$value": "{radius.icon-tile}",
+      "$description": "Icon tile corner."
+    },
+    "tile-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Icon tile fill."
+    },
+    "tile-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Icon tile glyph."
+    },
+    "menu-w": {
+      "$value": "180px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "More menu width, measured on the spec drawing."
+    },
+    "menu-item-h": {
+      "$value": "{size.control.sm}",
+      "$description": "Height of a menu item."
+    },
+    "menu-danger": {
+      "$value": "{color.status.error.text}",
+      "$description": "Destructive menu item."
+    },
+    "empty-tile": {
+      "$value": "{size.control.sm}",
+      "$description": "Icon tile of the empty state."
+    },
+    "empty-tile-bg": {
+      "$value": "{color.bg.brand-subtle}",
+      "$description": "Empty state tile fill."
+    },
+    "empty-tile-fg": {
+      "$value": "{color.text.brand}",
+      "$description": "Empty state glyph."
+    },
+    "skeleton": {
+      "$value": "{color.bg.skeleton}",
+      "$description": "Loading shapes."
+    },
+    "skeleton-bar-h": {
+      "$value": "14px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Loading bar height, measured on the spec drawing."
+    },
+    "hit": {
+      "$value": "{size.target.min}",
+      "$description": "Smallest touch target."
     }
   }
 }

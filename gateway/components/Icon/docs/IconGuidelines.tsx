@@ -124,6 +124,7 @@ const meaning: Record<IconName, string> = {
   'chevron-down': 'Expand',
   'list-collapse': 'Collapse the sidebar',
   users: 'Community',
+  'thumbs-up': 'Like a post',
   'sliders-horizontal': 'Filter',
   flag: 'Flag for review',
   'graduation-cap': 'Graduate, or course',
