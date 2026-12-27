@@ -28,3 +28,15 @@
 }
 .root[data-tone='neutral'] { --_bg: var(--cmp-count-badge-neutral-bg); --_fg: var(--cmp-count-badge-neutral-text); }
 .root[data-tone='info'] { --_bg: var(--cmp-count-badge-info-bg); --_fg: var(--cmp-count-badge-info-text); }
+
+/* Motion: a plain fade when the count comes or goes. The number swaps with no motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-arrived] { animation: fadeIn var(--cmp-count-badge-duration) var(--cmp-count-badge-easing); }
+  .root[data-leaving], .root[data-arrived][data-leaving] { animation: fadeOut var(--cmp-count-badge-duration) var(--cmp-count-badge-easing) forwards; }
+}
+/* Less motion: it comes and goes at once. There is no fade to wait for, so the leaving badge is hidden here. */
+@media (prefers-reduced-motion: reduce) {
+  .root[data-leaving] { display: none; }
+}
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes fadeOut { to { opacity: 0; } }

@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { Button } from '../../Button';
 import { Icon, type IconName } from '../../Icon';
 import t from '../../../patterns/Table/docs/TableDocs.module.css';
 import { Card, Code, Hero, New, Props, Rules, Section, Tokens, type PropRow, type TokenGroup } from '../../../patterns/Table/docs/docKit';
@@ -77,6 +78,28 @@ const numbers: ReactNode[][] = [
   ['Not loaded yet', 'No badge', 'No badge', 'No badge. Never show 0 while loading'],
 ];
 
+/* ---------- 06 motion ---------- */
+function Live({ name, note, children }: { name: string; note: string; children: (n: number) => ReactNode }) {
+  const [n, setN] = useState(0);
+  return (
+    <Card name={name} note={note}>
+      <div className={s.arrows}>
+        {children(n)}
+        <Button size="sm" label="Add" onClick={() => setN(n + 1)} />
+        <Button size="sm" label="Clear" onClick={() => setN(0)} />
+      </div>
+    </Card>
+  );
+}
+const motion: ReactNode[][] = [
+  ['New things arrive', 'Purple badge rises 4px and grows from 80%, once', '140ms, enter', <Code key="a">--gw-count-badge-pop-rise · -pop-scale</Code>],
+  ['Number changes', 'The new number swaps in. Nothing moves', 'None', '—'],
+  ['Cleared', 'Fades out with its last number. It never shrinks', '140ms, exit', <Code key="b">--gw-count-badge-duration</Code>],
+  ['Page loads with a number', 'Fades in. Old news doesn’t pop', '140ms, enter', <Code key="c">--gw-count-badge-duration</Code>],
+  ['Totals (grey and status colours)', 'Fade in with their heading, tab or chip. They never pop', '140ms, enter', <Code key="d">--gw-count-badge-duration</Code>],
+  ['Reduced motion', 'Appears and clears at once', 'None', '—'],
+];
+
 /* ---------- 09 ---------- */
 const Use = ({ ok, note, children }: { ok?: boolean; note: string; children: ReactNode }) => (
   <div className={t.uCell}>
@@ -104,6 +127,9 @@ const tokens: TokenGroup[] = [{ rows: [
   ['Warning', tk('--count-badge-warning-bg · -fg'), '--warning-wash · --warning-text', '--amber-50 · --amber-700', '#FFF2E0', 'amber-50'],
   ['Danger', tk('--count-badge-danger-bg · -fg'), '--error-wash · --error-text', '--red-50 · --red-700', '#FEF2F2', 'red-50'],
   ['Information', tk('--count-badge-info-bg · -fg'), '--info-wash · --info-text', '--blue-50 · --blue-700', '#EFF6FF', 'blue-50'],
+  ['Fade and pop time', tk('--count-badge-duration'), '--motion-duration-fast', '--duration-140', '140ms'],
+  ['Appear · clear easing', tk('--count-badge-easing-in · -out'), '--motion-easing-enter · -exit', '--easing-enter · -exit', '—'],
+  ['Pop rise · scale', tk('--count-badge-pop-rise · -scale'), '—', '4px · 0.8', '4px · 0.8'],
 ] }];
 const properties: PropRow[] = [
   ['children', 'number', 'required', 'The number. We format it: comma from 1,000, “+” over max.'],
@@ -180,15 +206,20 @@ export function CountBadgeGuidelines() {
         <Rules head={['Number', 'On an icon button', 'New, in the side nav', 'Total (heading, tab, chip)']} rows={numbers} />
       </Section>
 
-      <Section n="06" title="States" lead="The badge has no hover, pressed or focus state of its own. It follows what it sits on.">
+      <Section n="06" title="States & motion" lead="The badge has no hover, pressed or focus state of its own. It follows what it sits on. It moves only when something new arrives, or when it clears.">
         <div className={t.cards4} inert>
           <Card name="Default and selected" note="Changes with the tab, at the same moment."><Tabs><Tab label="Questions">{15}</Tab><Tab label="Questions" on>{15}</Tab></Tabs></Card>
           <Card name="Focus" note="The ring goes around the button. The badge stays on top of it."><Bell n={3} focus /></Card>
           <Card name="Disabled" note="Text goes to slate 400 with the label."><Chip label="Exams" n={0} off /></Card>
-          <Card name="Number changes" note="The new number swaps in with no motion. The badge fades in and out in 140ms.">
+          <Card name="Number changes" note="The new number swaps in with no motion. At zero the badge fades out in 140ms.">
             <div className={s.arrows}><New3 n={3} /><Icon name="arrow-right" size="sm" /><New3 n={2} /><Icon name="arrow-right" size="sm" /><span>hidden</span></div>
           </Card>
         </div>
+        <div className={t.cards2}>
+          <Live name="On an icon button" note="Press Add: the first one pops up, and later ones only change the number. Press Clear: it fades.">{(n) => <Bell n={n} />}</Live>
+          <Live name="In the side nav" note="The same motion beside a label.">{(n) => <div className={`${s.panel} ${s.navItem}`}><span><Icon name="users" size="md" />Mentors</span><New3 n={n} /></div>}</Live>
+        </div>
+        <Rules head={['Moment', 'What happens', 'Time', 'Token']} rows={motion} />
       </Section>
 
       <Section n="07" title="Corner placement" lead="Set once, used on every icon button.">
