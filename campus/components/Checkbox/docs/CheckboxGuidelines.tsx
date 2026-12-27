@@ -197,7 +197,7 @@ export function CheckboxGuidelines() {
             ['Label', 'M 14 / 20 · S 12 / 18 · gap 10 (S 8)'],
             ['Description', '12 / 18, muted text, 2px under the label'],
             ['Group', '12px between items · group label 14 semibold, 8px above the first item'],
-            ['Motion', 'A short fade on background and border only'],
+            ['Motion', 'Box fills and tick appears left to right together, 150ms. Unticking fades, 150ms'],
           ]}
         />
       </Section>
@@ -270,6 +270,7 @@ export function CheckboxGuidelines() {
             ['Select all', 'Unchecked or mixed → click checks all children. All checked → click clears all. The parent shows a dash when some are checked.'],
             ['Table header', 'Selects the rows on this page. The bulk bar then offers “Select all 120 attempts”.'],
             ['When it applies', 'In forms: on Submit. In filters: right away, results update. In a multi-select menu: right away, menu stays open.'],
+            ['Motion', <>Box and tick finish together in 150ms, so an answer is confirmed fast. The dash and unticking only fade. An option card changes colour in the same 150ms. Boxes that load ticked don’t animate, and nothing animates with <code>prefers-reduced-motion</code>.</>],
             ['Required', 'A required checkbox (consent, “I’ve read”) keeps the main button disabled with the reason under it; the error shows only if they try anyway.'],
             ['Labels', 'Positive wording, so ticked means yes: “Show results to students”, not “Hide results”.'],
           ]}

@@ -9,17 +9,29 @@
 
 .control { position: relative; flex: none; display: inline-flex; width: var(--gw-cbx-size); height: var(--gw-cbx-size); }
 .input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
-.box { box-sizing: border-box; position: relative; width: 100%; height: 100%; border: var(--gw-cbx-border-width) solid var(--gw-cbx-border); border-radius: var(--gw-cbx-radius); background: var(--gw-cbx-bg); color: var(--gw-cbx-glyph); transition: background-color var(--gw-cbx-transition-duration) var(--gw-cbx-transition-easing), border-color var(--gw-cbx-transition-duration) var(--gw-cbx-transition-easing), box-shadow var(--gw-cbx-transition-duration) var(--gw-cbx-transition-easing); }
+.box { box-sizing: border-box; position: relative; width: 100%; height: 100%; border: var(--gw-cbx-border-width) solid var(--gw-cbx-border); border-radius: var(--gw-cbx-radius); background: var(--gw-cbx-bg); color: var(--gw-cbx-glyph); }
 
 /* The glyph is drawn on the full box, border included, so it keeps its drawn size. */
 .glyph { position: absolute; inset: calc(-1 * var(--gw-cbx-border-width)); width: var(--gw-cbx-size); height: var(--gw-cbx-size); pointer-events: none; }
-.check { stroke: currentColor; stroke-width: var(--gw-cbx-glyph-stroke); opacity: 0; }
-.bar { opacity: 0; }
+.check { stroke: currentColor; stroke-width: var(--gw-cbx-glyph-stroke); stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.bar { opacity: 0; scale: 0 1; transform-box: fill-box; transform-origin: center; }
 
 .input:checked + .box, .input:indeterminate + .box { background: var(--gw-cbx-bg-checked); border-color: var(--gw-cbx-border-checked); }
-.input:checked + .box .check { opacity: 1; }
-.input:indeterminate + .box .check { opacity: 0; }
-.input:indeterminate + .box .bar { opacity: 1; }
+.input:checked:not(:indeterminate) + .box .check { opacity: 1; stroke-dashoffset: 0; }
+.input:indeterminate + .box .bar { opacity: 1; scale: 1; }
+
+/* Motion: the box fills, then the tick draws from left to right. Unticking only fades: the glyph keeps its shape until it is gone. */
+@media (prefers-reduced-motion: no-preference) {
+  .box { transition: background-color var(--gw-cbx-duration) var(--gw-cbx-easing), border-color var(--gw-cbx-duration) var(--gw-cbx-easing), box-shadow var(--gw-cbx-duration) var(--gw-cbx-easing); }
+  .check { transition: opacity var(--gw-cbx-duration) var(--gw-cbx-easing), stroke-dashoffset var(--gw-cbx-duration) step-end; }
+  .bar { transition: opacity var(--gw-cbx-duration) var(--gw-cbx-easing), scale var(--gw-cbx-duration) step-end; }
+  .input:checked:not(:indeterminate) + .box .check { transition: opacity var(--gw-cbx-duration) step-end, stroke-dashoffset var(--gw-cbx-tick-duration) var(--gw-cbx-easing) var(--gw-cbx-duration); }
+  .input:indeterminate + .box .bar { transition: opacity var(--gw-cbx-duration) step-end, scale var(--gw-cbx-tick-duration) var(--gw-cbx-easing) var(--gw-cbx-duration); }
+
+  /* Table rows are for fast, repeated work: the tick draws while the box fills. */
+  .root[data-density='dense'] .input:checked:not(:indeterminate) + .box .check { transition: stroke-dashoffset var(--gw-cbx-tick-duration) var(--gw-cbx-easing); }
+  .root[data-density='dense'] .input:indeterminate + .box .bar { transition: scale var(--gw-cbx-tick-duration) var(--gw-cbx-easing); }
+}
 
 @media (hover: hover) {
   .root:not([data-disabled]):not([data-error]):hover .input:not(:checked):not(:indeterminate) + .box { background: var(--gw-cbx-bg-hover); border-color: var(--gw-cbx-border-hover); }
