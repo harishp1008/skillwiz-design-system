@@ -18,6 +18,7 @@ export const Guidelines: Story = {
 };
 
 export const Playground: Story = {
+  parameters: { layout: 'centered' },
   args: { value: 0.22, label: 'Roadmap', valueText: '22%', appearance: 'default', size: 'small', valuePlacement: 'above', isIndeterminate: false },
   argTypes: {
     value: { control: { type: 'range', min: 0, max: 1, step: 0.01 } },

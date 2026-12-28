@@ -28,6 +28,8 @@ ol.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .big b { color: var(--gw-color-text-primary); font-size: 24px; }
 .file { display: flex; align-items: center; gap: 12px; font-size: 13px; }
 .file > div { flex: 1; min-width: 0; }
+/* The bar sits below the status line, not against it. */
+.file > div > [data-appearance] { margin-top: var(--gw-progress-bar-gap); }
 .fileIcon { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: var(--gw-color-bg-subtle); color: var(--gw-color-text-secondary); }
 .mini { width: 100%; border-collapse: collapse; font-size: 14px; }
 .mini th, .mini td { padding: 14px 0; border-bottom: 1px solid var(--gw-color-border-subtle); text-align: left; }
