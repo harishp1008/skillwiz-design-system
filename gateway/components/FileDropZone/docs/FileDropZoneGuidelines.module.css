@@ -581,3 +581,4 @@
 .uRow { width: 100%; max-width: 360px; }
 
 @media (max-width: 900px) { .legend3, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards2, .cards3, .cards2n, .usageGrid2 { grid-template-columns: 1fr; } }
+.demoActions { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }

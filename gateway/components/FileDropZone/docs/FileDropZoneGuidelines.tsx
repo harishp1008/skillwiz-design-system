@@ -1,4 +1,5 @@
-import { Fragment, type ComponentProps, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type ComponentProps, type ReactNode } from 'react';
+import { Button } from '../../Button';
 import { FileDropZone, FileRow, type FileDropZoneProps } from '../FileDropZone';
 import s from './FileDropZoneGuidelines.module.css';
 import { FileDropZoneSpec } from './FileDropZoneSpec';
@@ -125,6 +126,53 @@ const rules: [string, string][] = [
   ['Leaving mid-upload', 'Closing the dialog while uploading asks to confirm; nothing partial is kept.'],
 ];
 
+/* ---------- 05 Motion ---------- */
+type Demo = { step: 'zone' | 'uploading' | 'done' | 'error'; name: string; pct: number; fails: boolean };
+const START: Demo = { step: 'zone', name: 'number-series-set-3.xlsx', pct: 0, fails: false };
+
+/** The whole flow with a pretend upload. Nothing leaves the page. */
+function MotionDemo() {
+  const [d, setD] = useState(START);
+  useEffect(() => {
+    if (d.step !== 'uploading') return;
+    const t = window.setTimeout(() => {
+      const pct = Math.min(100, d.pct + 20);
+      setD(d.fails && pct > 60 ? { ...d, step: 'error' } : pct === 100 ? { ...d, pct, step: 'done' } : { ...d, pct });
+    }, 500);
+    return () => window.clearTimeout(t);
+  }, [d]);
+  const send = (name = START.name, fails = false) => setD({ step: 'uploading', name, pct: 0, fails });
+  return (
+    <div className={s.sizeCard}>
+      <Stage cls={s.sizeStage}>
+        <div className={s.sizeL}>
+          {d.step === 'zone'
+            ? <Zone onFiles={(files) => { if (files[0]) send(files[0].name); }} />
+            : <FileRow name={d.name} status={d.step} size="48 KB" progress={d.pct} error="Upload failed · check your connection" onCancel={() => setD(START)} onRemove={() => setD(START)} onRetry={() => send(d.name)} />}
+        </div>
+      </Stage>
+      <div className={s.demoActions}>
+        <Button size="sm" label="Upload" disabled={d.step !== 'zone'} onClick={() => send()} />
+        <Button size="sm" label="Fail" disabled={d.step !== 'zone'} onClick={() => send(undefined, true)} />
+      </div>
+      <h3>Try it</h3>
+      <p>Drag a file from your computer over the zone, or press Upload. Press Fail to see an error, then Try again. The upload is pretend: nothing is sent.</p>
+    </div>
+  );
+}
+const motion: [string, string, string, ReactNode][] = [
+  ['Hover', 'Border, fill and icon circle change colour. Nothing moves.', '140ms', <Code key="a">--dropzone-duration</Code>],
+  ['File held over', 'The zone rises 3px to catch it, and its icon rises 4px more.', '140ms', <Code key="b">--dropzone-lift · -icon-lift</Code>],
+  ['Wrong file held over', 'Turns red and says what to use. No lift and no shake.', '140ms', <Code key="c">--dropzone-duration</Code>],
+  ['File added', 'The row rises 4px and fades in where the zone was.', '200ms, enter', <Code key="d">--filerow-rise · -duration</Code>],
+  ['Uploading', 'The bar moves to each real percentage. It never guesses or runs ahead.', '200ms a move', <Code key="e">--filerow-duration</Code>],
+  ['Uploaded', 'The bar reaches the end, then it folds away while the tick draws.', '200ms, then 200ms', <Code key="f">--filerow-duration</Code>],
+  ['Failed', 'The border turns red and the bar folds away. No shake.', '140ms · 200ms', <Code key="g">--filerow-duration-fast · -duration</Code>],
+  ['Try again', 'The bar starts from 0. It never runs backwards.', '200ms', <Code key="h">--filerow-duration</Code>],
+  ['Removed', 'The row fades out, then the zone comes back.', '140ms, exit', <Code key="i">--filerow-duration-fast</Code>],
+  ['Reduced motion', 'Everything changes at once. The bar still shows the real percentage.', 'None', '—'],
+];
+
 /* ---------- 07 Usage ---------- */
 const Usage = ({ ok, note, children }: { ok: boolean; note: ReactNode; children: ReactNode }) => (
   <div className={s.uCell}>
@@ -174,6 +222,16 @@ const tokenGroups: { group: string; rows: ReactNode[][] }[] = [
     rows: [
       ['Title', '--dropzone-title-*', <>--type-dropzone-title-* <New /></>, '14/20 · 500', '--font-size-14 500'],
       ['Limits, status', '--dropzone-limits-*', <>--type-dropzone-limits-* <New /></>, '12/16 · 400', '--font-size-12 400'],
+    ],
+  },
+  {
+    group: 'Motion',
+    rows: [
+      ['Zone', '--dropzone-duration · -easing', '--motion-duration-fast · --motion-easing-standard', '--duration-140', '140ms'],
+      ['Zone lift · icon lift', '--dropzone-lift · -icon-lift', '—', '—', '3px · 4px'],
+      ['Row in, bar, fold, tick', '--filerow-duration · -easing · -easing-in', '--motion-duration-base · --motion-easing-standard · -enter', '--duration-200', '200ms'],
+      ['Row out, error border', '--filerow-duration-fast · -easing-out', '--motion-duration-fast · --motion-easing-exit', '--duration-140', '140ms'],
+      ['Row rise', '--filerow-rise', '—', '—', '4px'],
     ],
   },
 ];
@@ -241,7 +299,7 @@ export function FileDropZoneGuidelines() {
         </div>
       </Section>
 
-      <Section n="05" title="Behaviour" lead="How the zone and file row move through the upload flow on Q10.">
+      <Section n="05" title="Behaviour & motion" lead="How the zone and file row move through the upload flow on Q10. The zone catches the file, the bar carries it, and the tick says it is done.">
         <div className={s.steps}>
           {steps.map(([t, b], i) => (
             <div key={t} className={s.step}><span className={s.pnumLight}>{i + 1}</span><h3>{t}</h3><p>{b}</p></div>
@@ -251,6 +309,13 @@ export function FileDropZoneGuidelines() {
           <table className={s.table}>
             <thead><tr><th>Rule</th><th>Detail</th></tr></thead>
             <tbody>{rules.map(([r, d]) => <tr key={r}><td className={s.strong}>{r}</td><td>{d}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <MotionDemo />
+        <div className={`${s.tableWrap} ${s.plain}`}>
+          <table className={s.table}>
+            <thead><tr>{['Moment', 'What moves', 'Time', 'Token'].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+            <tbody>{motion.map(([m, w, t, k]) => <tr key={m}><td className={s.strong}>{m}</td><td>{w}</td><td>{t}</td><td>{k}</td></tr>)}</tbody>
           </table>
         </div>
       </Section>

@@ -58,6 +58,16 @@
 .root[data-state='disabled'] .icon { background: var(--gw-dropzone-icon-bg-disabled); color: var(--gw-dropzone-text-disabled); }
 .root[data-state='disabled'] .title, .root[data-state='disabled'] .limits, .root[data-state='disabled'] .link { color: var(--gw-dropzone-text-disabled); }
 
+/* Motion: the zone rises to catch a file. A wrong file only changes the colour and the words: no lift, no shake. */
+@media (prefers-reduced-motion: no-preference) {
+  .root { transition: background-color var(--gw-dropzone-duration) var(--gw-dropzone-easing), border-color var(--gw-dropzone-duration) var(--gw-dropzone-easing), translate var(--gw-dropzone-duration) var(--gw-dropzone-easing); }
+  .icon { transition: background-color var(--gw-dropzone-duration) var(--gw-dropzone-easing), color var(--gw-dropzone-duration) var(--gw-dropzone-easing), translate var(--gw-dropzone-duration) var(--gw-dropzone-easing); }
+  .root[data-state='drag'] { translate: 0 calc(-1 * var(--gw-dropzone-lift)); }
+  .root[data-state='drag'] .icon { translate: 0 calc(-1 * var(--gw-dropzone-icon-lift)); }
+  /* Fills the gap under the lifted zone, so a file held at the bottom edge stays inside it and nothing flickers. */
+  .root[data-state='drag']::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: calc(var(--gw-dropzone-lift) + var(--gw-dropzone-border-width)); }
+}
+
 /* File row */
 .row {
   box-sizing: border-box; display: flex; align-items: center; gap: var(--gw-filerow-gap); width: 100%;
@@ -76,13 +86,16 @@
 .badge[data-kind='mp3'] { background: var(--gw-filerow-mp3-bg); color: var(--gw-filerow-mp3-fg); }
 .body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--gw-filerow-name-font-size); line-height: var(--gw-filerow-name-line-height); font-weight: var(--gw-filerow-name-weight); color: var(--gw-filerow-name); }
-.meta { display: flex; white-space: nowrap; align-items: center; gap: var(--gw-filerow-icon-gap); font-size: var(--gw-filerow-meta-font-size); line-height: var(--gw-filerow-meta-line-height); font-weight: var(--gw-filerow-meta-weight); color: var(--gw-filerow-meta); }
+.meta { display: flex; white-space: nowrap; align-items: center; gap: var(--gw-filerow-icon-gap); font-variant-numeric: tabular-nums; font-size: var(--gw-filerow-meta-font-size); line-height: var(--gw-filerow-meta-line-height); font-weight: var(--gw-filerow-meta-weight); color: var(--gw-filerow-meta); }
 .meta[data-status='done'] { color: var(--gw-filerow-done); }
 .meta[data-status='error'] { color: var(--gw-filerow-error); }
 .metaIcon { display: inline-flex; }
 .metaIcon svg { width: var(--gw-filerow-meta-line-height); height: var(--gw-filerow-meta-line-height); }
+.fold { display: grid; grid-template-rows: 0fr; }
+.fold[data-open] { grid-template-rows: 1fr; }
+.foldBody { min-height: 0; overflow: hidden; }
 .bar { display: block; width: 100%; height: var(--gw-filerow-progress-h); margin-top: var(--gw-filerow-gap); border-radius: var(--gw-filerow-progress-h); background: var(--gw-filerow-progress-track); overflow: hidden; }
-.fill { display: block; height: 100%; border-radius: var(--gw-filerow-progress-h); background: var(--gw-filerow-progress-fill); }
+.fill { display: block; width: 100%; height: 100%; border-radius: var(--gw-filerow-progress-h); background: var(--gw-filerow-progress-fill); }
 .actions { flex: none; display: flex; align-items: center; gap: var(--gw-filerow-gap); }
 .act { display: inline-flex; align-items: center; gap: var(--gw-filerow-icon-gap); margin: 0; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--gw-filerow-name-font-size); line-height: var(--gw-filerow-name-line-height); font-weight: var(--gw-filerow-name-weight); color: var(--gw-filerow-action); }
 .act.quiet { color: var(--gw-filerow-action-quiet); font-weight: var(--gw-filerow-meta-weight); }
@@ -91,3 +104,20 @@
 .check svg, .remove svg { width: var(--gw-filerow-icon-size); height: var(--gw-filerow-icon-size); }
 .remove { display: inline-flex; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; color: var(--gw-filerow-action-quiet); }
 .act:focus-visible, .remove:focus-visible { outline: none; box-shadow: var(--gw-dropzone-focus); border-radius: var(--gw-filerow-badge-radius); }
+
+/* Motion: the row rises in, the bar moves only to real percentages, then it folds away and the tick draws. Removing fades. */
+.check path { stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .row { transition: border-color var(--gw-filerow-duration-fast) var(--gw-filerow-easing); animation: rowIn var(--gw-filerow-duration) var(--gw-filerow-easing-in); }
+  .row[data-leaving] { animation: rowOut var(--gw-filerow-duration-fast) var(--gw-filerow-easing-out) forwards; }
+  .fill { transition: translate var(--gw-filerow-duration) var(--gw-filerow-easing); }
+  .fold { transition: grid-template-rows var(--gw-filerow-duration) var(--gw-filerow-easing); }
+  /* The bar reaches the end first. Then it folds and the tick draws. */
+  .row[data-status='done'] .fold { transition-delay: var(--gw-filerow-duration); }
+  .check[data-draw] path { animation: draw var(--gw-filerow-duration) var(--gw-filerow-easing) var(--gw-filerow-duration) backwards; }
+  .check[data-draw] svg { animation: appear var(--gw-filerow-duration) step-end backwards; }
+}
+@keyframes rowIn { from { opacity: 0; translate: 0 var(--gw-filerow-rise); } }
+@keyframes rowOut { to { opacity: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes appear { from { opacity: 0; } }

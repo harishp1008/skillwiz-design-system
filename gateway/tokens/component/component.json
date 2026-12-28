@@ -4021,6 +4021,26 @@
       "$value": "{color.text.disabled}",
       "$description": "Text and icon when disabled."
     },
+    "duration": {
+      "$value": "{motion.duration.fast}",
+      "$description": "Colour, lift and icon lift change over this time."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Easing for the zone."
+    },
+    "lift": {
+      "$value": "3px",
+      "$source": "observed",
+      "$description": "The zone rises this far while a file is held over it. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
+    "icon-lift": {
+      "$value": "4px",
+      "$source": "observed",
+      "$description": "The icon rises this far inside the zone while a file is held over it. Chosen, not in the PDF.",
+      "$status": "provisional"
+    },
     "icon-bg": {
       "$value": "{color.bg.brand-wash-light}",
       "$description": "Icon circle at rest."
@@ -4154,6 +4174,32 @@
     "gap": {
       "$value": "{space.field-padding}",
       "$description": "Between badge and text."
+    },
+    "duration": {
+      "$value": "{motion.duration.base}",
+      "$description": "The row rises in, the bar moves, the bar folds and the tick draws, each over this time."
+    },
+    "duration-fast": {
+      "$value": "{motion.duration.fast}",
+      "$description": "The row fades out and the error border changes over this time."
+    },
+    "easing": {
+      "$value": "{motion.easing.standard}",
+      "$description": "Easing for the bar, the fold, the tick and the border."
+    },
+    "easing-in": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Easing when the row arrives."
+    },
+    "easing-out": {
+      "$value": "{motion.easing.exit}",
+      "$description": "Easing when the row leaves."
+    },
+    "rise": {
+      "$value": "4px",
+      "$source": "observed",
+      "$description": "The row rises this far as it arrives. Chosen, not in the PDF.",
+      "$status": "provisional"
     },
     "badge-size": {
       "$value": "{size.file-badge}",

@@ -91,7 +91,7 @@ export function FileDropZoneSpec() {
   {
     "prop": "FileRow · onReplace, onRemove, onCancel, onRetry",
     "type": "() => void",
-    "notes": "Try again keeps the file. An error row with no onRetry offers Replace instead."
+    "notes": "Try again keeps the file. onRemove is called once the row has faded out (140ms), or at once with reduced motion. An error row with no onRetry offers Replace instead."
   }
 ]}
     />

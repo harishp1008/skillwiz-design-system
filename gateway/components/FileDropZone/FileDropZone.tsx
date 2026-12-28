@@ -165,7 +165,7 @@ export interface FileRowProps {
   hideStatus?: boolean;
   /** Opens the picker again. */
   onReplace?: () => void;
-  /** Goes back to the zone. */
+  /** Goes back to the zone. Called once the row has faded out. */
   onRemove?: () => void;
   /** Stops an upload and returns to the zone. */
   onCancel?: () => void;
@@ -186,8 +186,31 @@ const kindOf = (name: string) => {
 export function FileRow({ name, status, size, progress = 0, error, onReplace, onRemove, onCancel, onRetry, hideStatus, className }: FileRowProps) {
   const ext = extOf(name).toUpperCase() || 'FILE';
   const pct = Math.max(0, Math.min(100, Math.round(progress)));
+
+  // The bar stays mounted after the first upload, so it can finish and fold away. A new attempt gets a new fill, so it never runs backwards.
+  const uploading = status === 'uploading';
+  const [wasUploading, setWasUploading] = useState(uploading);
+  const [attempt, setAttempt] = useState(uploading ? 1 : 0);
+  if (wasUploading !== uploading) {
+    setWasUploading(uploading);
+    if (uploading) setAttempt(attempt + 1);
+  }
+  const [lastPct, setLastPct] = useState(pct);
+  if (uploading && lastPct !== pct) setLastPct(pct);
+  const shownPct = status === 'done' ? 100 : uploading ? pct : lastPct;
+
+  const [leaving, setLeaving] = useState(false);
+  const remove = () => {
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) onRemove?.();
+    else setLeaving(true);
+  };
   return (
-    <div className={`${s.row} ${className ?? ''}`} data-status={status}>
+    <div
+      className={`${s.row} ${className ?? ''}`}
+      data-status={status}
+      data-leaving={leaving || undefined}
+      onAnimationEnd={(e) => { if (leaving && e.target === e.currentTarget) { setLeaving(false); onRemove?.(); } }}
+    >
       <span className={s.badge} data-kind={kindOf(name)} aria-hidden="true">{ext}</span>
       <div className={s.body}>
         <span className={s.name}>{name}</span>
@@ -197,20 +220,28 @@ export function FileRow({ name, status, size, progress = 0, error, onReplace, on
           {status === 'uploading' ? <>Uploading · {pct}%</> : null}
           {status === 'done' ? <>{size ? `${size} · ` : ''}uploaded</> : null}
         </span>
-        {status === 'uploading' ? (
-          <span className={s.bar} role="progressbar" aria-label={`Uploading ${name}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-            <span className={s.fill} style={{ width: `${pct}%` }} />
-          </span>
-        ) : null}
+        <span className={s.fold} data-open={uploading || undefined}>
+          {attempt ? (
+            <span className={s.foldBody}>
+              <span className={s.bar} {...(uploading ? { role: 'progressbar', 'aria-label': `Uploading ${name}`, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': pct } : { 'aria-hidden': true })}>
+                <span key={attempt} className={s.fill} style={{ translate: `${shownPct - 100}% 0` }} />
+              </span>
+            </span>
+          ) : null}
+        </span>
       </div>
       <div className={s.actions}>
         {status === 'ready' || (status === 'error' && !onRetry && onReplace) ? <button type="button" className={s.act} onClick={onReplace}>Replace</button> : null}
         {status === 'uploading' ? <button type="button" className={`${s.act} ${s.quiet}`} onClick={onCancel}>Cancel</button> : null}
-        {status === 'done' ? <span className={s.check} aria-hidden="true"><Icon name="check" size="sm" /></span> : null}
+        {status === 'done' ? (
+          <span className={s.check} data-draw={attempt > 0 || undefined} aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path pathLength="1" d="M4 12l5 5L20 6" /></svg>
+          </span>
+        ) : null}
         {status === 'error' && onRetry ? (
           <button type="button" className={s.act} onClick={onRetry}><Icon name="refresh-cw" size="sm" />Try again</button>
         ) : null}
-        {status !== 'uploading' ? <button type="button" className={s.remove} aria-label={`Remove ${name}`} onClick={onRemove}><Icon name="x" size="sm" /></button> : null}
+        {status !== 'uploading' ? <button type="button" className={s.remove} aria-label={`Remove ${name}`} onClick={remove}><Icon name="x" size="sm" /></button> : null}
       </div>
     </div>
   );

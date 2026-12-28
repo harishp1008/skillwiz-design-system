@@ -1647,6 +1647,8 @@
   --gw-dropzone-border-danger: var(--gw-color-status-error-fill);
   --gw-dropzone-border-disabled: var(--gw-color-border-subtle);
   --gw-dropzone-border-width: 1.5px;
+  --gw-dropzone-duration: var(--gw-motion-duration-fast);
+  --gw-dropzone-easing: var(--gw-motion-easing-standard);
   --gw-dropzone-focus: var(--gw-shadow-focus-strong);
   --gw-dropzone-gap: var(--gw-space-icon-label);
   --gw-dropzone-gap-sm: var(--gw-space-field-padding);
@@ -1662,8 +1664,10 @@
   --gw-dropzone-icon-fg: var(--gw-color-action-primary);
   --gw-dropzone-icon-fg-active: var(--gw-color-text-inverse);
   --gw-dropzone-icon-fg-danger: var(--gw-color-status-error-fill);
+  --gw-dropzone-icon-lift: 4px;
   --gw-dropzone-icon-size-lg: var(--gw-size-dropzone-icon);
   --gw-dropzone-icon-size-sm: var(--gw-size-dropzone-icon-s);
+  --gw-dropzone-lift: 3px;
   --gw-dropzone-limits: var(--gw-color-text-secondary);
   --gw-dropzone-limits-font-size: var(--gw-type-dropzone-limits-size);
   --gw-dropzone-limits-line-height: var(--gw-type-dropzone-limits-line-height);
@@ -1693,6 +1697,11 @@
   --gw-filerow-docx-bg: var(--gw-color-filetype-docx-bg);
   --gw-filerow-docx-fg: var(--gw-color-filetype-docx-fg);
   --gw-filerow-done: var(--gw-color-status-success-text);
+  --gw-filerow-duration: var(--gw-motion-duration-base);
+  --gw-filerow-duration-fast: var(--gw-motion-duration-fast);
+  --gw-filerow-easing: var(--gw-motion-easing-standard);
+  --gw-filerow-easing-in: var(--gw-motion-easing-enter);
+  --gw-filerow-easing-out: var(--gw-motion-easing-exit);
   --gw-filerow-error: var(--gw-color-status-error-text);
   --gw-filerow-gap: var(--gw-space-field-padding);
   --gw-filerow-icon-gap: var(--gw-space-label-field);
@@ -1713,6 +1722,7 @@
   --gw-filerow-progress-h: var(--gw-size-file-progress);
   --gw-filerow-progress-track: var(--gw-color-bg-progress-track);
   --gw-filerow-radius: var(--gw-radius-field);
+  --gw-filerow-rise: 4px;
   --gw-filerow-xlsx-bg: var(--gw-color-status-success-wash);
   --gw-filerow-xlsx-fg: var(--gw-color-status-success-text);
   --gw-filerow-zip-bg: var(--gw-color-tone-neutral-bg);
