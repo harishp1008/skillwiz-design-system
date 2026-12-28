@@ -113,6 +113,10 @@
       "skeleton": {
         "$value": "{color.slate.100}",
         "$description": "Skeleton block on a white surface."
+      },
+      "progress-track-inverse": {
+        "$value": "{color.white-alpha.18}",
+        "$description": "Progress track on deep purple."
       }
     },
     "text": {
@@ -448,6 +452,10 @@
         "border": {
           "$value": "{color.teal.200}",
           "$description": "progress status outline."
+        },
+        "fill-inverse": {
+          "$value": "{color.teal.300}",
+          "$description": "Progress fill on deep purple."
         }
       },
       "neutral": {
@@ -3254,6 +3262,22 @@
     "count-badge-corner": {
       "$value": "{size.18}",
       "$description": "Count badge height on the corner of an icon button."
+    },
+    "progress-sm": {
+      "$value": "{size.6}",
+      "$description": "Progress bar PDF: small height."
+    },
+    "progress-md": {
+      "$value": "{size.8}",
+      "$description": "Progress bar PDF: medium height."
+    },
+    "progress-min-w": {
+      "$value": "{size.64}",
+      "$description": "Progress bar PDF: least width."
+    },
+    "progress-target-w": {
+      "$value": "{size.2}",
+      "$description": "Progress bar PDF: target line width."
     }
   },
   "layout": {
@@ -3385,6 +3409,10 @@
       "toast-action": {
         "$value": "{duration.8000}",
         "$description": "Toast PDF: time a message with an action stays."
+      },
+      "progress-pass": {
+        "$value": "{duration.1200}",
+        "$description": "Progress bar with no known total, one pass."
       }
     },
     "easing": {

@@ -1,0 +1,39 @@
+.root { display: flex; flex-direction: column; gap: var(--gw-progress-bar-gap); width: 100%; min-width: var(--gw-progress-bar-min-w); font-family: var(--gw-font-family-base); text-align: start; --h: var(--gw-progress-bar-h-sm); --track: var(--gw-progress-bar-track); --fill: var(--gw-progress-bar-fill); }
+.root[data-size='medium'] { --h: var(--gw-progress-bar-h-md); }
+.root[data-appearance='success'] { --fill: var(--gw-progress-bar-fill-success); }
+.root[data-appearance='neutral'] { --fill: var(--gw-progress-bar-fill-neutral); }
+.root[data-appearance='warning'] { --fill: var(--gw-progress-bar-fill-warning); }
+.root[data-appearance='inverse'] { --fill: var(--gw-progress-bar-fill-inverse); --track: var(--gw-progress-bar-track-inverse); }
+
+.head { display: flex; align-items: center; justify-content: space-between; gap: var(--gw-progress-bar-gap); }
+/* The label wraps to two lines; the value never wraps. */
+.label { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-width: 0; color: var(--gw-progress-bar-label); font-size: var(--gw-progress-bar-label-size); line-height: var(--gw-progress-bar-label-lh); font-weight: var(--gw-progress-bar-label-weight); }
+.value, .helper { color: var(--gw-progress-bar-text); font-size: var(--gw-progress-bar-text-size); line-height: var(--gw-progress-bar-text-lh); font-weight: var(--gw-progress-bar-text-weight); font-variant-numeric: tabular-nums; }
+.value { display: inline-flex; flex: none; align-items: center; gap: var(--gw-progress-bar-tick-gap); white-space: nowrap; }
+.root[data-appearance='success'] .value { color: var(--gw-progress-bar-text-success); }
+.root[data-appearance='inverse'] .label { color: var(--gw-progress-bar-label-inverse); }
+.root[data-appearance='inverse'] :is(.value, .helper) { color: var(--gw-progress-bar-text-inverse); }
+.helper { margin: 0; }
+
+.line { display: flex; align-items: center; gap: var(--gw-progress-bar-gap); }
+.bar { position: relative; flex: 1; min-width: var(--gw-progress-bar-min-w); height: var(--h); }
+.track { position: absolute; inset: 0; overflow: hidden; border-radius: var(--gw-progress-bar-radius); background: var(--track); }
+/* Fills slide inside the track, so the round end is never stretched, and are never narrower than the bar is tall. */
+.fill, .before { position: absolute; inset: 0; background: var(--fill); transform: translateX(calc(max(var(--h), var(--value)) - 100%)); transition: transform var(--gw-motion-duration-slow) var(--gw-motion-easing-enter); animation: enter var(--gw-motion-duration-slow) var(--gw-motion-easing-enter) backwards; }
+.fill { border-radius: var(--gw-progress-bar-radius); }
+.fill[data-added] { background: var(--gw-progress-bar-fill-success); }
+.before { background: var(--gw-progress-bar-fill-neutral); transform: translateX(calc(var(--value) - 100%)); }
+.before::after { content: ''; position: absolute; inset-block: 0; inset-inline-start: 100%; width: var(--gw-progress-bar-split-gap); background: var(--track); }
+.fill[data-empty], .before[data-empty] { visibility: hidden; }
+.target { position: absolute; inset-block: calc(-1 * var(--gw-progress-bar-target-over)); width: var(--gw-progress-bar-target-w); margin-inline-start: calc(var(--gw-progress-bar-target-w) / -2); background: var(--gw-progress-bar-target); }
+
+.pass { position: absolute; inset: 0; animation: pass var(--gw-motion-duration-progress-pass) linear infinite; }
+.short { display: block; width: var(--gw-progress-bar-indeterminate-w); height: 100%; border-radius: var(--gw-progress-bar-radius); background: var(--fill); }
+
+@keyframes enter { from { transform: translateX(-100%); } }
+@keyframes pass { from { transform: translateX(calc(-1 * var(--gw-progress-bar-indeterminate-w))); } to { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fill, .before { transition: none; animation: none; }
+  .pass { animation: none; transform: translateX(var(--gw-progress-bar-indeterminate-w)); }
+}
