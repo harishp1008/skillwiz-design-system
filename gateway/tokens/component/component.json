@@ -511,6 +511,10 @@
       "$value": "{motion.easing.standard}",
       "$description": "Easing for the fill and border change."
     },
+    "tick-duration": {
+      "$value": "{motion.duration.base}",
+      "$description": "Time for the tick to draw, or the mixed bar to grow, after the box has filled."
+    },
     "helper-gap": {
       "$value": "{space.hairline}",
       "$description": "Space between the label and its helper text."

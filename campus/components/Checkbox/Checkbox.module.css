@@ -8,16 +8,24 @@
 
 .control { position: relative; flex: none; display: inline-flex; width: var(--box); height: var(--box); margin-top: calc((var(--lh) - var(--box)) / 2); }
 .input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
-.box { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: var(--cmp-checkbox-border-width) solid var(--cmp-checkbox-border); border-radius: var(--r); background: var(--cmp-checkbox-bg); color: var(--cmp-checkbox-mark); transition: background-color var(--cmp-checkbox-duration) var(--cmp-checkbox-easing), border-color var(--cmp-checkbox-duration) var(--cmp-checkbox-easing); }
+.box { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; border: var(--cmp-checkbox-border-width) solid var(--cmp-checkbox-border); border-radius: var(--r); background: var(--cmp-checkbox-bg); color: var(--cmp-checkbox-mark); }
 .check, .dash { position: absolute; opacity: 0; stroke-width: var(--cmp-checkbox-mark-stroke); vector-effect: non-scaling-stroke; pointer-events: none; }
-.check { width: var(--mark); height: var(--mark); }
+.check { width: var(--mark); height: var(--mark); clip-path: inset(0 100% 0 0); }
 .dash { width: var(--dash); height: var(--dash); }
 .check *, .dash * { vector-effect: non-scaling-stroke; }
 
 .input:checked + .box, .input:indeterminate + .box { background: var(--cmp-checkbox-bg-checked); border-color: var(--cmp-checkbox-bg-checked); }
-.input:checked + .box .check { opacity: 1; }
-.input:indeterminate + .box .check { opacity: 0; }
+.input:checked:not(:indeterminate) + .box .check { opacity: 1; clip-path: inset(0); }
 .input:indeterminate + .box .dash { opacity: 1; }
+
+/* Motion: the box fills and the tick is uncovered from left to right in the same moment. Unticking only fades. */
+@media (prefers-reduced-motion: no-preference) {
+  .box { transition: background-color var(--cmp-checkbox-duration) var(--cmp-checkbox-easing), border-color var(--cmp-checkbox-duration) var(--cmp-checkbox-easing); }
+  .check { transition: opacity var(--cmp-checkbox-duration) var(--cmp-checkbox-easing), clip-path var(--cmp-checkbox-duration) step-end; }
+  .dash { transition: opacity var(--cmp-checkbox-duration) var(--cmp-checkbox-easing); }
+  .input:checked:not(:indeterminate) + .box .check { transition: clip-path var(--cmp-checkbox-duration) var(--cmp-checkbox-easing); }
+  .wrap[data-variant='card'] .root { transition: background-color var(--cmp-checkbox-duration) var(--cmp-checkbox-easing), border-color var(--cmp-checkbox-duration) var(--cmp-checkbox-easing); }
+}
 
 @media (hover: hover) {
   .root:not([data-disabled]):hover .input:not(:checked):not(:indeterminate) + .box { background: var(--cmp-checkbox-bg-hover); border-color: var(--cmp-checkbox-border-hover); }

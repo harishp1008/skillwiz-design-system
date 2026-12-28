@@ -1348,6 +1348,7 @@
   --gw-cbx-row-pad-touch: var(--gw-space-row-gap);
   --gw-cbx-row-selected-bg: var(--gw-color-bg-brand-wash-light);
   --gw-cbx-size: var(--gw-size-checkbox-box);
+  --gw-cbx-tick-duration: var(--gw-motion-duration-base);
   --gw-chatbox-bg: var(--gw-color-bg-surface);
   --gw-chatbox-bg-unavailable: var(--gw-color-bg-subtle-2);
   --gw-chatbox-border: var(--gw-color-border-subtle);

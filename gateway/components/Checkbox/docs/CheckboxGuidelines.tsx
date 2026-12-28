@@ -191,6 +191,37 @@ function StateRow({ name, code, v }: { name: string; code: string; v: Val }) {
   );
 }
 
+/* ---------- 05 Motion ---------- */
+function Motion() {
+  const [mixed, setMixed] = useState(true);
+  return (
+    <>
+      <div className={s.cards3}>
+        <Card title="Tick draw" demo={<Checkbox label="Include explanations" />}>Click it: the box fills, then the tick draws. Click again: it only fades.</Card>
+        <Card title="Mixed" demo={<Checkbox label="Select all" indeterminate={mixed} checked={!mixed} onChange={() => setMixed(!mixed)} />}>Click it: the bar fades and the tick draws. Click again: the bar grows from the middle.</Card>
+        <Card title="Table row" demo={<Checkbox density="dense" label="Q12" />}>Dense rows draw the tick while the box fills, so fast work stays fast.</Card>
+      </div>
+      <Table
+        head={['Moment', 'What moves', 'Time', 'Token']}
+        rows={[
+          ['Hover', 'Fill and border change colour. Nothing moves.', '140ms', <Code key="a">--gw-cbx-duration</Code>],
+          ['Tick', 'The box fills, then the tick draws from left to right.', '140ms, then 200ms', <Code key="b">--gw-cbx-duration · --gw-cbx-tick-duration</Code>],
+          ['Mixed', 'The box fills, then the bar grows from the middle.', '140ms, then 200ms', <Code key="c">--gw-cbx-duration · --gw-cbx-tick-duration</Code>],
+          ['Tick in a dense row', 'The fill and the tick start together.', '200ms in all', <Code key="d">--gw-cbx-tick-duration</Code>],
+          ['Untick', 'The tick and the fill fade together. The tick is never undrawn.', '140ms', <Code key="e">--gw-cbx-duration</Code>],
+          ['Select all', 'Every row ticks at the same moment. No stagger.', '200ms in all', <Code key="f">--gw-cbx-tick-duration</Code>],
+          ['Page load', 'Boxes that are already ticked or mixed show at once.', 'None', '—'],
+        ]}
+      />
+      <div className={s.cards3}>
+        <div className={s.note}><h3>Why it moves this way</h3><p>Gateway is an encouraging coach: the tick is drawn like a pen mark, so finishing something feels noticed. Nothing bounces.</p></div>
+        <div className={s.note}><h3>Unticking stays quiet</h3><p>Changing your mind is not a mistake. The tick fades, with no red and no reverse drawing.</p></div>
+        <div className={s.note}><h3>Reduced motion</h3><p>Fill, tick and bar appear at once. The state always changes; only the movement goes.</p></div>
+      </div>
+    </>
+  );
+}
+
 /* ---------- 06 Groups & patterns ---------- */
 function SelectAll() {
   const items = ['Number series', 'Blood relations', 'Syllogisms'];
@@ -265,7 +296,7 @@ function Tokens() {
         <div className={`${s.note} ${s.warn}`}><h3>Decision: hover purple</h3><p>The PDF gives #5323D6 for the on-state hover. No Gateway token has that value. The component uses <Code>action-hover</Code> (purple 600, #4F1BD6), the same step the other controls use. Say if the Figma value should win; it would need a new primitive.</p></div>
         <div className={`${s.note} ${s.warn}`}><h3>Decision: disabled contrast</h3><p>A white glyph on the slate 100 disabled fill is about 1.1:1, so the check is barely visible. That follows the PDF (keep the glyph) but won&apos;t read for everyone; a slate 400 glyph would.</p></div>
         <div className={`${s.note} ${s.warn}`}><h3>Decision: border widths</h3><p>The 1.8px border isn&apos;t on the size scale. Rounding it to 2px (<Code>size-2</Code>) would remove the one-off.</p></div>
-        <div className={`${s.note} ${s.warn}`}><h3>Not in the PDF</h3><p>Fill and border transition (140ms, standard easing), the disabled label colour (unchanged) and the legend line height (20px) are chosen, not specified.</p></div>
+        <div className={`${s.note} ${s.warn}`}><h3>Not in the PDF</h3><p>Fill and border transition (140ms, standard easing), the tick drawing (200ms), the disabled label colour (unchanged) and the legend line height (20px) are chosen, not specified.</p></div>
       </div>
       <p className={s.foot}>Three tiers: primitives (raw values) → semantic (a job) → component (<Code>--gw-cbx-*</Code>). Screens use semantic tokens, components use component tokens, and only <Code>tokens.css</Code> mentions a primitive.</p>
     </>
@@ -306,11 +337,8 @@ export function CheckboxGuidelines() {
         />
       </Section>
 
-      <Section n="05" title="Playground" lead="Open the Playground story: the preview is a real checkbox, so click it or press Space. Set a value, a state and a density with the controls.">
-        <div className={s.demoCard}>
-          <div className={s.demoStage}><Checkbox label="Include explanations" /></div>
-          <p>Try Tab, then Space. The focus ring only appears for keyboard focus.</p>
-        </div>
+      <Section n="05" title="Motion & playground" lead="These are real checkboxes: click them, or press Tab, then Space. For every value, state and density, open the Playground story.">
+        <Motion />
       </Section>
 
       <Section n="06" title="Groups & patterns" lead="Most checkboxes live in a group. These are the five shapes the Question Bank and student screens need. The select-all and error examples work.">
@@ -357,6 +385,7 @@ export function CheckboxGuidelines() {
             ['Keyboard', <>Tab moves to it, Space toggles it. The focus ring shows on <Code>:focus-visible</Code> only.</>],
             ['Indeterminate', <>Set on the native input, so it is announced as mixed. Only on a parent; clicking it selects all, then clears.</>],
             ['Error', <>Message in text, linked with <Code>aria-describedby</Code>; <Code>aria-invalid</Code> is set. Colour is never the only signal.</>],
+            ['Motion', <>The fill, the tick and the bar only animate under <Code>prefers-reduced-motion: no-preference</Code>. The value changes at once for screen readers, before the drawing ends.</>],
             ['Touch', <>Use the touch row padding on phones and test screens: at least 44px tall.</>],
           ]}
         />
