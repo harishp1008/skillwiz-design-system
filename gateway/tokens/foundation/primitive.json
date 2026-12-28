@@ -1160,6 +1160,14 @@
         "$scale": "900",
         "$description": "Dialog PDF: scrim over the page. New."
       }
+    },
+    "white-alpha": {
+      "18": {
+        "$value": "rgba(255, 255, 255, 0.18)",
+        "$ramp": "slate-alpha",
+        "$scale": "900",
+        "$description": "Translucent white for tracks on deep purple."
+      }
     }
   },
   "font-family": {
@@ -1690,6 +1698,10 @@
     "8000": {
       "$value": "8000ms",
       "$description": "Toast PDF: time a message with an action stays."
+    },
+    "1200": {
+      "$value": "1200ms",
+      "$description": "One pass of a moving bar."
     }
   },
   "easing": {

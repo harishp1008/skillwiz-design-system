@@ -7037,5 +7037,127 @@
       "$value": "{motion.easing.standard}",
       "$description": "Tick appearing."
     }
+  },
+  "progress-bar": {
+    "track": {
+      "$value": "{color.bg.progress-track}",
+      "$description": "Progress bar PDF: track."
+    },
+    "fill": {
+      "$value": "{color.status.progress.fill}",
+      "$description": "Progress bar PDF: default fill."
+    },
+    "fill-success": {
+      "$value": "{color.status.success.fill-strong}",
+      "$description": "Progress bar PDF: finished fill."
+    },
+    "fill-neutral": {
+      "$value": "{color.status.neutral.fill}",
+      "$description": "Progress bar PDF: neutral fill and the before part."
+    },
+    "fill-warning": {
+      "$value": "{color.status.warning.fill-strong}",
+      "$description": "Progress bar PDF: warning fill."
+    },
+    "fill-inverse": {
+      "$value": "{color.status.progress.fill-inverse}",
+      "$description": "Progress bar PDF: fill on deep purple."
+    },
+    "track-inverse": {
+      "$value": "{color.bg.progress-track-inverse}",
+      "$description": "Progress bar PDF: track on deep purple."
+    },
+    "target": {
+      "$value": "{color.text.primary}",
+      "$description": "Progress bar PDF: target line."
+    },
+    "h-sm": {
+      "$value": "{size.progress-sm}",
+      "$description": "Progress bar PDF: small height."
+    },
+    "h-md": {
+      "$value": "{size.progress-md}",
+      "$description": "Progress bar PDF: medium height."
+    },
+    "radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Progress bar PDF: pill radius."
+    },
+    "min-w": {
+      "$value": "{size.progress-min-w}",
+      "$description": "Progress bar PDF: least width."
+    },
+    "gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Progress bar PDF: space between text and bar."
+    },
+    "target-w": {
+      "$value": "{size.progress-target-w}",
+      "$description": "Progress bar PDF: target line width."
+    },
+    "target-over": {
+      "$value": "{space.segment}",
+      "$description": "Progress bar PDF: target line above and below the bar."
+    },
+    "split-gap": {
+      "$value": "{space.hairline}",
+      "$description": "Progress bar PDF: space between before and after."
+    },
+    "indeterminate-w": {
+      "$value": "32%",
+      "$source": "observed",
+      "$description": "Progress bar PDF: length of the moving fill, read from the figure.",
+      "$status": "provisional"
+    },
+    "tick-gap": {
+      "$value": "4px",
+      "$source": "observed",
+      "$description": "Progress bar PDF: space between the tick and the value, read from the figure.",
+      "$status": "provisional"
+    },
+    "label": {
+      "$value": "{color.text.primary}",
+      "$description": "Progress bar PDF: label colour."
+    },
+    "label-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Progress bar PDF: label size."
+    },
+    "label-lh": {
+      "$value": "{type.label.md.line-height}",
+      "$description": "Progress bar PDF: label line height."
+    },
+    "label-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Progress bar PDF: label weight."
+    },
+    "text": {
+      "$value": "{color.text.secondary}",
+      "$description": "Progress bar PDF: value and helper colour."
+    },
+    "text-size": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Progress bar PDF: value and helper size."
+    },
+    "text-lh": {
+      "$value": "{type.body.sm.line-height}",
+      "$description": "Progress bar PDF: value and helper line height."
+    },
+    "text-weight": {
+      "$value": "{type.body.sm.weight}",
+      "$description": "Progress bar PDF: value and helper weight."
+    },
+    "text-success": {
+      "$value": "{color.status.success.text}",
+      "$description": "Progress bar PDF: finished value with its tick."
+    },
+    "label-inverse": {
+      "$value": "{color.text.inverse}",
+      "$description": "Progress bar PDF: label on deep purple."
+    },
+    "text-inverse": {
+      "$value": "{color.text.on-deep-2}",
+      "$description": "Progress bar PDF: value on deep purple."
+    }
   }
 }
