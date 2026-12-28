@@ -1,0 +1,6 @@
+/* Too long for one line: a level wraps together with its separator. */
+.root { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gw-breadcrumb-gap); font-family: var(--gw-font-family-base); }
+.label { margin-inline-end: var(--gw-breadcrumb-gap); color: var(--gw-breadcrumb-link); font-size: var(--gw-breadcrumb-size); line-height: var(--gw-breadcrumb-lh); }
+.step { display: inline-flex; align-items: center; gap: var(--gw-breadcrumb-gap); min-width: 0; }
+.sep { display: inline-flex; flex: none; color: var(--gw-breadcrumb-separator); }
+.code { display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: var(--gw-breadcrumb-code-size); height: var(--gw-breadcrumb-code-size); border-radius: var(--gw-breadcrumb-more-radius); background: var(--gw-breadcrumb-code-bg); color: var(--gw-breadcrumb-code-fg); font-size: var(--gw-breadcrumb-code-text); font-weight: var(--gw-breadcrumb-current-weight-lg); }

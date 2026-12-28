@@ -2738,6 +2738,10 @@
     "table-header": {
       "$value": "{radius.md}",
       "$description": "Data table PDF: header row and focused row corner."
+    },
+    "crumb-more": {
+      "$value": "{radius.sm}",
+      "$description": "Breadcrumb PDF: the “…” button corner."
     }
   },
   "size": {
@@ -3254,6 +3258,22 @@
     "count-badge-corner": {
       "$value": "{size.18}",
       "$description": "Count badge height on the corner of an icon button."
+    },
+    "crumb-more-w": {
+      "$value": "{size.24}",
+      "$description": "Breadcrumb PDF: the “…” button width."
+    },
+    "crumb-more-h": {
+      "$value": "{size.20}",
+      "$description": "Breadcrumb PDF: the “…” button height."
+    },
+    "crumb-name-max": {
+      "$value": "{size.160}",
+      "$description": "Breadcrumb PDF: parents are cut at this width."
+    },
+    "crumb-code": {
+      "$value": "{size.20}",
+      "$description": "Breadcrumb PDF: subject code chip."
     }
   },
   "layout": {

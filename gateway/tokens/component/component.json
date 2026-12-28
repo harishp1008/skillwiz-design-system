@@ -7037,5 +7037,205 @@
       "$value": "{motion.easing.standard}",
       "$description": "Tick appearing."
     }
+  },
+  "breadcrumb": {
+    "link": {
+      "$value": "{color.text.secondary}",
+      "$description": "Breadcrumb PDF: link colour."
+    },
+    "link-hover": {
+      "$value": "{color.text.brand}",
+      "$description": "Breadcrumb PDF: link under the pointer and pressed."
+    },
+    "link-bg-pressed": {
+      "$value": "{color.bg.brand-wash-light}",
+      "$description": "Breadcrumb PDF: pressed background."
+    },
+    "current": {
+      "$value": "{color.text.primary}",
+      "$description": "Breadcrumb PDF: current page."
+    },
+    "separator": {
+      "$value": "{color.text.placeholder}",
+      "$description": "Breadcrumb PDF: separator."
+    },
+    "gap": {
+      "$value": "{space.segment}",
+      "$description": "Breadcrumb PDF: gap between parts."
+    },
+    "size": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Breadcrumb PDF: medium text size."
+    },
+    "lh": {
+      "$value": "{type.body.sm.line-height}",
+      "$description": "Breadcrumb PDF: medium line height."
+    },
+    "weight": {
+      "$value": "{type.body.sm.weight}",
+      "$description": "Breadcrumb PDF: link weight."
+    },
+    "current-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Breadcrumb PDF: current page weight."
+    },
+    "size-lg": {
+      "$value": "{type.heading.h4.size}",
+      "$description": "Breadcrumb PDF: large text size."
+    },
+    "lh-lg": {
+      "$value": "{type.body.lg.line-height}",
+      "$description": "Breadcrumb PDF: large line height."
+    },
+    "current-weight-lg": {
+      "$value": "{type.heading.h4.weight}",
+      "$description": "Breadcrumb PDF: large current page weight."
+    },
+    "focus": {
+      "$value": "{color.focus.ring}",
+      "$description": "Breadcrumb PDF: focus ring colour."
+    },
+    "focus-w": {
+      "$value": "{size.focus-ring.width}",
+      "$description": "Breadcrumb PDF: focus ring width."
+    },
+    "focus-radius": {
+      "$value": "{radius.focus}",
+      "$description": "Breadcrumb PDF: focus corner."
+    },
+    "hit": {
+      "$value": "{size.control.lg}",
+      "$description": "Breadcrumb PDF: tap height."
+    },
+    "name-max-w": {
+      "$value": "{size.crumb-name-max}",
+      "$description": "Breadcrumb PDF: widest a parent name gets."
+    },
+    "more-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Breadcrumb PDF: the “…” button."
+    },
+    "more-bg-open": {
+      "$value": "{color.bg.brand-wash}",
+      "$description": "Breadcrumb PDF: the “…” button while open. Read from the figure."
+    },
+    "more-radius": {
+      "$value": "{radius.crumb-more}",
+      "$description": "Breadcrumb PDF: the “…” button corner."
+    },
+    "more-w": {
+      "$value": "{size.crumb-more-w}",
+      "$description": "Breadcrumb PDF: the “…” button width."
+    },
+    "more-h": {
+      "$value": "{size.crumb-more-h}",
+      "$description": "Breadcrumb PDF: the “…” button height."
+    },
+    "menu-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Breadcrumb PDF: menu surface."
+    },
+    "menu-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Breadcrumb PDF: menu outline."
+    },
+    "menu-radius": {
+      "$value": "{radius.menu}",
+      "$description": "Breadcrumb PDF: menu corner."
+    },
+    "menu-shadow": {
+      "$value": "{shadow.popover}",
+      "$description": "Breadcrumb PDF: menu shadow."
+    },
+    "menu-pad": {
+      "$value": "{space.inset-xs}",
+      "$description": "Breadcrumb PDF: menu padding."
+    },
+    "menu-min-w": {
+      "$value": "220px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Breadcrumb PDF: menu width. Read from the figure."
+    },
+    "entry-h": {
+      "$value": "{size.control.sm}",
+      "$description": "Breadcrumb PDF: menu item height."
+    },
+    "entry-px": {
+      "$value": "{space.row-gap}",
+      "$description": "Breadcrumb PDF: menu item side padding. Read from the figure."
+    },
+    "entry-radius": {
+      "$value": "{radius.menu-item}",
+      "$description": "Breadcrumb PDF: menu item corner."
+    },
+    "entry-size": {
+      "$value": "{type.body.md.size}",
+      "$description": "Breadcrumb PDF: menu item text size. Read from the figure."
+    },
+    "entry-bg-hover": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Breadcrumb PDF: menu item under the pointer."
+    },
+    "tip-bg": {
+      "$value": "{color.bg.inverse}",
+      "$description": "Breadcrumb PDF: full name tooltip surface. Read from the figure."
+    },
+    "tip-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Breadcrumb PDF: full name tooltip text. Read from the figure."
+    },
+    "tip-size": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Breadcrumb PDF: tooltip text size. Read from the figure."
+    },
+    "tip-px": {
+      "$value": "{space.icon-label}",
+      "$description": "Breadcrumb PDF: tooltip side padding. Read from the figure."
+    },
+    "tip-py": {
+      "$value": "{space.segment}",
+      "$description": "Breadcrumb PDF: tooltip top and bottom padding. Read from the figure."
+    },
+    "tip-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Breadcrumb PDF: tooltip corner. Read from the figure."
+    },
+    "tip-offset": {
+      "$value": "{space.icon-label}",
+      "$description": "Breadcrumb PDF: gap to the tooltip and menu. Read from the figure."
+    },
+    "skeleton": {
+      "$value": "{color.bg.skeleton}",
+      "$description": "Breadcrumb PDF: loading name."
+    },
+    "skeleton-w": {
+      "$value": "96px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Breadcrumb PDF: loading name width. Read from the figure."
+    },
+    "skeleton-h": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Breadcrumb PDF: loading name height. Read from the figure."
+    },
+    "code-bg": {
+      "$value": "{color.bg.brand-wash}",
+      "$description": "Breadcrumb PDF: subject code chip. Read from the figure."
+    },
+    "code-fg": {
+      "$value": "{color.text.brand}",
+      "$description": "Breadcrumb PDF: subject code text. Read from the figure."
+    },
+    "code-text": {
+      "$value": "{type.label.sm.size}",
+      "$description": "Breadcrumb PDF: subject code size. Read from the figure."
+    },
+    "code-size": {
+      "$value": "{size.crumb-code}",
+      "$description": "Breadcrumb PDF: subject code chip."
+    }
   }
 }

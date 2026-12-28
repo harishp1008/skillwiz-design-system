@@ -17,3 +17,4 @@ export * from './Switch';
 export * from './Toast';
 export * from './FilterChips';
 export * from './CountBadge';
+export * from './Breadcrumb';
