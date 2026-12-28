@@ -1,0 +1,32 @@
+/* Documentation chrome for the Breadcrumb page, on top of the shared page chrome. */
+.anatomy { overflow-x: auto; border-radius: 16px; }
+.board { position: relative; width: 1312px; height: 198px; margin: 0 auto; }
+.specimen { position: absolute; left: 341px; top: 100px; }
+.zoom { width: 420px; zoom: 1.7; }
+.lead { position: absolute; background: var(--gw-color-action-primary); }
+.dot { position: absolute; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--gw-color-action-primary); }
+.mark { position: absolute; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--gw-color-action-primary); color: var(--gw-color-text-inverse); font-size: 11px; font-weight: 700; }
+.note { position: absolute; color: var(--gw-color-violet-800); font-family: var(--gw-font-family-code); font-size: 11px; line-height: 16px; white-space: nowrap; }
+.caption { position: absolute; left: 24px; bottom: 16px; margin: 0; color: var(--gw-color-text-secondary); font-size: 12px; }
+ol.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.types { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 2.8fr) minmax(0, 5.8fr); gap: 24px; align-items: start; }
+.tall { min-height: 170px; }
+.open { min-height: 170px; justify-content: flex-start; padding-top: 30px; }
+.open > nav { width: 264px; }
+.picking { min-height: 228px; justify-content: flex-start; padding-top: 34px; }
+/* The figure draws the menu below, wherever the page is scrolled to. */
+.picking div[data-placement='top'] { top: calc(100% + var(--gw-select-menu-offset)); bottom: auto; }
+.wrap { width: 480px; max-width: 100%; }
+.wrap > div { justify-content: center; }
+.rows { display: flex; flex-direction: column; gap: 20px; }
+.only { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; }
+.screen { box-sizing: border-box; min-height: 140px; padding: 24px; border: 1px solid var(--gw-color-border-subtle); border-radius: 16px; background: var(--gw-color-bg-canvas); }
+.cover { background: linear-gradient(100deg, var(--gw-color-cover-violet-base-start), var(--gw-color-cover-violet-base-mid), var(--gw-color-cover-violet-base-end)); }
+.title { margin: 8px 0 0; font-size: 28px; line-height: 34px; font-weight: 700; }
+.subtitle { margin: 10px 0 0; color: var(--gw-color-text-secondary); font-size: 14px; }
+.below { margin-top: 16px; }
+.cap { margin: 16px 0 6px; font-size: 15px; font-weight: 700; }
+.capNote, .after { margin: 0; color: var(--gw-color-text-secondary); font-size: 14px; line-height: 20px; }
+.well { min-height: 148px; }
+.tile { padding: 22px 24px; border: 1px solid var(--gw-color-border-subtle); border-radius: 14px; background: var(--gw-color-bg-surface); }
+@media (max-width: 1100px) { .types { grid-template-columns: minmax(0, 1fr); } ol.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

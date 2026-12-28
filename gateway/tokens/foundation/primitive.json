@@ -1632,6 +1632,10 @@
     "1360": {
       "$value": "1360px",
       "$description": "Dialog PDF: greatest width of the full dialog. New."
+    },
+    "160": {
+      "$value": "160px",
+      "$description": "Size step for text cut-off widths."
     }
   },
   "breakpoint": {
