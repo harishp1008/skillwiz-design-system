@@ -89,6 +89,11 @@ const toks = (...paths: string[]) => (
 );
 
 const meaning: Record<IconName, string> = {
+  atom: 'Science subject on a cover',
+  zap: 'Exam subject on a cover',
+  'message-circle': 'Communication subject on a cover',
+  'chart-column': 'Data subject on a cover',
+  building: 'Company exam on a cover',
   house: 'Home, the first level of a breadcrumb',
   'align-start-horizontal': 'Align items to the top',
   book: 'A single course or title',

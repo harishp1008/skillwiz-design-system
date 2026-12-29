@@ -7,26 +7,22 @@ export function AssessmentCoverSpec() {
       sourcePath="gateway/domain/AssessmentCover"
       code={`import { AssessmentCover, HeaderBanner } from '@/domain';
 
-// Card cover: 16:9, at the top of an assessment card.
+// Card cover: 148 high. The card clips the corners.
 <AssessmentCover color="indigo" icon="list-checks" tag="Practice" />
+<AssessmentCover color="indigo" imageUrl={test.coverUrl} tag="Exam · proctored" />
+<AssessmentCover color="indigo" size="ongoing" icon="building" />
 
-// Header banner: same colour, opens the detail page. You place the content.
-<HeaderBanner color="indigo" icon="list-checks">
-  <p>Assessments › Details</p>
+// Header banner: same colour on the details page.
+<HeaderBanner color="indigo" action={<Button label="Enroll now" />}>
+  <Breadcrumbs>{trail}</Breadcrumbs>
   <h1>proctor_4</h1>
-  {/* author, stats and the action */}
-</HeaderBanner>
-
-// A card joined under the banner: only the top corners are round.
-<HeaderBanner color="indigo" joined>…</HeaderBanner>`}
+  {/* details and facts */}
+</HeaderBanner>`}
       props={[
-        { prop: 'AssessmentCover · color', type: "'violet' | 'indigo' | 'blue' | 'teal' | 'green' | 'yellow' | 'orange' | 'pink'", notes: 'One colour per subject, stored with the subject. Never random per card.' },
-        { prop: 'AssessmentCover · icon', type: 'IconName', notes: 'The subject icon in the white 64px tile. Default list-checks. The icon takes the colour’s ink.' },
-        { prop: 'AssessmentCover · tag', type: 'string', notes: 'The type tag at the top-left, 12px in from the corner, such as “Practice”. Leave out for none.' },
-        { prop: 'HeaderBanner · color', type: "same eight colours", notes: 'The colour of the card the student clicked.' },
-        { prop: 'HeaderBanner · icon', type: 'IconName', notes: 'The subject icon in the white 72px tile, top-left of the content.' },
-        { prop: 'HeaderBanner · joined', type: 'boolean', notes: 'Round the top corners only when a card is joined underneath. Default false.' },
-        { prop: 'HeaderBanner · children', type: 'ReactNode', notes: 'Breadcrumb, title (the page’s only h1), tags, author, stats, action. Keep text out of the right 360px; only a button may sit over the blob.' },
+        { prop: 'color', type: 'CoverColor', notes: 'Required. Saved with the test.' },
+        { prop: 'imageUrl', type: 'string', notes: 'Card only. Falls back to the colour if it fails to load.' },
+        { prop: 'action', type: 'ReactNode', notes: 'Banner only. One primary button.' },
+        { prop: 'other props', type: 'see Properties', notes: 'Full list in Properties.' },
       ]}
     />
   );

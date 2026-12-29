@@ -1928,7 +1928,7 @@
           "$description": "Assessment cover PDF: banner title line height."
         },
         "weight": {
-          "$value": "{font-weight.extrabold}",
+          "$value": "{font-weight.bold}",
           "$description": "Assessment cover PDF: banner title weight."
         }
       }
@@ -2612,6 +2612,10 @@
     "badge-px-corner": {
       "$value": "{space.1}",
       "$description": "Count badge side padding on a corner."
+    },
+    "banner-pad-narrow": {
+      "$value": "{space.5}",
+      "$description": "Assessment cover PDF: banner padding on narrow screens."
     }
   },
   "radius": {
@@ -3298,6 +3302,22 @@
     "crumb-code": {
       "$value": "{size.20}",
       "$description": "Breadcrumb PDF: subject code chip."
+    },
+    "cover-height": {
+      "$value": "{size.148}",
+      "$description": "Assessment cover PDF: card cover height."
+    },
+    "cover-ongoing-width": {
+      "$value": "{size.280}",
+      "$description": "Assessment cover PDF: ongoing card cover width."
+    },
+    "cover-ongoing-icon": {
+      "$value": "{size.26}",
+      "$description": "Assessment cover PDF: icon on the ongoing card."
+    },
+    "banner-action-inset": {
+      "$value": "{size.160}",
+      "$description": "Assessment cover PDF: banner button, from the right edge."
     }
   },
   "layout": {

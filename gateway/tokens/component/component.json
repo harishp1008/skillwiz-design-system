@@ -4457,11 +4457,6 @@
       "$value": "{radius.cover}",
       "$description": "Assessment cover PDF: Cover corner. The top corners only on a card."
     },
-    "ratio": {
-      "$value": "16 / 9",
-      "$description": "Assessment cover PDF: card cover ratio, wide.",
-      "$source": "documented"
-    },
     "border": {
       "$value": "{color.border.cover}",
       "$description": "Assessment cover PDF: Banner outline."
@@ -4530,108 +4525,29 @@
       "$value": "{color.text.on-cover}",
       "$description": "Assessment cover PDF: Meta, labels and breadcrumb text."
     },
-    "hill-fill": {
-      "$value": "{color.bg.surface}",
-      "$description": "Assessment cover PDF: Hill fill."
+    "height": {
+      "$value": "{size.cover-height}",
+      "$description": "Assessment cover PDF: card cover height."
     },
-    "hill-opacity-top": {
-      "$value": "0.75",
-      "$description": "Assessment cover PDF: Hill, white at the top.",
-      "$source": "documented"
+    "ongoing-width": {
+      "$value": "{size.cover-ongoing-width}",
+      "$description": "Assessment cover PDF: ongoing cover width."
     },
-    "hill-opacity-bottom": {
-      "$value": "0.35",
-      "$description": "Assessment cover PDF: Hill, white at the bottom.",
-      "$source": "documented"
+    "ongoing-tile-size": {
+      "$value": "{size.banner-tile}",
+      "$description": "Assessment cover PDF: icon tile on the ongoing card."
     },
-    "grain-opacity": {
-      "$value": "0.5",
-      "$description": "Assessment cover PDF: Paper grain strength, blended as overlay.",
-      "$source": "documented"
+    "ongoing-icon-size": {
+      "$value": "{size.cover-ongoing-icon}",
+      "$description": "Assessment cover PDF: icon on the ongoing card."
     },
-    "leaf-back-opacity": {
-      "$value": "0.35",
-      "$description": "Assessment cover PDF: Back leaf, accent strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
+    "tag-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Assessment cover PDF: between the tag and the status pill."
     },
-    "leaf-front-opacity": {
-      "$value": "0.9",
-      "$description": "Assessment cover PDF: Front leaf, accent strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "curl-opacity": {
-      "$value": "0.35",
-      "$description": "Assessment cover PDF: Curl, white strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "edge-opacity": {
-      "$value": "0.3",
-      "$description": "Assessment cover PDF: Blob edge, accent strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "dot-small-opacity": {
-      "$value": "0.4",
-      "$description": "Assessment cover PDF: Small dot, accent strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-leaf-w": {
-      "$value": "161px",
-      "$description": "Assessment cover PDF: Leaves, width at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-leaf-h": {
-      "$value": "120px",
-      "$description": "Assessment cover PDF: Leaves, height at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-hill-w": {
-      "$value": "170px",
-      "$description": "Assessment cover PDF: Hill, width at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-hill-h": {
-      "$value": "40px",
-      "$description": "Assessment cover PDF: Hill, height at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-blob-w": {
-      "$value": "105px",
-      "$description": "Assessment cover PDF: Blob and edge, width at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-blob-h": {
-      "$value": "91px",
-      "$description": "Assessment cover PDF: Blob and edge, height at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-sparkle": {
-      "$value": "38px",
-      "$description": "Assessment cover PDF: Sparkle. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-dot": {
-      "$value": "14px",
-      "$description": "Assessment cover PDF: Large dot. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-dot-small": {
-      "$value": "6px",
-      "$description": "Assessment cover PDF: Small dot. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
+    "tile-shadow": {
+      "$value": "{shadow.popover}",
+      "$description": "Assessment cover PDF: lift under the white tile."
     }
   },
   "banner": {
@@ -4671,49 +4587,19 @@
       "$value": "{type.cover.banner-title.weight}",
       "$description": "Assessment cover PDF: Title weight."
     },
-    "leaf-scale": {
-      "$value": "0.6",
-      "$description": "Assessment cover PDF: Leaves, behind the icon tile.",
-      "$source": "documented"
+    "action-inset": {
+      "$value": "{size.banner-action-inset}",
+      "$description": "Assessment cover PDF: button from the right edge."
     },
-    "corner-scale": {
-      "$value": "1.25",
-      "$description": "Assessment cover PDF: Hill and blob in the bottom-right corner.",
-      "$source": "documented"
+    "pad-narrow": {
+      "$value": "{space.banner-pad-narrow}",
+      "$description": "Assessment cover PDF: padding on narrow screens."
     },
-    "sparkle-right": {
-      "$value": "140px",
-      "$description": "Assessment cover PDF: Sparkle, distance from the right edge.",
-      "$source": "documented"
-    },
-    "dot-inset": {
-      "$value": "18px",
-      "$description": "Assessment cover PDF: Large dot, distance from the bottom-left corner.",
-      "$source": "documented"
-    },
-    "sparkle-top": {
-      "$value": "28px",
-      "$description": "Assessment cover PDF: Sparkle, distance from the top. Measured from the PDF, which gives no value.",
+    "art-scale-narrow": {
+      "$value": 0.7,
       "$source": "observed",
-      "$status": "provisional"
-    },
-    "hill-right": {
-      "$value": "150px",
-      "$description": "Assessment cover PDF: Hill, distance from the right edge. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "dot-small-top": {
-      "$value": "84px",
-      "$description": "Assessment cover PDF: Small dot, distance from the top. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "dot-small-right": {
-      "$value": "20px",
-      "$description": "Assessment cover PDF: Small dot, distance from the right edge. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
+      "$status": "provisional",
+      "$description": "Assessment cover PDF: smaller corner art on narrow screens. Read from the figure."
     }
   },
   "rte": {

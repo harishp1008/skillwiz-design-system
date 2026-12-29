@@ -1636,6 +1636,18 @@
     "160": {
       "$value": "160px",
       "$description": "Size step for text cut-off widths."
+    },
+    "26": {
+      "$value": "26px",
+      "$description": "Size step for small cover icons."
+    },
+    "148": {
+      "$value": "148px",
+      "$description": "Size step for card covers."
+    },
+    "280": {
+      "$value": "280px",
+      "$description": "Size step for wide card columns."
     }
   },
   "breakpoint": {
