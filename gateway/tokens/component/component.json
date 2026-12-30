@@ -12,6 +12,18 @@
       "$value": "16px",
       "$source": "documented",
       "$description": "Layout PDF: cards use this radius. It is not on the radius scale; see Decisions needed."
+    },
+    "bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Community card PDF: card fill."
+    },
+    "border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Community card PDF: card border."
+    },
+    "p": {
+      "$value": "{space.card-padding}",
+      "$description": "Community card PDF: card padding."
     }
   },
   "btn": {
@@ -320,6 +332,10 @@
       "$source": "observed",
       "$description": "Direction of the fill gradients. The PDF gives none.",
       "$status": "provisional"
+    },
+    "ghost-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Community card PDF: quiet label and icon of a ghost button."
     }
   },
   "cbx": {
@@ -4441,11 +4457,6 @@
       "$value": "{radius.cover}",
       "$description": "Assessment cover PDF: Cover corner. The top corners only on a card."
     },
-    "ratio": {
-      "$value": "16 / 9",
-      "$description": "Assessment cover PDF: card cover ratio, wide.",
-      "$source": "documented"
-    },
     "border": {
       "$value": "{color.border.cover}",
       "$description": "Assessment cover PDF: Banner outline."
@@ -4514,108 +4525,29 @@
       "$value": "{color.text.on-cover}",
       "$description": "Assessment cover PDF: Meta, labels and breadcrumb text."
     },
-    "hill-fill": {
-      "$value": "{color.bg.surface}",
-      "$description": "Assessment cover PDF: Hill fill."
+    "height": {
+      "$value": "{size.cover-height}",
+      "$description": "Assessment cover PDF: card cover height."
     },
-    "hill-opacity-top": {
-      "$value": "0.75",
-      "$description": "Assessment cover PDF: Hill, white at the top.",
-      "$source": "documented"
+    "ongoing-width": {
+      "$value": "{size.cover-ongoing-width}",
+      "$description": "Assessment cover PDF: ongoing cover width."
     },
-    "hill-opacity-bottom": {
-      "$value": "0.35",
-      "$description": "Assessment cover PDF: Hill, white at the bottom.",
-      "$source": "documented"
+    "ongoing-tile-size": {
+      "$value": "{size.banner-tile}",
+      "$description": "Assessment cover PDF: icon tile on the ongoing card."
     },
-    "grain-opacity": {
-      "$value": "0.5",
-      "$description": "Assessment cover PDF: Paper grain strength, blended as overlay.",
-      "$source": "documented"
+    "ongoing-icon-size": {
+      "$value": "{size.cover-ongoing-icon}",
+      "$description": "Assessment cover PDF: icon on the ongoing card."
     },
-    "leaf-back-opacity": {
-      "$value": "0.35",
-      "$description": "Assessment cover PDF: Back leaf, accent strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
+    "tag-gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Assessment cover PDF: between the tag and the status pill."
     },
-    "leaf-front-opacity": {
-      "$value": "0.9",
-      "$description": "Assessment cover PDF: Front leaf, accent strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "curl-opacity": {
-      "$value": "0.35",
-      "$description": "Assessment cover PDF: Curl, white strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "edge-opacity": {
-      "$value": "0.3",
-      "$description": "Assessment cover PDF: Blob edge, accent strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "dot-small-opacity": {
-      "$value": "0.4",
-      "$description": "Assessment cover PDF: Small dot, accent strength. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-leaf-w": {
-      "$value": "161px",
-      "$description": "Assessment cover PDF: Leaves, width at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-leaf-h": {
-      "$value": "120px",
-      "$description": "Assessment cover PDF: Leaves, height at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-hill-w": {
-      "$value": "170px",
-      "$description": "Assessment cover PDF: Hill, width at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-hill-h": {
-      "$value": "40px",
-      "$description": "Assessment cover PDF: Hill, height at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-blob-w": {
-      "$value": "105px",
-      "$description": "Assessment cover PDF: Blob and edge, width at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-blob-h": {
-      "$value": "91px",
-      "$description": "Assessment cover PDF: Blob and edge, height at one times. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-sparkle": {
-      "$value": "38px",
-      "$description": "Assessment cover PDF: Sparkle. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-dot": {
-      "$value": "14px",
-      "$description": "Assessment cover PDF: Large dot. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "art-dot-small": {
-      "$value": "6px",
-      "$description": "Assessment cover PDF: Small dot. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
+    "tile-shadow": {
+      "$value": "{shadow.popover}",
+      "$description": "Assessment cover PDF: lift under the white tile."
     }
   },
   "banner": {
@@ -4655,49 +4587,19 @@
       "$value": "{type.cover.banner-title.weight}",
       "$description": "Assessment cover PDF: Title weight."
     },
-    "leaf-scale": {
-      "$value": "0.6",
-      "$description": "Assessment cover PDF: Leaves, behind the icon tile.",
-      "$source": "documented"
+    "action-inset": {
+      "$value": "{size.banner-action-inset}",
+      "$description": "Assessment cover PDF: button from the right edge."
     },
-    "corner-scale": {
-      "$value": "1.25",
-      "$description": "Assessment cover PDF: Hill and blob in the bottom-right corner.",
-      "$source": "documented"
+    "pad-narrow": {
+      "$value": "{space.banner-pad-narrow}",
+      "$description": "Assessment cover PDF: padding on narrow screens."
     },
-    "sparkle-right": {
-      "$value": "140px",
-      "$description": "Assessment cover PDF: Sparkle, distance from the right edge.",
-      "$source": "documented"
-    },
-    "dot-inset": {
-      "$value": "18px",
-      "$description": "Assessment cover PDF: Large dot, distance from the bottom-left corner.",
-      "$source": "documented"
-    },
-    "sparkle-top": {
-      "$value": "28px",
-      "$description": "Assessment cover PDF: Sparkle, distance from the top. Measured from the PDF, which gives no value.",
+    "art-scale-narrow": {
+      "$value": 0.7,
       "$source": "observed",
-      "$status": "provisional"
-    },
-    "hill-right": {
-      "$value": "150px",
-      "$description": "Assessment cover PDF: Hill, distance from the right edge. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "dot-small-top": {
-      "$value": "84px",
-      "$description": "Assessment cover PDF: Small dot, distance from the top. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
-    },
-    "dot-small-right": {
-      "$value": "20px",
-      "$description": "Assessment cover PDF: Small dot, distance from the right edge. Measured from the PDF, which gives no value.",
-      "$source": "observed",
-      "$status": "provisional"
+      "$status": "provisional",
+      "$description": "Assessment cover PDF: smaller corner art on narrow screens. Read from the figure."
     }
   },
   "rte": {
@@ -7036,6 +6938,440 @@
     "easing": {
       "$value": "{motion.easing.standard}",
       "$description": "Tick appearing."
+    }
+  },
+  "post": {
+    "liked": {
+      "$value": "{color.action.primary}",
+      "$description": "Your own like."
+    },
+    "submit-bg": {
+      "$value": "{color.action.primary}",
+      "$description": "Post button, solid fill."
+    },
+    "submit-bg-hover": {
+      "$value": "{color.action.hover}",
+      "$description": "Post button on hover."
+    },
+    "submit-bg-pressed": {
+      "$value": "{color.action.pressed}",
+      "$description": "Post button pressed."
+    },
+    "gap": {
+      "$value": "{space.card-gap}",
+      "$description": "Between the composer parts and between cards."
+    },
+    "gap-post": {
+      "$value": "{space.row-gap}",
+      "$description": "Between the parts of a post and beside the avatar."
+    },
+    "tag-h": {
+      "$value": "24px",
+      "$source": "documented",
+      "$description": "Role tag height."
+    },
+    "tag-px": {
+      "$value": "{space.icon-label}",
+      "$description": "Role tag side padding."
+    },
+    "tag-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Role tag corner."
+    },
+    "tag-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Role tag border."
+    },
+    "photo-max-h": {
+      "$value": "300px",
+      "$source": "documented",
+      "$description": "Tallest a photo shows in a post."
+    },
+    "photo-radius": {
+      "$value": "{radius.field}",
+      "$description": "Photo corner."
+    },
+    "photo-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Behind a photo while it loads."
+    },
+    "tile-size": {
+      "$value": "{size.control.md}",
+      "$description": "Icon tile of an attachment row."
+    },
+    "tile-radius": {
+      "$value": "{radius.icon-tile}",
+      "$description": "Icon tile corner."
+    },
+    "tile-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Icon tile fill."
+    },
+    "tile-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Icon tile glyph."
+    },
+    "menu-w": {
+      "$value": "180px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "More menu width, measured on the spec drawing."
+    },
+    "menu-item-h": {
+      "$value": "{size.control.sm}",
+      "$description": "Height of a menu item."
+    },
+    "menu-danger": {
+      "$value": "{color.status.error.text}",
+      "$description": "Destructive menu item."
+    },
+    "empty-tile": {
+      "$value": "{size.control.sm}",
+      "$description": "Icon tile of the empty state."
+    },
+    "empty-tile-bg": {
+      "$value": "{color.bg.brand-subtle}",
+      "$description": "Empty state tile fill."
+    },
+    "empty-tile-fg": {
+      "$value": "{color.text.brand}",
+      "$description": "Empty state glyph."
+    },
+    "skeleton": {
+      "$value": "{color.bg.skeleton}",
+      "$description": "Loading shapes."
+    },
+    "skeleton-bar-h": {
+      "$value": "14px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Loading bar height, measured on the spec drawing."
+    },
+    "hit": {
+      "$value": "{size.target.min}",
+      "$description": "Smallest touch target."
+    }
+  },
+  "progress-bar": {
+    "track": {
+      "$value": "{color.bg.progress-track}",
+      "$description": "Progress bar PDF: track."
+    },
+    "fill": {
+      "$value": "{color.status.progress.fill}",
+      "$description": "Progress bar PDF: default fill."
+    },
+    "fill-success": {
+      "$value": "{color.status.success.fill-strong}",
+      "$description": "Progress bar PDF: finished fill."
+    },
+    "fill-neutral": {
+      "$value": "{color.status.neutral.fill}",
+      "$description": "Progress bar PDF: neutral fill and the before part."
+    },
+    "fill-warning": {
+      "$value": "{color.status.warning.fill-strong}",
+      "$description": "Progress bar PDF: warning fill."
+    },
+    "fill-inverse": {
+      "$value": "{color.status.progress.fill-inverse}",
+      "$description": "Progress bar PDF: fill on deep purple."
+    },
+    "track-inverse": {
+      "$value": "{color.bg.progress-track-inverse}",
+      "$description": "Progress bar PDF: track on deep purple."
+    },
+    "target": {
+      "$value": "{color.text.primary}",
+      "$description": "Progress bar PDF: target line."
+    },
+    "h-sm": {
+      "$value": "{size.progress-sm}",
+      "$description": "Progress bar PDF: small height."
+    },
+    "h-md": {
+      "$value": "{size.progress-md}",
+      "$description": "Progress bar PDF: medium height."
+    },
+    "radius": {
+      "$value": "{radius.rounded}",
+      "$description": "Progress bar PDF: pill radius."
+    },
+    "min-w": {
+      "$value": "{size.progress-min-w}",
+      "$description": "Progress bar PDF: least width."
+    },
+    "gap": {
+      "$value": "{space.icon-label}",
+      "$description": "Progress bar PDF: space between text and bar."
+    },
+    "target-w": {
+      "$value": "{size.progress-target-w}",
+      "$description": "Progress bar PDF: target line width."
+    },
+    "target-over": {
+      "$value": "{space.segment}",
+      "$description": "Progress bar PDF: target line above and below the bar."
+    },
+    "split-gap": {
+      "$value": "{space.hairline}",
+      "$description": "Progress bar PDF: space between before and after."
+    },
+    "indeterminate-w": {
+      "$value": "32%",
+      "$source": "observed",
+      "$description": "Progress bar PDF: length of the moving fill, read from the figure.",
+      "$status": "provisional"
+    },
+    "tick-gap": {
+      "$value": "4px",
+      "$source": "observed",
+      "$description": "Progress bar PDF: space between the tick and the value, read from the figure.",
+      "$status": "provisional"
+    },
+    "label": {
+      "$value": "{color.text.primary}",
+      "$description": "Progress bar PDF: label colour."
+    },
+    "label-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Progress bar PDF: label size."
+    },
+    "label-lh": {
+      "$value": "{type.label.md.line-height}",
+      "$description": "Progress bar PDF: label line height."
+    },
+    "label-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Progress bar PDF: label weight."
+    },
+    "text": {
+      "$value": "{color.text.secondary}",
+      "$description": "Progress bar PDF: value and helper colour."
+    },
+    "text-size": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Progress bar PDF: value and helper size."
+    },
+    "text-lh": {
+      "$value": "{type.body.sm.line-height}",
+      "$description": "Progress bar PDF: value and helper line height."
+    },
+    "text-weight": {
+      "$value": "{type.body.sm.weight}",
+      "$description": "Progress bar PDF: value and helper weight."
+    },
+    "text-success": {
+      "$value": "{color.status.success.text}",
+      "$description": "Progress bar PDF: finished value with its tick."
+    },
+    "label-inverse": {
+      "$value": "{color.text.inverse}",
+      "$description": "Progress bar PDF: label on deep purple."
+    },
+    "text-inverse": {
+      "$value": "{color.text.on-deep-2}",
+      "$description": "Progress bar PDF: value on deep purple."
+    }
+  },
+  "breadcrumb": {
+    "link": {
+      "$value": "{color.text.secondary}",
+      "$description": "Breadcrumb PDF: link colour."
+    },
+    "link-hover": {
+      "$value": "{color.text.brand}",
+      "$description": "Breadcrumb PDF: link under the pointer and pressed."
+    },
+    "link-bg-pressed": {
+      "$value": "{color.bg.brand-wash-light}",
+      "$description": "Breadcrumb PDF: pressed background."
+    },
+    "current": {
+      "$value": "{color.text.primary}",
+      "$description": "Breadcrumb PDF: current page."
+    },
+    "separator": {
+      "$value": "{color.text.placeholder}",
+      "$description": "Breadcrumb PDF: separator."
+    },
+    "gap": {
+      "$value": "{space.segment}",
+      "$description": "Breadcrumb PDF: gap between parts."
+    },
+    "size": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Breadcrumb PDF: medium text size."
+    },
+    "lh": {
+      "$value": "{type.body.sm.line-height}",
+      "$description": "Breadcrumb PDF: medium line height."
+    },
+    "weight": {
+      "$value": "{type.body.sm.weight}",
+      "$description": "Breadcrumb PDF: link weight."
+    },
+    "current-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Breadcrumb PDF: current page weight."
+    },
+    "size-lg": {
+      "$value": "{type.heading.h4.size}",
+      "$description": "Breadcrumb PDF: large text size."
+    },
+    "lh-lg": {
+      "$value": "{type.body.lg.line-height}",
+      "$description": "Breadcrumb PDF: large line height."
+    },
+    "current-weight-lg": {
+      "$value": "{type.heading.h4.weight}",
+      "$description": "Breadcrumb PDF: large current page weight."
+    },
+    "focus": {
+      "$value": "{color.focus.ring}",
+      "$description": "Breadcrumb PDF: focus ring colour."
+    },
+    "focus-w": {
+      "$value": "{size.focus-ring.width}",
+      "$description": "Breadcrumb PDF: focus ring width."
+    },
+    "focus-radius": {
+      "$value": "{radius.focus}",
+      "$description": "Breadcrumb PDF: focus corner."
+    },
+    "hit": {
+      "$value": "{size.control.lg}",
+      "$description": "Breadcrumb PDF: tap height."
+    },
+    "name-max-w": {
+      "$value": "{size.crumb-name-max}",
+      "$description": "Breadcrumb PDF: widest a parent name gets."
+    },
+    "more-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Breadcrumb PDF: the “…” button."
+    },
+    "more-bg-open": {
+      "$value": "{color.bg.brand-wash}",
+      "$description": "Breadcrumb PDF: the “…” button while open. Read from the figure."
+    },
+    "more-radius": {
+      "$value": "{radius.crumb-more}",
+      "$description": "Breadcrumb PDF: the “…” button corner."
+    },
+    "more-w": {
+      "$value": "{size.crumb-more-w}",
+      "$description": "Breadcrumb PDF: the “…” button width."
+    },
+    "more-h": {
+      "$value": "{size.crumb-more-h}",
+      "$description": "Breadcrumb PDF: the “…” button height."
+    },
+    "menu-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Breadcrumb PDF: menu surface."
+    },
+    "menu-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Breadcrumb PDF: menu outline."
+    },
+    "menu-radius": {
+      "$value": "{radius.menu}",
+      "$description": "Breadcrumb PDF: menu corner."
+    },
+    "menu-shadow": {
+      "$value": "{shadow.popover}",
+      "$description": "Breadcrumb PDF: menu shadow."
+    },
+    "menu-pad": {
+      "$value": "{space.inset-xs}",
+      "$description": "Breadcrumb PDF: menu padding."
+    },
+    "menu-min-w": {
+      "$value": "220px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Breadcrumb PDF: menu width. Read from the figure."
+    },
+    "entry-h": {
+      "$value": "{size.control.sm}",
+      "$description": "Breadcrumb PDF: menu item height."
+    },
+    "entry-px": {
+      "$value": "{space.row-gap}",
+      "$description": "Breadcrumb PDF: menu item side padding. Read from the figure."
+    },
+    "entry-radius": {
+      "$value": "{radius.menu-item}",
+      "$description": "Breadcrumb PDF: menu item corner."
+    },
+    "entry-size": {
+      "$value": "{type.body.md.size}",
+      "$description": "Breadcrumb PDF: menu item text size. Read from the figure."
+    },
+    "entry-bg-hover": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Breadcrumb PDF: menu item under the pointer."
+    },
+    "tip-bg": {
+      "$value": "{color.bg.inverse}",
+      "$description": "Breadcrumb PDF: full name tooltip surface. Read from the figure."
+    },
+    "tip-fg": {
+      "$value": "{color.text.inverse}",
+      "$description": "Breadcrumb PDF: full name tooltip text. Read from the figure."
+    },
+    "tip-size": {
+      "$value": "{type.body.sm.size}",
+      "$description": "Breadcrumb PDF: tooltip text size. Read from the figure."
+    },
+    "tip-px": {
+      "$value": "{space.icon-label}",
+      "$description": "Breadcrumb PDF: tooltip side padding. Read from the figure."
+    },
+    "tip-py": {
+      "$value": "{space.segment}",
+      "$description": "Breadcrumb PDF: tooltip top and bottom padding. Read from the figure."
+    },
+    "tip-radius": {
+      "$value": "{radius.badge}",
+      "$description": "Breadcrumb PDF: tooltip corner. Read from the figure."
+    },
+    "tip-offset": {
+      "$value": "{space.icon-label}",
+      "$description": "Breadcrumb PDF: gap to the tooltip and menu. Read from the figure."
+    },
+    "skeleton": {
+      "$value": "{color.bg.skeleton}",
+      "$description": "Breadcrumb PDF: loading name."
+    },
+    "skeleton-w": {
+      "$value": "96px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Breadcrumb PDF: loading name width. Read from the figure."
+    },
+    "skeleton-h": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Breadcrumb PDF: loading name height. Read from the figure."
+    },
+    "code-bg": {
+      "$value": "{color.bg.brand-wash}",
+      "$description": "Breadcrumb PDF: subject code chip. Read from the figure."
+    },
+    "code-fg": {
+      "$value": "{color.text.brand}",
+      "$description": "Breadcrumb PDF: subject code text. Read from the figure."
+    },
+    "code-text": {
+      "$value": "{type.label.sm.size}",
+      "$description": "Breadcrumb PDF: subject code size. Read from the figure."
+    },
+    "code-size": {
+      "$value": "{size.crumb-code}",
+      "$description": "Breadcrumb PDF: subject code chip."
     }
   }
 }

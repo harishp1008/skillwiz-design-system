@@ -4841,5 +4841,379 @@
       "$description": "Time between repeats while a button is held.",
       "$source": "documented"
     }
+  },
+  "live-card": {
+    "bg": {
+      "$value": "{color.surface.default}",
+      "$description": "Card fill."
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$description": "Card border."
+    },
+    "border-critical": {
+      "$value": "{color.risk.high.solid}",
+      "$description": "Card border for the worst scores."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$description": "Card and camera border.",
+      "$source": "documented"
+    },
+    "radius": {
+      "$value": "{radius.card}",
+      "$description": "Card corners."
+    },
+    "padding": {
+      "$value": "{space.live-card-padding}",
+      "$description": "Inside the card."
+    },
+    "gap": {
+      "$value": "{space.live-card-gap}",
+      "$description": "Between cameras, actions and the header row."
+    },
+    "camera-ratio": {
+      "$value": "16 / 9",
+      "$description": "Shape of every camera.",
+      "$source": "documented"
+    },
+    "camera-min-width": {
+      "$value": "160px",
+      "$description": "Smallest camera a proctor can judge.",
+      "$source": "documented"
+    },
+    "hand-border": {
+      "$value": "{color.action.default}",
+      "$description": "Card border while a hand is raised."
+    },
+    "hand-border-width": {
+      "$value": "2px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Read from the drawing; the PDF table does not give it."
+    },
+    "hand-ring": {
+      "$value": "{color.action.tint}",
+      "$description": "Ring around a raised-hand card."
+    },
+    "hand-ring-width": {
+      "$value": "4px",
+      "$description": "Width of the raised-hand ring.",
+      "$source": "documented"
+    },
+    "camera-bg": {
+      "$value": "{color.surface.inverse}",
+      "$description": "Behind the video."
+    },
+    "camera-border": {
+      "$value": "{color.border.control}",
+      "$description": "Edge of an unmarked camera."
+    },
+    "camera-radius": {
+      "$value": "{radius.chip}",
+      "$description": "Camera corners."
+    },
+    "camera-ring-width": {
+      "$value": "2px",
+      "$description": "Outline on the marked camera.",
+      "$source": "documented"
+    },
+    "camera-ring-high": {
+      "$value": "{color.risk.high.solid}",
+      "$description": "Outline for high risk."
+    },
+    "camera-ring-medium": {
+      "$value": "{color.risk.watch.solid}",
+      "$description": "Outline for medium risk."
+    },
+    "camera-ring-seen": {
+      "$value": "{color.border.strong}",
+      "$description": "Outline once the student is seen."
+    },
+    "camera-label-bg": {
+      "$value": "{color.surface.inverse}",
+      "$description": "Behind the camera name."
+    },
+    "camera-label-text": {
+      "$value": "{color.text.on-action}",
+      "$description": "Camera name."
+    },
+    "camera-inset": {
+      "$value": "{space.live-card-inset}",
+      "$description": "Name and tag, in from the edge."
+    },
+    "header-height": {
+      "$value": "24px",
+      "$description": "Header row.",
+      "$source": "documented"
+    },
+    "header-gap": {
+      "$value": "{space.live-card-header-gap}",
+      "$description": "Between header items."
+    },
+    "name-size": {
+      "$value": "{type.heading.h4.size}",
+      "$description": "Student name."
+    },
+    "name-color": {
+      "$value": "{color.text.heading}",
+      "$description": "Student name."
+    },
+    "id-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Student ID."
+    },
+    "id-color": {
+      "$value": "{color.text.muted}",
+      "$description": "Student ID."
+    },
+    "actions-width": {
+      "$value": "128px",
+      "$description": "Actions column.",
+      "$source": "documented"
+    },
+    "actions-gap": {
+      "$value": "{space.live-card-actions-gap}",
+      "$description": "Between actions."
+    },
+    "action-font-size": {
+      "$value": "{type.button.size}",
+      "$description": "Action labels, as drawn on the wall."
+    },
+    "talking-bg": {
+      "$value": "{color.feedback.success.solid}",
+      "$description": "Talk button during a call."
+    },
+    "talking-text": {
+      "$value": "{color.text.on-action}",
+      "$description": "Talk button text during a call."
+    }
+  },
+  "feed": {
+    "bg": {
+      "$value": "{color.surface.inverse}",
+      "$description": "Behind the video."
+    },
+    "border": {
+      "$value": "{color.border.control}",
+      "$description": "Edge of the tile."
+    },
+    "border-active": {
+      "$value": "{color.action.default}",
+      "$description": "Edge on hover and for the camera shown big."
+    },
+    "ratio": {
+      "$value": "16 / 9",
+      "$source": "documented",
+      "$description": "Shape on wall cards."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Tile edge."
+    },
+    "border-active-width": {
+      "$value": "2px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Read from the drawing; the PDF table does not give it."
+    },
+    "radius-sm": {
+      "$value": "{radius.chip}",
+      "$description": "Corners on wall cards and the drawer, and of the label."
+    },
+    "radius-md": {
+      "$value": "{radius.tile}",
+      "$description": "Corners in Spotlight and the side list."
+    },
+    "radius-lg": {
+      "$value": "{radius.card}",
+      "$description": "Corners in full view."
+    },
+    "label-bg": {
+      "$value": "{color.surface.inverse}",
+      "$description": "Behind the label, the expand icon and a seen tag."
+    },
+    "label-text": {
+      "$value": "{color.text.on-action}",
+      "$description": "Label, expand icon and seen tag."
+    },
+    "label-size": {
+      "$value": "{type.overline.size}",
+      "$description": "Camera label."
+    },
+    "label-size-lg": {
+      "$value": "{type.body.md.size}",
+      "$description": "Camera label in full view."
+    },
+    "label-weight": {
+      "$value": "{type.overline.weight}",
+      "$description": "Camera label and no-video words."
+    },
+    "label-height": {
+      "$value": "20px",
+      "$source": "documented",
+      "$description": "Camera label height."
+    },
+    "label-height-lg": {
+      "$value": "24px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Read from the drawing of the full view label."
+    },
+    "label-padding": {
+      "$value": "{space.feed-label-padding}",
+      "$description": "Sides of the label."
+    },
+    "label-padding-lg": {
+      "$value": "{space.feed-label-padding-lg}",
+      "$description": "Sides of the label in full view."
+    },
+    "inset": {
+      "$value": "{space.feed-inset}",
+      "$description": "Space from the edge."
+    },
+    "inset-lg": {
+      "$value": "{space.feed-inset-lg}",
+      "$description": "Space from the edge in full view."
+    },
+    "expand-size": {
+      "$value": "{size.control.sm}",
+      "$description": "Expand icon box."
+    },
+    "expand-icon-size": {
+      "$value": "14px",
+      "$source": "documented",
+      "$description": "Expand icon."
+    },
+    "expand-radius": {
+      "$value": "{radius.control}",
+      "$description": "Expand icon box corners."
+    },
+    "empty-bg": {
+      "$value": "{color.surface.muted}",
+      "$description": "Tile with no video."
+    },
+    "empty-border": {
+      "$value": "{color.border.strong}",
+      "$description": "Edge of a tile with no video."
+    },
+    "empty-text": {
+      "$value": "{color.status.offline.text}",
+      "$description": "Words that say why there is no video."
+    },
+    "empty-text-size": {
+      "$value": "{type.label.sm.size}",
+      "$description": "Size of those words."
+    },
+    "ring-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Risk outline on a flagged wall card."
+    },
+    "ring-high": {
+      "$value": "{color.risk.high.solid}",
+      "$description": "Outline for high risk."
+    },
+    "ring-medium": {
+      "$value": "{color.risk.watch.solid}",
+      "$description": "Outline for medium risk."
+    },
+    "focus-color": {
+      "$value": "{color.focus.outline}",
+      "$description": "Keyboard focus outline."
+    },
+    "focus-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Keyboard focus outline width."
+    },
+    "focus-offset": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Gap between the tile and its focus outline."
+    }
+  },
+  "heatmap": {
+    "cell-size": {
+      "$value": "15px",
+      "$source": "documented",
+      "$description": "One square. Fixed."
+    },
+    "cell-gap": {
+      "$value": "3px",
+      "$source": "documented",
+      "$description": "Between squares."
+    },
+    "cell-radius": {
+      "$value": "{radius.chip}",
+      "$description": "Square corners."
+    },
+    "high": {
+      "$value": "{color.risk.high.solid}",
+      "$description": "High risk."
+    },
+    "medium": {
+      "$value": "{color.risk.watch.solid}",
+      "$description": "Medium risk."
+    },
+    "low-bg": {
+      "$value": "{color.surface.muted}",
+      "$description": "Low risk fill."
+    },
+    "low-border": {
+      "$value": "{color.border.strong}",
+      "$description": "Low risk dashed border."
+    },
+    "low-border-width": {
+      "$value": "1px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Read from the drawing; the PDF table does not give it."
+    },
+    "ring-color": {
+      "$value": "{color.action.default}",
+      "$description": "Hover, focus and now viewing."
+    },
+    "ring-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Blue ring."
+    },
+    "ring-gap": {
+      "$value": "{color.surface.default}",
+      "$description": "Between the square and the ring."
+    },
+    "ring-gap-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Width of that gap."
+    },
+    "legend-swatch-size": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Read from the drawing of the legend."
+    },
+    "legend-gap": {
+      "$value": "{space.heatmap-legend-gap}",
+      "$description": "Between legend items."
+    },
+    "legend-item-gap": {
+      "$value": "{space.heatmap-legend-item-gap}",
+      "$description": "Legend square to its word."
+    },
+    "legend-offset": {
+      "$value": "{space.heatmap-legend-offset}",
+      "$description": "Grid to legend."
+    },
+    "legend-text": {
+      "$value": "{color.text.body}",
+      "$description": "Legend words."
+    },
+    "legend-text-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Legend words."
+    }
   }
 }

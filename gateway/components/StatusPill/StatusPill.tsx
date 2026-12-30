@@ -47,10 +47,12 @@ export function StatusPill({ tone, label, size = 'md', indicator = true, classNa
 
 export interface TagProps {
   label: string;
+  /** Only where a spec asks for one, like the shield on “Exam · proctored”. */
+  icon?: IconName;
   className?: string;
 }
 
 /** Not a status: a type or category. A white tag, no indicator, never a tone. */
-export function Tag({ label, className }: TagProps) {
-  return <span className={`${s.tag} ${className ?? ''}`}>{label}</span>;
+export function Tag({ label, icon, className }: TagProps) {
+  return <span className={`${s.tag} ${className ?? ''}`}>{icon ? <span className={s.icon} aria-hidden="true"><Icon name={icon} size="sm" /></span> : null}{label}</span>;
 }

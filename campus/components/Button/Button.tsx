@@ -37,7 +37,8 @@ export interface ButtonTextProps extends ButtonBaseProps {
   /** Sentence case, starts with a verb, one to three words. */
   label: string;
   iconOnly?: false;
-  ariaLabel?: undefined;
+  /** A longer accessible name that contains the label: “Talk to Achintya Mishra”. */
+  ariaLabel?: string;
 }
 
 export interface ButtonIconOnlyProps extends ButtonBaseProps {
@@ -110,7 +111,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(props
     className: className ? `${styles.root} ${className}` : styles.root,
     onClick: handleClick,
     title: iconOnly ? ariaLabel : unavailable ? (disabledReason ?? undefined) : title,
-    'aria-label': iconOnly ? ariaLabel : undefined,
+    'aria-label': ariaLabel,
     'aria-pressed': pressed === null ? undefined : pressed,
     'aria-busy': loading || undefined,
     'aria-disabled': unavailable || undefined,

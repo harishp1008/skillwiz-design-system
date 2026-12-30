@@ -40,4 +40,6 @@
   border: var(--gw-statuspill-border-width) solid var(--gw-statuspill-tag-border); border-radius: var(--gw-statuspill-tag-radius);
   background: var(--gw-statuspill-tag-bg); color: var(--gw-statuspill-tag-fg); font-family: var(--gw-font-family-base);
   font-size: var(--gw-statuspill-font-size-md); line-height: var(--gw-statuspill-line-height-md); font-weight: var(--gw-statuspill-weight-md);
+  gap: var(--gw-statuspill-gap); --icon: var(--gw-statuspill-icon-md);
 }
+.tag .icon { color: inherit; }

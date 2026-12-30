@@ -1,0 +1,35 @@
+/* Page-only layout for the Video feed tile page. Shared spec-page parts come from the Proctor student card page. */
+.figure { position: relative; width: 559px; height: 313px; margin: 44px auto; }
+.figure .before { flex-direction: row-reverse; translate: calc(var(--cmp-space-20) / 2 - 100%) -50%; white-space: nowrap; }
+.figure .after { translate: calc(var(--cmp-space-20) / -2) -50%; white-space: nowrap; }
+.legend { grid-template-rows: repeat(3, auto); }
+
+/* The drawings in sections 02, 03 and 09 use small corners. */
+.corners [data-part='tile'] { border-radius: var(--cmp-feed-radius-sm); }
+
+.shot { width: 100%; aspect-ratio: 392 / 279; }
+.wide { width: 100%; aspect-ratio: 16 / 9; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cmp-space-16); }
+@media (max-width: 900px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.widths { display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding: 16px; margin-bottom: var(--cmp-space-16); overflow-x: auto; border: 1px solid var(--cmp-color-border-default); border-radius: var(--cmp-radius-card); background: var(--cmp-color-surface-page); }
+.widths figure { flex: none; margin: 0; }
+.widths figcaption { margin-top: var(--cmp-space-8); text-align: center; font-size: var(--cmp-type-caption-size); font-weight: var(--cmp-type-overline-weight); color: var(--cmp-color-text-heading); }
+.spot { display: flex; gap: 5px; }
+.spotSide { display: flex; flex-direction: column; gap: 5px; }
+
+.crop { display: flex; justify-content: center; gap: var(--cmp-space-12); width: 100%; }
+.crop > div { flex: 1 1 0; min-width: 0; max-width: 249px; height: 227px; }
+.crop [data-part='tile'] { border-radius: var(--cmp-feed-radius-md); }
+.stretched img { object-fit: fill !important; }
+.cropped img { object-fit: cover !important; }
+
+.context { display: flex; gap: var(--cmp-space-8); width: 100%; height: 379px; }
+.context > :first-child { flex: 2 1 0; min-width: 0; }
+.context > :last-child { display: flex; flex: 1 1 0; flex-direction: column; gap: var(--cmp-space-8); min-width: 0; }
+.context > :last-child > * { flex: 1 1 0; min-height: 0; }
+.fullContext > :last-child { flex: 0 0 189px; gap: var(--cmp-space-12); justify-content: center; }
+.fullContext > :last-child > * { flex: 0 0 105px; }
+
+.use { position: relative; width: 319px; max-width: 100%; aspect-ratio: 16 / 9; }
+.stack { position: absolute; left: var(--cmp-feed-inset); bottom: calc(var(--cmp-feed-inset) + var(--cmp-badge-height-sm) + var(--cmp-feed-inset)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--cmp-space-4); }

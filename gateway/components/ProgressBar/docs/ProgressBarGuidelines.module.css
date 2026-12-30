@@ -1,0 +1,48 @@
+/* Documentation chrome for the Progress bar page, on top of the shared page chrome. */
+.anatomy { overflow-x: auto; border-radius: 16px; }
+.board { position: relative; width: 1312px; height: 300px; margin: 0 auto; }
+.specimen { position: absolute; left: 336px; top: 135px; }
+.zoom { width: 400px; zoom: 1.6; }
+.lead { position: absolute; background: var(--gw-color-action-primary); }
+.dot { position: absolute; width: 7px; height: 7px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--gw-color-action-primary); }
+.mark { position: absolute; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--gw-color-action-primary); color: var(--gw-color-text-inverse); font-size: 11px; font-weight: 700; }
+.note { position: absolute; color: var(--gw-color-violet-800); font-family: var(--gw-font-family-code); font-size: 11px; line-height: 16px; white-space: nowrap; }
+.caption { position: absolute; left: 24px; bottom: 16px; margin: 0; color: var(--gw-color-text-secondary); font-size: 12px; }
+ol.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px 20px; align-items: start; }
+.deep { background: var(--gw-color-purple-900); }
+.spec { width: 100%; max-width: 230px; }
+.five .spec { max-width: 204px; }
+.wide { width: 100%; max-width: 440px; }
+.mid { width: 100%; max-width: 280px; }
+.beside { width: 180px; max-width: 100%; }
+.after { margin: 0; color: var(--gw-color-text-secondary); font-size: 14px; line-height: 20px; }
+.nowrap { white-space: nowrap; }
+.sw { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 1px solid var(--gw-color-border-subtle); border-radius: 3px; vertical-align: -2px; }
+.tile { box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 396px; padding: 16px; border: 1px solid var(--gw-color-border-subtle); border-radius: 14px; background: var(--gw-color-bg-surface); text-align: left; }
+.well { min-height: 140px; }
+.well > div { max-width: 342px; }
+.stat { max-width: 298px; }
+.small { display: block; color: var(--gw-color-text-secondary); font-size: 12px; line-height: 16px; }
+.big { margin: 0; color: var(--gw-color-text-secondary); font-size: 13px; }
+.big b { color: var(--gw-color-text-primary); font-size: 24px; }
+.file { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.file > div { flex: 1; min-width: 0; }
+/* The bar sits below the status line, not against it. */
+.file > div > [data-appearance] { margin-top: var(--gw-progress-bar-gap); }
+.fileIcon { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: var(--gw-color-bg-subtle); color: var(--gw-color-text-secondary); }
+.mini { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mini th, .mini td { padding: 14px 0; border-bottom: 1px solid var(--gw-color-border-subtle); text-align: left; }
+.mini th { padding-top: 0; color: var(--gw-color-text-secondary); font-size: 12px; font-weight: 500; }
+.mini tr:last-child td { border-bottom: 0; }
+.mini th:last-child, .mini td:last-child { width: 45%; }
+.skeleton { box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 344px; padding: 16px; border: 1px solid var(--gw-color-border-subtle); border-radius: 14px; background: var(--gw-color-bg-surface); }
+.skeleton > div { display: flex; justify-content: space-between; }
+.skeleton i { display: block; height: 6px; border-radius: 999px; background: var(--gw-color-bg-skeleton); }
+.skeleton > div i { width: 120px; height: 18px; border-radius: 6px; }
+.skeleton > div i:last-child { width: 44px; }
+.alert { width: 100%; max-width: 372px; }
+/* The don’t examples are drawn wrong on purpose. */
+.wrongRed > div { --gw-progress-bar-fill: var(--gw-color-red-600); }
+.wrongGreen > div { --gw-progress-bar-fill: var(--gw-color-green-700); }
+@media (max-width: 1100px) { .five { grid-template-columns: repeat(2, minmax(0, 1fr)); } ol.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

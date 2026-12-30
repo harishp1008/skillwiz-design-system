@@ -73,11 +73,11 @@ export function Tokens({ groups }: { groups: TokenGroup[] }) {
 
 /** Prop, type, default, description. A leading * on the prop marks a GATEWAY addition. */
 export type PropRow = [string, string, string, string];
-export function Props({ rows }: { rows: PropRow[] }) {
+export function Props({ rows, first = 'Prop' }: { rows: PropRow[]; first?: string }) {
   return (
     <div className={`${s.tableWrap} ${s.plain}`}>
       <table className={`${s.table} ${s.props}`}>
-        <thead><tr>{['Prop', 'Type', 'Default', 'Description'].map((h) => <th key={h}>{h}</th>)}</tr></thead>
+        <thead><tr>{[first, 'Type', 'Default', 'Description'].map((h) => <th key={h}>{h}</th>)}</tr></thead>
         <tbody>
           {rows.map(([prop, type, def, note]) => (
             <tr key={prop}>

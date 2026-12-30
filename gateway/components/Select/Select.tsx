@@ -128,6 +128,8 @@ export interface SelectProps {
   clearLabel?: string;
   /** Top bar: the leading icon. */
   icon?: IconName;
+  /** Pill: something small before the value, like a subject’s code. */
+  leading?: ReactNode;
   /** Field: helper text under the field. */
   helper?: string;
   /** Field: says what to do, under the field. */
@@ -154,7 +156,7 @@ export interface SelectProps {
 
 /** A select picks one value from a list that opens below it. WAI-ARIA select-only combobox / listbox pattern. */
 export function Select(props: SelectProps) {
-  const { options, prefix, label, variant = 'pill', value: valueProp, defaultValue, onChange, placeholder, neutralValue, clearLabel, icon = 'map-pin', helper, error, disabled, searchable, searchPlaceholder, loading, menuHeader, menuAlign, open: openProp, defaultOpen = false, onOpenChange, defaultActive, forceState, className } = props;
+  const { options, prefix, label, variant = 'pill', value: valueProp, defaultValue, onChange, placeholder, neutralValue, clearLabel, icon = 'map-pin', helper, error, disabled, searchable, searchPlaceholder, loading, menuHeader, menuAlign, open: openProp, defaultOpen = false, onOpenChange, defaultActive, forceState, className, leading } = props;
   const uid = useId();
   const [innerValue, setInnerValue] = useState<string | undefined>(defaultValue);
   const value = valueProp ?? innerValue;
@@ -282,12 +284,12 @@ export function Select(props: SelectProps) {
     }
   };
 
-  const valueText = selected?.label ?? '';
+  const valueText = selected?.label ?? (variant === 'pill' ? placeholder ?? '' : '');
   const showPlaceholder = !selected && variant === 'field';
   const labelId = `${uid}-label`;
   const valueId = `${uid}-value`;
   const msgId = `${uid}-msg`;
-  const triggerName = variant === 'field' ? undefined : [prefix, valueText].filter(Boolean).join(' ');
+  const triggerName = variant === 'field' ? undefined : [prefix ?? (variant === 'pill' ? label : undefined), valueText].filter(Boolean).join(' ');
 
   const trigger = (
     <button
@@ -312,6 +314,7 @@ export function Select(props: SelectProps) {
     >
       {variant === 'bar' ? <Icon name={icon} className={s.pin} /> : null}
       {variant === 'pill' && prefix ? <span className={s.prefix}>{prefix}</span> : null}
+      {variant === 'pill' ? leading : null}
       <span id={valueId} className={s.value} data-placeholder={showPlaceholder || undefined}>{showPlaceholder ? placeholder : valueText}</span>
       {applied ? <span className={s.clearSpace} aria-hidden="true" /> : null}
       <Icon name="chevron-down" size={variant === 'field' ? 'md' : 'sm'} className={s.chevron} />

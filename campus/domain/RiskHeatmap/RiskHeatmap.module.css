@@ -1,0 +1,50 @@
+/* The risk heatmap. Its own values come from --cmp-heatmap-*; the name uses the Tooltip's. */
+.root { font-family: var(--cmp-font-family-base); text-align: start; }
+.grid { display: flex; flex-direction: column; align-items: flex-start; gap: var(--cmp-heatmap-cell-gap); }
+.row { display: flex; gap: var(--cmp-heatmap-cell-gap); }
+.slot { display: flex; --_tip-anchor: calc(var(--cmp-heatmap-cell-size) / 2); }
+
+.cell,
+.swatch {
+  box-sizing: border-box;
+  flex: none;
+  border: 0;
+  border-radius: var(--cmp-heatmap-cell-radius);
+}
+.cell { position: relative; width: var(--cmp-heatmap-cell-size); height: var(--cmp-heatmap-cell-size); margin: 0; padding: 0; cursor: pointer; }
+.swatch { width: var(--cmp-heatmap-legend-swatch-size); height: var(--cmp-heatmap-legend-swatch-size); }
+/* The click area takes in the gap around the square. */
+.cell::before { content: ''; position: absolute; inset: calc(var(--cmp-heatmap-cell-gap) / -2); }
+
+/* Tied to the two classes: a bare attribute selector would paint other components too. */
+:is(.cell, .swatch)[data-level='high'] { background: var(--cmp-heatmap-high); }
+:is(.cell, .swatch)[data-level='medium'] { background: var(--cmp-heatmap-medium); }
+/* Low is dashed, so it differs without colour. */
+:is(.cell, .swatch)[data-level='low'] { border: var(--cmp-heatmap-low-border-width) dashed var(--cmp-heatmap-low-border); background: var(--cmp-heatmap-low-bg); }
+
+@media (hover: hover) {
+  .cell:hover { z-index: 1; /* raw-ok: the outline sits over the neighbours */ outline: var(--cmp-heatmap-ring-width) solid var(--cmp-heatmap-ring-color); outline-offset: 0; }
+}
+/* Now viewing and keyboard focus look the same: a white gap, then blue, on top of the neighbours. */
+:is(.cell, .swatch)[data-current],
+.cell:focus-visible {
+  position: relative;
+  z-index: 1; /* raw-ok: the ring is wider than the gap */
+  box-shadow:
+    0 0 0 var(--cmp-heatmap-ring-gap-width) var(--cmp-heatmap-ring-gap),
+    0 0 0 calc(var(--cmp-heatmap-ring-gap-width) + var(--cmp-heatmap-ring-width)) var(--cmp-heatmap-ring-color);
+}
+.cell:focus-visible { outline: var(--cmp-heatmap-ring-width) solid transparent; } /* raw-ok: keeps focus visible in forced colours */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cmp-heatmap-legend-gap);
+  margin: var(--cmp-heatmap-legend-offset) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cmp-heatmap-legend-text);
+  font-size: var(--cmp-heatmap-legend-text-size);
+}
+.legend li { display: inline-flex; align-items: center; gap: var(--cmp-heatmap-legend-item-gap); }

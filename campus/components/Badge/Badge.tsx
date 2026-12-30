@@ -17,11 +17,13 @@ export interface BadgeProps {
   /** Write the number inside the words: “4 passed”, “Looking away ×9”. */
   children: string;
   className?: string;
+  /** Characters before the label is cut. Raise it only where the layout cuts by width instead. */
+  maxLength?: number;
 }
 
 /** A read-only label that shows a state, a score or a number. Not interactive: no role, no tab stop, no hover. */
-export function Badge({ tone = 'neutral', emphasis = 'subtle', size = 'md', icon, children, className }: BadgeProps) {
-  const { shown, cut } = truncateLabel(children, BADGE_MAX_LENGTH);
+export function Badge({ tone = 'neutral', emphasis = 'subtle', size = 'md', icon, children, className, maxLength = BADGE_MAX_LENGTH }: BadgeProps) {
+  const { shown, cut } = truncateLabel(children, maxLength);
   return (
     <span className={[s.root, className].filter(Boolean).join(' ')} data-tone={tone} data-emphasis={emphasis} data-size={size} title={cut ? children : undefined}>
       {icon ? <span className={s.icon}>{icon}</span> : null}

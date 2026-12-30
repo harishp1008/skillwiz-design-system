@@ -113,6 +113,10 @@
       "skeleton": {
         "$value": "{color.slate.100}",
         "$description": "Skeleton block on a white surface."
+      },
+      "progress-track-inverse": {
+        "$value": "{color.white-alpha.18}",
+        "$description": "Progress track on deep purple."
       }
     },
     "text": {
@@ -448,6 +452,10 @@
         "border": {
           "$value": "{color.teal.200}",
           "$description": "progress status outline."
+        },
+        "fill-inverse": {
+          "$value": "{color.teal.300}",
+          "$description": "Progress fill on deep purple."
         }
       },
       "neutral": {
@@ -1920,7 +1928,7 @@
           "$description": "Assessment cover PDF: banner title line height."
         },
         "weight": {
-          "$value": "{font-weight.extrabold}",
+          "$value": "{font-weight.bold}",
           "$description": "Assessment cover PDF: banner title weight."
         }
       }
@@ -2604,6 +2612,10 @@
     "badge-px-corner": {
       "$value": "{space.1}",
       "$description": "Count badge side padding on a corner."
+    },
+    "banner-pad-narrow": {
+      "$value": "{space.5}",
+      "$description": "Assessment cover PDF: banner padding on narrow screens."
     }
   },
   "radius": {
@@ -2738,6 +2750,10 @@
     "table-header": {
       "$value": "{radius.md}",
       "$description": "Data table PDF: header row and focused row corner."
+    },
+    "crumb-more": {
+      "$value": "{radius.sm}",
+      "$description": "Breadcrumb PDF: the “…” button corner."
     }
   },
   "size": {
@@ -3254,6 +3270,54 @@
     "count-badge-corner": {
       "$value": "{size.18}",
       "$description": "Count badge height on the corner of an icon button."
+    },
+    "progress-sm": {
+      "$value": "{size.6}",
+      "$description": "Progress bar PDF: small height."
+    },
+    "progress-md": {
+      "$value": "{size.8}",
+      "$description": "Progress bar PDF: medium height."
+    },
+    "progress-min-w": {
+      "$value": "{size.64}",
+      "$description": "Progress bar PDF: least width."
+    },
+    "progress-target-w": {
+      "$value": "{size.2}",
+      "$description": "Progress bar PDF: target line width."
+    },
+    "crumb-more-w": {
+      "$value": "{size.24}",
+      "$description": "Breadcrumb PDF: the “…” button width."
+    },
+    "crumb-more-h": {
+      "$value": "{size.20}",
+      "$description": "Breadcrumb PDF: the “…” button height."
+    },
+    "crumb-name-max": {
+      "$value": "{size.160}",
+      "$description": "Breadcrumb PDF: parents are cut at this width."
+    },
+    "crumb-code": {
+      "$value": "{size.20}",
+      "$description": "Breadcrumb PDF: subject code chip."
+    },
+    "cover-height": {
+      "$value": "{size.148}",
+      "$description": "Assessment cover PDF: card cover height."
+    },
+    "cover-ongoing-width": {
+      "$value": "{size.280}",
+      "$description": "Assessment cover PDF: ongoing card cover width."
+    },
+    "cover-ongoing-icon": {
+      "$value": "{size.26}",
+      "$description": "Assessment cover PDF: icon on the ongoing card."
+    },
+    "banner-action-inset": {
+      "$value": "{size.160}",
+      "$description": "Assessment cover PDF: banner button, from the right edge."
     }
   },
   "layout": {
@@ -3385,6 +3449,10 @@
       "toast-action": {
         "$value": "{duration.8000}",
         "$description": "Toast PDF: time a message with an action stays."
+      },
+      "progress-pass": {
+        "$value": "{duration.1200}",
+        "$description": "Progress bar with no known total, one pass."
       }
     },
     "easing": {

@@ -1160,6 +1160,14 @@
         "$scale": "900",
         "$description": "Dialog PDF: scrim over the page. New."
       }
+    },
+    "white-alpha": {
+      "18": {
+        "$value": "rgba(255, 255, 255, 0.18)",
+        "$ramp": "slate-alpha",
+        "$scale": "900",
+        "$description": "Translucent white for tracks on deep purple."
+      }
     }
   },
   "font-family": {
@@ -1624,6 +1632,22 @@
     "1360": {
       "$value": "1360px",
       "$description": "Dialog PDF: greatest width of the full dialog. New."
+    },
+    "160": {
+      "$value": "160px",
+      "$description": "Size step for text cut-off widths."
+    },
+    "26": {
+      "$value": "26px",
+      "$description": "Size step for small cover icons."
+    },
+    "148": {
+      "$value": "148px",
+      "$description": "Size step for card covers."
+    },
+    "280": {
+      "$value": "280px",
+      "$description": "Size step for wide card columns."
     }
   },
   "breakpoint": {
@@ -1690,6 +1714,10 @@
     "8000": {
       "$value": "8000ms",
       "$description": "Toast PDF: time a message with an action stays."
+    },
+    "1200": {
+      "$value": "1200ms",
+      "$description": "One pass of a moving bar."
     }
   },
   "easing": {

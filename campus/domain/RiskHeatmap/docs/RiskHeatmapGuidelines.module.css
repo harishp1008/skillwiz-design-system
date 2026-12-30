@@ -1,0 +1,35 @@
+/* Page-only layout for the Heatmap cell page. Shared spec-page parts come from the Proctor student card page. */
+.anatomyPlate { display: flex; justify-content: center; padding: 150px 0 90px; }
+.figure { position: relative; width: 435px; height: 75px; }
+.figure .still { zoom: 5; width: 87px; }
+.figure .dot { position: absolute; translate: -50% -50%; }
+.figTip { position: absolute; left: 82px; top: -11px; display: flex; align-items: flex-start; height: 0; transform: scale(1.6); transform-origin: 0 0; }
+.figTip > span { height: 0; --_tip-anchor: 24px; }
+.figTip > span > span:first-child { width: 15px; height: 0; }
+.still { pointer-events: none; }
+.legend { grid-template-rows: repeat(3, auto); }
+
+.big { display: flex; justify-content: center; padding-top: 40px; }
+.anchor { display: block; width: 30px; height: 30px; }
+.anchor > div { zoom: 2; width: 15px; }
+.hovered [data-part='cell'] { outline: var(--cmp-heatmap-ring-width) solid var(--cmp-heatmap-ring-color); }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cmp-space-16); }
+@media (max-width: 900px) { .four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--cmp-space-16); align-items: start; }
+@media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); } }
+.stage { display: flex; justify-content: center; padding: var(--cmp-space-16); border: 1px solid var(--cmp-color-border-default); border-radius: var(--cmp-radius-card); }
+.panel { width: 339px; box-sizing: border-box; padding: var(--cmp-space-16) 13px; border: 1px solid var(--cmp-color-border-default); border-radius: var(--cmp-radius-card); }
+.panelTitle { display: flex; gap: var(--cmp-space-8); align-items: baseline; margin: 0 0 var(--cmp-space-12); color: var(--cmp-color-text-heading); font-weight: var(--cmp-type-overline-weight); }
+.panelTitle span { color: var(--cmp-color-text-muted); font-weight: var(--cmp-type-caption-weight); font-size: var(--cmp-type-caption-size); }
+.notes { display: flex; flex-direction: column; gap: var(--cmp-space-16); margin-top: var(--cmp-space-16); }
+
+.tipDemo { width: 303px; margin: 32px auto 0; }
+.sheet { width: 303px; max-width: 100%; margin: 0 auto; }
+.shrunk { --cmp-heatmap-cell-size: 8px; --cmp-heatmap-cell-gap: 2px; --cmp-heatmap-cell-radius: 2px; width: 298px; }
+.painted [role='row']:first-child [role='gridcell']:nth-child(6) [data-part='cell'] { background: var(--cmp-heatmap-ring-color); }
+.scores { display: grid; grid-template-columns: repeat(17, 15px); gap: 3px; justify-content: center; }
+.scores span { display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 15px; height: 15px; border-radius: var(--cmp-heatmap-cell-radius); font-size: 7px; font-weight: var(--cmp-type-overline-weight); color: var(--cmp-color-text-heading); }
+.scores span[data-score='88'] { background: var(--cmp-heatmap-high); color: var(--cmp-color-text-on-action); }
+.scores span[data-score='44'] { background: var(--cmp-heatmap-medium); }
+.scores span[data-score='12'] { border: 1px dashed var(--cmp-heatmap-low-border); background: var(--cmp-heatmap-low-bg); }
