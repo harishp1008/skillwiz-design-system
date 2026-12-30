@@ -47,7 +47,11 @@ function Anatomy() {
           {CALLOUTS.map(([n, x, y, [lx, ly, w]]) => (
             <span key={n} aria-hidden="true">
               <span className={c.rule} style={{ left: lx, top: ly, width: w, height: 1 }} />
-              <span className={`${c.numDark} ${s.dot}`} style={{ left: x, top: y }}>{n}</span>
+              {/* The name sits on the outer side of its number, clear of the line. */}
+              <span className={`${c.figLabel} ${x < 0 ? s.before : s.after}`} style={{ left: x, top: y }}>
+                <span className={c.numDark}>{n}</span>
+                {LEGEND[n - 1]?.[0].replace('.', '')}
+              </span>
             </span>
           ))}
         </div>
