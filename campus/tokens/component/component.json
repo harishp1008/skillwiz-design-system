@@ -5133,5 +5133,87 @@
       "$source": "documented",
       "$description": "Gap between the tile and its focus outline."
     }
+  },
+  "heatmap": {
+    "cell-size": {
+      "$value": "15px",
+      "$source": "documented",
+      "$description": "One square. Fixed."
+    },
+    "cell-gap": {
+      "$value": "3px",
+      "$source": "documented",
+      "$description": "Between squares."
+    },
+    "cell-radius": {
+      "$value": "{radius.chip}",
+      "$description": "Square corners."
+    },
+    "high": {
+      "$value": "{color.risk.high.solid}",
+      "$description": "High risk."
+    },
+    "medium": {
+      "$value": "{color.risk.watch.solid}",
+      "$description": "Medium risk."
+    },
+    "low-bg": {
+      "$value": "{color.surface.muted}",
+      "$description": "Low risk fill."
+    },
+    "low-border": {
+      "$value": "{color.border.strong}",
+      "$description": "Low risk dashed border."
+    },
+    "low-border-width": {
+      "$value": "1px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Read from the drawing; the PDF table does not give it."
+    },
+    "ring-color": {
+      "$value": "{color.action.default}",
+      "$description": "Hover, focus and now viewing."
+    },
+    "ring-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Blue ring."
+    },
+    "ring-gap": {
+      "$value": "{color.surface.default}",
+      "$description": "Between the square and the ring."
+    },
+    "ring-gap-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Width of that gap."
+    },
+    "legend-swatch-size": {
+      "$value": "12px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Read from the drawing of the legend."
+    },
+    "legend-gap": {
+      "$value": "{space.heatmap-legend-gap}",
+      "$description": "Between legend items."
+    },
+    "legend-item-gap": {
+      "$value": "{space.heatmap-legend-item-gap}",
+      "$description": "Legend square to its word."
+    },
+    "legend-offset": {
+      "$value": "{space.heatmap-legend-offset}",
+      "$description": "Grid to legend."
+    },
+    "legend-text": {
+      "$value": "{color.text.body}",
+      "$description": "Legend words."
+    },
+    "legend-text-size": {
+      "$value": "{type.caption.size}",
+      "$description": "Legend words."
+    }
   }
 }

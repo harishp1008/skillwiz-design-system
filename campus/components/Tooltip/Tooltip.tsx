@@ -18,6 +18,8 @@ export interface TooltipProps {
   description?: string;
   /** Above by default. It flips below, then right or left, to stay on screen. */
   placement?: TooltipPlacement;
+  /** Above or below only: centred, or lined up with the trigger’s start or end edge. */
+  align?: 'start' | 'center' | 'end';
   /** The element it describes. It gets aria-describedby; an icon-only button also needs its own aria-label with the same words. */
   children: ReactElement<{ 'aria-describedby'?: string }>;
   /** Documentation only: shows or hides it without a pointer or keyboard, and does not flip. */
@@ -25,7 +27,7 @@ export interface TooltipProps {
 }
 
 /** A small dark label that appears on hover or focus to name an icon, explain why something is disabled, or show text that was cut off. */
-export function Tooltip({ content, description, placement = 'top', children, open }: TooltipProps) {
+export function Tooltip({ content, description, placement = 'top', align = 'center', children, open }: TooltipProps) {
   const id = useId();
   const [shown, setShown] = useState(false);
   const [used, setUsed] = useState<TooltipPlacement>(placement);
@@ -98,7 +100,7 @@ export function Tooltip({ content, description, placement = 'top', children, ope
   return (
     <span className={s.wrap} onPointerEnter={enter} onPointerLeave={leave} onFocus={focus} onBlur={blur}>
       {trigger}
-      <span ref={tip} id={id} role="tooltip" className={s.tip} data-placement={forced ? placement : used} data-open={visible || undefined}>
+      <span ref={tip} id={id} role="tooltip" className={s.tip} data-placement={forced ? placement : used} data-align={align === 'center' ? undefined : align} data-open={visible || undefined}>
         <span className={s.label}>{content}</span>
         {description ? <span className={s.meta}>{description}</span> : null}
       </span>

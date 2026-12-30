@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useId, useState, type ReactNode }
 import { Badge, type BadgeTone } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
-import { riskDiamond, riskTriangle } from '../../components/shared/riskIcons';
+import { riskDiamond, riskLevel, riskTriangle } from '../../components/shared/riskIcons';
 import s from './LiveStudentCard.module.css';
 
 export type LiveStudentCamera = 'webcam' | 'thirdEye' | 'screen';
@@ -51,8 +51,6 @@ const CAMERAS: [LiveStudentCamera, string][] = [
   ['thirdEye', 'Third eye'],
   ['screen', 'Screen'],
 ];
-
-const levelOf = (risk: number) => (risk >= 70 ? 'high' : risk >= 40 ? 'medium' : 'low');
 
 function useNow(running: boolean) {
   const frozen = useContext(LiveClockContext);
@@ -110,7 +108,7 @@ export function LiveStudentCard({
   const now = useNow(hand !== null || talkingSince !== null);
   const nameId = useId();
 
-  const level = levelOf(risk);
+  const level = riskLevel(risk);
   const low = level === 'low';
   const tone: BadgeTone = isSeen ? 'neutral' : level === 'high' ? 'danger' : 'warning';
   const icon = level === 'high' ? riskTriangle : riskDiamond;

@@ -54,6 +54,12 @@
 .tip[data-placement='left'] { right: calc(100% + var(--cmp-tooltip-gap) + var(--cmp-tooltip-arrow-size)); top: 50%; transform: translateY(-50%); }
 .tip[data-placement='left']::after { left: 100%; top: 50%; margin-top: calc(var(--cmp-tooltip-arrow-size) * -1); border-left-color: var(--cmp-tooltip-bg); }
 
+/* Lined up with an edge of the trigger. The arrow stays on the trigger: --_tip-anchor is half its width. */
+.tip[data-align='start']:is([data-placement='top'], [data-placement='bottom']) { left: 0; transform: none; }
+.tip[data-align='start']:is([data-placement='top'], [data-placement='bottom'])::after { left: var(--_tip-anchor, var(--cmp-tooltip-pad-x)); }
+.tip[data-align='end']:is([data-placement='top'], [data-placement='bottom']) { left: auto; right: 0; transform: none; }
+.tip[data-align='end']:is([data-placement='top'], [data-placement='bottom'])::after { left: calc(100% - var(--_tip-anchor, var(--cmp-tooltip-pad-x))); }
+
 /* Fade only. With reduced motion it appears instantly. */
 @media (prefers-reduced-motion: reduce) { /* raw-ok: media query */
   .tip { transition: none; }

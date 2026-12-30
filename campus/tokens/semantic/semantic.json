@@ -957,6 +957,18 @@
     "feed-label-padding-lg": {
       "$value": "{space.8}",
       "$description": "Sides of the camera label in full view."
+    },
+    "heatmap-legend-gap": {
+      "$value": "{space.12}",
+      "$description": "Between legend items."
+    },
+    "heatmap-legend-item-gap": {
+      "$value": "{space.6}",
+      "$description": "Legend square to its word."
+    },
+    "heatmap-legend-offset": {
+      "$value": "{space.12}",
+      "$description": "Grid to legend."
     }
   },
   "radius": {
