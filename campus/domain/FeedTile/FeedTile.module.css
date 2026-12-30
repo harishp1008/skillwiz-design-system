@@ -1,0 +1,97 @@
+/* The live video feed tile. Its own values come from --cmp-feed-*; the tag and “Viewing” keep the Badge's. */
+.tile {
+  --_radius: var(--cmp-feed-radius-sm);
+  --_inset: var(--cmp-feed-inset);
+  --_label-size: var(--cmp-feed-label-size);
+  --_label-height: var(--cmp-feed-label-height);
+  --_label-pad: var(--cmp-feed-label-padding);
+  --_edge: var(--cmp-feed-border);
+  --_edge-width: var(--cmp-feed-border-width);
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--_radius);
+  background: var(--cmp-feed-bg);
+  font-family: var(--cmp-font-family-base);
+  text-align: start;
+}
+/* Wall cards and the drawer are 16:9; larger tiles fill the space they are given. */
+.tile[data-size='sm'] { height: auto; aspect-ratio: var(--cmp-feed-ratio); }
+.tile[data-size='md'],
+.tile[data-size='lg'] { --_radius: var(--cmp-feed-radius-md); }
+.tile[data-size='full'] {
+  --_radius: var(--cmp-feed-radius-lg);
+  --_inset: var(--cmp-feed-inset-lg);
+  --_label-size: var(--cmp-feed-label-size-lg);
+  --_label-height: var(--cmp-feed-label-height-lg);
+  --_label-pad: var(--cmp-feed-label-padding-lg);
+}
+.tile[data-empty] { --_edge: var(--cmp-feed-empty-border); background: var(--cmp-feed-empty-bg); }
+.tile[data-ring] { --_edge-width: var(--cmp-feed-ring-width); }
+.tile[data-ring='high'] { --_edge: var(--cmp-feed-ring-high); }
+.tile[data-ring='medium'] { --_edge: var(--cmp-feed-ring-medium); }
+.tile[data-current] { --_edge: var(--cmp-feed-border-active); --_edge-width: var(--cmp-feed-border-active-width); }
+
+button.tile { cursor: pointer; }
+@media (hover: hover) {
+  button.tile:hover { --_edge: var(--cmp-feed-border-active); --_edge-width: var(--cmp-feed-border-active-width); }
+}
+button.tile:focus-visible {
+  outline: var(--cmp-feed-focus-width) solid var(--cmp-feed-focus-color);
+  outline-offset: var(--cmp-feed-focus-offset);
+}
+
+.video { position: absolute; inset: 0; display: block; }
+.video > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.video[data-fit='contain'] > * { object-fit: contain; }
+/* Drawn over the video, so a thicker border never changes the tile's size. A shadow also survives scaling. */
+.edge { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--_edge-width) var(--_edge); pointer-events: none; }
+
+.label {
+  position: absolute;
+  top: var(--_inset);
+  left: var(--_inset);
+  padding-inline: var(--_label-pad);
+  border-radius: var(--cmp-feed-radius-sm);
+  background: var(--cmp-feed-label-bg);
+  color: var(--cmp-feed-label-text);
+  font-size: var(--_label-size);
+  font-weight: var(--cmp-feed-label-weight);
+  line-height: var(--_label-height);
+  white-space: nowrap;
+}
+.words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cmp-feed-empty-text);
+  font-size: var(--cmp-feed-empty-text-size);
+  font-weight: var(--cmp-feed-label-weight);
+}
+.tag { position: absolute; bottom: var(--_inset); left: var(--_inset); display: flex; max-width: calc(100% - 2 * var(--_inset)); }
+.cut.cut { min-width: 0; max-width: 100%; }
+.cut > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.tagSeen.tagSeen { background: var(--cmp-feed-label-bg); color: var(--cmp-feed-label-text); }
+.viewing { position: absolute; top: var(--_inset); right: var(--_inset); display: flex; }
+.expand {
+  position: absolute;
+  top: var(--_inset);
+  right: var(--_inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cmp-feed-expand-size);
+  height: var(--cmp-feed-expand-size);
+  border-radius: var(--cmp-feed-expand-radius);
+  background: var(--cmp-feed-label-bg);
+  color: var(--cmp-feed-label-text);
+}
+.expandIcon.expandIcon { width: var(--cmp-feed-expand-icon-size); height: var(--cmp-feed-expand-icon-size); }

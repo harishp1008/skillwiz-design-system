@@ -163,6 +163,7 @@ const meaning: Record<IconName, string> = {
   'chevron-up': 'Collapse',
   minimize: 'Exit full screen',
   maximize: 'Full screen',
+  'maximize-2': 'Open in full view',
   minus: 'Minimise',
   plus: 'Add',
   'panel-right': 'Side panel',

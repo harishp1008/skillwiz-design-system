@@ -941,6 +941,22 @@
     "live-card-actions-gap": {
       "$value": "{space.6}",
       "$description": "Between the action buttons."
+    },
+    "feed-inset": {
+      "$value": "{space.4}",
+      "$description": "Label and tag, in from the tile edge."
+    },
+    "feed-inset-lg": {
+      "$value": "{space.12}",
+      "$description": "Label and tag, in from the edge in full view."
+    },
+    "feed-label-padding": {
+      "$value": "{space.6}",
+      "$description": "Sides of the camera label."
+    },
+    "feed-label-padding-lg": {
+      "$value": "{space.8}",
+      "$description": "Sides of the camera label in full view."
     }
   },
   "radius": {

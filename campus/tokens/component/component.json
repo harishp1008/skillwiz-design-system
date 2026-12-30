@@ -4988,5 +4988,150 @@
       "$value": "{color.text.on-action}",
       "$description": "Talk button text during a call."
     }
+  },
+  "feed": {
+    "bg": {
+      "$value": "{color.surface.inverse}",
+      "$description": "Behind the video."
+    },
+    "border": {
+      "$value": "{color.border.control}",
+      "$description": "Edge of the tile."
+    },
+    "border-active": {
+      "$value": "{color.action.default}",
+      "$description": "Edge on hover and for the camera shown big."
+    },
+    "ratio": {
+      "$value": "16 / 9",
+      "$source": "documented",
+      "$description": "Shape on wall cards."
+    },
+    "border-width": {
+      "$value": "1px",
+      "$source": "documented",
+      "$description": "Tile edge."
+    },
+    "border-active-width": {
+      "$value": "2px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Read from the drawing; the PDF table does not give it."
+    },
+    "radius-sm": {
+      "$value": "{radius.chip}",
+      "$description": "Corners on wall cards and the drawer, and of the label."
+    },
+    "radius-md": {
+      "$value": "{radius.tile}",
+      "$description": "Corners in Spotlight and the side list."
+    },
+    "radius-lg": {
+      "$value": "{radius.card}",
+      "$description": "Corners in full view."
+    },
+    "label-bg": {
+      "$value": "{color.surface.inverse}",
+      "$description": "Behind the label, the expand icon and a seen tag."
+    },
+    "label-text": {
+      "$value": "{color.text.on-action}",
+      "$description": "Label, expand icon and seen tag."
+    },
+    "label-size": {
+      "$value": "{type.overline.size}",
+      "$description": "Camera label."
+    },
+    "label-size-lg": {
+      "$value": "{type.body.md.size}",
+      "$description": "Camera label in full view."
+    },
+    "label-weight": {
+      "$value": "{type.overline.weight}",
+      "$description": "Camera label and no-video words."
+    },
+    "label-height": {
+      "$value": "20px",
+      "$source": "documented",
+      "$description": "Camera label height."
+    },
+    "label-height-lg": {
+      "$value": "24px",
+      "$source": "observed",
+      "$status": "provisional",
+      "$description": "Read from the drawing of the full view label."
+    },
+    "label-padding": {
+      "$value": "{space.feed-label-padding}",
+      "$description": "Sides of the label."
+    },
+    "label-padding-lg": {
+      "$value": "{space.feed-label-padding-lg}",
+      "$description": "Sides of the label in full view."
+    },
+    "inset": {
+      "$value": "{space.feed-inset}",
+      "$description": "Space from the edge."
+    },
+    "inset-lg": {
+      "$value": "{space.feed-inset-lg}",
+      "$description": "Space from the edge in full view."
+    },
+    "expand-size": {
+      "$value": "{size.control.sm}",
+      "$description": "Expand icon box."
+    },
+    "expand-icon-size": {
+      "$value": "14px",
+      "$source": "documented",
+      "$description": "Expand icon."
+    },
+    "expand-radius": {
+      "$value": "{radius.control}",
+      "$description": "Expand icon box corners."
+    },
+    "empty-bg": {
+      "$value": "{color.surface.muted}",
+      "$description": "Tile with no video."
+    },
+    "empty-border": {
+      "$value": "{color.border.strong}",
+      "$description": "Edge of a tile with no video."
+    },
+    "empty-text": {
+      "$value": "{color.status.offline.text}",
+      "$description": "Words that say why there is no video."
+    },
+    "empty-text-size": {
+      "$value": "{type.label.sm.size}",
+      "$description": "Size of those words."
+    },
+    "ring-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Risk outline on a flagged wall card."
+    },
+    "ring-high": {
+      "$value": "{color.risk.high.solid}",
+      "$description": "Outline for high risk."
+    },
+    "ring-medium": {
+      "$value": "{color.risk.watch.solid}",
+      "$description": "Outline for medium risk."
+    },
+    "focus-color": {
+      "$value": "{color.focus.outline}",
+      "$description": "Keyboard focus outline."
+    },
+    "focus-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Keyboard focus outline width."
+    },
+    "focus-offset": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Gap between the tile and its focus outline."
+    }
   }
 }

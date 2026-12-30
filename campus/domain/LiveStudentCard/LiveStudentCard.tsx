@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useId, useState, type ReactNode }
 import { Badge, type BadgeTone } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
+import { riskDiamond, riskTriangle } from '../../components/shared/riskIcons';
 import s from './LiveStudentCard.module.css';
 
 export type LiveStudentCamera = 'webcam' | 'thirdEye' | 'screen';
@@ -52,17 +53,6 @@ const CAMERAS: [LiveStudentCamera, string][] = [
 ];
 
 const levelOf = (risk: number) => (risk >= 70 ? 'high' : risk >= 40 ? 'medium' : 'low');
-
-const triangle = (
-  <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false">
-    <path d="M6 1.5 11.2 10.5H.8z" />
-  </svg>
-);
-const diamond = (
-  <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" focusable="false">
-    <path d="M6 .8 11.2 6 6 11.2.8 6z" />
-  </svg>
-);
 
 function useNow(running: boolean) {
   const frozen = useContext(LiveClockContext);
@@ -123,7 +113,7 @@ export function LiveStudentCard({
   const level = levelOf(risk);
   const low = level === 'low';
   const tone: BadgeTone = isSeen ? 'neutral' : level === 'high' ? 'danger' : 'warning';
-  const icon = level === 'high' ? triangle : diamond;
+  const icon = level === 'high' ? riskTriangle : riskDiamond;
   const reason = alert && !low ? `${alert.reason}${alert.count && alert.count > 1 ? ` ×${alert.count}` : ''}` : null;
 
   const [announcement, setAnnouncement] = useState('');
