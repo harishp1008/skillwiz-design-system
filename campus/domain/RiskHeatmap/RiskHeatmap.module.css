@@ -16,16 +16,17 @@
 /* The click area takes in the gap around the square. */
 .cell::before { content: ''; position: absolute; inset: calc(var(--cmp-heatmap-cell-gap) / -2); }
 
-[data-level='high'] { background: var(--cmp-heatmap-high); }
-[data-level='medium'] { background: var(--cmp-heatmap-medium); }
+/* Tied to the two classes: a bare attribute selector would paint other components too. */
+:is(.cell, .swatch)[data-level='high'] { background: var(--cmp-heatmap-high); }
+:is(.cell, .swatch)[data-level='medium'] { background: var(--cmp-heatmap-medium); }
 /* Low is dashed, so it differs without colour. */
-[data-level='low'] { border: var(--cmp-heatmap-low-border-width) dashed var(--cmp-heatmap-low-border); background: var(--cmp-heatmap-low-bg); }
+:is(.cell, .swatch)[data-level='low'] { border: var(--cmp-heatmap-low-border-width) dashed var(--cmp-heatmap-low-border); background: var(--cmp-heatmap-low-bg); }
 
 @media (hover: hover) {
   .cell:hover { z-index: 1; /* raw-ok: the outline sits over the neighbours */ outline: var(--cmp-heatmap-ring-width) solid var(--cmp-heatmap-ring-color); outline-offset: 0; }
 }
 /* Now viewing and keyboard focus look the same: a white gap, then blue, on top of the neighbours. */
-[data-current],
+:is(.cell, .swatch)[data-current],
 .cell:focus-visible {
   position: relative;
   z-index: 1; /* raw-ok: the ring is wider than the gap */
