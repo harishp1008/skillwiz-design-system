@@ -226,12 +226,12 @@ export function LiveStudentCardGuidelines() {
           <Table head={['Screen', 'Wall', 'Card width', 'Each camera', 'Card height', 'Note']} rows={[
             ['1920px', '2 columns', '940px', '259 × 146', '194px', 'Bigger cameras, not longer strips'],
             ['1440px', '2 columns', '700px', '179 × 100', '148px', 'Main size'],
-            ['1366px', '2 columns', '663px', '166 × 94', '142px', 'Close to the smallest camera allowed'],
+            ['1366px', '2 columns', '663px', '166 × 94', '144px', 'Close to the smallest camera allowed'],
             ['1280px', '1 column', '1248px', '361 × 203', '251px', 'Two columns would drop cameras below 160 × 90'],
           ]} />
           <Pair>
             <Note title="Smallest camera: 160 × 90.">Below that, a face or a phone is too small to judge. When two columns can’t give that (under 1328px), the wall goes to one column.</Note>
-            <Note title="What stays fixed.">The header row (24px), the actions column (128px) and the gaps. Only the cameras grow or shrink, all three together.</Note>
+            <Note title="What stays fixed.">The header row (24px), the actions column (128px) and the gaps. Only the cameras grow or shrink, all three together. The card is never under 144px high, because the buttons need the room.</Note>
           </Pair>
         </Section>
 
