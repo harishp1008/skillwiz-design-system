@@ -1,0 +1,148 @@
+/* The live student card. Its own values come from --cmp-live-card-*; badges and buttons keep theirs. */
+.card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--cmp-live-card-gap);
+  width: 100%;
+  padding: var(--cmp-live-card-padding);
+  border: var(--cmp-live-card-border-width) solid var(--cmp-live-card-border);
+  border-radius: var(--cmp-live-card-radius);
+  background: var(--cmp-live-card-bg);
+  font-family: var(--cmp-font-family-base);
+  text-align: start;
+}
+.card[data-critical] { border-color: var(--cmp-live-card-border-critical); }
+/* A raised hand is a request: it wins over the risk colour. The extra width is drawn inside, so nothing moves. */
+.card[data-hand] {
+  border-color: var(--cmp-live-card-hand-border);
+  box-shadow:
+    inset 0 0 0 calc(var(--cmp-live-card-hand-border-width) - var(--cmp-live-card-border-width)) var(--cmp-live-card-hand-border),
+    0 0 0 var(--cmp-live-card-hand-ring-width) var(--cmp-live-card-hand-ring);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--cmp-live-card-header-gap);
+  height: var(--cmp-live-card-header-height);
+  min-width: 0;
+  white-space: nowrap;
+}
+.header > * { flex: none; }
+.header > .name {
+  flex: 1 1 0; /* takes only the space left over, so the reason and its count stay whole */
+  max-width: max-content;
+  min-width: var(--cmp-space-64);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--cmp-live-card-name-color);
+  font-size: var(--cmp-live-card-name-size);
+  font-weight: var(--cmp-type-heading-h4-weight);
+  line-height: var(--cmp-type-heading-h4-line-height);
+}
+.id {
+  color: var(--cmp-live-card-id-color);
+  font-size: var(--cmp-live-card-id-size);
+  font-weight: var(--cmp-type-caption-weight);
+}
+.header > .reason { display: flex; flex: 0 1 auto; min-width: 0; }
+.header > .end { display: flex; align-items: center; gap: var(--cmp-live-card-header-gap); margin-inline-start: auto; }
+.seen {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cmp-badge-gap);
+  color: var(--cmp-live-card-id-color);
+  font-size: var(--cmp-live-card-id-size);
+}
+.badgeIcon.badgeIcon { width: var(--cmp-badge-icon-size); height: var(--cmp-badge-icon-size); }
+.filled { fill: currentColor; }
+.wave { display: inline-flex; }
+@media (prefers-reduced-motion: no-preference) {
+  .wave { transform-origin: bottom center; animation: wave var(--cmp-motion-duration-pulse) var(--cmp-motion-easing-standard) infinite; }
+}
+@keyframes wave {
+  0%, 60%, 100% { rotate: 0deg; }
+  15% { rotate: 14deg; } /* raw-ok: keyframe angle of the waving hand */
+  30% { rotate: -8deg; } /* raw-ok: keyframe angle of the waving hand */
+  45% { rotate: 10deg; } /* raw-ok: keyframe angle of the waving hand */
+}
+
+/* A badge that is cut by width, so a count stays visible while there is room. */
+.cut.cut { min-width: 0; max-width: 100%; }
+.cut > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+
+/* The cameras set the height: three equal widths, always 16:9. */
+.body { display: flex; align-items: flex-start; gap: var(--cmp-live-card-gap); }
+.cameras {
+  display: grid;
+  flex: 1 1 0;
+  grid-template-columns: repeat(3, minmax(var(--cmp-live-card-camera-min-width), 1fr));
+  gap: var(--cmp-live-card-gap);
+  min-width: 0;
+}
+.camera {
+  position: relative;
+  aspect-ratio: var(--cmp-live-card-camera-ratio);
+  overflow: hidden;
+  border-radius: var(--cmp-live-card-camera-radius);
+  background: var(--cmp-live-card-camera-bg);
+}
+.feed { position: absolute; inset: 0; }
+.feed > * { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Drawn over the video, so marking a camera never changes its size. A shadow also survives scaling. */
+.camera::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 var(--_ring-width, var(--cmp-live-card-border-width)) var(--_ring, var(--cmp-live-card-camera-border));
+  border-radius: inherit;
+  pointer-events: none;
+}
+.camera[data-ring] { --_ring-width: var(--cmp-live-card-camera-ring-width); }
+.camera[data-ring='high'] { --_ring: var(--cmp-live-card-camera-ring-high); }
+.camera[data-ring='medium'] { --_ring: var(--cmp-live-card-camera-ring-medium); }
+.camera[data-ring='seen'] { --_ring: var(--cmp-live-card-camera-ring-seen); }
+
+.label {
+  position: absolute;
+  top: var(--cmp-live-card-camera-inset);
+  left: var(--cmp-live-card-camera-inset);
+  padding: var(--cmp-space-2) var(--cmp-live-card-camera-inset);
+  border-radius: var(--cmp-live-card-camera-radius);
+  background: var(--cmp-live-card-camera-label-bg);
+  color: var(--cmp-live-card-camera-label-text);
+  font-size: var(--cmp-type-overline-size);
+  font-weight: var(--cmp-type-overline-weight);
+  line-height: var(--cmp-type-overline-line-height);
+  white-space: nowrap;
+}
+.tag {
+  position: absolute;
+  z-index: 1; /* raw-ok: the tag sits above the camera outline */
+  bottom: var(--cmp-live-card-camera-inset);
+  left: var(--cmp-live-card-camera-inset);
+  display: flex;
+  max-width: calc(100% - 2 * var(--cmp-live-card-camera-inset));
+}
+.tagSeen.tagSeen { background: var(--cmp-live-card-camera-label-bg); color: var(--cmp-live-card-camera-label-text); }
+
+.actions { display: flex; flex: none; flex-direction: column; gap: var(--cmp-live-card-actions-gap); width: var(--cmp-live-card-actions-width); }
+.actions .action.action { --_fs: var(--cmp-live-card-action-font-size); font-variant-numeric: tabular-nums; }
+.actions .action svg { width: var(--cmp-button-sm-icon-size); height: var(--cmp-button-sm-icon-size); }
+.actions .action.talking {
+  --_bg: var(--cmp-live-card-talking-bg);
+  --_fg: var(--cmp-live-card-talking-text);
+  --_bd: var(--cmp-live-card-talking-bg);
+  --_bg-hover: var(--cmp-live-card-talking-bg);
+}
+
+.sr {
+  position: absolute;
+  width: 1px; /* raw-ok: visually hidden pattern */
+  height: 1px; /* raw-ok: visually hidden pattern */
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

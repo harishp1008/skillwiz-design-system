@@ -921,6 +921,26 @@
     "link-title-gap": {
       "$value": "{space.8}",
       "$description": "Back link to page title."
+    },
+    "live-card-padding": {
+      "$value": "{space.8}",
+      "$description": "Inside the live student card."
+    },
+    "live-card-gap": {
+      "$value": "{space.6}",
+      "$description": "Between cameras, and under the header row."
+    },
+    "live-card-header-gap": {
+      "$value": "{space.8}",
+      "$description": "Between items in the header row."
+    },
+    "live-card-inset": {
+      "$value": "{space.4}",
+      "$description": "Camera name and tag, in from the camera edge."
+    },
+    "live-card-actions-gap": {
+      "$value": "{space.6}",
+      "$description": "Between the action buttons."
     }
   },
   "radius": {

@@ -92,6 +92,10 @@ function DoDont({ ok, text, children }: { ok: boolean; text: ReactNode; children
 }
 
 const meaning: Record<IconName, string> = {
+  phone: 'Talk to a student',
+  'external-link': 'Open in detail',
+  hand: 'A raised hand',
+  star: 'On the watchlist',
   'align-start-horizontal': 'Align items to the top',
   'book-open': 'Learning, courses, reading material',
   'layout-dashboard': 'Dashboard, overview',
