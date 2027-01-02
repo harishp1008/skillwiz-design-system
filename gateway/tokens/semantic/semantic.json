@@ -2648,6 +2648,34 @@
     "snackbar-edge-mobile": {
       "$value": "{space.2}",
       "$description": "Snackbar side margin on a narrow screen."
+    },
+    "calendar-pad": {
+      "$value": "{space.3}",
+      "$description": "Calendar panel inset."
+    },
+    "calendar-title-inset": {
+      "$value": "{space.2}",
+      "$description": "Month title inset."
+    },
+    "calendar-arrow-gap": {
+      "$value": "{space.2}",
+      "$description": "Between the month arrows."
+    },
+    "calendar-month-gap": {
+      "$value": "{space.0-5}",
+      "$description": "Month row to weekday letters."
+    },
+    "calendar-weekday-pad": {
+      "$value": "{space.1-5}",
+      "$description": "Above and below the weekday letters."
+    },
+    "datetime-gap": {
+      "$value": "{space.3}",
+      "$description": "Between the date and time boxes."
+    },
+    "datetime-panel-offset": {
+      "$value": "{space.2}",
+      "$description": "Field to panel."
     }
   },
   "radius": {
@@ -3370,6 +3398,34 @@
     "snackbar-control": {
       "$value": "{size.32}",
       "$description": "Snackbar action and close height."
+    },
+    "calendar-day": {
+      "$value": "{size.36}",
+      "$description": "Calendar: the day circle."
+    },
+    "calendar-cell": {
+      "$value": "{size.40}",
+      "$description": "Calendar: the cell around a day."
+    },
+    "calendar-day-touch": {
+      "$value": "{size.44}",
+      "$description": "Calendar: day and time row on phones."
+    },
+    "calendar-arrow": {
+      "$value": "{size.32}",
+      "$description": "Calendar: month arrows."
+    },
+    "date-field-min-w": {
+      "$value": "{size.174}",
+      "$description": "Date box, narrowest."
+    },
+    "time-field-min-w": {
+      "$value": "{size.120}",
+      "$description": "Time box, narrowest."
+    },
+    "datetime-icon": {
+      "$value": "{size.18}",
+      "$description": "Icon in a date or time box."
     }
   },
   "layout": {

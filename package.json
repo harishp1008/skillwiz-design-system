@@ -30,7 +30,7 @@
     "dev": "npm run tokens && storybook dev -p 6006",
     "lint": "node --disable-warning=ExperimentalWarning tooling/lint/lint.ts",
     "test:tokens": "node --disable-warning=ExperimentalWarning --test tooling/tokens/build-tokens.test.ts",
-    "test:components": "node --disable-warning=ExperimentalWarning --test campus/components/DateTimeInput/dateTime.test.ts",
+    "test:components": "node --disable-warning=ExperimentalWarning --test campus/components/DateTimeInput/dateTime.test.ts gateway/components/DateTimeField/parse.test.ts",
     "tokens": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system gateway",
     "tokens:check": "node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system campus --check && node --disable-warning=ExperimentalWarning tooling/tokens/build-tokens.ts --system gateway --check",
     "typecheck": "tsc --noEmit"

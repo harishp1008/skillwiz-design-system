@@ -7524,5 +7524,220 @@
       "$source": "documented",
       "$description": "Snackbar PDF: how far it rises on enter. Not on a Gateway token, kept as a documented value."
     }
+  },
+  "calendar": {
+    "day": {
+      "$value": "{color.text.primary}",
+      "$description": "Day number that can be picked."
+    },
+    "day-font-size": {
+      "$value": "{type.field.md.size}",
+      "$description": "Day number size."
+    },
+    "day-line-height": {
+      "$value": "{type.field.md.line-height}",
+      "$description": "Day number line height."
+    },
+    "day-weight": {
+      "$value": "{type.field.md.weight}",
+      "$description": "Day number weight."
+    },
+    "day-bg-hover": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Behind a hovered day."
+    },
+    "day-today": {
+      "$value": "{color.border.brand}",
+      "$description": "Ring around today."
+    },
+    "ring-width": {
+      "$value": "2px",
+      "$source": "documented",
+      "$description": "Today ring and focus ring width."
+    },
+    "day-bg-selected": {
+      "$value": "{color.action.primary}",
+      "$description": "Chosen day fill."
+    },
+    "day-fg-selected": {
+      "$value": "{color.text.inverse}",
+      "$description": "Chosen day number."
+    },
+    "range-bg": {
+      "$value": "{color.bg.brand-wash-light}",
+      "$description": "Band between opens and closes."
+    },
+    "range-bg-none": {
+      "$value": "{color.bg.clear}",
+      "$description": "Ring space on a day with no ring."
+    },
+    "range-start-bg": {
+      "$value": "{color.bg.brand-subtle}",
+      "$description": "The other end of the pair."
+    },
+    "range-start-fg": {
+      "$value": "{color.text.on-brand-subtle}",
+      "$description": "Number on the other end."
+    },
+    "day-disabled": {
+      "$value": "{color.text.disabled}",
+      "$description": "Day that cannot be picked."
+    },
+    "focus-gap": {
+      "$value": "{color.bg.surface}",
+      "$description": "Gap inside the focus ring."
+    },
+    "focus-ring": {
+      "$value": "{color.focus.ring}",
+      "$description": "Focus ring on a day."
+    },
+    "day-size": {
+      "$value": "{size.calendar-day}",
+      "$description": "Day circle."
+    },
+    "cell": {
+      "$value": "{size.calendar-cell}",
+      "$description": "Cell around a day."
+    },
+    "day-size-touch": {
+      "$value": "{size.calendar-day-touch}",
+      "$description": "Day and time row on phones."
+    },
+    "pad": {
+      "$value": "{space.calendar-pad}",
+      "$description": "Panel inset."
+    },
+    "title-size": {
+      "$value": "{type.label.md.size}",
+      "$description": "Month title size."
+    },
+    "title-line-height": {
+      "$value": "{type.label.md.line-height}",
+      "$description": "Month title line height."
+    },
+    "title-weight": {
+      "$value": "{type.label.md.weight}",
+      "$description": "Month title weight."
+    },
+    "title-inset": {
+      "$value": "{space.calendar-title-inset}",
+      "$description": "Month title inset."
+    },
+    "month-gap": {
+      "$value": "{space.calendar-month-gap}",
+      "$description": "Month row to weekday letters."
+    },
+    "sheet-title-size": {
+      "$value": "{type.label.lg.size}",
+      "$description": "Phone sheet title size."
+    },
+    "sheet-title-weight": {
+      "$value": "{type.label.lg.weight}",
+      "$description": "Phone sheet title weight."
+    },
+    "arrow": {
+      "$value": "{size.calendar-arrow}",
+      "$description": "Month arrow button."
+    },
+    "arrow-gap": {
+      "$value": "{space.calendar-arrow-gap}",
+      "$description": "Between the arrows."
+    },
+    "arrow-bg": {
+      "$value": "{color.bg.subtle}",
+      "$description": "Arrow fill."
+    },
+    "arrow-fg": {
+      "$value": "{color.text.secondary}",
+      "$description": "Arrow icon."
+    },
+    "weekday": {
+      "$value": "{color.text.secondary}",
+      "$description": "Weekday letters."
+    },
+    "weekday-size": {
+      "$value": "{type.field.helper.size}",
+      "$description": "Weekday letter size."
+    },
+    "weekday-line-height": {
+      "$value": "{type.field.helper.line-height}",
+      "$description": "Weekday letter line height."
+    },
+    "weekday-weight": {
+      "$value": "{type.field.helper.weight}",
+      "$description": "Weekday letter weight."
+    },
+    "weekday-pad": {
+      "$value": "{space.calendar-weekday-pad}",
+      "$description": "Weekday row padding."
+    },
+    "link": {
+      "$value": "{color.text.link}",
+      "$description": "Clear link."
+    }
+  },
+  "datetime": {
+    "gap": {
+      "$value": "{space.datetime-gap}",
+      "$description": "Between the two boxes."
+    },
+    "date-min-w": {
+      "$value": "{size.date-field-min-w}",
+      "$description": "Date box, narrowest."
+    },
+    "time-min-w": {
+      "$value": "{size.time-field-min-w}",
+      "$description": "Time box, narrowest."
+    },
+    "icon": {
+      "$value": "{size.datetime-icon}",
+      "$description": "Calendar and clock icons."
+    },
+    "icon-radius": {
+      "$value": "{radius.field}",
+      "$description": "Focus shape of the icon button."
+    },
+    "border-quiet": {
+      "$value": "{color.border.subtle}",
+      "$description": "Border when disabled or read-only."
+    },
+    "panel-offset": {
+      "$value": "{space.datetime-panel-offset}",
+      "$description": "Field to panel."
+    },
+    "panel-bg": {
+      "$value": "{color.bg.surface}",
+      "$description": "Panel fill."
+    },
+    "panel-border": {
+      "$value": "{color.border.subtle}",
+      "$description": "Panel outline."
+    },
+    "panel-radius": {
+      "$value": "{radius.select-menu}",
+      "$description": "Panel corners."
+    },
+    "panel-shadow": {
+      "$value": "{shadow.3}",
+      "$description": "Panel shadow."
+    },
+    "panel-z": {
+      "$value": "30",
+      "$source": "documented",
+      "$description": "Panel stacking order."
+    },
+    "time-rows": {
+      "$value": "7",
+      "$source": "documented",
+      "$description": "Rows of times before the list scrolls."
+    },
+    "time-bg-selected": {
+      "$value": "{color.bg.brand-wash-light}",
+      "$description": "Chosen time row."
+    },
+    "scrim": {
+      "$value": "{color.bg.scrim}",
+      "$description": "Behind the phone sheet."
+    }
   }
 }
