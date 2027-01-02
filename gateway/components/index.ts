@@ -15,6 +15,7 @@ export * from './NumberField';
 export * from './Textarea';
 export * from './Switch';
 export * from './Toast';
+export * from './Snackbar';
 export * from './FilterChips';
 export * from './CountBadge';
 export * from './ProgressBar';

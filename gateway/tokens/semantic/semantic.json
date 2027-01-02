@@ -171,6 +171,10 @@
       "on-deep-2": {
         "$value": "{color.purple.200}",
         "$description": "Secondary text on the deep brand surface."
+      },
+      "inverse-muted": {
+        "$value": "{color.slate.300}",
+        "$description": "Second line and close on a dark surface."
       }
     },
     "border": {
@@ -352,6 +356,10 @@
         "wash-strong": {
           "$value": "{color.green.100}",
           "$description": "Toast PDF: tone icon tint."
+        },
+        "inverse": {
+          "$value": "{color.green-bright.400}",
+          "$description": "Success mark on a dark surface."
         }
       },
       "warning": {
@@ -2616,6 +2624,30 @@
     "banner-pad-narrow": {
       "$value": "{space.5}",
       "$description": "Assessment cover PDF: banner padding on narrow screens."
+    },
+    "snackbar-pad": {
+      "$value": "{space.2}",
+      "$description": "Snackbar padding."
+    },
+    "snackbar-pad-start": {
+      "$value": "{space.4}",
+      "$description": "Snackbar padding at the start."
+    },
+    "snackbar-gap": {
+      "$value": "{space.3}",
+      "$description": "Snackbar gap."
+    },
+    "snackbar-action-pad": {
+      "$value": "{space.2}",
+      "$description": "Snackbar action side padding."
+    },
+    "snackbar-offset": {
+      "$value": "{space.6}",
+      "$description": "Snackbar distance from the bottom."
+    },
+    "snackbar-edge-mobile": {
+      "$value": "{space.2}",
+      "$description": "Snackbar side margin on a narrow screen."
     }
   },
   "radius": {
@@ -2754,6 +2786,10 @@
     "crumb-more": {
       "$value": "{radius.sm}",
       "$description": "Breadcrumb PDF: the “…” button corner."
+    },
+    "snackbar": {
+      "$value": "{radius.12}",
+      "$description": "Snackbar corners."
     }
   },
   "size": {
@@ -3318,6 +3354,22 @@
     "banner-action-inset": {
       "$value": "{size.160}",
       "$description": "Assessment cover PDF: banner button, from the right edge."
+    },
+    "snackbar-min-w": {
+      "$value": "{size.344}",
+      "$description": "Snackbar least width."
+    },
+    "snackbar-max-w": {
+      "$value": "{size.560}",
+      "$description": "Snackbar greatest width."
+    },
+    "snackbar-min-h": {
+      "$value": "{size.48}",
+      "$description": "Snackbar least height."
+    },
+    "snackbar-control": {
+      "$value": "{size.32}",
+      "$description": "Snackbar action and close height."
     }
   },
   "layout": {
@@ -3453,6 +3505,10 @@
       "progress-pass": {
         "$value": "{duration.1200}",
         "$description": "Progress bar with no known total, one pass."
+      },
+      "snackbar-undone": {
+        "$value": "{duration.3000}",
+        "$description": "How long the confirmation stays after Undo."
       }
     },
     "easing": {

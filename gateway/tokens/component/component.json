@@ -7373,5 +7373,156 @@
       "$value": "{size.crumb-code}",
       "$description": "Breadcrumb PDF: subject code chip."
     }
+  },
+  "snackbar": {
+    "bg": {
+      "$value": "{color.bg.inverse}",
+      "$description": "Snackbar PDF: bar."
+    },
+    "radius": {
+      "$value": "{radius.snackbar}",
+      "$description": "Snackbar PDF: corners."
+    },
+    "min-h": {
+      "$value": "{size.snackbar-min-h}",
+      "$description": "Snackbar PDF: least height."
+    },
+    "min-w": {
+      "$value": "{size.snackbar-min-w}",
+      "$description": "Snackbar PDF: least width."
+    },
+    "max-w": {
+      "$value": "{size.snackbar-max-w}",
+      "$description": "Snackbar PDF: greatest width."
+    },
+    "pad": {
+      "$value": "{space.snackbar-pad}",
+      "$description": "Snackbar PDF: padding."
+    },
+    "pad-start": {
+      "$value": "{space.snackbar-pad-start}",
+      "$description": "Snackbar PDF: padding at the start."
+    },
+    "gap": {
+      "$value": "{space.snackbar-gap}",
+      "$description": "Snackbar PDF: gap."
+    },
+    "shadow": {
+      "$value": "{shadow.3}",
+      "$description": "Snackbar PDF: elevation."
+    },
+    "text": {
+      "$value": "{color.text.inverse}",
+      "$description": "Snackbar PDF: message colour."
+    },
+    "detail": {
+      "$value": "{color.text.inverse-muted}",
+      "$description": "Snackbar PDF: second line colour."
+    },
+    "action": {
+      "$value": "{color.text.on-inverse-brand}",
+      "$description": "Snackbar PDF: action colour."
+    },
+    "close": {
+      "$value": "{color.text.inverse-muted}",
+      "$description": "Snackbar PDF: close colour."
+    },
+    "icon": {
+      "$value": "{color.status.success.inverse}",
+      "$description": "Snackbar PDF: check colour."
+    },
+    "text-size": {
+      "$value": "{type.toast.title.size}",
+      "$description": "Snackbar PDF: same type as the toast."
+    },
+    "text-line-height": {
+      "$value": "{type.toast.title.line-height}",
+      "$description": "Snackbar PDF: same type as the toast."
+    },
+    "text-weight": {
+      "$value": "{type.toast.title.weight}",
+      "$description": "Snackbar PDF: same type as the toast."
+    },
+    "detail-size": {
+      "$value": "{type.toast.detail.size}",
+      "$description": "Snackbar PDF: same type as the toast."
+    },
+    "detail-line-height": {
+      "$value": "{type.toast.detail.line-height}",
+      "$description": "Snackbar PDF: same type as the toast."
+    },
+    "detail-weight": {
+      "$value": "{type.toast.detail.weight}",
+      "$description": "Snackbar PDF: same type as the toast."
+    },
+    "action-size": {
+      "$value": "{type.toast.action.size}",
+      "$description": "Snackbar PDF: same type as the toast."
+    },
+    "action-line-height": {
+      "$value": "{type.toast.action.line-height}",
+      "$description": "Snackbar PDF: same type as the toast."
+    },
+    "action-weight": {
+      "$value": "{type.toast.action.weight}",
+      "$description": "Snackbar PDF: same type as the toast."
+    },
+    "control": {
+      "$value": "{size.snackbar-control}",
+      "$description": "Snackbar PDF: action and close height."
+    },
+    "hit": {
+      "$value": "{size.target.min}",
+      "$description": "Snackbar PDF: hit area."
+    },
+    "action-pad": {
+      "$value": "{space.snackbar-action-pad}",
+      "$description": "Snackbar PDF: action padding."
+    },
+    "action-radius": {
+      "$value": "{radius.tool}",
+      "$description": "Snackbar PDF: action corners."
+    },
+    "ring": {
+      "$value": "{color.text.on-inverse-brand}",
+      "$description": "Snackbar PDF: focus ring on the dark bar."
+    },
+    "ring-width": {
+      "$value": "{size.focus-ring.width}",
+      "$description": "Snackbar PDF: focus ring width."
+    },
+    "offset": {
+      "$value": "{space.snackbar-offset}",
+      "$description": "Snackbar PDF: distance from the bottom."
+    },
+    "edge-mobile": {
+      "$value": "{space.snackbar-edge-mobile}",
+      "$description": "Snackbar PDF: side margin on a narrow screen."
+    },
+    "enter": {
+      "$value": "{motion.duration.base}",
+      "$description": "Snackbar PDF: enter time."
+    },
+    "exit": {
+      "$value": "{motion.duration.quick}",
+      "$description": "Snackbar PDF: exit time."
+    },
+    "ease-enter": {
+      "$value": "{motion.easing.enter}",
+      "$description": "Snackbar PDF: enter easing."
+    },
+    "ease-exit": {
+      "$value": "{motion.easing.exit}",
+      "$description": "Snackbar PDF: exit easing."
+    },
+    "undone-duration": {
+      "$value": "{motion.duration.snackbar-undone}",
+      "$description": "Snackbar PDF: confirmation after Undo."
+    },
+    "rise": {
+      "$value": "12px",
+      "$source": "documented",
+      "$description": "Snackbar PDF: how far it rises on enter. Not on a Gateway token, kept as a documented value."
+    }
   }
 }

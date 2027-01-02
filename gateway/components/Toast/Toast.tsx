@@ -1,5 +1,7 @@
-import { Children, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Children, cloneElement, useCallback, useEffect, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { Icon, type IconName } from '../Icon';
+import { cssMs } from '../shared/cssMs';
+import type { SnackbarProps } from '../Snackbar';
 import s from './Toast.module.css';
 
 export type ToastTone = 'success' | 'info' | 'warning' | 'error';
@@ -32,7 +34,6 @@ export interface ToastProps {
 }
 
 const ICONS: Record<ToastTone, IconName> = { success: 'check', info: 'info', warning: 'triangle-alert', error: 'circle-alert' };
-const cssMs = (el: HTMLElement, name: string) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
 
 /** The time-based message: a light card that reports what the system did and leaves on a timer. */
 export function Toast({
@@ -125,25 +126,50 @@ export function Toast({
 
 export interface ToastRegionProps {
   /** The toasts, oldest first. At most 3 show; a fourth pushes the oldest out. */
-  children: ReactNode;
+  children?: ReactNode;
+  /** The one snackbar, at the bottom centre. Give each new one its own key: it cross-fades over the old one. */
+  snackbar?: ReactElement<SnackbarProps> | null;
   /** Fixed: bottom right of the page area (full width on a narrow screen). Static: in the flow, for documentation. */
   position?: 'fixed' | 'static';
   className?: string;
 }
 
-/** Holds every toast in one polite live region named “Notifications”. F6 (or Alt/Option T) moves focus to the newest toast. */
-export function ToastRegion({ children, position = 'fixed', className }: ToastRegionProps) {
+/** Keeps the outgoing snackbar for the length of its fade, so a new one cross-fades over it. */
+function useCrossFade(current: ReactElement<SnackbarProps> | null | undefined, region: { current: HTMLDivElement | null }) {
+  const [shown, setShown] = useState<{ now: ReactElement<SnackbarProps> | null; old: ReactElement<SnackbarProps> | null; swapped: boolean }>({ now: current ?? null, old: null, swapped: false });
+  if ((current ?? null) !== shown.now) {
+    const now = current ?? null;
+    const changed = now?.key !== shown.now?.key;
+    const replaced = Boolean(changed && now && shown.now);
+    setShown({ now, old: changed ? (replaced ? shown.now : null) : shown.old, swapped: changed ? replaced : shown.swapped });
+  }
+  useEffect(() => {
+    if (!shown.old) return;
+    const ms = region.current ? cssMs(region.current, '--gw-snackbar-exit') : 0;
+    const timer = window.setTimeout(() => setShown((s) => ({ ...s, old: null })), ms);
+    return () => window.clearTimeout(timer);
+  }, [shown.old, region]);
+  return [
+    shown.old ? cloneElement(shown.old, { forceState: 'exiting' }) : null,
+    shown.now ? cloneElement(shown.now, { replacing: shown.swapped }) : null,
+  ];
+}
+
+/** Holds every toast in one polite live region named “Notifications”. F6 (or Alt/Option T) moves focus to the snackbar, or else the newest toast. */
+export function ToastRegion({ children, snackbar, position = 'fixed', className }: ToastRegionProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const bars = useCrossFade(snackbar, ref);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key !== 'F6' && !(e.altKey && e.key.toLowerCase() === 't')) return;
+      if (e.key !== 'F6' && !(e.altKey && e.code === 'KeyT')) return;
       const all = ref.current?.querySelectorAll<HTMLElement>('[data-toast]');
-      const last = all?.[all.length - 1];
+      const bar = ref.current?.querySelectorAll<HTMLElement>('[data-snackbar]:not([data-state="exiting"])');
+      const last = bar?.[bar.length - 1] ?? all?.[all.length - 1];
       if (last) { e.preventDefault(); last.focus(); }
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, []);
   const items = Children.toArray(children).slice(-3);
-  return <div ref={ref} className={`${s.region} ${className ?? ''}`} data-position={position} role="region" aria-live="polite" aria-label="Notifications">{items}</div>;
+  return <div ref={ref} className={`${s.region} ${className ?? ''}`} data-position={position} role="region" aria-live="polite" aria-label="Notifications">{items}{bars.map((bar) => (bar ? <div key={bar.key ?? 'snackbar'} className={s.snackbarSlot} data-position={position}>{bar}</div> : null))}</div>;
 }

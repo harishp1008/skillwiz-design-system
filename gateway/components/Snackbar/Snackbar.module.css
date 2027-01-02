@@ -1,0 +1,30 @@
+/* Snackbar. Every visual value comes from a --gw-snackbar-* token. */
+.bar {
+  box-sizing: border-box; display: flex; align-items: center; gap: var(--gw-snackbar-gap);
+  width: max-content; min-width: var(--gw-snackbar-min-w); max-width: min(var(--gw-snackbar-max-w), 100%); min-height: var(--gw-snackbar-min-h);
+  padding: var(--gw-snackbar-pad) var(--gw-snackbar-pad) var(--gw-snackbar-pad) var(--gw-snackbar-pad-start); outline: none;
+  background: var(--gw-snackbar-bg); border-radius: var(--gw-snackbar-radius); box-shadow: var(--gw-snackbar-shadow);
+  font-family: var(--gw-font-family-base); text-align: start; animation: in var(--gw-snackbar-enter) var(--gw-snackbar-ease-enter) both;
+}
+.bar:focus-visible { outline: var(--gw-snackbar-ring-width) solid var(--gw-snackbar-ring); }
+.bar[data-replacing] { animation: fade var(--gw-snackbar-exit) var(--gw-snackbar-ease-enter) both; }
+.bar[data-state='entering'] { opacity: .45; animation: none; }
+.bar[data-state='exiting'] { opacity: .45; animation: out var(--gw-snackbar-exit) var(--gw-snackbar-ease-exit) both; }
+
+.icon { flex: none; color: var(--gw-snackbar-icon); }
+.body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.message { color: var(--gw-snackbar-text); font-size: var(--gw-snackbar-text-size); line-height: var(--gw-snackbar-text-line-height); font-weight: var(--gw-snackbar-text-weight); }
+.detail { color: var(--gw-snackbar-detail); font-size: var(--gw-snackbar-detail-size); line-height: var(--gw-snackbar-detail-line-height); font-weight: var(--gw-snackbar-detail-weight); }
+
+.action, .close { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; height: var(--gw-snackbar-control); margin: 0; border: 0; background: none; cursor: pointer; font-family: inherit; }
+.action { gap: var(--gw-snackbar-gap); padding: 0 var(--gw-snackbar-action-pad); border-radius: var(--gw-snackbar-action-radius); color: var(--gw-snackbar-action); font-size: var(--gw-snackbar-action-size); line-height: var(--gw-snackbar-action-line-height); font-weight: var(--gw-snackbar-action-weight); white-space: nowrap; }
+.action > :global(svg) { margin-inline-end: calc(var(--gw-snackbar-gap) / -2); }
+.close { width: var(--gw-snackbar-control); padding: 0; border-radius: var(--gw-radius-pill); color: var(--gw-snackbar-close); }
+/* The hit area is taller than the control. */
+.action::after, .close::after { content: ''; position: absolute; inset: calc((var(--gw-snackbar-control) - var(--gw-snackbar-hit)) / 2); }
+.action:focus-visible, .action[data-focus], .close:focus-visible { outline: var(--gw-snackbar-ring-width) solid var(--gw-snackbar-ring); }
+
+@keyframes in { from { opacity: 0; transform: translateY(var(--gw-snackbar-rise)); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bar { animation-name: fade; } }

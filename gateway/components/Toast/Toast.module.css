@@ -39,9 +39,13 @@
 
 .region { display: flex; flex-direction: column; align-items: flex-end; gap: var(--gw-toast-stack-gap); }
 .region[data-position='fixed'] { position: fixed; z-index: 10; inset-inline-end: var(--gw-toast-offset); bottom: var(--gw-toast-offset); }
+/* The snackbar sits bottom centre, so it never overlaps the toasts. */
+.snackbarSlot[data-position='fixed'] { position: fixed; z-index: 10; inset-inline: var(--gw-snackbar-edge-mobile); bottom: var(--gw-snackbar-offset); display: flex; justify-content: center; pointer-events: none; }
+.snackbarSlot[data-position='fixed'] > * { pointer-events: auto; }
 @media (max-width: 767px) { /* raw-ok: the narrow-screen breakpoint from the PDF */
   .region[data-position='fixed'] { inset-inline: var(--gw-toast-edge-mobile); bottom: var(--gw-toast-edge-mobile); align-items: stretch; }
   .region[data-position='fixed'] .toast { width: 100%; max-width: none; min-width: 0; }
+  .snackbarSlot[data-position='fixed'] > * { width: 100%; min-width: 0; max-width: none; }
 }
 
 @keyframes in { from { opacity: 0; transform: translateY(var(--gw-toast-rise)); } to { opacity: 1; transform: none; } }

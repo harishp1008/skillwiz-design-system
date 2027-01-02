@@ -1,0 +1,38 @@
+/* Only what the Snackbar page adds. The page chrome is the Toast page's. */
+.anatomy { height: 250px; }
+.bar { position: absolute; left: calc(50% - 271px); top: 80px; width: 460px; zoom: 1; transform: scale(1.6); transform-origin: 0 0; }
+.bar > * { width: 100%; animation: none; }
+.legend5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.legend5 li { display: flex; gap: 12px; align-items: flex-start; }
+.legend5 h3 { margin: 0; font-size: 15px; font-weight: 700; }
+.legend5 p { margin: 4px 0 0; color: var(--gw-color-text-secondary); font-size: 13px; line-height: 20px; }
+@media (max-width: 1100px) { .legend5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Drawings never animate. */
+.still [data-snackbar], .still [data-toast] { animation: none; }
+.look { zoom: .82; width: 329px; }
+.oneLine { white-space: nowrap; }
+.look [data-snackbar], .look [data-toast] { width: 100%; min-width: 0; max-width: 100%; }
+
+.stage { display: flex; align-items: center; justify-content: center; min-height: 166px; padding: 24px 16px; border-radius: 16px; }
+.small { min-height: 158px; flex-direction: column; gap: 8px; padding: 16px 4px; }
+.small > * { zoom: .8; }
+.small [data-snackbar] { width: 300px; min-width: 0; }
+
+.scene { position: relative; height: 495px; border-radius: 16px; overflow: hidden; }
+.page { position: absolute; inset: 158px 18px auto; height: 180px; box-sizing: border-box; padding: 16px; border: 1px solid var(--gw-color-border-subtle); border-radius: 12px; background: var(--gw-color-bg-canvas); }
+.lines { display: flex; flex-direction: column; gap: 8px; }
+.lines i { display: block; height: 8px; border-radius: 4px; background: var(--gw-color-slate-200); }
+.foot { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.foot > [data-snackbar] { zoom: .65; width: 376px; }
+.bulk { display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--gw-color-bg-surface); box-shadow: var(--gw-shadow-2); font-size: 10px; white-space: nowrap; }
+.bulk span { color: var(--gw-color-text-secondary); }
+.bulk em { padding: 4px 10px; border-radius: 999px; background: var(--gw-color-action-primary); color: var(--gw-color-text-inverse); font-style: normal; font-weight: 600; }
+.phone { position: absolute; top: 27px; left: 50%; width: 261px; height: 442px; box-sizing: border-box; padding: 24px; transform: translateX(-50%); overflow: hidden; border: 1px solid var(--gw-color-border-subtle); border-radius: 36px; background: var(--gw-color-bg-canvas); }
+.phone [data-snackbar] { position: absolute; left: 8px; right: 8px; bottom: 72px; width: auto; min-width: 0; }
+.phoneBar { position: absolute; left: 0; right: 0; bottom: 0; height: 56px; border-top: 1px solid var(--gw-color-border-subtle); background: var(--gw-color-bg-surface); }
+
+.use { width: 380px; max-width: 100%; }
+.use [data-snackbar], .use [data-toast] { width: 100%; min-width: 0; max-width: 100%; }
+.use [data-toast] { white-space: nowrap; }
+.amber h3 { color: var(--gw-color-status-warning-text); }
